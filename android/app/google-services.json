@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "467453917246",
+    "project_id": "aeindent",
+    "storage_bucket": "aeindent.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:467453917246:android:f10f5f900109565d93396f",
+        "android_client_info": {
+          "package_name": "com.jokerz.ae_indent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDN8CqH8SFfVjPSuslZu3RTYWEikisOUo4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

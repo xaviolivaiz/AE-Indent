@@ -1,0 +1,29 @@
+import 'package:ae_indent/src/models/outlet_data_model.dart';
+import 'package:meta/meta.dart';
+
+@immutable
+abstract class OutletState{}
+
+abstract class OutletActionState extends OutletState{}
+
+class OutletInitialState extends OutletState{}
+
+class OutletInitialFetchState extends OutletState{}
+
+class OutletLoadingState extends OutletState{}
+
+class OutletSuccessState extends OutletState{
+
+  final List<OutletDataModel> items;
+
+  OutletSuccessState({required this.items});
+
+}
+
+class OutletErrorState extends OutletState{}
+
+class AddOutletLoadingState extends OutletActionState{}
+
+class AddOutletSuccessState extends OutletActionState{}
+
+class AddOutletErrorState extends OutletActionState{}

@@ -1,0 +1,41 @@
+import 'package:ae_indent/src/models/product_data_model.dart';
+import 'package:meta/meta.dart';
+
+@immutable
+abstract class ProductState{}
+
+abstract class ProductActionState extends ProductState{}
+
+class ProductInitialState extends ProductState{}
+
+class ProductInitialFetchState extends ProductState{}
+
+class ProductLoadingState extends ProductState{}
+
+class ProductSuccessState extends ProductState{
+
+  final List<ProductDataModel> items;
+
+  ProductSuccessState({required this.items});
+
+}
+
+class ProductErrorState extends ProductState{}
+
+class AddProductLoadingState extends ProductActionState{}
+
+class AddProductSuccessState extends ProductActionState{}
+
+class AddProductErrorState extends ProductActionState{}
+
+class UpdateProductLoadingState extends ProductActionState{}
+
+class UpdateProductSuccessState extends ProductActionState{}
+
+class UpdateProductErrorState extends ProductActionState{}
+
+class DeleteProductLoadingState extends ProductActionState{}
+
+class DeleteProductSuccessState extends ProductActionState{}
+
+class DeleteProductErrorState extends ProductActionState{}
