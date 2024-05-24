@@ -1,6 +1,11 @@
+import 'dart:io';
+
 import 'package:ae_indent/src/models/product_data_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_collections.dart';
+import 'package:ae_indent/src/res/data_urls/api_storage_paths.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ProductRepository{
 
@@ -22,12 +27,32 @@ class ProductRepository{
 
   }
 
-  static Future<bool> addProducts({required String id, required dynamic data}) async{
+  static Future<bool> addProducts({required String id, required Map<String,dynamic> data}) async{
 
     try {
 
-      await FirebaseFirestore.instance.collection(ApiCollections.productCollection).doc(id).set(data).timeout(const Duration(seconds: 15));
-      return true;
+      final XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 70, maxHeight: 512, maxWidth: 512);
+
+      if(image != null){
+
+        final Reference ref = FirebaseStorage.instance.ref(ApiStoragePaths.productImagesPath).child(image.name);
+        await ref.putFile(File(image.path));
+        final String imageUrl = await ref.getDownloadURL();
+        final Map<String,dynamic> insertData = ProductDataModel(
+          id: id,
+          name: data['name'],
+          imageUrl: imageUrl,
+          quantity: data['quantity'],
+          price: data['price']
+        ).toJson();
+        await FirebaseFirestore.instance.collection(ApiCollections.productCollection).doc(id).set(insertData).timeout(const Duration(seconds: 15));
+        return true;
+
+      }else{
+
+        return false;
+
+      }
 
     } catch (e) {
 
