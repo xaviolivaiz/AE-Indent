@@ -1,10 +1,12 @@
 import 'package:ae_indent/firebase_options.dart';
 import 'package:ae_indent/src/features/auth/cubit/email_auth_cubit.dart';
 import 'package:ae_indent/src/features/auth/cubit/google_auth_cubit.dart';
-import 'package:ae_indent/src/features/auth/ui/login.dart';
+import 'package:ae_indent/src/utils/routes/routes.dart';
+import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nested/nested.dart';
 
 void main() async{
 
@@ -25,7 +27,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return MultiBlocProvider(
-      providers: [
+      providers: <SingleChildWidget>[
         BlocProvider<GoogleAuthCubit>(
             create: (_) => GoogleAuthCubit()
         ),
@@ -33,15 +35,13 @@ class MyApp extends StatelessWidget {
             create: (_) => EmailAuthCubit()
         )
       ],
-      child: MaterialApp(
-        title: 'Flutter Demo',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-          useMaterial3: true,
-        ),
-        home: const Login()
+      child: const MaterialApp(
+        debugShowCheckedModeBanner: false,
+       onGenerateRoute: Routes.generateRouteSettings,
+        initialRoute: RoutesName.loginActivity,
       )
     );
 
   }
+
 }

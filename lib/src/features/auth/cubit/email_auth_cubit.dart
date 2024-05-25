@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/features/auth/cubit/email_auth_state.dart';
 import 'package:ae_indent/src/models/user_data_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_collections.dart';
@@ -60,6 +62,8 @@ class EmailAuthCubit extends Cubit<EmailAuthState>{
       });
 
     }catch (e){
+
+      log(e.toString());
 
       emit(EmailLoginFailedState(e.toString()));
 
