@@ -39,6 +39,7 @@ class GoogleAuthCubit extends Cubit<GoogleAuthState>{
 
         final UserCredential userCredential = await _firebaseAuth.signInWithCredential(credential);
         emit(GoogleAuthSuccessState(userCredential.user!));
+        emit(NavigateToAdminAccountState());
 
       }else{
 
@@ -49,6 +50,25 @@ class GoogleAuthCubit extends Cubit<GoogleAuthState>{
     }catch(e){
 
       emit(GoogleAuthFailedState(e.toString()));
+
+    }
+
+  }
+
+  Future<void> googleSignOut() async{
+
+    emit(GoogleSignOutLoadingState());
+
+    try{
+
+      await _googleSignIn.signOut();
+
+      emit(GoogleSignOutSuccessState());
+      emit(NavigateToLoginState());
+
+    }catch(e){
+
+      emit(GoogleSignOutFailedState());
 
     }
 

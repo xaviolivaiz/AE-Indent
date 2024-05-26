@@ -3,6 +3,8 @@ import 'package:meta/meta.dart';
 @immutable
 abstract class EmailAuthState{}
 
+abstract class EmailActionState extends EmailAuthState{}
+
 class EmailAuthInitialState extends EmailAuthState{}
 
 class CreateUserLoadingState extends EmailAuthState{}
@@ -28,3 +30,5 @@ class EmailLoginFailedState extends EmailAuthState{
   EmailLoginFailedState(this.error);
 
 }
+
+class NavigateToAccountState extends EmailActionState{}

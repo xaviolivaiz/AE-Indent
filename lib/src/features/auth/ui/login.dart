@@ -37,8 +37,8 @@ class _LoginState extends State<Login> {
       appBar: AppBar(
         backgroundColor: AppColors.greyBgColor,
         actions: <Widget>[
-          SvgPicture.asset(
-            'assets/images/logo.svg'
+          Image.asset(
+            'assets/images/app_logo.png'
           )
         ]
       ),
@@ -81,13 +81,13 @@ class _LoginState extends State<Login> {
                   ),
                   // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                   onFieldSubmitted: (String val){
-        
+
                     Utils.fieldFocusChange(
                         context: context,
                         currentFocus: _emailFocus,
                         nextFocus: _passwordFocus
                     );
-        
+
                   }
               ),
               TextFormField(
@@ -112,19 +112,25 @@ class _LoginState extends State<Login> {
                   ),
                   // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                   onFieldSubmitted: (String val){
-        
+
                     _emailFocus.unfocus();
                     _passwordFocus.unfocus();
-        
+
                   }
               ),
               SizedBox(
                   height: screenHeight * 0.03
               ),
               BlocConsumer<EmailAuthCubit, EmailAuthState>(
-                listener: (BuildContext context, EmailAuthState state){},
+                listenWhen: (EmailAuthState previous, EmailAuthState current) => current is EmailActionState,
+                buildWhen: (EmailAuthState previous, EmailAuthState current) => current is !EmailActionState,
+                listener: (BuildContext context, EmailAuthState state){
+
+                  if(state is NavigateToAccountState){}
+
+                },
                   builder: (BuildContext context, EmailAuthState state){
-        
+
                     return Align(
                       alignment: Alignment.centerRight,
                       child: InkWell(
@@ -172,10 +178,10 @@ class _LoginState extends State<Login> {
                               fontSize: 13.sp
                             )
                           )
-                        ),
+                        )
                       )
                     );
-        
+
                   }
               ),
               SizedBox(
@@ -205,9 +211,15 @@ class _LoginState extends State<Login> {
               ),
               Center(
                 child: BlocConsumer<GoogleAuthCubit, GoogleAuthState>(
-                  listener: (BuildContext context, GoogleAuthState state){},
+                    listenWhen: (GoogleAuthState previous, GoogleAuthState current) => current is GoogleAuthActionState,
+                    buildWhen: (GoogleAuthState previous, GoogleAuthState current) => current is !GoogleAuthActionState,
+                  listener: (BuildContext context, GoogleAuthState state){
+
+                      if(state is NavigateToAdminAccountState){}
+
+                  },
                   builder: (BuildContext context, GoogleAuthState state){
-        
+
                     return InkWell(
                       onTap: state is GoogleAuthLoadingState ? null : ()=> context.read<GoogleAuthCubit>().googleLogin(),
                       child: Container(
@@ -219,24 +231,41 @@ class _LoginState extends State<Login> {
                           borderRadius: BorderRadius.circular(18)
                         ),
                         child: state is GoogleAuthLoadingState ? const CircularProgressIndicator() :
-                        Text(
-                            'Continue with Google',
-                          style: TextStyle(
-                            fontSize: 16.sp
-                          )
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            SvgPicture.asset(
+                              'assets/images/google_icon.svg'
+                            ),
+                            SizedBox(
+                              width: screenWidth * 0.022
+                            ),
+                            Text(
+                                'Continue with Google',
+                              style: TextStyle(
+                                fontSize: 16.sp
+                              )
+                            )
+                          ]
                         )
                       )
                     );
-        
+
                   }
                 )
-              ),
-              SvgPicture.asset(
-                'assets/images/milk.svg'
               )
             ]
           )
-        ),
+        )
+      ),
+      bottomNavigationBar: BottomAppBar(
+        height: screenHeight * 0.2,
+        padding: EdgeInsets.zero,
+        child: Image.asset(
+          'assets/images/milk_background.png',
+          filterQuality: FilterQuality.high,
+          fit: BoxFit.fitWidth
+        )
       )
     );
 

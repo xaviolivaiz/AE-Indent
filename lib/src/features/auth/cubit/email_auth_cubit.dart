@@ -58,6 +58,7 @@ class EmailAuthCubit extends Cubit<EmailAuthState>{
       ).then((UserCredential value){
 
         emit(EmailLoginSuccessState());
+        emit(NavigateToAccountState());
 
       });
 
