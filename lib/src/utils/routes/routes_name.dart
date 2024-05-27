@@ -2,5 +2,8 @@ class RoutesName{
 
   static const String adminLoginActivity = 'admin_login_activity';
   static const String loginActivity = 'login_activity';
+  static const String inventoryHomeActivity = 'inventory_home_activity';
+  static const String outletActivity = 'outlet_activity';
+  static const String addOutletActivity = 'add_outlet_activity';
 
 }

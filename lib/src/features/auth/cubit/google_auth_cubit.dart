@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/features/auth/cubit/google_auth_state.dart';
 import 'package:ae_indent/src/res/data_urls/api_collections.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -44,12 +46,15 @@ class GoogleAuthCubit extends Cubit<GoogleAuthState>{
       }else{
 
         emit(GoogleAuthFailedState('not a admin'));
+        log('not a admin');
 
       }
 
     }catch(e){
 
       emit(GoogleAuthFailedState(e.toString()));
+      log(e.toString());
+      await googleSignOut();
 
     }
 

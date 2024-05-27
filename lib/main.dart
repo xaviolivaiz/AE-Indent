@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
       child: const MaterialApp(
         debugShowCheckedModeBanner: false,
        onGenerateRoute: Routes.generateRouteSettings,
-        initialRoute: RoutesName.loginActivity,
+        initialRoute: RoutesName.inventoryHomeActivity,
       )
     );
 
