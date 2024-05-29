@@ -8,9 +8,6 @@ import 'package:bloc/bloc.dart';
 
 class OutletBloc extends Bloc<OutletEvent,OutletState>{
 
-  // foodBloc = BlocProvider.of<FoodBloc>(context);
-  // foodBloc.add(FoodFetched(mealId);
-
   OutletBloc() : super(OutletInitialState()){
     on<OutletInitialFetchEvent>(_outletInitialFetchEvent);
     on<AddOutletEvent>(_addOutletEvent);

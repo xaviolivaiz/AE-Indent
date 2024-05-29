@@ -10,6 +10,6 @@ class AddOutletEvent extends OutletEvent{
   final String docId;
   final Map<String,dynamic> data;
 
-  AddOutletEvent(this.data, this.docId);
+  AddOutletEvent({required this.data, required this.docId});
 
 }

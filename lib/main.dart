@@ -3,6 +3,7 @@ import 'package:ae_indent/src/features/auth/cubit/email_auth_cubit.dart';
 import 'package:ae_indent/src/features/auth/cubit/google_auth_cubit.dart';
 import 'package:ae_indent/src/utils/routes/routes.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
+import 'package:connectivity_wrapper/connectivity_wrapper.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,10 +36,22 @@ class MyApp extends StatelessWidget {
             create: (_) => EmailAuthCubit()
         )
       ],
-      child: const MaterialApp(
-        debugShowCheckedModeBanner: false,
-       onGenerateRoute: Routes.generateRouteSettings,
-        initialRoute: RoutesName.inventoryHomeActivity,
+      child: ConnectivityAppWrapper(
+        app: MaterialApp(
+          debugShowCheckedModeBanner: false,
+         onGenerateRoute: Routes.generateRouteSettings,
+          initialRoute: RoutesName.inventoryHomeActivity,
+          builder: (BuildContext context, Widget? widget){
+
+            return ConnectivityWidgetWrapper(
+              disableInteraction: true,
+              height: 80,
+              message: 'No internet connection',
+              child: widget!
+            );
+
+          }
+        )
       )
     );
 

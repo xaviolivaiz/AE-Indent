@@ -86,6 +86,7 @@ linter:
     sort_constructors_first : false
     sort_pub_dependencies : false
     sort_unnamed_constructors_first : true
+    type_literal_in_constant_pattern : false
     test_types_in_equals : true
     throw_in_finally : true
     unawaited_futures : true

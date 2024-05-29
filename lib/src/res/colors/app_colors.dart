@@ -10,5 +10,8 @@ class AppColors{
   static const Color inventoryBgColor = Color(0xFFE6F5FF);
   static const Color currentIndicatorColor = Color(0xFF299EF5);
   static const Color indicatorBgColor = Color(0xFFBBA3A3);
+  static const Color outletBgColor = Color(0xFF01A0EA);
+  static const Color addOutletBgColor = Color(0xFF02A0EA);
+  static const Color addedColor = Color(0xFF10F134);
 
 }
