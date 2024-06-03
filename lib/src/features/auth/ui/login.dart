@@ -5,6 +5,7 @@ import 'package:ae_indent/src/features/auth/cubit/google_auth_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/form_validation.dart';
 import 'package:ae_indent/src/utils/utils.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,6 +25,15 @@ class _LoginState extends State<Login> {
   final FocusNode _passwordFocus = FocusNode();
   final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
+  final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
+
+  @override
+  void initState() {
+
+    super.initState();
+    _analytics.setAnalyticsCollectionEnabled(true);
+
+  }
 
   @override
   Widget build(BuildContext context) {

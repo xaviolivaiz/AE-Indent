@@ -11,6 +11,7 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
   OutletBloc() : super(OutletInitialState()){
     on<OutletInitialFetchEvent>(_outletInitialFetchEvent);
     on<AddOutletEvent>(_addOutletEvent);
+    on<SearchOutletEvent>(_searchedOutlet);
   }
 
   FutureOr<void> _outletInitialFetchEvent(OutletInitialFetchEvent event, Emitter<OutletState> emit) async {
@@ -20,6 +21,46 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
     final List<OutletDataModel> items = await OutletRepository.fetchOutlets();
 
     emit(OutletSuccessState(items: items));
+
+  }
+
+  FutureOr<void> _searchedOutlet(SearchOutletEvent event, Emitter<OutletState> emit) async {
+
+    await OutletRepository.fetchOutlets().then((List<OutletDataModel> value){
+
+      value.retainWhere((OutletDataModel data){
+
+        final String name = data.name.toString();
+        final String location = data.location.toString();
+
+        final bool nameMatches = name.contains(event.text);
+        final bool locationMatches = location.contains(event.text);
+
+        if (nameMatches == true || locationMatches == true) {
+
+          return true;
+
+        }
+
+        if (event.text.isEmpty) {
+
+          return false;
+
+        }
+
+        return false;
+
+      });
+
+      emit(OutletSuccessState(items: value));
+
+    }).onError((Object? error, StackTrace stackTrace){
+
+      emit(OutletErrorState(
+        message: error.toString()
+      ));
+
+    });
 
   }
 

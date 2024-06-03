@@ -13,5 +13,6 @@ class AppColors{
   static const Color outletBgColor = Color(0xFF01A0EA);
   static const Color addOutletBgColor = Color(0xFF02A0EA);
   static const Color addedColor = Color(0xFF10F134);
+  static const Color greyColor = Color(0xFFD9D9D9);
 
 }

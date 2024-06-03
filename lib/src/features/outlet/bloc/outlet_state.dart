@@ -20,10 +20,18 @@ class OutletSuccessState extends OutletState{
 
 }
 
-class OutletErrorState extends OutletState{}
+class OutletErrorState extends OutletState{
+
+  final String message;
+
+  OutletErrorState({required this.message});
+
+}
 
 class AddOutletLoadingState extends OutletActionState{}
 
 class AddOutletSuccessState extends OutletActionState{}
 
 class AddOutletErrorState extends OutletActionState{}
+
+class SearchedOutletState extends OutletState{}

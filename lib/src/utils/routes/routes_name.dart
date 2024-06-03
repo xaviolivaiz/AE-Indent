@@ -5,5 +5,6 @@ class RoutesName{
   static const String inventoryHomeActivity = 'inventory_home_activity';
   static const String outletActivity = 'outlet_activity';
   static const String addOutletActivity = 'add_outlet_activity';
+  static const String outletDetailActivity = 'outlet_detail_activity';
 
 }
