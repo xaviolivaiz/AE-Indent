@@ -192,6 +192,7 @@ class _OutletState extends State<Outlet> {
                         color: AppColors.inventoryBgColor,
                         child: ListView.builder(
                           shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
                           itemCount: successState.items.length,
                             itemBuilder: (BuildContext context, int index){
 

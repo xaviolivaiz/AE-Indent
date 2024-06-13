@@ -1,6 +1,7 @@
 import 'package:ae_indent/src/features/auth/ui/login.dart';
 import 'package:ae_indent/src/features/inventory/ui/inventory_home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
+import 'package:ae_indent/src/features/outlet/ui/add_outlet_product.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
 import 'package:ae_indent/src/models/outlet_data_model.dart';
@@ -38,6 +39,11 @@ class Routes{
             builder: (BuildContext context) => OutletDetail(
               data: settings.arguments as OutletDataModel
             )
+        );
+
+      case RoutesName.addOutletProductActivity:
+        return MaterialPageRoute<AddOutletProduct>(
+            builder: (BuildContext context) => const AddOutletProduct()
         );
 
       default:

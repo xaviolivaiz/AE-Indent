@@ -21,3 +21,28 @@ class AddOutletEvent extends OutletEvent{
   AddOutletEvent({required this.data, required this.docId});
 
 }
+
+class OutletProductsInitialFetchEvent extends OutletEvent{
+
+  final String outletId;
+
+  OutletProductsInitialFetchEvent({required this.outletId});
+
+}
+
+class OutletStorePickedEvent extends OutletEvent{
+
+  final String storeName;
+
+  OutletStorePickedEvent({required this.storeName});
+
+}
+
+class AddOutletProductEvent extends OutletEvent{
+
+  final String shopName;
+  final Map<String,dynamic> data;
+
+  AddOutletProductEvent({required this.data, required this.shopName});
+
+}
