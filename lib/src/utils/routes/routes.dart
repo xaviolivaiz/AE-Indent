@@ -4,6 +4,7 @@ import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet_product.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
+import 'package:ae_indent/src/features/product/ui/add_product.dart';
 import 'package:ae_indent/src/models/outlet_data_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
@@ -44,6 +45,11 @@ class Routes{
       case RoutesName.addOutletProductActivity:
         return MaterialPageRoute<AddOutletProduct>(
             builder: (BuildContext context) => const AddOutletProduct()
+        );
+
+      case RoutesName.addProductsActivity:
+        return MaterialPageRoute<AddProduct>(
+            builder: (BuildContext context) => const AddProduct()
         );
 
       default:
