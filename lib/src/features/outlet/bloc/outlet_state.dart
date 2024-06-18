@@ -1,5 +1,4 @@
 import 'package:ae_indent/src/models/outlet_data_model.dart';
-import 'package:ae_indent/src/models/outlet_product_data_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -38,24 +37,6 @@ class AddOutletErrorState extends OutletActionState{}
 class SearchedOutletState extends OutletState{}
 
 class OutletProductInitialFetchState extends OutletState{}
-
-class OutletProductLoadingState extends OutletState{}
-
-class OutletProductSuccessState extends OutletState{
-
-  final List<OutletProductsDataModel> items;
-
-  OutletProductSuccessState({required this.items});
-
-}
-
-class OutletProductErrorState extends OutletState{
-
-  final String message;
-
-  OutletProductErrorState({required this.message});
-
-}
 
 class OutletStorePickedState extends OutletState{
 

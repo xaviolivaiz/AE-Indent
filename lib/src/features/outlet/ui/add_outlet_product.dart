@@ -249,6 +249,20 @@ class _AddOutletProductState extends State<AddOutletProduct> {
                                                   )
                                                 ),
                                                 InkWell(
+                                                    onTap: ()=> Navigator.pushNamed(context, RoutesName.addProductsActivity),
+                                                    child: Container(
+                                                        color: AppColors.yellowBtnColor,
+                                                        padding: const EdgeInsets.all(7),
+                                                        child: Text(
+                                                            'Update',
+                                                            style: TextStyle(
+                                                                color: AppColors.whiteColor,
+                                                                fontSize: 12.sp
+                                                            )
+                                                        )
+                                                    )
+                                                ),
+                                                InkWell(
                                                   onTap: (){
 
                                                    if(_pickedStore != ''){

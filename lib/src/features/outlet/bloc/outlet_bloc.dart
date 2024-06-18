@@ -4,7 +4,6 @@ import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
 import 'package:ae_indent/src/features/outlet/repos/outlet_repository.dart';
 import 'package:ae_indent/src/models/outlet_data_model.dart';
-import 'package:ae_indent/src/models/outlet_product_data_model.dart';
 import 'package:bloc/bloc.dart';
 
 class OutletBloc extends Bloc<OutletEvent,OutletState>{
@@ -15,7 +14,6 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
     on<OutletInitialFetchEvent>(_outletInitialFetchEvent);
     on<AddOutletEvent>(_addOutletEvent);
     on<SearchOutletEvent>(_searchedOutlet);
-    on<OutletProductsInitialFetchEvent>(_outletProductsInitialFetchEvent);
     on<OutletStorePickedEvent>(_onStoreSelected);
     on<AddOutletProductEvent>(_addOutletProductEvent);
   }
@@ -85,18 +83,6 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
       emit(AddOutletErrorState());
 
     }
-
-  }
-
-  FutureOr<void> _outletProductsInitialFetchEvent(OutletProductsInitialFetchEvent event, Emitter<OutletState> emit) async {
-
-    emit(OutletProductLoadingState());
-
-    final List<OutletProductsDataModel> items = await OutletRepository.fetchOutletProducts(
-        outletId: event.outletId
-    );
-
-    emit(OutletProductSuccessState(items: items));
 
   }
 

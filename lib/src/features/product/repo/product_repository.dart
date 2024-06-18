@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:ae_indent/src/models/outlet_product_data_model.dart';
 import 'package:ae_indent/src/models/product_data_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_collections.dart';
 import 'package:ae_indent/src/res/data_urls/api_storage_paths.dart';
@@ -87,6 +88,24 @@ class ProductRepository{
     } catch (e) {
 
       return false;
+
+    }
+
+  }
+
+  static Future<List<OutletProductsDataModel>> fetchSearchedOutletProducts({required String storeName}) async{
+
+    try{
+
+      final QuerySnapshot<Map<String,dynamic>> response = await FirebaseFirestore.instance.collection(ApiCollections.outletProductsCollection).where('shop_name', isEqualTo: storeName).get().timeout(
+          const Duration(seconds: 10)
+      );
+
+      return response.docs.map((QueryDocumentSnapshot<Map<String, dynamic>> item) => OutletProductsDataModel.fromJson(item.data())).toList();
+
+    }catch (e){
+
+      return <OutletProductsDataModel>[];
 
     }
 

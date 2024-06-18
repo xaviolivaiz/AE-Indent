@@ -30,3 +30,11 @@ class DeleteProductEvent extends ProductEvent{
   DeleteProductEvent(this.docId);
 
 }
+
+class SearchedOutletProductEvent extends ProductEvent{
+
+  final String storeName;
+
+  SearchedOutletProductEvent({required this.storeName});
+
+}

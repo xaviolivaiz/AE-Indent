@@ -22,14 +22,6 @@ class AddOutletEvent extends OutletEvent{
 
 }
 
-class OutletProductsInitialFetchEvent extends OutletEvent{
-
-  final String outletId;
-
-  OutletProductsInitialFetchEvent({required this.outletId});
-
-}
-
 class OutletStorePickedEvent extends OutletEvent{
 
   final String storeName;

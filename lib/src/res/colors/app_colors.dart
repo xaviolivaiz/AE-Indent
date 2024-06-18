@@ -16,5 +16,6 @@ class AppColors{
   static const Color addedColor = Color(0xFF10F134);
   static const Color greyColor = Color(0xFFD9D9D9);
   static const Color greenColor = Color(0xFF42D71D);
+  static const Color yellowBtnColor = Color(0xFFD7A31D);
 
 }
