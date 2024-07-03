@@ -4,6 +4,7 @@ import 'package:ae_indent/src/features/auth/cubit/google_auth_cubit.dart';
 import 'package:ae_indent/src/features/auth/cubit/google_auth_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/form_validation.dart';
+import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/material.dart';
@@ -225,7 +226,11 @@ class _LoginState extends State<Login> {
                     buildWhen: (GoogleAuthState previous, GoogleAuthState current) => current is !GoogleAuthActionState,
                   listener: (BuildContext context, GoogleAuthState state){
 
-                      if(state is NavigateToAdminAccountState){}
+                      if(state is NavigateToAdminAccountState){
+
+                        Navigator.pushNamed(context, RoutesName.inventoryHomeActivity);
+
+                      }
 
                   },
                   builder: (BuildContext context, GoogleAuthState state){

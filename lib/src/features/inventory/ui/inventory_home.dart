@@ -23,9 +23,10 @@ class _InventoryHomeState extends State<InventoryHome> {
     ScreenUtil.init(context);
 
     return InventoryLayout(
+      isSlideShow: false,
         child: Container(
-          height: screenHeight / 2,
           width: double.infinity,
+          alignment: Alignment.center,
           decoration: const BoxDecoration(
             image: DecorationImage(
               filterQuality: FilterQuality.high,
@@ -107,10 +108,10 @@ class _InventoryHomeState extends State<InventoryHome> {
 
                   return <PopupMenuEntry<String>>[
                     const PopupMenuItem<String>(
-                        value: 'products',
+                        value: 'stocks',
                         child: Center(
                             child: Text(
-                              'Remaining Product'
+                              'Stocks'
                             )
                         )
                     ),
@@ -126,19 +127,64 @@ class _InventoryHomeState extends State<InventoryHome> {
                   ];
                 },
                 onSelected: (String value) {
-                  // Handle the selected option
                   switch (value) {
-                    case 'option1':
-                    // Perform delete operation
+                    case 'stocks':
+                      Navigator.pushNamed(context, RoutesName.stocksActivity);
                       break;
-                    case 'option2':
-                    // Perform edit operation
-                      break;
-                    case 'option3':
-                    // Perform share operation
+                    case 'cash':
+                      Navigator.pushNamed(context, RoutesName.cashInHandActivity);
                       break;
                   }
                 }
+              ),
+              SizedBox(
+                height: screenHeight * 0.3
+              ),
+              SizedBox(
+                width: screenWidth / 1.3,
+                child: Stack(
+                  children: <Widget>[
+                    Container(
+                      height: screenHeight * 0.05,
+                      color: AppColors.whiteColor
+                    ),
+                    Positioned(
+                      child: Container(
+                        color: AppColors.primaryColor,
+                        height: screenHeight * 0.22,
+                        width: screenWidth / 1.3,
+                        child: Image.asset(
+                          'assets/images/milk-group-3.png',
+                          height: screenHeight * 0.1
+                        )
+                      )
+                    )
+                  ]
+                )
+              ),
+              Container(
+                decoration: const BoxDecoration(
+                    color: AppColors.primaryColor,
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(13)
+                  )
+                ),
+                  height: screenHeight * 0.066,
+                  width: screenWidth / 1.3,
+                  alignment: Alignment.center,
+                  child: Container(
+                    width: screenWidth * 0.22,
+                      height: screenHeight * 0.045,
+                      color: AppColors.inventoryBgColor,
+                      alignment: Alignment.center,
+                      child: Text(
+                          'Daily Dairy',
+                          style: TextStyle(
+                              color: AppColors.blackColor,
+                              fontSize: 11.sp
+                          )
+                      )
+                  )
               )
             ]
           )

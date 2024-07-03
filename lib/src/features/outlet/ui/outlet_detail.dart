@@ -43,6 +43,7 @@ class _OutletDetailState extends State<OutletDetail> {
     ScreenUtil.init(context);
 
     return InventoryLayout(
+      activityName: 'Billing & Outlet',
       child: BlocConsumer<ProductBloc,ProductState>(
         bloc: _productBloc,
         listener: (BuildContext context, ProductState state){},
@@ -59,40 +60,63 @@ class _OutletDetailState extends State<OutletDetail> {
               final SearchedOutletProductSuccessState successState = state as SearchedOutletProductSuccessState;
               return Column(
                   children: <Widget>[
-                    Padding(
+                    Container(
+                      color: AppColors.outletBgColor,
+                        margin: EdgeInsets.symmetric(
+                            vertical: screenHeight * 0.022
+                        ),
                         padding: EdgeInsets.symmetric(
-                            vertical: screenHeight * 0.045,
+                            vertical: screenHeight * 0.015,
                             horizontal: screenWidth * 0.03
                         ),
-                        child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: <Widget>[
-                              Text(
-                                  widget.data.name.toString().toUpperCase(),
-                                  style: TextStyle(
-                                      color: AppColors.outletBgColor,
-                                      fontSize: 16.sp
+                        child: Column(
+                          children: <Widget>[
+                            Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  Text(
+                                      'Store Name : ${widget.data.name}',
+                                      style: TextStyle(
+                                          color: AppColors.outletDetailColor,
+                                          fontSize: 12.sp
+                                      )
+                                  ),
+                                  Text(
+                                      'Location : ${widget.data.location}',
+                                      style: TextStyle(
+                                          color: AppColors.outletDetailColor,
+                                          fontSize: 12.sp
+                                      )
                                   )
-                              ),
-                              Text(
-                                  widget.data.location.toString().toUpperCase(),
-                                  style: TextStyle(
-                                      color: AppColors.outletBgColor,
-                                      fontSize: 16.sp
+                                ]
+                            ),
+                            SizedBox(
+                              height: screenHeight * 0.005
+                            ),
+                            Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  Text(
+                                      'Phone Number : ${widget.data.mobile}',
+                                      style: TextStyle(
+                                          color: AppColors.outletDetailColor,
+                                          fontSize: 12.sp
+                                      )
+                                  ),
+                                  Text(
+                                      'Date : 12/06/2024',
+                                      style: TextStyle(
+                                          color: AppColors.outletDetailColor,
+                                          fontSize: 12.sp
+                                      )
                                   )
-                              )
-                            ]
+                                ]
+                            )
+                          ]
                         )
                     ),
                     SfCartesianChart(
                         primaryXAxis: const CategoryAxis(),
-                        title: const ChartTitle(
-                            text: 'Half yearly sales analysis'
-                        ),
-                        // Enable legend
-                        legend: const Legend(
-                            isVisible: true
-                        ),
                         series: <LineSeries<ChartData, String>>[
                           LineSeries<ChartData, String>(
                               dataSource:  <ChartData>[
@@ -121,6 +145,67 @@ class _OutletDetailState extends State<OutletDetail> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: <Widget>[
+                          Row(
+                              // mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: <Widget>[
+                                SizedBox(
+                                    width: screenWidth * 0.16,
+                                    child: Text(
+                                        'Number of Product',
+                                        style: TextStyle(
+                                            fontSize: 11.sp,
+                                            color: AppColors.greyColor
+                                        )
+                                    )
+                                ),
+                                Container(
+                                    width: screenWidth * 0.22,
+                                    height: screenHeight * 0.05,
+                                    decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: AppColors.whiteColor,
+                                            width: 3
+                                        )
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                        _productBloc.productsCount.toString(),
+                                        style: TextStyle(
+                                            fontSize: 11.sp,
+                                            color: AppColors.greyColor
+                                        )
+                                    )
+                                ),
+                                SizedBox(
+                                    width: screenWidth * 0.16,
+                                    child: Text(
+                                        'Cash in Hand',
+                                        style: TextStyle(
+                                            fontSize: 11.sp,
+                                            color: AppColors.greyColor
+                                        )
+                                    )
+                                ),
+                                Container(
+                                    width: screenWidth * 0.22,
+                                    height: screenHeight * 0.05,
+                                    decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: AppColors.whiteColor,
+                                            width: 3
+                                        )
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                        _productBloc.totalPrice.toStringAsFixed(2),
+                                        style: TextStyle(
+                                            fontSize: 13.sp,
+                                            color: AppColors.greyColor
+                                        )
+                                    )
+                                )
+                              ]
+                          ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: <Widget>[

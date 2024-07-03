@@ -17,5 +17,14 @@ class AppColors{
   static const Color greyColor = Color(0xFFD9D9D9);
   static const Color greenColor = Color(0xFF42D71D);
   static const Color yellowBtnColor = Color(0xFFD7A31D);
+  static Color outletComboOne = const Color(0xFF42B5E6).withOpacity(0.3);
+  static Color outletComboTwo = const Color(0xFF9FB8C3).withOpacity(0.2);
+  static Color outletComboThree = const Color(0xFFDDF3B9).withOpacity(0.2);
+  static const Color addProductTileColor = Color(0xFFDBE3E9);
+  static const Color purpleColor = Color(0xFFB586F2);
+  static const Color stockTextColor = Color(0xFFD9ECFF);
+  static const Color outletDetailColor = Color(0xFFFBFBFB);
+  static const Color textButtonColor = Color(0xFFFDFEFF);
+  static const Color subTextColor = Color(0xFFA9A0A0);
 
 }

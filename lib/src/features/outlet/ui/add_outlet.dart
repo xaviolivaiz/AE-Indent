@@ -4,7 +4,6 @@ import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
 import 'package:ae_indent/src/models/outlet_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
-import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -366,29 +365,6 @@ class _AddOutletState extends State<AddOutlet> {
                             )
                           ]
                       )
-                  ),
-                  SizedBox(
-                      height: screenHeight * 0.018
-                  ),
-                  Center(
-                    child: InkWell(
-                      onTap: ()=> Navigator.pushNamed(context, RoutesName.addOutletProductActivity),
-                      child: Container(
-                        width: screenWidth * 0.36,
-                        height: screenHeight * 0.066,
-                        decoration: BoxDecoration(
-                            color: AppColors.addOutletBgColor,
-                            borderRadius: BorderRadius.circular(33)
-                        ),
-                        alignment: Alignment.center,
-                        child: const Text(
-                          'Add Product',
-                          style: TextStyle(
-                             color: AppColors.greyColor
-                          )
-                        )
-                      )
-                    )
                   ),
                   SizedBox(
                       height: screenHeight * 0.01

@@ -24,6 +24,7 @@ class _OutletState extends State<Outlet> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   final ScrollController _scrollController = ScrollController();
+  final List<Color> _containerColors = <Color>[AppColors.outletComboOne, AppColors.outletComboTwo, AppColors.whiteColor];
 
   void _filterOutlets() {
 
@@ -69,7 +70,6 @@ class _OutletState extends State<Outlet> {
 
     return InventoryLayout(
         child: Container(
-          height: screenHeight / 2,
           width: double.infinity,
           decoration: const BoxDecoration(
               image: DecorationImage(
@@ -188,15 +188,18 @@ class _OutletState extends State<Outlet> {
                           ]
                         )
                       ),
-                      Container(
-                        color: AppColors.inventoryBgColor,
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                          itemCount: successState.items.length,
-                            itemBuilder: (BuildContext context, int index){
+                      ListView.builder(
+                        shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          physics: const NeverScrollableScrollPhysics(),
+                        itemCount: successState.items.length,
+                          itemBuilder: (BuildContext context, int index){
 
-                              return Column(
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: _containerColors[index % _containerColors.length]
+                              ),
+                              child: Column(
                                 children: <Widget>[
                                   Padding(
                                     padding: EdgeInsets.symmetric(
@@ -222,17 +225,17 @@ class _OutletState extends State<Outlet> {
                                                 )
                                             )
                                           ]
-                                      ),
-                                    )
+                                      )
+                                    ),
                                   ),
                                   const Divider(
                                     color: AppColors.blackColor
                                   )
                                 ]
-                              );
+                              ),
+                            );
 
-                            }
-                        )
+                          }
                       )
                     ]
                   );

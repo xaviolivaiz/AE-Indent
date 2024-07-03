@@ -1,10 +1,11 @@
 import 'package:ae_indent/src/features/auth/ui/login.dart';
+import 'package:ae_indent/src/features/cash/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/inventory/ui/inventory_home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet_product.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
-import 'package:ae_indent/src/features/product/ui/add_product.dart';
+import 'package:ae_indent/src/features/product/ui/stocks.dart';
 import 'package:ae_indent/src/models/outlet_data_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
@@ -47,9 +48,14 @@ class Routes{
             builder: (BuildContext context) => const AddOutletProduct()
         );
 
-      case RoutesName.addProductsActivity:
-        return MaterialPageRoute<AddProduct>(
-            builder: (BuildContext context) => const AddProduct()
+      case RoutesName.stocksActivity:
+        return MaterialPageRoute<Stocks>(
+            builder: (BuildContext context) => const Stocks()
+        );
+
+      case RoutesName.cashInHandActivity:
+        return MaterialPageRoute<CashInHand>(
+            builder: (BuildContext context) => const CashInHand()
         );
 
       default:

@@ -5,12 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_image_slideshow/flutter_image_slideshow.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class InventoryLayout extends StatelessWidget {
 
   final Widget child;
+  final bool isSlideShow;
+  final String activityName;
 
-  const InventoryLayout({super.key, required this.child});
+  const InventoryLayout({super.key, required this.child, this.isSlideShow = true, this.activityName = 'Home'});
 
   @override
   Widget build(BuildContext context) {
@@ -21,13 +24,14 @@ class InventoryLayout extends StatelessWidget {
 
     return Scaffold(
         backgroundColor: AppColors.whiteColor,
-        body: Padding(
-            padding: EdgeInsets.only(
-                top: screenHeight * 0.022
-            ),
-            child: SingleChildScrollView(
+        body: SingleChildScrollView(
+          child: Padding(
+              padding: EdgeInsets.only(
+                  top: screenHeight * 0.022
+              ),
               child: Column(
                   children: <Widget>[
+                    isSlideShow ?
                     Container(
                       height: screenHeight * 0.35,
                       color: AppColors.inventoryBgColor,
@@ -44,7 +48,7 @@ class InventoryLayout extends StatelessWidget {
                             Image.asset(
                                 'assets/images/milk-group-1.png',
                                 filterQuality: FilterQuality.high,
-                                fit: BoxFit.cover
+                                fit: BoxFit.scaleDown
                             ),
                             Image.asset(
                                 'assets/images/milk-group-2.png',
@@ -58,7 +62,8 @@ class InventoryLayout extends StatelessWidget {
                             )
                           ]
                       )
-                    ),
+                    ) :
+                    const SizedBox(),
                     Container(
                       width: double.infinity,
                       decoration: const BoxDecoration(
@@ -82,10 +87,11 @@ class InventoryLayout extends StatelessWidget {
                                 InkWell(
                                   onTap:()=> Navigator.pushNamed(context, RoutesName.inventoryHomeActivity),
                                   child: Text(
-                                    'Home',
-                                    style: TextStyle(
+                                    activityName,
+                                    style: GoogleFonts.workSans(
                                       color: AppColors.blueTextColor,
-                                      fontSize: 14.sp
+                                      fontSize: 14.sp,
+                                        fontWeight: FontWeight.w500
                                     )
                                   )
                                 ),
@@ -101,9 +107,10 @@ class InventoryLayout extends StatelessWidget {
                                       ),
                                       Text(
                                           'Back',
-                                          style: TextStyle(
+                                          style: GoogleFonts.workSans(
                                               color: AppColors.blueTextColor,
-                                            fontSize: 14.sp
+                                            fontSize: 14.sp,
+                                              fontWeight: FontWeight.w500
                                           )
                                       )
                                     ]
@@ -117,8 +124,8 @@ class InventoryLayout extends StatelessWidget {
                       )
                     )
                   ]
-              ),
-            )
+              )
+          )
         )
     );
 
