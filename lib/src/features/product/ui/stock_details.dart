@@ -55,15 +55,7 @@ class _StockDetailsState extends State<StockDetails> {
             color: AppColors.stockTextColor
           ),
           Text(
-              'Total Stock : 23',
-              style: GoogleFonts.workSans(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 14.sp,
-                  color: AppColors.stockTextColor
-              )
-          ),
-          Text(
-              'Remaining Stock : ${widget.data.stock}',
+              'Total Stock : ${widget.data.stock}',
               style: GoogleFonts.workSans(
                   fontWeight: FontWeight.w500,
                   fontSize: 14.sp,

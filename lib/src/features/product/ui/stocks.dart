@@ -170,7 +170,7 @@ class _StocksState extends State<Stocks> {
 
                                               return Dialog(
                                                 child: SizedBox(
-                                                  height: screenHeight / 2.5,
+                                                  height: screenHeight / 2.7,
                                                   child: StockDetails(
                                                       screenWidth: screenWidth,
                                                     data: successState.items[index],

@@ -22,4 +22,21 @@ class CashRepository{
 
   }
 
+  static Future<bool> deleteOutlet({required String id}) async{
+
+    try {
+
+      await FirebaseFirestore.instance.collection(ApiCollections.cashInHandCollection).doc(id).delete().timeout(
+          const Duration(seconds: 15)
+      );
+      return true;
+
+    } catch (e) {
+
+      return false;
+
+    }
+
+  }
+
 }

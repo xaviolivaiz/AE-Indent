@@ -5,6 +5,8 @@ import 'package:ae_indent/src/features/cash/bloc/cash_event.dart';
 import 'package:ae_indent/src/features/cash/bloc/cash_state.dart';
 import 'package:ae_indent/src/features/inventory/ui/inventory_layout.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
+import 'package:ae_indent/src/utils/date_format.dart';
+import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,8 +26,6 @@ class _CashInHandState extends State<CashInHand> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   final ScrollController _scrollController = ScrollController();
-  final List<Color> _containerColors = <Color>[AppColors.outletComboOne, AppColors.outletComboTwo, AppColors.whiteColor];
-
 
   void _filterOutlets() {
 
@@ -158,8 +158,32 @@ class _CashInHandState extends State<CashInHand> {
                                           }
                                       )
                                     ),
-                                    SvgPicture.asset(
-                                      'assets/images/filter.svg'
+                                    InkWell(
+                                      onTap: () async {
+
+                                        await showDateRangePicker(
+                                            context: context,
+                                            saveText: 'Confirm',
+                                            initialEntryMode: DatePickerEntryMode.calendarOnly,
+                                            firstDate: DateTime(2022),
+                                            lastDate: DateTime(3000)
+                                        ).then((DateTimeRange? val){
+
+                                          if(val != null){
+
+                                            _cashBloc.add(FilterOutletCashEvent(
+                                                startDate: val.start,
+                                              endDate: val.end
+                                            ));
+
+                                          }
+
+                                        });
+
+                                      },
+                                      child: SvgPicture.asset(
+                                        'assets/images/filter.svg'
+                                      )
                                     )
                                   ]
                                 )
@@ -171,20 +195,25 @@ class _CashInHandState extends State<CashInHand> {
                                 color: AppColors.blueTextColor,
                                 // height: screenHeight * 0.066,
                                 padding: EdgeInsets.symmetric(
-                                    horizontal: screenWidth * 0.045
+                                    horizontal: screenWidth * 0.018
                                 ),
                                 child: SingleChildScrollView(
                                     scrollDirection: Axis.horizontal,
                                     child: DataTable(
                                         showBottomBorder: true,
-                                        columnSpacing: 66,
-                                        // headingTextStyle: const TextStyle(
-                                        //     color: AppColors.appPrimaryColor
-                                        // ),
+                                        columnSpacing: 8,
+                                        border: const TableBorder(
+                                          horizontalInside: BorderSide(
+                                            color: AppColors.whiteColor
+                                          )
+                                        ),
+                                        headingTextStyle: const TextStyle(
+                                            color: AppColors.whiteColor
+                                        ),
                                         columns: const <DataColumn>[
                                           DataColumn(
                                               label: Text(
-                                                  'Store Name'
+                                                  'Store'
                                               )
                                           ),
                                           DataColumn(
@@ -194,7 +223,7 @@ class _CashInHandState extends State<CashInHand> {
                                           ),
                                           DataColumn(
                                               label: Text(
-                                                  'No of Items'
+                                                  'Items'
                                               )
                                           ),
                                           DataColumn(
@@ -209,7 +238,7 @@ class _CashInHandState extends State<CashInHand> {
                                           ),
                                           DataColumn(
                                               label: Text(
-                                                  'Outstanding Balance'
+                                                  'Balance'
                                               )
                                           ),
                                           DataColumn(
@@ -244,7 +273,7 @@ class _CashInHandState extends State<CashInHand> {
                                                 ),
                                                 DataCell(
                                                     Text(
-                                                        successState.items[index].date.toString()
+                                                        DateFormat.changeDateFormat(DateFormat.getDate(successState.items[index].date.toString()))
                                                     )
                                                 ),
                                                 DataCell(
@@ -253,8 +282,18 @@ class _CashInHandState extends State<CashInHand> {
                                                     )
                                                 ),
                                                 DataCell(
-                                                    Text(
-                                                        successState.items[index].outstandingBalance.toString()
+                                                    InkWell(
+                                                      onTap: (){
+
+                                                        _cashBloc.add(DeleteOutletCashEvent(successState.items[index].id.toString()));
+
+                                                        Navigator.pushNamed(context, RoutesName.cashInHandActivity);
+
+                                                      },
+                                                      child: const Icon(
+                                                        Icons.delete_forever_outlined,
+                                                        color: AppColors.whiteColor
+                                                      )
                                                     )
                                                 )
                                               ]
@@ -263,75 +302,7 @@ class _CashInHandState extends State<CashInHand> {
                                         })
                                     )
                                 )
-                                // Row(
-                                //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                //     children: <Widget>[
-                                //       Text(
-                                //           'Store Name',
-                                //           style: TextStyle(
-                                //               color: AppColors.greyColor,
-                                //               fontSize: 14.sp
-                                //           )
-                                //       ),
-                                //       Text(
-                                //           'Location',
-                                //           style: TextStyle(
-                                //               color: AppColors.greyColor,
-                                //               fontSize: 14.sp
-                                //           )
-                                //       )
-                                //     ]
-                                // )
-                            ),
-                            // ListView.builder(
-                            //     shrinkWrap: true,
-                            //     padding: EdgeInsets.zero,
-                            //     physics: const NeverScrollableScrollPhysics(),
-                            //     itemCount: successState.items.length,
-                            //     itemBuilder: (BuildContext context, int index){
-                            //
-                            //       return Container(
-                            //         decoration: BoxDecoration(
-                            //             color: _containerColors[index % _containerColors.length]
-                            //         ),
-                            //         child: Column(
-                            //             children: <Widget>[
-                            //               Padding(
-                            //                 padding: EdgeInsets.symmetric(
-                            //                     horizontal: screenWidth * 0.045
-                            //                 ),
-                            //                 child: InkWell(
-                            //                     onTap: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity, arguments: successState.items[index]),
-                            //                     child: Row(
-                            //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            //                         children: <Widget>[
-                            //                           Text(
-                            //                               successState.items[index].outletName.toString(),
-                            //                               style: TextStyle(
-                            //                                   color: AppColors.blackColor,
-                            //                                   fontSize: 14.sp
-                            //                               )
-                            //                           ),
-                            //                           Text(
-                            //                               successState.items[index].location.toString(),
-                            //                               style: TextStyle(
-                            //                                   color: AppColors.blackColor,
-                            //                                   fontSize: 14.sp
-                            //                               )
-                            //                           )
-                            //                         ]
-                            //                     )
-                            //                 ),
-                            //               ),
-                            //               const Divider(
-                            //                   color: AppColors.blackColor
-                            //               )
-                            //             ]
-                            //         ),
-                            //       );
-                            //
-                            //     }
-                            // )
+                            )
                           ]
                       );
 

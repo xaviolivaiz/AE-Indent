@@ -11,6 +11,8 @@ class CashBloc extends Bloc<CashEvent,CashState>{
   CashBloc() : super(CashInitialState()){
     on<CashInitialFetchEvent>(_cashInitialFetchEvent);
     on<SearchOutletCashEvent>(_searchedOutletCash);
+    on<FilterOutletCashEvent>(_filterOutlets);
+    on<DeleteOutletCashEvent>(_deleteOutletCash);
   }
 
   FutureOr<void> _cashInitialFetchEvent(CashInitialFetchEvent event, Emitter<CashState> emit) async {
@@ -58,6 +60,52 @@ class CashBloc extends Bloc<CashEvent,CashState>{
       emit(CashErrorState(
           message: error.toString()
       ));
+
+    });
+
+  }
+
+  FutureOr<void> _filterOutlets(FilterOutletCashEvent event, Emitter<CashState> emit) async {
+
+    await CashRepository.fetchCashData().then((List<CashDataModel> value){
+
+      value.retainWhere((CashDataModel data){
+
+        final DateTime outletDate = DateTime.parse(data.date.toString());
+
+        if (outletDate.isAfter(event.startDate) == outletDate.isBefore(event.endDate)) {
+
+          return true;
+
+        }
+
+        return false;
+
+      });
+
+      emit(CashSuccessState(items: value));
+
+    }).onError((Object? error, StackTrace stackTrace){
+
+      emit(CashErrorState(
+          message: error.toString()
+      ));
+
+    });
+
+  }
+
+  FutureOr<void> _deleteOutletCash(DeleteOutletCashEvent event, Emitter<CashState> emit) async{
+
+    emit(DeletingOutletCashState());
+
+    await CashRepository.deleteOutlet(id: event.id).then((bool value){
+
+      emit(DeletedOutletCashState());
+
+    }).onError((Object? error, StackTrace stackTrace){
+
+      emit(DeletedOutletCashState());
 
     });
 

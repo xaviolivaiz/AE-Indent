@@ -27,3 +27,11 @@ class CashErrorState extends CashState{
 }
 
 class SearchedOutletCashState extends CashState{}
+
+class FilterOutletCashState extends CashState{}
+
+class DeletingOutletCashState extends CashState{}
+
+class DeletedOutletCashState extends CashState{}
+
+class ErrorDeletingCashState extends CashState{}

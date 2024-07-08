@@ -1,5 +1,6 @@
 class CashDataModel {
 
+  String? id;
   String? date;
   String? itemsCount;
   String? location;
@@ -8,7 +9,8 @@ class CashDataModel {
   String? totalPrice;
 
   CashDataModel(
-      {this.date,
+      {this.id,
+        this.date,
         this.itemsCount,
         this.location,
         this.outletName,
@@ -17,6 +19,7 @@ class CashDataModel {
 
   CashDataModel.fromJson(Map<String, dynamic> json) {
 
+    id = json['id'];
     date = json['date'];
     itemsCount = json['items_count'];
     location = json['location'];
@@ -29,6 +32,7 @@ class CashDataModel {
   Map<String, dynamic> toJson() {
 
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
     data['date'] = date;
     data['items_count'] = itemsCount;
     data['location'] = location;
