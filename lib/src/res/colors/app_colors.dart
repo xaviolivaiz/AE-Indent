@@ -28,5 +28,6 @@ class AppColors{
   static const Color subTextColor = Color(0xFFA9A0A0);
   static const Color dateSelectionColor = Color(0xFF0080FF);
   static const Color dateHeaderTextColor = Color(0xFF293050);
+  static const Color totalInfoBorderColor = Color(0xFFFFF5F5);
 
 }

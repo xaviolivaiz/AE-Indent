@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ae_indent/src/features/cash/bloc/cash_bloc.dart';
 import 'package:ae_indent/src/features/cash/bloc/cash_event.dart';
 import 'package:ae_indent/src/features/cash/bloc/cash_state.dart';
+import 'package:ae_indent/src/features/cash/ui/cash_in_hand_info.dart';
 import 'package:ae_indent/src/features/inventory/ui/inventory_layout.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
@@ -61,6 +62,7 @@ class _CashInHandState extends State<CashInHand> {
     ScreenUtil.init(context);
 
     return InventoryLayout(
+      activityName: 'Cash in Hand',
         child: Container(
             width: double.infinity,
             decoration: const BoxDecoration(
@@ -91,16 +93,38 @@ class _CashInHandState extends State<CashInHand> {
                             SizedBox(
                                 height: screenHeight * 0.03
                             ),
-                            Padding(
+                            Container(
+                              alignment: Alignment.centerRight,
                                 padding: EdgeInsets.symmetric(
                                     horizontal: screenWidth * 0.033,
                                     vertical: screenHeight * 0.01
                                 ),
-                                child: const Text(
-                                    'Cash in Hand',
-                                    style: TextStyle(
-                                        color: AppColors.blackColor
-                                    )
+                                child: InkWell(
+                                  onTap: (){
+
+                                    showModalBottomSheet(
+                                      shape: const RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.vertical(
+                                          top: Radius.circular(18),
+                                          bottom: Radius.circular(18)
+                                        )
+                                      ),
+                                        context: context, 
+                                        builder: (BuildContext context){
+                                          
+                                          return CashInHandInfo(
+                                              screenHeight: screenHeight, 
+                                              cashBloc: _cashBloc, 
+                                              screenWidth: screenWidth
+                                          );
+                                          
+                                        }
+                                    );
+
+                                  },
+                                  child: const Icon(
+                                      Icons.info_outline
+                                  )
                                 )
                             ),
                             SizedBox(
@@ -228,7 +252,7 @@ class _CashInHandState extends State<CashInHand> {
                                           ),
                                           DataColumn(
                                               label: Text(
-                                                  'Total Price'
+                                                  'Price'
                                               )
                                           ),
                                           DataColumn(

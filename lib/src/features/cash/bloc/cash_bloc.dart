@@ -8,6 +8,10 @@ import 'package:bloc/bloc.dart';
 
 class CashBloc extends Bloc<CashEvent,CashState>{
 
+  Set<String> outLets = <String>{};
+  int totalPrice = 0;
+  int unPaidTotal = 0;
+
   CashBloc() : super(CashInitialState()){
     on<CashInitialFetchEvent>(_cashInitialFetchEvent);
     on<SearchOutletCashEvent>(_searchedOutletCash);
@@ -20,6 +24,14 @@ class CashBloc extends Bloc<CashEvent,CashState>{
     emit(CashLoadingState());
 
     final List<CashDataModel> items = await CashRepository.fetchCashData();
+
+    for(int i=0; i<items.length; i++){
+
+      outLets.add(items[i].outletName.toString());
+      totalPrice += int.parse(items[i].totalPrice.toString());
+      unPaidTotal += int.parse(items[i].outstandingBalance.toString());
+
+    }
 
     emit(CashSuccessState(items: items));
 
