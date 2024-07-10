@@ -1,12 +1,18 @@
 import 'package:ae_indent/src/features/inventory/ui/inventory_layout.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
 import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
 import 'package:ae_indent/src/models/outlet_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/chart.dart';
+import 'package:ae_indent/src/res/components/form_validation.dart';
+import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -24,6 +30,9 @@ class OutletDetail extends StatefulWidget {
 class _OutletDetailState extends State<OutletDetail> {
 
   final ProductBloc _productBloc = ProductBloc();
+  final TextEditingController _cashHand = TextEditingController();
+  final FocusNode _cashHandFocus = FocusNode();
+  final OutletBloc _outletBloc = OutletBloc();
 
   @override
   void initState() {
@@ -32,6 +41,16 @@ class _OutletDetailState extends State<OutletDetail> {
     _productBloc.add(SearchedOutletProductEvent(
         storeName: widget.data.name.toString()
     ));
+    _cashHand.text = widget.data.cash.toString();
+
+  }
+
+  @override
+  void dispose() {
+
+    super.dispose();
+    _cashHand.dispose();
+    _cashHandFocus.dispose();
 
   }
 
@@ -46,7 +65,15 @@ class _OutletDetailState extends State<OutletDetail> {
       activityName: 'Billing & Outlet',
       child: BlocConsumer<ProductBloc,ProductState>(
         bloc: _productBloc,
-        listener: (BuildContext context, ProductState state){},
+        listener: (BuildContext context, ProductState state){
+
+          if(state is UpdateOutletSuccessState){
+
+            Navigator.pushNamed(context, RoutesName.outletActivity);
+
+          }
+
+        },
         builder: (BuildContext context, ProductState state){
 
           switch(state.runtimeType){
@@ -57,7 +84,6 @@ class _OutletDetailState extends State<OutletDetail> {
               );
 
             case SearchedOutletProductSuccessState:
-              final SearchedOutletProductSuccessState successState = state as SearchedOutletProductSuccessState;
               return Column(
                   children: <Widget>[
                     Container(
@@ -140,8 +166,11 @@ class _OutletDetailState extends State<OutletDetail> {
                     ),
                     Container(
                       width: double.infinity,
-                      height: screenHeight * 0.3,
+                      height: screenHeight * 0.22,
                       color: AppColors.outletBgColor,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: screenWidth * 0.033
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: <Widget>[
@@ -161,6 +190,9 @@ class _OutletDetailState extends State<OutletDetail> {
                                 Container(
                                     width: screenWidth * 0.22,
                                     height: screenHeight * 0.05,
+                                    margin: EdgeInsets.only(
+                                      left: screenWidth * 0.01
+                                    ),
                                     decoration: BoxDecoration(
                                         border: Border.all(
                                             color: AppColors.whiteColor,
@@ -176,6 +208,7 @@ class _OutletDetailState extends State<OutletDetail> {
                                         )
                                     )
                                 ),
+                                const Spacer(),
                                 SizedBox(
                                     width: screenWidth * 0.16,
                                     child: Text(
@@ -189,6 +222,111 @@ class _OutletDetailState extends State<OutletDetail> {
                                 Container(
                                     width: screenWidth * 0.22,
                                     height: screenHeight * 0.05,
+                                    margin: EdgeInsets.only(
+                                        left: screenWidth * 0.01
+                                    ),
+                                    decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: AppColors.whiteColor,
+                                            width: 3
+                                        )
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: TextFormField(
+                                      textAlign: TextAlign.center,
+                                      textInputAction: TextInputAction.done,
+                                      textAlignVertical: TextAlignVertical.center,
+                                      keyboardType: TextInputType.number,
+                                      inputFormatters: <TextInputFormatter>[
+                                        FormValidation.ignoreDots
+                                      ],
+                                      controller: _cashHand,
+                                      style:  TextStyle(
+                                          fontSize: 11.sp,
+                                          color: AppColors.greyColor
+                                      ),
+                                      decoration: const InputDecoration(
+                                          border: InputBorder.none
+                                      ),
+                                      onTapOutside: (PointerDownEvent event){
+
+                                        final Map<String,dynamic> data = OutletDataModel(
+                                            id: widget.data.id.toString(),
+                                            productId: widget.data.productId.toString(),
+                                            name: widget.data.name.toString(),
+                                            cash:  _cashHand.text.toString(),
+                                            mobile: widget.data.mobile.toString(),
+                                            location: widget.data.location.toString()
+                                        ).toJson();
+
+                                        _outletBloc.add(
+                                            UpdateOutletEvent(
+                                                widget.data.id.toString(),
+                                                data
+                                            )
+                                        );
+
+                                      },
+                                        onSaved: (String? val){
+
+                                          final Map<String,dynamic> data = OutletDataModel(
+                                              id: widget.data.id.toString(),
+                                              productId: widget.data.productId.toString(),
+                                              name: widget.data.name.toString(),
+                                              cash:  _cashHand.text.toString(),
+                                              mobile: widget.data.mobile.toString(),
+                                              location: widget.data.location.toString()
+                                          ).toJson();
+
+                                          _outletBloc.add(
+                                              UpdateOutletEvent(
+                                                  widget.data.id.toString(),
+                                                  data
+                                              )
+                                          );
+
+                                        },
+                                      onFieldSubmitted: (String val){
+
+                                        final Map<String,dynamic> data = OutletDataModel(
+                                            id: widget.data.id.toString(),
+                                            productId: widget.data.productId.toString(),
+                                            name: widget.data.name.toString(),
+                                            cash:  _cashHand.text.toString(),
+                                            mobile: widget.data.mobile.toString(),
+                                            location: widget.data.location.toString()
+                                        ).toJson();
+
+                                        _outletBloc.add(
+                                            UpdateOutletEvent(
+                                                widget.data.id.toString(),
+                                                data
+                                            )
+                                        );
+
+                                      }
+                                    )
+                                )
+                              ]
+                          ),
+                          Row(
+                              children: <Widget>[
+                                SizedBox(
+                                    width: screenWidth * 0.16,
+                                    child: Text(
+                                        'Total Price',
+                                        style: TextStyle(
+                                            fontSize: 11.sp,
+                                            color: AppColors.greyColor
+                                        )
+                                    )
+                                ),
+                                Container(
+                                    width: screenWidth * 0.22,
+                                    height: screenHeight * 0.05,
+                                    margin: EdgeInsets.only(
+                                        left: screenWidth * 0.01
+                                    ),
                                     decoration: BoxDecoration(
                                         border: Border.all(
                                             color: AppColors.whiteColor,
@@ -199,95 +337,28 @@ class _OutletDetailState extends State<OutletDetail> {
                                     child: Text(
                                         _productBloc.totalPrice.toStringAsFixed(2),
                                         style: TextStyle(
-                                            fontSize: 13.sp,
+                                            fontSize: 11.sp,
                                             color: AppColors.greyColor
                                         )
                                     )
-                                )
-                              ]
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: <Widget>[
-                              SizedBox(
-                                width: screenWidth * 0.36,
-                                child: Text(
-                                  'No of Product',
-                                  style: TextStyle(
-                                    fontSize: 13.sp,
-                                    color: AppColors.greyColor
-                                  )
-                                )
-                              ),
-                              Container(
-                                width: screenWidth * 0.22,
-                                height: screenHeight * 0.05,
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    color: AppColors.whiteColor,
-                                    width: 3
-                                  )
                                 ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  _productBloc.productsCount.toString(),
-                                    style: TextStyle(
-                                        fontSize: 13.sp,
-                                        color: AppColors.greyColor
-                                    )
-                                )
-                              )
-                            ]
-                          ),
-                          Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: <Widget>[
+                                const Spacer(),
                                 SizedBox(
-                                    width: screenWidth * 0.36,
-                                  child: Text(
-                                      'Total Price',
-                                      style: TextStyle(
-                                          fontSize: 13.sp,
-                                          color: AppColors.greyColor
-                                      )
-                                  )
-                                ),
-                                Container(
-                                    width: screenWidth * 0.22,
-                                    height: screenHeight * 0.05,
-                                    decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: AppColors.whiteColor,
-                                            width: 3
-                                        )
-                                    ),
-                                    alignment: Alignment.center,
+                                    width: screenWidth * 0.18,
                                     child: Text(
-                                        _productBloc.totalPrice.toStringAsFixed(2),
+                                        'Outstanding balance',
                                         style: TextStyle(
-                                            fontSize: 13.sp,
+                                            fontSize: 11.sp,
                                             color: AppColors.greyColor
                                         )
                                     )
-                                )
-                              ]
-                          ),
-                          Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: <Widget>[
-                                SizedBox(
-                                  width: screenWidth * 0.36,
-                                  child: Text(
-                                      'Outstanding balance',
-                                      style: TextStyle(
-                                          fontSize: 13.sp,
-                                          color: AppColors.greyColor
-                                      )
-                                  )
                                 ),
                                 Container(
                                     width: screenWidth * 0.22,
                                     height: screenHeight * 0.05,
+                                    margin: EdgeInsets.only(
+                                        left: screenWidth * 0.01
+                                    ),
                                     decoration: BoxDecoration(
                                         border: Border.all(
                                             color: AppColors.whiteColor,
@@ -296,7 +367,7 @@ class _OutletDetailState extends State<OutletDetail> {
                                     ),
                                     alignment: Alignment.center,
                                     child: Text(
-                                        '',
+                                        (double.parse(_productBloc.totalPrice.toStringAsFixed(2)) - double.parse(widget.data.cash.toString())).toInt().toString(),
                                         style: TextStyle(
                                             fontSize: 13.sp,
                                             color: AppColors.greyColor

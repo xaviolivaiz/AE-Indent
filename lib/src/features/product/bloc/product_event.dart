@@ -38,3 +38,11 @@ class SearchedOutletProductEvent extends ProductEvent{
   SearchedOutletProductEvent({required this.storeName});
 
 }
+
+class SearchProductEvent extends ProductEvent{
+
+  final String text;
+
+  SearchProductEvent({required this.text});
+
+}

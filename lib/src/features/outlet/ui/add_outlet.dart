@@ -324,7 +324,7 @@ class _AddOutletState extends State<AddOutlet> {
                                     productId: _id.text,
                                     name: _name.text,
                                     mobile: _phoneNumber.text,
-                                    products: '',
+                                    cash: '0',
                                     location: _location.text
                                   ).toJson();
 

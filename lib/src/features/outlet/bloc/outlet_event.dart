@@ -38,3 +38,12 @@ class AddOutletProductEvent extends OutletEvent{
   AddOutletProductEvent({required this.data, required this.shopName});
 
 }
+
+class UpdateOutletEvent extends OutletEvent{
+
+  final String docId;
+  final Map<String,dynamic> data;
+
+  UpdateOutletEvent(this.docId, this.data);
+
+}

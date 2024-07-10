@@ -20,6 +20,7 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
     on<UpdateProductEvent>(_updateProductEvent);
     on<DeleteProductEvent>(_deleteProductEvent);
     on<SearchedOutletProductEvent>(_searchedFetchEvent);
+    on<SearchProductEvent>(_searchedProduct);
   }
 
   FutureOr<void> _productInitialFetchEvent(ProductInitialFetchEvent event, Emitter<ProductState> emit) async {
@@ -116,6 +117,45 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
     halfLitre = double.parse(halfLitreCount.toString());
 
     emit(SearchedOutletProductSuccessState(items: items));
+
+  }
+
+  FutureOr<void> _searchedProduct(SearchProductEvent event, Emitter<ProductState> emit) async {
+
+    SearchedProductLoadingState();
+
+    await ProductRepository.fetchProducts().then((List<ProductDataModel> value){
+
+      value.retainWhere((ProductDataModel data){
+
+        final String quantity = data.quantity.toString();
+        final bool quantityMatches = quantity.contains(event.text);
+
+        if (quantityMatches == true) {
+
+          return true;
+
+        }
+
+        if (event.text.isEmpty) {
+
+          return false;
+
+        }
+
+        return false;
+
+      });
+
+      emit(SearchedProductSuccessState(items: value));
+
+    }).onError((Object? error, StackTrace stackTrace){
+
+      emit(SearchedProductErrorState(
+          message: error.toString()
+      ));
+
+    });
 
   }
 

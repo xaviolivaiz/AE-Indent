@@ -4,10 +4,10 @@ class OutletDataModel {
   String? productId;
   String? name;
   String? mobile;
-  String? products;
+  String? cash;
   String? location;
 
-  OutletDataModel({this.id, this.productId, this.name, this.mobile, this.products, this.location});
+  OutletDataModel({this.id, this.productId, this.name, this.mobile, this.cash, this.location});
 
   OutletDataModel.fromJson(Map<String, dynamic> json) {
 
@@ -15,7 +15,7 @@ class OutletDataModel {
     productId = json['product_id'];
     name = json['name'];
     mobile = json['mobile'];
-    products = json['products'];
+    cash = json['balance'];
     location = json['location'];
 
   }
@@ -27,7 +27,7 @@ class OutletDataModel {
     data['product_id'] = productId;
     data['name'] = name;
     data['mobile'] = mobile;
-    data['products'] = products;
+    data['products'] = cash;
     data['location'] = location;
     return data;
 

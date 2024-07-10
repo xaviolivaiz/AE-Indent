@@ -54,3 +54,21 @@ class SearchedOutletProductSuccessState extends ProductState{
 class SearchedOutletProductErrorState extends ProductState{}
 
 class OneLitreValueLoadingState extends ProductState{}
+
+class SearchedProductLoadingState extends ProductState{}
+
+class SearchedProductSuccessState extends ProductState{
+
+  final List<ProductDataModel> items;
+
+  SearchedProductSuccessState({required this.items});
+
+}
+
+class SearchedProductErrorState extends ProductState{
+
+  final String message;
+
+  SearchedProductErrorState({required this.message});
+
+}

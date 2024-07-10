@@ -36,8 +36,10 @@ class _InventoryHomeState extends State<InventoryHome> {
             )
           ),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
+              SizedBox(
+                  height: screenHeight * 0.1
+              ),
               PopupMenuButton<String>(
                 surfaceTintColor: AppColors.inventoryBgColor,
                 icon: Container(
@@ -87,7 +89,7 @@ class _InventoryHomeState extends State<InventoryHome> {
                 }
               ),
                SizedBox(
-                 height: screenHeight * 0.05
+                 height: screenHeight * 0.045
                ),
               PopupMenuButton<String>(
                 color: AppColors.inventoryBgColor,
@@ -138,7 +140,7 @@ class _InventoryHomeState extends State<InventoryHome> {
                 }
               ),
               SizedBox(
-                height: screenHeight * 0.3
+                height: screenHeight * 0.1
               ),
               SizedBox(
                 width: screenWidth / 1.3,
@@ -172,18 +174,21 @@ class _InventoryHomeState extends State<InventoryHome> {
                   height: screenHeight * 0.066,
                   width: screenWidth / 1.3,
                   alignment: Alignment.center,
-                  child: Container(
-                    width: screenWidth * 0.22,
-                      height: screenHeight * 0.045,
-                      color: AppColors.inventoryBgColor,
-                      alignment: Alignment.center,
-                      child: Text(
-                          'Daily Dairy',
-                          style: TextStyle(
-                              color: AppColors.blackColor,
-                              fontSize: 11.sp
-                          )
-                      )
+                  child: InkWell(
+                    onTap: ()=> Navigator.pushNamed(context, RoutesName.diaryOutletsActivity),
+                    child: Container(
+                      width: screenWidth * 0.22,
+                        height: screenHeight * 0.045,
+                        color: AppColors.inventoryBgColor,
+                        alignment: Alignment.center,
+                        child: Text(
+                            'Daily Dairy',
+                            style: TextStyle(
+                                color: AppColors.blackColor,
+                                fontSize: 11.sp
+                            )
+                        )
+                    ),
                   )
               )
             ]

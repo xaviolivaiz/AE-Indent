@@ -9,5 +9,7 @@ class RoutesName{
   static const String addOutletProductActivity = 'add_outlet_product_activity';
   static const String stocksActivity = 'stocks_activity';
   static const String cashInHandActivity = 'cash_in_hand_activity';
+  static const String diaryOutletsActivity = 'diary_outlets_activity';
+  static const String diaryProductsActivity = 'diary_products_activity';
 
 }

@@ -52,4 +52,19 @@ class OutletRepository{
 
   }
 
+  static Future<bool> updateOutlet({required String id, required dynamic data}) async{
+
+    try {
+
+      await FirebaseFirestore.instance.collection(ApiCollections.outletCollection).doc(id).update(data).timeout(const Duration(seconds: 15));
+      return true;
+
+    } catch (e) {
+
+      return false;
+
+    }
+
+  }
+
 }

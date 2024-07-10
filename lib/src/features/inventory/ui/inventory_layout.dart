@@ -96,7 +96,7 @@ class InventoryLayout extends StatelessWidget {
                                   )
                                 ),
                                 InkWell(
-                                  onTap:()=> Navigator.pushNamed(context, RoutesName.inventoryHomeActivity),
+                                  onTap:()=> Navigator.pop(context),
                                   child: Row(
                                     children: <Widget>[
                                       SvgPicture.asset(

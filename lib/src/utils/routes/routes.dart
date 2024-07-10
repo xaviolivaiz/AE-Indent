@@ -3,6 +3,8 @@ import 'package:ae_indent/src/features/cash/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/inventory/ui/inventory_home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet_product.dart';
+import 'package:ae_indent/src/features/outlet/ui/diary_outlets.dart';
+import 'package:ae_indent/src/features/outlet/ui/diary_products.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
 import 'package:ae_indent/src/features/product/ui/stocks.dart';
@@ -56,6 +58,18 @@ class Routes{
       case RoutesName.cashInHandActivity:
         return MaterialPageRoute<CashInHand>(
             builder: (BuildContext context) => const CashInHand()
+        );
+
+      case RoutesName.diaryOutletsActivity:
+        return MaterialPageRoute<DiaryOutlets>(
+            builder: (BuildContext context) => const DiaryOutlets()
+        );
+
+      case RoutesName.diaryProductsActivity:
+        return MaterialPageRoute<DiaryProducts>(
+            builder: (BuildContext context) => DiaryProducts(
+                data: settings.arguments as OutletDataModel
+            )
         );
 
       default:

@@ -51,3 +51,9 @@ class AddOutletProductLoadingState extends OutletActionState{}
 class AddOutletProductSuccessState extends OutletActionState{}
 
 class AddOutletProductErrorState extends OutletActionState{}
+
+class UpdateOutletLoadingState extends OutletActionState{}
+
+class UpdateOutletSuccessState extends OutletActionState{}
+
+class UpdateOutletErrorState extends OutletActionState{}

@@ -16,6 +16,7 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
     on<SearchOutletEvent>(_searchedOutlet);
     on<OutletStorePickedEvent>(_onStoreSelected);
     on<AddOutletProductEvent>(_addOutletProductEvent);
+    on<UpdateOutletEvent>(_updateOutletEvent);
   }
 
   FutureOr<void> _outletInitialFetchEvent(OutletInitialFetchEvent event, Emitter<OutletState> emit) async {
@@ -108,6 +109,24 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
     }else{
 
       emit(AddOutletErrorState());
+
+    }
+
+  }
+
+  FutureOr<void> _updateOutletEvent(UpdateOutletEvent event, Emitter<OutletState> emit) async {
+
+    emit(UpdateOutletLoadingState());
+
+    final bool status = await OutletRepository.updateOutlet(id: event.docId, data: event.data);
+
+    if(status){
+
+      emit(UpdateOutletSuccessState());
+
+    }else{
+
+      emit(UpdateOutletErrorState());
 
     }
 

@@ -271,7 +271,7 @@ class _AddOutletProductState extends State<AddOutletProduct> {
                                                        shopName: _pickedStore.trim(),
                                                        productName: successState.items[index].name.toString(),
                                                        productQuantity: successState.items[index].quantity.toString(),
-                                                       productPrice: successState.items[index].price.toString()
+                                                       productPrice: successState.items[index].price.toString(),
                                                      ).toJson();
 
                                                      final Map<String,dynamic> productData = ProductDataModel(
