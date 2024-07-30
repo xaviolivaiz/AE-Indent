@@ -11,5 +11,10 @@ class RoutesName{
   static const String cashInHandActivity = 'cash_in_hand_activity';
   static const String diaryOutletsActivity = 'diary_outlets_activity';
   static const String diaryProductsActivity = 'diary_products_activity';
+  static const String splashActivity = 'splash_activity';
+  static const String registerActivity = 'register_activity';
+  static const String otpAuthActivity = 'otp_auth_activity';
+  static const String verificationResultActivity = 'verification_result_activity';
+  static const String forgetPasswordActivity = 'forget_password_activity';
 
 }

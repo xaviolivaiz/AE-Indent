@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors{
 
-  static const Color primaryColor = Color(0xFF39B6FF);
+  static const Color primaryColor = Color(0xFF01A0EA);
   static const Color blueTextColor = Color(0xFF299EF5);
   static const Color blackColor = Color(0xFF000000);
   static const Color greyBgColor = Color(0xFFF0ECF3);
@@ -29,5 +29,8 @@ class AppColors{
   static const Color dateSelectionColor = Color(0xFF0080FF);
   static const Color dateHeaderTextColor = Color(0xFF293050);
   static const Color totalInfoBorderColor = Color(0xFFFFF5F5);
+  static const Color textFieldLabelColor = Color(0xFF1E293B);
+  static const Color outlineBorderColor = Color(0xFFE2E8F0);
+  static const Color eyeIconColor = Color(0xFF475569);
 
 }

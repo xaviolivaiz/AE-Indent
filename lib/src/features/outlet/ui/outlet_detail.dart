@@ -8,7 +8,7 @@ import 'package:ae_indent/src/features/product/bloc/product_state.dart';
 import 'package:ae_indent/src/models/outlet_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/chart.dart';
-import 'package:ae_indent/src/res/components/form_validation.dart';
+import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
