@@ -56,7 +56,7 @@ class MyApp extends StatelessWidget {
         app: MaterialApp(
           debugShowCheckedModeBanner: false,
          onGenerateRoute: Routes.generateRouteSettings,
-          initialRoute: RoutesName.inventoryHomeActivity,
+          initialRoute: RoutesName.loginActivity,
           builder: (BuildContext context, Widget? widget){
 
             return ConnectivityWidgetWrapper(

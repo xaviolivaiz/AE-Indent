@@ -272,11 +272,13 @@ class _AddOutletState extends State<AddOutlet> {
                                       width: screenWidth / 2.5,
                                       height: screenHeight * 0.055,
                                       child: TextFormField(
+                                        maxLength: 10,
                                           controller: _phoneNumber,
                                           focusNode: _phoneNumberFocus,
                                           keyboardType: TextInputType.number,
                                           textInputAction: TextInputAction.done,
                                           decoration: const InputDecoration(
+                                            counterText: '',
                                               filled: true,
                                               fillColor: AppColors.inventoryBgColor,
                                               border: OutlineInputBorder(

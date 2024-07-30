@@ -177,25 +177,13 @@ class _DiaryProductsState extends State<DiaryProducts> {
                                       Column(
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           children: <Widget>[
-                                            RichText(
-                                                text: TextSpan(
-                                                    text: '${successState.items[index].quantity} liter',
-                                                    style: GoogleFonts.workSans(
-                                                        fontSize: 14.sp,
-                                                        color: AppColors.blackColor,
-                                                        fontWeight: FontWeight.w500
-                                                    ),
-                                                    children: <InlineSpan>[
-                                                      TextSpan(
-                                                          text: '(${successState.items[index].stock})',
-                                                          style: GoogleFonts.workSans(
-                                                              fontSize: 12.sp,
-                                                              color: AppColors.subTextColor,
-                                                              fontWeight: FontWeight.w500
-                                                          )
-                                                      )
-                                                    ]
-                                                )
+                                            Text(
+                                                '${successState.items[index].quantity} liter',
+                                              style: GoogleFonts.workSans(
+                                                  fontSize: 14.sp,
+                                                  color: AppColors.blackColor,
+                                                  fontWeight: FontWeight.w500
+                                              )
                                             ),
                                             SizedBox(
                                                 height: screenHeight * 0.0066
