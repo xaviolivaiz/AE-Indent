@@ -1,6 +1,7 @@
 import 'package:ae_indent/src/res/colors/app_colors.dart';
+import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
-import 'package:ae_indent/src/res/components/widgets/appbar_widgets.dart';
+import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -109,24 +110,15 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                     )
                 )
             ),
-            Container(
-                margin: EdgeInsets.symmetric(
+            Padding(
+                padding:  EdgeInsets.symmetric(
                     vertical: screenHeight * 0.03
                 ),
-                width: double.infinity,
-                height: screenHeight * 0.07,
-                decoration: BoxDecoration(
-                    color: AppColors.primaryColor,
-                    borderRadius: BorderRadius.circular(10)
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                    'Continue',
-                    style: GoogleFonts.inter(
-                        color: AppColors.whiteColor,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13.sp
-                    )
+                child: LoadingButton(
+                    title: 'Continue',
+                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.otpAuthActivity),
+                    btnWidth: double.infinity,
+                    btnHeight: screenHeight * 0.07
                 )
             )
           ]

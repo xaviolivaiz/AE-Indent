@@ -9,7 +9,9 @@ class AuthWidgets{
     required String label,
     required Widget child,
     required BuildContext context,
-    double height = 88
+    double height = 88,
+    Color textColor = AppColors.textFieldLabelColor,
+    FontWeight textWeight = FontWeight.w400,
   }){
 
     ScreenUtil.init(context);
@@ -19,14 +21,13 @@ class AuthWidgets{
       margin: const EdgeInsets.only(
           top: 8
       ),
-        // padding: const EdgeInsets.fromLTRB(8, 6, 5, 8),
         height: height,
         width: double.infinity,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8)
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
           crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Padding(
@@ -36,8 +37,8 @@ class AuthWidgets{
                   child: Text(
                       label,
                       style: GoogleFonts.inter(
-                        color: AppColors.textFieldLabelColor,
-                          fontWeight: FontWeight.w400,
+                        color: textColor,
+                          fontWeight: textWeight,
                         fontSize: 12.sp
                       )
                   )

@@ -1,6 +1,7 @@
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
+import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +50,7 @@ class _RegisterState extends State<Register> {
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
-    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
         ),
@@ -266,27 +267,15 @@ class _RegisterState extends State<Register> {
                               )
                           )
                       ),
-                      GestureDetector(
-                        onTap: ()=> Navigator.pushNamed(context, RoutesName.otpAuthActivity),
-                        child: Container(
-                            margin: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.03
-                            ),
-                            width: double.infinity,
-                            height: screenHeight * 0.07,
-                            decoration: BoxDecoration(
-                                color: AppColors.primaryColor,
-                                borderRadius: BorderRadius.circular(10)
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                                'Create Account',
-                                style: GoogleFonts.inter(
-                                    color: AppColors.whiteColor,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 13.sp
-                                )
-                            )
+                      Padding(
+                        padding:  EdgeInsets.symmetric(
+                            vertical: screenHeight * 0.03
+                        ),
+                        child: LoadingButton(
+                            title: 'Create Account',
+                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.otpAuthActivity),
+                            btnWidth: double.infinity,
+                            btnHeight: screenHeight * 0.07
                         )
                       )
                     ]

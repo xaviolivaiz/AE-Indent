@@ -11,11 +11,10 @@ class AppColors{
   static const Color inventoryBgColor = Color(0xFFE6F5FF);
   static const Color currentIndicatorColor = Color(0xFF299EF5);
   static const Color indicatorBgColor = Color(0xFFBBA3A3);
-  static const Color outletBgColor = Color(0xFF01A0EA);
   static const Color addOutletBgColor = Color(0xFF02A0EA);
   static const Color addedColor = Color(0xFF10F134);
   static const Color greyColor = Color(0xFFD9D9D9);
-  static const Color greenColor = Color(0xFF42D71D);
+  static const Color greenColor = Color(0xFF34BB3B);
   static const Color yellowBtnColor = Color(0xFFD7A31D);
   static Color outletComboOne = const Color(0xFF42B5E6).withOpacity(0.3);
   static Color outletComboTwo = const Color(0xFF9FB8C3).withOpacity(0.2);
@@ -32,5 +31,15 @@ class AppColors{
   static const Color textFieldLabelColor = Color(0xFF1E293B);
   static const Color outlineBorderColor = Color(0xFFE2E8F0);
   static const Color eyeIconColor = Color(0xFF475569);
+  static const Color productBgColor = Color(0xFFF5F5F5);
+  static const Color outletBgColor = Color(0xFFF0FAFF);
+  static const Color deleteColor = Color(0xFFE42D2D);
+  static const Color activeToggleColor = Color(0xFFCCEFFF);
+  static const Color calenderTitleBgColor = Color(0xFFB8E8FF);
+  static const Color calenderShadowColor = Color(0xFF969696);
+  static const Color productTileColor = Color(0xFFF0FAFF);
+  static const Color productImageBgColor = Color(0xFFCCEFFF);
+  static const Color searchHintTextColor = Color(0xFF999999);
+  static const Color dottedBorderColor = Color(0xFFD2D2D2);
 
 }

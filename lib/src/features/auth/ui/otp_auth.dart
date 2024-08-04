@@ -1,5 +1,6 @@
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
+import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
@@ -145,28 +146,16 @@ class _OtpAuthState extends State<OtpAuth> {
                             }
                         )
                       ) :
-                      InkWell(
-                        onTap: ()=> Navigator.pushNamed(context, RoutesName.verificationResultActivity),
-                        child: Container(
-                            margin: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.03
-                            ),
-                            width: double.infinity,
-                            height: screenHeight * 0.07,
-                            decoration: BoxDecoration(
-                                color: AppColors.primaryColor,
-                                borderRadius: BorderRadius.circular(10)
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                                'Verify',
-                                style: GoogleFonts.inter(
-                                    color: AppColors.whiteColor,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 13.sp
-                                )
-                            )
-                        ),
+                      Padding(
+                          padding:  EdgeInsets.symmetric(
+                              vertical: screenHeight * 0.03
+                          ),
+                          child: LoadingButton(
+                              title: 'Verify',
+                              onPressed: ()=> Navigator.pushNamed(context, RoutesName.verificationResultActivity),
+                              btnWidth: double.infinity,
+                              btnHeight: screenHeight * 0.07
+                          )
                       )
                     ]
                 )

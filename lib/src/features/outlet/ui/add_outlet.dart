@@ -1,14 +1,12 @@
-import 'package:ae_indent/src/features/inventory/ui/inventory_layout.dart';
-import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
-import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
-import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
-import 'package:ae_indent/src/models/outlet_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
+import 'package:ae_indent/src/res/components/appbar_widgets.dart';
+import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
+import 'package:ae_indent/src/res/components/loading_button.dart';
+import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:uuid/uuid.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AddOutlet extends StatefulWidget {
   const AddOutlet({super.key});
@@ -19,29 +17,28 @@ class AddOutlet extends StatefulWidget {
 
 class _AddOutletState extends State<AddOutlet> {
 
-  final TextEditingController _name = TextEditingController();
-  final TextEditingController _id = TextEditingController();
+  final AppbarWidgets _appbarWidgets = AppbarWidgets();
+  final TextEditingController _storeName = TextEditingController();
+  final TextEditingController _storeId = TextEditingController();
   final TextEditingController _location = TextEditingController();
-  final TextEditingController _phoneNumber = TextEditingController();
-  final FocusNode _nameFocus = FocusNode();
-  final FocusNode _idFocus = FocusNode();
+  final TextEditingController _phone = TextEditingController();
+  final FocusNode _storeNameFocus = FocusNode();
+  final FocusNode _storeIdFocus = FocusNode();
   final FocusNode _locationFocus = FocusNode();
-  final FocusNode _phoneNumberFocus = FocusNode();
-  final OutletBloc _outletBloc = OutletBloc();
-  final Uuid _uuid = const Uuid();
+  final FocusNode _phoneFocus = FocusNode();
 
   @override
   void dispose() {
 
     super.dispose();
-    _name.dispose();
-    _id.dispose();
+    _storeName.dispose();
+    _storeId.dispose();
     _location.dispose();
-    _phoneNumber.dispose();
-    _nameFocus.dispose();
-    _idFocus.dispose();
+    _phone.dispose();
+    _storeNameFocus.dispose();
+    _storeIdFocus.dispose();
     _locationFocus.dispose();
-    _phoneNumberFocus.dispose();
+    _phoneFocus.dispose();
 
   }
 
@@ -51,353 +48,190 @@ class _AddOutletState extends State<AddOutlet> {
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
-
-    return InventoryLayout(
-        child: BlocConsumer<OutletBloc, OutletState>(
-          bloc: _outletBloc,
-          listener: (BuildContext context, OutletState state){},
-          builder: (BuildContext context, OutletState state){
-
-            return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  SizedBox(
-                      height: screenHeight * 0.03
-                  ),
-                  Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: screenWidth * 0.033,
-                          vertical: screenHeight * 0.01
-                      ),
-                      child: Container(
-                          width: double.infinity,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                              'Add outlet',
-                              style: TextStyle(
-                                  fontSize: 16.sp
-                              )
-                          )
-                      )
-                  ),
-                  SizedBox(
-                      height: screenHeight * 0.01
-                  ),
-                  Container(
-                      height: screenHeight / 2.4,
-                      width: double.infinity,
-                      color: AppColors.addOutletBgColor,
-                      alignment: Alignment.center,
-                      child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: <Widget>[
-                            Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                children: <Widget>[
-                                  Container(
-                                      width: screenWidth / 3,
-                                      alignment: Alignment.center,
-                                      child: Text(
-                                          'Store Name',
-                                          style: TextStyle(
-                                              color: AppColors.whiteColor,
-                                              fontSize: 14.sp
-                                          )
-                                      )
-                                  ),
-                                  SizedBox(
-                                      width: screenWidth / 2.5,
-                                      height: screenHeight * 0.055,
-                                      child: TextFormField(
-                                          controller: _name,
-                                          focusNode: _nameFocus,
-                                          keyboardType: TextInputType.text,
-                                          textInputAction: TextInputAction.next,
-                                          decoration: const InputDecoration(
-                                              filled: true,
-                                              fillColor: AppColors.inventoryBgColor,
-                                              border: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              ),
-                                              enabledBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              ),
-                                              focusedBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              )
-                                          ),
-                                          onFieldSubmitted: (String val){
-
-                                            Utils.fieldFocusChange(
-                                                context: context,
-                                                currentFocus: _nameFocus,
-                                                nextFocus: _idFocus
-                                            );
-
-                                          }
-                                      )
-                                  )
-                                ]
-                            ),
-                            Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                children: <Widget>[
-                                  Container(
-                                      width: screenWidth / 3,
-                                      alignment: Alignment.center,
-                                      child: Text(
-                                          'Store Id',
-                                          style: TextStyle(
-                                              color: AppColors.whiteColor,
-                                              fontSize: 14.sp
-                                          )
-                                      )
-                                  ),
-                                  SizedBox(
-                                      width: screenWidth / 2.5,
-                                      height: screenHeight * 0.055,
-                                      child: TextFormField(
-                                          controller: _id,
-                                          focusNode: _idFocus,
-                                          keyboardType: TextInputType.number,
-                                          textInputAction: TextInputAction.next,
-                                          textAlignVertical: TextAlignVertical.center,
-                                          decoration: const InputDecoration(
-                                              filled: true,
-                                              fillColor: AppColors.inventoryBgColor,
-                                              border: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              ),
-                                              enabledBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              ),
-                                              focusedBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              )
-                                          ),
-                                          onFieldSubmitted: (String val){
-
-                                            Utils.fieldFocusChange(
-                                                context: context,
-                                                currentFocus: _idFocus,
-                                                nextFocus: _locationFocus
-                                            );
-
-                                          }
-                                      )
-                                  )
-                                ]
-                            ),
-                            Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                children: <Widget>[
-                                  Container(
-                                      width: screenWidth / 3,
-                                      alignment: Alignment.center,
-                                      child: Text(
-                                          'Location',
-                                          style: TextStyle(
-                                              color: AppColors.whiteColor,
-                                              fontSize: 14.sp
-                                          )
-                                      )
-                                  ),
-                                  SizedBox(
-                                      width: screenWidth / 2.5,
-                                      height: screenHeight * 0.055,
-                                      child: TextFormField(
-                                          controller: _location,
-                                          focusNode: _locationFocus,
-                                          keyboardType: TextInputType.text,
-                                          textInputAction: TextInputAction.next,
-                                          decoration: const InputDecoration(
-                                              filled: true,
-                                              fillColor: AppColors.inventoryBgColor,
-                                              border: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              ),
-                                              enabledBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              ),
-                                              focusedBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              )
-                                          ),
-                                          onFieldSubmitted: (String val){
-
-                                            Utils.fieldFocusChange(
-                                                context: context,
-                                                currentFocus: _locationFocus,
-                                                nextFocus: _phoneNumberFocus
-                                            );
-
-                                          }
-                                      )
-                                  )
-                                ]
-                            ),
-                            Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                children: <Widget>[
-                                  Container(
-                                      width: screenWidth / 3,
-                                      alignment: Alignment.center,
-                                      child: Text(
-                                          'Phone Number',
-                                          style: TextStyle(
-                                              color: AppColors.whiteColor,
-                                              fontSize: 14.sp
-                                          )
-                                      )
-                                  ),
-                                  SizedBox(
-                                      width: screenWidth / 2.5,
-                                      height: screenHeight * 0.055,
-                                      child: TextFormField(
-                                        maxLength: 10,
-                                          controller: _phoneNumber,
-                                          focusNode: _phoneNumberFocus,
-                                          keyboardType: TextInputType.number,
-                                          textInputAction: TextInputAction.done,
-                                          decoration: const InputDecoration(
-                                            counterText: '',
-                                              filled: true,
-                                              fillColor: AppColors.inventoryBgColor,
-                                              border: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              ),
-                                              enabledBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              ),
-                                              focusedBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: AppColors.addOutletBgColor
-                                                  )
-                                              )
-                                          ),
-                                          onFieldSubmitted: (String val) => _phoneNumberFocus.unfocus()
-                                      )
-                                  )
-                                ]
-                            ),
-                            InkWell(
-                              onTap: state is AddOutletLoadingState ? null : (){
-
-                                if(_id.text.isEmpty || _name.text.isEmpty || _location.text.isEmpty || _phoneNumber.text.isEmpty){
-
-                                  Utils.toastMessage(
-                                      message: 'Fill all fields',
-                                      bgColor: AppColors.errorBgColor
-                                  );
-
-                                }else{
-
-                                  _idFocus.unfocus();
-                                  _nameFocus.unfocus();
-                                  _locationFocus.unfocus();
-                                  _phoneNumberFocus.unfocus();
-
-                                  final String docId = _uuid.v4();
-
-                                  final Map<String,dynamic> data = OutletDataModel(
-                                    id: docId,
-                                    productId: _id.text,
-                                    name: _name.text,
-                                    mobile: _phoneNumber.text,
-                                    cash: '0',
-                                    location: _location.text
-                                  ).toJson();
-
-                                  _outletBloc.add(AddOutletEvent(
-                                    docId: docId,
-                                    data: data
-                                  ));
-
-                                  if(state is AddOutletSuccessState){
-
-                                    _id.text = '';
-                                    _name.text = '';
-                                    _location.text = '';
-                                    _phoneNumber.text = '';
-
-                                  }
-
-                                }
-
-                              },
-                                child: Container(
-                                    width: screenWidth * 0.36,
-                                    height: screenHeight * 0.066,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(33),
-                                        color: AppColors.whiteColor
-                                    ),
-                                    child: state is AddOutletLoadingState ?
-                                    const CircularProgressIndicator() :
-                                    Text(
-                                        'Submit',
-                                        style: TextStyle(
-                                            fontSize: 16.sp
-                                        )
-                                    )
-                                )
-                            )
-                          ]
-                      )
-                  ),
-                  SizedBox(
-                      height: screenHeight * 0.01
-                  ),
-                  state is AddOutletSuccessState ?
-                  SizedBox(
-                    width: double.infinity,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Image.asset(
-                          'assets/images/ic_added.png'
-                        ),
-                        const Text(
-                          'Store name added successfully',
-                          style: TextStyle(
-                            color: AppColors.addedColor
-                          )
-                        )
-                      ]
-                    )
-                  ) :
-                  const SizedBox(),
-                  SizedBox(
-                      height: screenHeight * 0.01
-                  )
-                ]
-            );
-
-          }
+    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+        borderRadius: BorderRadius.all(
+            Radius.circular(8)
+        ),
+        borderSide: BorderSide(
+            color: AppColors.outlineBorderColor,
+            width: 1.3
         )
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+          leading: _appbarWidgets.leadingBackButton(
+              onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
+          ),
+          title: _appbarWidgets.appbarTitle(
+              title: 'Add Outlet'
+          ),
+          centerTitle: true,
+          forceMaterialTransparency: true
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+              vertical: screenHeight * 0.01,
+              horizontal: screenWidth * 0.05
+          ),
+          child: Column(
+            children: <Widget>[
+              SizedBox(
+                  height: screenHeight * 0.015
+              ),
+              AuthWidgets.fullWidthTextField(
+                  context: context,
+                  textColor: AppColors.blackColor,
+                  textWeight: FontWeight.w500,
+                  label: 'Store Name',
+                  height: screenHeight * 0.15,
+                  child: SizedBox(
+                      height: screenHeight * 0.066,
+                      child: TextFormField(
+                          focusNode: _storeNameFocus,
+                          keyboardType: TextInputType.text,
+                          controller: _storeName,
+                          textInputAction: TextInputAction.next,
+                          decoration: InputDecoration(
+                              hintText: 'Enter Here',
+                              hintStyle: GoogleFonts.inter(
+                                  color: AppColors.blackColor.withOpacity(0.5),
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12.sp
+                              ),
+                              border: outlinedBorder,
+                              enabledBorder: outlinedBorder,
+                              focusedBorder: outlinedBorder
+                          ),
+                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                          onFieldSubmitted: (String val){
+
+                            Utils.fieldFocusChange(
+                                context: context,
+                                currentFocus: _storeNameFocus,
+                                nextFocus: _storeIdFocus
+                            );
+
+                          }
+                      )
+                  )
+              ),
+              AuthWidgets.fullWidthTextField(
+                  context: context,
+                  textColor: AppColors.blackColor,
+                  textWeight: FontWeight.w500,
+                  label: 'Store ID',
+                  height: screenHeight * 0.15,
+                  child: SizedBox(
+                      height: screenHeight * 0.066,
+                      child: TextFormField(
+                          focusNode: _storeIdFocus,
+                          keyboardType: TextInputType.text,
+                          controller: _storeId,
+                          textInputAction: TextInputAction.next,
+                          decoration: InputDecoration(
+                              hintText: 'Enter Here',
+                              hintStyle: GoogleFonts.inter(
+                                  color: AppColors.blackColor.withOpacity(0.5),
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12.sp
+                              ),
+                              border: outlinedBorder,
+                              enabledBorder: outlinedBorder,
+                              focusedBorder: outlinedBorder
+                          ),
+                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                          onFieldSubmitted: (String val){
+
+                            Utils.fieldFocusChange(
+                                context: context,
+                                currentFocus: _storeIdFocus,
+                                nextFocus: _locationFocus
+                            );
+
+                          }
+                      )
+                  )
+              ),
+              AuthWidgets.fullWidthTextField(
+                  context: context,
+                  textColor: AppColors.blackColor,
+                  textWeight: FontWeight.w500,
+                  label: 'Location',
+                  height: screenHeight * 0.15,
+                  child: SizedBox(
+                      height: screenHeight * 0.066,
+                      child: TextFormField(
+                          focusNode: _locationFocus,
+                          keyboardType: TextInputType.text,
+                          controller: _location,
+                          textInputAction: TextInputAction.next,
+                          decoration: InputDecoration(
+                              hintText: 'Enter Here',
+                              hintStyle: GoogleFonts.inter(
+                                  color: AppColors.blackColor.withOpacity(0.5),
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12.sp
+                              ),
+                              border: outlinedBorder,
+                              enabledBorder: outlinedBorder,
+                              focusedBorder: outlinedBorder
+                          ),
+                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                          onFieldSubmitted: (String val){
+
+                            Utils.fieldFocusChange(
+                                context: context,
+                                currentFocus: _locationFocus,
+                                nextFocus: _phoneFocus
+                            );
+
+                          }
+                      )
+                  )
+              ),
+              AuthWidgets.fullWidthTextField(
+                  context: context,
+                  textColor: AppColors.blackColor,
+                  textWeight: FontWeight.w500,
+                  label: 'Phone Number',
+                  height: screenHeight * 0.15,
+                  child: SizedBox(
+                      height: screenHeight * 0.066,
+                      child: TextFormField(
+                          focusNode: _phoneFocus,
+                          keyboardType: TextInputType.phone,
+                          controller: _phone,
+                          textInputAction: TextInputAction.done,
+                          decoration: InputDecoration(
+                              hintText: 'Enter Here',
+                              hintStyle: GoogleFonts.inter(
+                                  color: AppColors.blackColor.withOpacity(0.5),
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12.sp
+                              ),
+                              border: outlinedBorder,
+                              enabledBorder: outlinedBorder,
+                              focusedBorder: outlinedBorder
+                          )
+                      )
+                  )
+              )
+            ]
+          )
+        )
+      ),
+      bottomSheet: BottomAppBar(
+        color: AppColors.whiteColor,
+        shadowColor: AppColors.whiteColor,
+        elevation: 0,
+        child: LoadingButton(
+            title: 'Submit',
+            onPressed: (){},
+            btnWidth: double.infinity
+        )
+      )
     );
 
   }

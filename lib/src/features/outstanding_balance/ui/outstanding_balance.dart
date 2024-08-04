@@ -1,0 +1,260 @@
+import 'package:ae_indent/src/res/colors/app_colors.dart';
+import 'package:ae_indent/src/res/components/appbar_widgets.dart';
+import 'package:ae_indent/src/utils/routes/routes_name.dart';
+import 'package:ae_indent/src/utils/utils.dart';
+import 'package:animated_toggle_switch/animated_toggle_switch.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class OutstandingBalance extends StatefulWidget {
+  const OutstandingBalance({super.key});
+
+  @override
+  State<OutstandingBalance> createState() => _OutstandingBalanceState();
+}
+
+class _OutstandingBalanceState extends State<OutstandingBalance> {
+
+  final AppbarWidgets _appbarWidgets = AppbarWidgets();
+  int _firstSwitchValue = 1;
+
+  @override
+  Widget build(BuildContext context) {
+
+    final double screenHeight = Utils.getActivityScreenHeight(context);
+    final double screenWidth = Utils.getActivityScreenWidth(context);
+    ScreenUtil.init(context);
+
+    return Scaffold(
+        backgroundColor: AppColors.whiteColor,
+        appBar: AppBar(
+            leading: _appbarWidgets.leadingBackButton(
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+            ),
+            title: _appbarWidgets.appbarTitle(
+                title: 'Outstanding Balance'
+            ),
+            centerTitle: true,
+            forceMaterialTransparency: true
+        ),
+        body: Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: screenWidth * 0.05,
+                vertical: screenHeight * 0.033
+            ),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Container(
+                      decoration: BoxDecoration(
+                          color: AppColors.whiteColor,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                              color: AppColors.blackColor.withOpacity(0.3)
+                          ),
+                          boxShadow: <BoxShadow>[
+                            BoxShadow(
+                                color: AppColors.blackColor.withOpacity(0.3),
+                                offset: const Offset(0, 1),
+                                blurRadius: 3
+                            )
+                          ]
+                      ),
+                      width: double.infinity,
+                      margin: EdgeInsets.symmetric(
+                          vertical: screenHeight * 0.03
+                      ),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: screenWidth * 0.03,
+                          vertical: screenHeight * 0.018
+                      ),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  Text(
+                                      'Overall Outstanding',
+                                      style: GoogleFonts.inter(
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.blackColor
+                                      )
+                                  ),
+                                  Container(
+                                      decoration: BoxDecoration(
+                                          color: AppColors.primaryColor,
+                                          borderRadius: BorderRadius.circular(18)
+                                      ),
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: screenWidth * 0.022,
+                                          vertical: screenHeight * 0.008
+                                      ),
+                                      child: InkWell(
+                                          onTap: () async{
+
+                                            final DateTime? pickedDate = await showDatePicker(
+                                                context: context,
+                                                initialDate: DateTime.now(),
+                                                firstDate: DateTime(2023),
+                                                lastDate: DateTime(2222)
+                                            );
+
+                                          },
+                                          child: Row(
+                                              children: <Widget>[
+                                                Text(
+                                                    'Select Date',
+                                                    style: GoogleFonts.inter(
+                                                        fontSize: 10.sp,
+                                                        fontWeight: FontWeight.w500,
+                                                        color: AppColors.whiteColor
+                                                    )
+                                                ),
+                                                SizedBox(
+                                                    width: screenWidth * 0.01
+                                                ),
+                                                Icon(
+                                                    Icons.calendar_month,
+                                                    color: AppColors.whiteColor,
+                                                    size: screenHeight * 0.02
+                                                )
+                                              ]
+                                          )
+                                      )
+                                  )
+                                ]
+                            ),
+                            SizedBox(
+                                height: screenHeight * 0.007
+                            ),
+                            Text(
+                                '₹2410',
+                                style: GoogleFonts.inter(
+                                    fontSize: 36.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.primaryColor
+                                )
+                            ),
+                            SizedBox(
+                                height: screenHeight * 0.007
+                            ),
+                            AnimatedToggleSwitch<int>.size(
+                              borderWidth: 1,
+                              indicatorSize: Size.fromWidth(screenWidth * 0.16),
+                              height: screenHeight * 0.033,
+                              current: _firstSwitchValue,
+                              style: ToggleStyle(
+                                  borderColor: AppColors.blackColor.withOpacity(0.2),
+                                  indicatorColor: AppColors.primaryColor,
+                                  backgroundColor: AppColors.whiteColor
+                              ),
+                              customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
+
+                                return Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: screenWidth * 0.01
+                                    ),
+                                    child: Text(
+                                        'Shift ${local.index + 1}',
+                                        style: GoogleFonts.inter(
+                                            fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
+                                            fontWeight: FontWeight.w400,
+                                            color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
+                                        )
+                                    )
+                                );
+
+                              },
+                              values: const <int>[1,2],
+                              onChanged: (int val){
+
+                                setState(() {
+
+                                  _firstSwitchValue = val;
+
+                                });
+
+                              }
+                            )
+                          ]
+                      )
+                  ),
+                  Text(
+                      'By Store',
+                      style: GoogleFonts.inter(
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.blackColor.withOpacity(0.5)
+                      )
+                  ),
+                  SizedBox(
+                      height: screenHeight / 1.8,
+                      child: ListView.builder(
+                          shrinkWrap: true,
+                          padding: EdgeInsets.symmetric(
+                              vertical: screenHeight * 0.022
+                          ),
+                          itemCount: 2,
+                          itemBuilder: (BuildContext context, int index){
+
+                            return Padding(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: screenHeight * 0.013
+                                ),
+                                child: ListTile(
+                                    onTap: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceDetailActivity),
+                                    tileColor: AppColors.outletBgColor,
+                                    title: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: <Widget>[
+                                          Text(
+                                              'Milk Factory',
+                                              style: GoogleFonts.inter(
+                                                  fontSize: 12.sp,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: AppColors.blackColor
+                                              )
+                                          ),
+                                          Text(
+                                              '#12345',
+                                              style: GoogleFonts.inter(
+                                                  fontSize: 12.sp,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: AppColors.blackColor.withOpacity(0.6)
+                                              )
+                                          )
+                                        ]
+                                    ),
+                                    subtitle: Row(
+                                        children: <Widget>[
+                                          SvgPicture.asset(
+                                              'assets/images/location_navigator.svg'
+                                          ),
+                                          Text(
+                                              'Coimbatore',
+                                              style: GoogleFonts.inter(
+                                                  fontSize: 11.sp,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: AppColors.primaryColor
+                                              )
+                                          )
+                                        ]
+                                    )
+                                )
+                            );
+
+                          }
+                      )
+                  )
+                ]
+            )
+        )
+    );
+
+  }
+
+}

@@ -1,6 +1,7 @@
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
+import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -96,7 +97,7 @@ class _LoginState extends State<Login> {
                         focusNode: _emailFocus,
                         keyboardType: TextInputType.emailAddress,
                         controller: _email,
-                        textInputAction: TextInputAction.done,
+                        textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
                           hintText: 'Enter your email',
                           hintStyle: GoogleFonts.inter(
@@ -196,22 +197,11 @@ class _LoginState extends State<Login> {
               SizedBox(
                   height: screenHeight * 0.03
               ),
-              Container(
-                width: double.infinity,
-                height: screenHeight * 0.07,
-                decoration: BoxDecoration(
-                  color: AppColors.primaryColor,
-                  borderRadius: BorderRadius.circular(10)
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  'Sign In',
-                    style: GoogleFonts.inter(
-                        color: AppColors.whiteColor,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13.sp
-                    )
-                )
+              LoadingButton(
+                  title: 'Sign In',
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity),
+                  btnWidth: double.infinity,
+                btnHeight: screenHeight * 0.07
               ),
               GestureDetector(
                 onTap: ()=> Navigator.pushNamed(context, RoutesName.registerActivity),
