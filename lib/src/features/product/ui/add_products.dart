@@ -1,15 +1,23 @@
+import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
+import 'package:ae_indent/src/features/product/bloc/product_event.dart';
+import 'package:ae_indent/src/features/product/bloc/product_state.dart';
+import 'package:ae_indent/src/models/add_product_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
+import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
+import 'package:dio/dio.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AddProducts extends StatefulWidget {
   const AddProducts({super.key});
@@ -27,8 +35,40 @@ class _AddProductsState extends State<AddProducts> {
   final FocusNode _priceFocus = FocusNode();
   final FocusNode _detailFocus = FocusNode();
   String _firstSwitchValue = 'Kg';
-  final String _selectedFormat = 'L';
-  final List<String> _ddLists = <String>['L', 'Gm'];
+  final TextEditingController _details = TextEditingController();
+  final ImagePicker _imagePicker = ImagePicker();
+  String _selectedImage = '';
+  final ProductBloc _productBloc = ProductBloc();
+
+  Future<void> _selectImages() async{
+
+    final XFile? selectedImage = await _imagePicker.pickImage(
+        source: ImageSource.gallery
+    );
+
+    if(selectedImage != null){
+
+      _selectedImage = selectedImage.path;
+
+      // provider.setImageName(selectedImage.path.split('/').last);
+
+    }
+
+  }
+
+  Future<void> _pickImageFromCamera() async{
+
+    final XFile? image = await _imagePicker.pickImage(
+        source: ImageSource.camera
+    );
+
+    if(image != null){
+
+      _selectedImage = image.path;
+
+    }
+
+  }
 
   @override
   void dispose() {
@@ -39,6 +79,8 @@ class _AddProductsState extends State<AddProducts> {
     _productNameFocus.dispose();
     _priceFocus.dispose();
     _detailFocus.dispose();
+    _details.dispose();
+    _selectedImage = '';
 
   }
 
@@ -58,275 +100,377 @@ class _AddProductsState extends State<AddProducts> {
         )
     );
 
-    return Scaffold(
-      appBar: AppBar(
-          leading: _appbarWidgets.leadingBackButton(
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.productsActivity)
-          ),
-          title: _appbarWidgets.appbarTitle(
-              title: 'Add Product'
-          ),
-          centerTitle: true,
-          forceMaterialTransparency: true
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-              vertical: screenHeight * 0.01,
-              horizontal: screenWidth * 0.05
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SizedBox(
-                  height: screenHeight * 0.015
+    return BlocConsumer<ProductBloc,ProductState>(
+        bloc: _productBloc,
+        listenWhen: (ProductState previous, ProductState current) => current is ProductActionState,
+        buildWhen: (ProductState previous, ProductState current) => current is !ProductActionState,
+        listener: (BuildContext context , ProductState state){
+
+          if(state is SuccessNavigationState){
+
+            Navigator.pushNamed(context, RoutesName.productsActivity);
+
+          }
+
+          if(state is FailureToastState){
+
+            Utils.flushBarMessage(
+                title: 'Error',
+                message: 'Product not added',
+                context: context,
+                bgColor: AppColors.errorBgColor
+            );
+
+          }
+
+        },
+        builder: (BuildContext context, ProductState state){
+
+          return Scaffold(
+              appBar: AppBar(
+                  leading: _appbarWidgets.leadingBackButton(
+                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.productsActivity)
+                  ),
+                  title: _appbarWidgets.appbarTitle(
+                      title: 'Add Product'
+                  ),
+                  centerTitle: true,
+                  forceMaterialTransparency: true
               ),
-              AuthWidgets.fullWidthTextField(
-                  context: context,
-                  textColor: AppColors.blackColor,
-                  textWeight: FontWeight.w500,
-                  label: 'Product Name',
-                  height: screenHeight * 0.15,
-                  child: SizedBox(
-                      height: screenHeight * 0.066,
-                      child: TextFormField(
-                          focusNode: _productNameFocus,
-                          keyboardType: TextInputType.text,
-                          controller: _productName,
-                          textInputAction: TextInputAction.next,
-                          decoration: InputDecoration(
-                              hintText: 'Enter Here',
-                              hintStyle: GoogleFonts.inter(
-                                  color: AppColors.blackColor.withOpacity(0.5),
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 12.sp
-                              ),
-                              border: outlinedBorder,
-                              enabledBorder: outlinedBorder,
-                              focusedBorder: outlinedBorder
-                          ),
-                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                          onFieldSubmitted: (String val){
-
-                            Utils.fieldFocusChange(
+              body: SingleChildScrollView(
+                  child: Padding(
+                      padding: EdgeInsets.symmetric(
+                          vertical: screenHeight * 0.01,
+                          horizontal: screenWidth * 0.05
+                      ),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            SizedBox(
+                                height: screenHeight * 0.015
+                            ),
+                            AuthWidgets.fullWidthTextField(
                                 context: context,
-                                currentFocus: _productNameFocus,
-                                nextFocus: _priceFocus
-                            );
+                                textColor: AppColors.blackColor,
+                                textWeight: FontWeight.w500,
+                                label: 'Product Name',
+                                height: screenHeight * 0.15,
+                                child: SizedBox(
+                                    height: screenHeight * 0.066,
+                                    child: TextFormField(
+                                        focusNode: _productNameFocus,
+                                        keyboardType: TextInputType.text,
+                                        controller: _productName,
+                                        textInputAction: TextInputAction.next,
+                                        decoration: InputDecoration(
+                                            hintText: 'Enter Here',
+                                            hintStyle: GoogleFonts.inter(
+                                                color: AppColors.blackColor.withOpacity(0.5),
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 12.sp
+                                            ),
+                                            border: outlinedBorder,
+                                            enabledBorder: outlinedBorder,
+                                            focusedBorder: outlinedBorder
+                                        ),
+                                        // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                                        onFieldSubmitted: (String val){
 
-                          }
+                                          Utils.fieldFocusChange(
+                                              context: context,
+                                              currentFocus: _productNameFocus,
+                                              nextFocus: _priceFocus
+                                          );
+
+                                        }
+                                    )
+                                )
+                            ),
+                            Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Padding(
+                                            padding: EdgeInsets.symmetric(
+                                                vertical: screenHeight * 0.025
+                                            ),
+                                            child: Text(
+                                                'Price',
+                                                style: GoogleFonts.inter(
+                                                    color: AppColors.blackColor,
+                                                    fontWeight: FontWeight.w500,
+                                                    fontSize: 12.sp
+                                                )
+                                            )
+                                        ),
+                                        SizedBox(
+                                            height: screenHeight * 0.066,
+                                            width: screenWidth / 2.5,
+                                            child: TextFormField(
+                                                focusNode: _priceFocus,
+                                                keyboardType: TextInputType.number,
+                                                controller: _price,
+                                                textInputAction: TextInputAction.next,
+                                                decoration: InputDecoration(
+                                                    hintText: 'Enter Here',
+                                                    hintStyle: GoogleFonts.inter(
+                                                        color: AppColors.blackColor.withOpacity(0.5),
+                                                        fontWeight: FontWeight.w400,
+                                                        fontSize: 12.sp
+                                                    ),
+                                                    border: outlinedBorder,
+                                                    enabledBorder: outlinedBorder,
+                                                    focusedBorder: outlinedBorder
+                                                ),
+                                                // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                                                onFieldSubmitted: (String val){
+
+                                                  Utils.fieldFocusChange(
+                                                      context: context,
+                                                      currentFocus: _productNameFocus,
+                                                      nextFocus: _priceFocus
+                                                  );
+
+                                                }
+                                            )
+                                        )
+                                      ]
+                                  ),
+                                  Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Container(
+                                            width: screenWidth / 2.5,
+                                            padding: EdgeInsets.symmetric(
+                                                vertical: screenHeight * 0.02
+                                            ),
+                                            child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                children: <Widget>[
+                                                  Text(
+                                                      'Details',
+                                                      style: GoogleFonts.inter(
+                                                          color: AppColors.blackColor,
+                                                          fontWeight: FontWeight.w500,
+                                                          fontSize: 12.sp
+                                                      )
+                                                  ),
+                                                  AnimatedToggleSwitch<String>.size(
+                                                      borderWidth: 1,
+                                                      indicatorSize: Size.fromWidth(screenWidth * 0.08),
+                                                      height: screenHeight * 0.033,
+                                                      current: _firstSwitchValue,
+                                                      style: const ToggleStyle(
+                                                          borderColor: AppColors.whiteColor,
+                                                          indicatorColor: AppColors.primaryColor,
+                                                          backgroundColor: AppColors.activeToggleColor
+                                                      ),
+                                                      customIconBuilder: (BuildContext context, StyledToggleProperties<String> local, GlobalToggleProperties<String> global){
+
+                                                        return Container(
+                                                            padding: EdgeInsets.symmetric(
+                                                                horizontal: screenWidth * 0.01
+                                                            ),
+                                                            child: Text(
+                                                                local.value,
+                                                                style: GoogleFonts.inter(
+                                                                    fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
+                                                                    fontWeight: FontWeight.w400,
+                                                                    color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
+                                                                )
+                                                            )
+                                                        );
+
+                                                      },
+                                                      values: const <String>['Kg','ML'],
+                                                      onChanged: (String val){
+
+                                                        setState(() {
+
+                                                          _firstSwitchValue = val;
+
+                                                        });
+
+                                                      }
+                                                  )
+                                                ]
+                                            )
+                                        ),
+                                        SizedBox(
+                                            height: screenHeight * 0.066,
+                                            width: screenWidth / 2.5,
+                                            child: TextFormField(
+                                                focusNode: _detailFocus,
+                                                keyboardType: TextInputType.number,
+                                                controller: _details,
+                                                textInputAction: TextInputAction.next,
+                                                decoration: InputDecoration(
+                                                    hintText: 'Enter Here',
+                                                    hintStyle: GoogleFonts.inter(
+                                                        color: AppColors.blackColor.withOpacity(0.5),
+                                                        fontWeight: FontWeight.w400,
+                                                        fontSize: 12.sp
+                                                    ),
+                                                    border: outlinedBorder,
+                                                    enabledBorder: outlinedBorder,
+                                                    focusedBorder: outlinedBorder
+                                                )
+                                            )
+                                        )
+                                      ]
+                                  )
+                                ]
+                            ),
+                            SizedBox(
+                                height: screenHeight * 0.033
+                            ),
+                            InkWell(
+                                onTap: (){
+
+                                  showDialog(
+                                      context: context,
+                                      builder: (BuildContext context){
+
+                                        return Dialog(
+                                            insetPadding: const EdgeInsets.all(20),
+                                            child: SizedBox(
+                                                height: screenHeight / 4,
+                                                child: Column(
+                                                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                                    children: <Widget>[
+                                                      Text(
+                                                          'Select Image From',
+                                                          style: TextStyle(
+                                                              fontWeight: FontWeight.w700,
+                                                              fontSize: 16.00.sp,
+                                                              color: AppColors.primaryColor
+                                                          )
+                                                      ),
+                                                      Row(
+                                                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                                          children: <Widget>[
+                                                            InkWell(
+                                                                onTap: (){
+
+                                                                  _selectImages();
+
+                                                                  Navigator.pop(context);
+
+                                                                },
+                                                                child: Card(
+                                                                    elevation: 5,
+                                                                    child: Padding(
+                                                                        padding: const EdgeInsets.all(8),
+                                                                        child: Image.asset(
+                                                                            'assets/images/gallery.png',
+                                                                            height: screenHeight * 0.1
+                                                                        )
+                                                                    )
+                                                                )
+                                                            ),
+                                                            InkWell(
+                                                                onTap: (){
+
+                                                                  _pickImageFromCamera();
+
+                                                                  Navigator.pop(context);
+
+                                                                },
+                                                                child: Card(
+                                                                    elevation: 5,
+                                                                    child: Padding(
+                                                                        padding: const EdgeInsets.all(8),
+                                                                        child: Image.asset(
+                                                                            'assets/images/camera.png',
+                                                                            height: screenHeight * 0.1
+                                                                        )
+                                                                    )
+                                                                )
+                                                            )
+                                                          ]
+                                                      )
+                                                    ]
+                                                )
+                                            )
+                                        );
+
+                                      }
+                                  );
+
+                                },
+                                child: DottedBorder(
+                                    color: AppColors.dottedBorderColor,
+                                    borderType: BorderType.RRect,
+                                    radius: const Radius.circular(8),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: screenWidth * 0.03,
+                                        horizontal: screenWidth * 0.022
+                                    ),
+                                    child: Row(
+                                        children: <Widget>[
+                                          SvgPicture.asset(
+                                              'assets/images/upload.svg'
+                                          ),
+                                          SizedBox(
+                                              width: screenWidth * 0.03
+                                          ),
+                                          Text(
+                                              'Upload Product Picture',
+                                              style: GoogleFonts.inter(
+                                                  color: AppColors.blackColor,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 13.sp
+                                              )
+                                          )
+                                        ]
+                                    )
+                                )
+                            )
+                          ]
                       )
                   )
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Padding(
-                            padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.025
-                            ),
-                            child: Text(
-                                'Price',
-                                style: GoogleFonts.inter(
-                                    color: AppColors.blackColor,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12.sp
-                                )
-                            )
-                        ),
-                        SizedBox(
-                            height: screenHeight * 0.066,
-                            width: screenWidth / 2.5,
-                            child: TextFormField(
-                                focusNode: _priceFocus,
-                                keyboardType: TextInputType.number,
-                                controller: _price,
-                                textInputAction: TextInputAction.next,
-                                decoration: InputDecoration(
-                                    hintText: 'Enter Here',
-                                    hintStyle: GoogleFonts.inter(
-                                        color: AppColors.blackColor.withOpacity(0.5),
-                                        fontWeight: FontWeight.w400,
-                                        fontSize: 12.sp
-                                    ),
-                                    border: outlinedBorder,
-                                    enabledBorder: outlinedBorder,
-                                    focusedBorder: outlinedBorder
-                                ),
-                                // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                                onFieldSubmitted: (String val){
+              floatingActionButton: LoadingButton(
+                  title: 'Add Product',
+                  btnWidth: screenWidth / 1.1,
+                  btnHeight: screenHeight * 0.066,
+                  loading: state is AddProductLoadingState ? true : false,
+                  onPressed: () async{
 
-                                  Utils.fieldFocusChange(
-                                      context: context,
-                                      currentFocus: _productNameFocus,
-                                      nextFocus: _priceFocus
-                                  );
+                    if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_details.text) || FormValidation.isEmpty(_selectedImage)){
 
-                                }
-                            )
+                      Utils.toastMessage(
+                          message: 'Please fill all fields',
+                          bgColor: AppColors.errorBgColor
+                      );
+
+                    }else{
+
+                      final Map<String,dynamic> data = AddProductModel(
+                          name: _productName.text,
+                          price: _price.text,
+                          details: _details.text,
+                          image: await MultipartFile.fromFile(_selectedImage)
+                      ).toJson();
+
+                      _productBloc.add(
+                        AddProductEvent(
+                            data: data
                         )
-                      ]
-                  ),
-                  Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Container(
-                            width: screenWidth / 2.5,
-                            padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.02
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: <Widget>[
-                                Text(
-                                    'Details',
-                                    style: GoogleFonts.inter(
-                                        color: AppColors.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 12.sp
-                                    )
-                                ),
-                                AnimatedToggleSwitch<String>.size(
-                                    borderWidth: 1,
-                                    indicatorSize: Size.fromWidth(screenWidth * 0.08),
-                                    height: screenHeight * 0.033,
-                                    current: _firstSwitchValue,
-                                    style: const ToggleStyle(
-                                        borderColor: AppColors.whiteColor,
-                                        indicatorColor: AppColors.primaryColor,
-                                        backgroundColor: AppColors.activeToggleColor
-                                    ),
-                                    customIconBuilder: (BuildContext context, StyledToggleProperties<String> local, GlobalToggleProperties<String> global){
+                      );
 
-                                      return Container(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: screenWidth * 0.01
-                                          ),
-                                          child: Text(
-                                              local.value,
-                                              style: GoogleFonts.inter(
-                                                  fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
-                                              )
-                                          )
-                                      );
+                    }
 
-                                    },
-                                    values: const <String>['Kg','ML'],
-                                    onChanged: (String val){
-
-                                      setState(() {
-
-                                        _firstSwitchValue = val;
-
-                                      });
-
-                                    }
-                                )
-                              ]
-                            )
-                        ),
-                        Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                  color: AppColors.outlineBorderColor,
-                                  width: 1.3
-                              )
-                            ),
-                            alignment: Alignment.centerLeft,
-                            padding: EdgeInsets.symmetric(
-                              horizontal: screenWidth * 0.03
-                            ),
-                            height: screenHeight * 0.066,
-                            width: screenWidth / 2.5,
-                            child: DropdownButton<String>(
-                                underline: const SizedBox(),
-                                value: _selectedFormat,
-                                isDense: true,
-                                isExpanded: true,
-                                icon: const Icon(
-                                    Icons.keyboard_arrow_down,
-                                    color: AppColors.blackColor
-                                ),
-                                style: GoogleFonts.inter(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 11.84.sp,
-                                    color: AppColors.blackColor.withOpacity(0.5)
-                                ),
-                                alignment: Alignment.center,
-                                hint: Text(
-                                    'Qty',
-                                    style: GoogleFonts.inter(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 11.84.sp,
-                                        color: AppColors.blackColor
-                                    )
-                                ),
-                                items: _ddLists.map<DropdownMenuItem<String>>((String val){
-
-                                  return DropdownMenuItem<String>(
-                                      value: val,
-                                      child: Text(
-                                          val
-                                      )
-                                  );
-
-                                }).toList(),
-                                onChanged: (String? value) {}
-                            )
-                        )
-                      ]
-                  )
-                ]
+                  }
               ),
-              SizedBox(
-                  height: screenHeight * 0.033
-              ),
-              DottedBorder(
-                color: AppColors.dottedBorderColor,
-                  borderType: BorderType.RRect,
-                  radius: const Radius.circular(8),
-                  padding: EdgeInsets.symmetric(
-                      vertical: screenWidth * 0.03,
-                      horizontal: screenWidth * 0.022
-                  ),
-                  child: Row(
-                      children: <Widget>[
-                        SvgPicture.asset(
-                          'assets/images/upload.svg'
-                        ),
-                        SizedBox(
-                          width: screenWidth * 0.03
-                        ),
-                        Text(
-                            'Upload Product Picture',
-                            style: GoogleFonts.inter(
-                                color: AppColors.blackColor,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 13.sp
-                            )
-                        )
-                      ]
-                  )
-              )
-            ]
-          )
-        )
-      ),
-      floatingActionButton: LoadingButton(
-          title: 'Add Product',
-          onPressed: (){},
-          btnWidth: screenWidth / 1.1,
-          btnHeight: screenHeight * 0.066
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
+              floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
+          );
+
+        }
     );
 
   }

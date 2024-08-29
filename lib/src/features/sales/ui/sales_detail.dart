@@ -138,7 +138,6 @@ class _SalesDetailState extends State<SalesDetail> {
                                     vertical: screenHeight * 0.013
                                 ),
                                 child: ListTile(
-                                    onTap: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity),
                                     tileColor: AppColors.productTileColor,
                                     leading: Container(
                                         width: screenWidth * 0.13,

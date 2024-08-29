@@ -35,15 +35,17 @@ class _UpdateSalesResponseState extends State<UpdateSalesResponse> {
               SvgPicture.asset(
                   'assets/images/verified.svg'
               ),
-              Text(
-                  'Successfully Payment\nUpdated',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      fontSize: 17.sp,
-                      fontFamily: CustomFonts.creatoDisplay,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.whiteColor
-                  )
+              Center(
+                child: Text(
+                    'Successfully Payment\nUpdated',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: 17.sp,
+                        fontFamily: CustomFonts.creatoDisplay,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.whiteColor
+                    )
+                )
               )
             ]
         )

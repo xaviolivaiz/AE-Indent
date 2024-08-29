@@ -209,7 +209,7 @@ class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 Text(
-                    'Total',
+                    'Outstanding Total',
                     style: GoogleFonts.inter(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w500,

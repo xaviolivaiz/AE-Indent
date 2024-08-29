@@ -16,7 +16,7 @@ class _SplashState extends State<Splash> {
   void initState() {
 
     super.initState();
-    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.loginActivity));
+    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.homeActivity));
 
   }
 

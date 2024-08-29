@@ -1,10 +1,16 @@
+import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
+import 'package:ae_indent/src/models/create_outlet_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
+import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -26,6 +32,7 @@ class _AddOutletState extends State<AddOutlet> {
   final FocusNode _storeIdFocus = FocusNode();
   final FocusNode _locationFocus = FocusNode();
   final FocusNode _phoneFocus = FocusNode();
+  final OutletBloc _outletBloc = OutletBloc();
 
   @override
   void dispose() {
@@ -222,16 +229,69 @@ class _AddOutletState extends State<AddOutlet> {
           )
         )
       ),
-      bottomSheet: BottomAppBar(
-        color: AppColors.whiteColor,
-        shadowColor: AppColors.whiteColor,
-        elevation: 0,
-        child: LoadingButton(
-            title: 'Submit',
-            onPressed: (){},
-            btnWidth: double.infinity
-        )
-      )
+      floatingActionButton: BlocConsumer<OutletBloc,OutletState>(
+          bloc: _outletBloc,
+          listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
+          buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
+          listener: (BuildContext context , OutletState state){
+
+            if(state is SuccessNavigationState){
+
+              Navigator.pushNamed(context, RoutesName.outletActivity);
+
+            }
+
+            if(state is FailureToastState){
+
+              Utils.flushBarMessage(
+                  title: 'Error',
+                  message: 'Outlet not created',
+                  context: context,
+                  bgColor: AppColors.errorBgColor
+              );
+
+            }
+
+          },
+          builder: (BuildContext context, OutletState state){
+
+            return LoadingButton(
+                loading: state is AddOutletLoadingState ? true : false,
+                title: 'Submit',
+                btnWidth: screenWidth / 1.2,
+                btnHeight: screenHeight * 0.07,
+                onPressed: (){
+
+                  if(FormValidation.isEmpty(_storeId.text) || FormValidation.isEmpty(_storeName.text) || FormValidation.isEmpty(_phone.text) || FormValidation.isEmpty(_location.text)){
+
+                    Utils.toastMessage(
+                        message: 'Please fill all fields',
+                        bgColor: AppColors.errorBgColor
+                    );
+
+                  }else{
+
+                    final Map<String,dynamic> data = CreateOutletModel(
+                        name: _storeName.text,
+                        number: _phone.text,
+                        location: _location.text,
+                        storeId: _storeId.text
+                    ).toJson();
+
+                    _outletBloc.add(
+                        AddOutletEvent(
+                            data: data
+                        )
+                    );
+
+                  }
+
+                }
+            );
+
+          }
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
     );
 
   }

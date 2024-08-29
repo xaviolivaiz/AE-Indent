@@ -1,0 +1,11 @@
+abstract class BaseApiService{
+
+  Future<dynamic> getApiResponse(String url);
+
+  Future<dynamic> getPostApiResponse(String url, dynamic data);
+
+  Future<dynamic> getDeleteApiResponse(String url);
+
+  Future<dynamic> getPostFormApiResponse(String url, Map<String,dynamic> data);
+
+}

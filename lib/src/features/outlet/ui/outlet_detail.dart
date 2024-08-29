@@ -1,35 +1,37 @@
+import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
+import 'package:ae_indent/src/models/outlets_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class OutletDetail extends StatefulWidget {
-  const OutletDetail({super.key});
+class OutletDetail extends StatelessWidget {
 
-  @override
-  State<OutletDetail> createState() => _OutletDetailState();
-}
+  final Data data;
 
-class _OutletDetailState extends State<OutletDetail> {
-
-  final AppbarWidgets _appbarWidgets = AppbarWidgets();
+  const OutletDetail({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
 
+    final AppbarWidgets appbarWidgets = AppbarWidgets();
+    final OutletBloc outletBloc = OutletBloc();
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
 
     return Scaffold(
       appBar: AppBar(
-          leading: _appbarWidgets.leadingBackButton(
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
+          leading: appbarWidgets.leadingBackButton(
+              onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
           ),
           centerTitle: true,
           forceMaterialTransparency: true
@@ -46,7 +48,7 @@ class _OutletDetailState extends State<OutletDetail> {
                 height: screenHeight * 0.03
             ),
             Text(
-                'Milk Factory',
+                data.name.toString(),
                 style: GoogleFonts.inter(
                     fontSize: 26.sp,
                     fontWeight: FontWeight.w700,
@@ -73,7 +75,7 @@ class _OutletDetailState extends State<OutletDetail> {
                     )
                 ),
                 Text(
-                    '#12345',
+                    data.storeId.toString(),
                     style: GoogleFonts.inter(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w400,
@@ -103,7 +105,7 @@ class _OutletDetailState extends State<OutletDetail> {
                         colorFilter: const ColorFilter.mode(AppColors.blackColor, BlendMode.srcIn),
                       ),
                       Text(
-                          'Coimbatore',
+                          data.location.toString(),
                           style: GoogleFonts.inter(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w400,
@@ -129,7 +131,7 @@ class _OutletDetailState extends State<OutletDetail> {
                       )
                   ),
                   Text(
-                      '+91 235 8579 125',
+                      data.number.toString(),
                       style: GoogleFonts.inter(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w400,
@@ -141,19 +143,49 @@ class _OutletDetailState extends State<OutletDetail> {
           ]
         )
       ),
-        bottomSheet: BottomAppBar(
-            color: AppColors.whiteColor,
-            shadowColor: AppColors.whiteColor,
-            elevation: 0,
-            child: LoadingButton(
-                title: 'Delete Store',
-                onPressed: (){},
-                btnWidth: double.infinity,
-              bgColor: AppColors.deleteColor
-            )
-        )
+        floatingActionButton: BlocConsumer<OutletBloc,OutletState>(
+            bloc: outletBloc,
+            listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
+            buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
+            listener: (BuildContext context , OutletState state){
+
+              if(state is SuccessNavigationState){
+
+                Navigator.pushNamed(context, RoutesName.outletActivity);
+
+              }
+
+              if(state is FailureToastState){
+
+                Utils.flushBarMessage(
+                    title: 'Error',
+                    message: 'Outlet not deletede',
+                    context: context,
+                    bgColor: AppColors.errorBgColor
+                );
+
+              }
+
+            },
+            builder: (BuildContext context, OutletState state){
+
+              return LoadingButton(
+                loading: state is DeleteOutletLoadingState ? true : false,
+                  bgColor: AppColors.deleteColor,
+                  title: 'Delete Store',
+                  btnWidth: screenWidth / 1.2,
+                  btnHeight: screenHeight * 0.07,
+                  onPressed: ()=> outletBloc.add(
+                    DeleteOutletEvent(
+                        id: data.id.toString()
+                    )
+                  )
+              );
+
+            }
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
     );
 
   }
-
 }

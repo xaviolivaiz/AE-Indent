@@ -29,6 +29,7 @@ import 'package:ae_indent/src/features/sales/ui/sales_updated.dart';
 import 'package:ae_indent/src/features/sales/ui/sort_sales.dart';
 import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
+import 'package:ae_indent/src/models/outlets_data_model.dart' as outlets_data;
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
 
@@ -95,7 +96,9 @@ class Routes{
 
       case RoutesName.outletDetailActivity:
         return MaterialPageRoute<OutletDetail>(
-            builder: (BuildContext context) => const OutletDetail()
+            builder: (BuildContext context) => OutletDetail(
+              data: settings.arguments as outlets_data.Data
+            )
         );
 
       case RoutesName.updateProductActivity:

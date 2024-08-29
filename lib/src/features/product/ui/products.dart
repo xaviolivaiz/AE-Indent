@@ -1,8 +1,15 @@
+import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
+import 'package:ae_indent/src/features/product/bloc/product_event.dart';
+import 'package:ae_indent/src/features/product/bloc/product_state.dart';
+import 'package:ae_indent/src/models/products_data_model.dart';
+import 'package:ae_indent/src/res/api_urls.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -33,6 +40,14 @@ class _ProductsState extends State<Products> {
       'name' : 'Yogu'
     }
   ];
+  final ProductBloc _productBloc = ProductBloc();
+
+  @override
+  void initState() {
+
+    super.initState();
+    _productBloc.add(ProductsInitialFetchEvent());
+  }
 
   @override
   void dispose() {
@@ -60,163 +75,203 @@ class _ProductsState extends State<Products> {
     );
 
     return Scaffold(
-      appBar: AppBar(
-        leading: _appbarWidgets.leadingBackButton(
-            onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
-        ),
-        title: _appbarWidgets.appbarTitle(
-            title: 'Add Product'
-        ),
-        centerTitle: true,
-        forceMaterialTransparency: true
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: screenWidth * 0.05,
-          vertical: screenHeight * 0.033
-        ),
-        child: Column(
-          children: <Widget>[
-            SizedBox(
-                height: screenHeight * 0.066,
-                child: TextFormField(
-                    focusNode: _searchFocus,
-                    keyboardType: TextInputType.text,
-                    controller: _search,
-                    textInputAction: TextInputAction.done,
-                    decoration: InputDecoration(
-                      prefixIcon: Padding(
-                        padding: EdgeInsets.symmetric(
-                          vertical: screenHeight * 0.013
-                        ),
-                        child: SvgPicture.asset(
-                          'assets/images/ic_search.svg'
-                        ),
-                      ),
-                        hintText: 'Search',
-                        hintStyle: GoogleFonts.inter(
-                            color: AppColors.outlineBorderColor,
-                            fontWeight: FontWeight.w400,
-                            fontSize: 12.sp
-                        ),
-                        border: outlinedBorder,
-                        enabledBorder: outlinedBorder,
-                        focusedBorder: outlinedBorder
-                    ),
-                    onFieldSubmitted: (String val){}
-                )
+        appBar: AppBar(
+            leading: _appbarWidgets.leadingBackButton(
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
             ),
-            GridView.builder(
-              padding: EdgeInsets.symmetric(
-                  vertical: screenHeight * 0.016
-              ),
-              shrinkWrap: true,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    childAspectRatio: 0.8
-                ),
-                itemCount: _data.length,
-                itemBuilder: (BuildContext context, int index){
+            title: _appbarWidgets.appbarTitle(
+                title: 'Add Product'
+            ),
+            centerTitle: true,
+            forceMaterialTransparency: true
+        ),
+        body: BlocConsumer<ProductBloc,ProductState>(
+            bloc: _productBloc,
+            listener: (BuildContext context, ProductState state){},
+            builder: (BuildContext context, ProductState state){
 
-                  return Container(
-                      margin: EdgeInsets.fromLTRB(0, screenHeight * 0.013, screenWidth * 0.03, screenHeight * 0.013
-                      ),
-                      height: screenHeight * 0.16,
-                      decoration: BoxDecoration(
-                          color: AppColors.whiteColor,
-                          borderRadius: BorderRadius.circular(8),
-                          boxShadow: <BoxShadow>[
-                            BoxShadow(
-                                color: AppColors.blackColor.withOpacity(0.1),
-                                offset: const Offset(0, 1),
-                                blurRadius: 3
-                            )
-                          ],
-                          border: Border.all(
-                              color: AppColors.blackColor.withOpacity(0.1)
-                          )
+              switch(state.runtimeType){
+
+                case ProductLoadingState:
+                  return const Center(
+                      child: CircularProgressIndicator()
+                  );
+
+                case ProductSuccessState:
+                  final ProductSuccessState successState = state as ProductSuccessState;
+                  return Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: screenWidth * 0.05,
+                          vertical: screenHeight * 0.033
                       ),
                       child: Column(
                           children: <Widget>[
-                            Container(
-                              width: double.infinity,
-                                height: screenHeight * 0.13,
-                                margin: EdgeInsets.symmetric(
-                                    horizontal: screenWidth * 0.015,
-                                    vertical: screenHeight * 0.01
-                                ),
-                              padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.011,
-                                horizontal: screenWidth * 0.01
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.productBgColor,
-                                borderRadius: BorderRadius.circular(8)
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: <Widget>[
-                                  const SizedBox(),
-                                  Image.asset(
-                                      'assets/images/${_data[index]['image']}'
-                                  ),
-                                  SvgPicture.asset(
-                                    'assets/images/ic_delete.svg',
-                                    width: screenWidth * 0.05
-                                  )
-                                ]
-                              )
+                            SizedBox(
+                                height: screenHeight * 0.066,
+                                child: TextFormField(
+                                    focusNode: _searchFocus,
+                                    keyboardType: TextInputType.text,
+                                    controller: _search,
+                                    textInputAction: TextInputAction.done,
+                                    decoration: InputDecoration(
+                                        prefixIcon: Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: screenHeight * 0.013
+                                          ),
+                                          child: SvgPicture.asset(
+                                              'assets/images/ic_search.svg'
+                                          ),
+                                        ),
+                                        hintText: 'Search',
+                                        hintStyle: GoogleFonts.inter(
+                                            color: AppColors.outlineBorderColor,
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 12.sp
+                                        ),
+                                        border: outlinedBorder,
+                                        enabledBorder: outlinedBorder,
+                                        focusedBorder: outlinedBorder
+                                    ),
+                                    onFieldSubmitted: (String val){}
+                                )
                             ),
-                            ListTile(
-                              title: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: <Text>[
-                                  Text(
-                                      '₹${_data[index]['price']}',
-                                      style: GoogleFonts.inter(
-                                          fontSize: 16.sp,
-                                          fontWeight: FontWeight.w700,
-                                          color: AppColors.primaryColor
+                            GridView.builder(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: screenHeight * 0.016
+                                ),
+                                shrinkWrap: true,
+                                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    childAspectRatio: 0.8
+                                ),
+                                itemCount: successState.items.data!.length,
+                                itemBuilder: (BuildContext context, int index){
+
+                                  final Data listValue = successState.items.data![index];
+
+                                  return Container(
+                                      margin: EdgeInsets.fromLTRB(0, screenHeight * 0.013, screenWidth * 0.03, screenHeight * 0.013
+                                      ),
+                                      height: screenHeight * 0.16,
+                                      decoration: BoxDecoration(
+                                          color: AppColors.whiteColor,
+                                          borderRadius: BorderRadius.circular(8),
+                                          boxShadow: <BoxShadow>[
+                                            BoxShadow(
+                                                color: AppColors.blackColor.withOpacity(0.1),
+                                                offset: const Offset(0, 1),
+                                                blurRadius: 3
+                                            )
+                                          ],
+                                          border: Border.all(
+                                              color: AppColors.blackColor.withOpacity(0.1)
+                                          )
+                                      ),
+                                      child: Column(
+                                          children: <Widget>[
+                                            Container(
+                                                width: double.infinity,
+                                                height: screenHeight * 0.13,
+                                                margin: EdgeInsets.symmetric(
+                                                    horizontal: screenWidth * 0.015,
+                                                    vertical: screenHeight * 0.01
+                                                ),
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: screenHeight * 0.011,
+                                                    horizontal: screenWidth * 0.01
+                                                ),
+                                                decoration: BoxDecoration(
+                                                    color: AppColors.productBgColor,
+                                                    borderRadius: BorderRadius.circular(8)
+                                                ),
+                                                child: Row(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                    children: <Widget>[
+                                                      const SizedBox(),
+                                                      CachedNetworkImage(
+                                                          imageUrl: '${ApiUrls.imageUrl}/${listValue.image}'
+                                                      ),
+                                                      InkWell(
+                                                        onTap: ()=> _productBloc.add(
+                                                          DeleteProductEvent(
+                                                              id: listValue.id.toString()
+                                                          )
+                                                        ),
+                                                        child: state is DeleteProductLoadingState ?
+                                                        const CircularProgressIndicator()  :
+                                                        SvgPicture.asset(
+                                                            'assets/images/ic_delete.svg',
+                                                            width: screenWidth * 0.05
+                                                        )
+                                                      )
+                                                    ]
+                                                )
+                                            ),
+                                            ListTile(
+                                                title: Row(
+                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                    children: <Text>[
+                                                      Text(
+                                                          '₹${listValue.price}',
+                                                          style: GoogleFonts.inter(
+                                                              fontSize: 16.sp,
+                                                              fontWeight: FontWeight.w700,
+                                                              color: AppColors.primaryColor
+                                                          )
+                                                      ),
+                                                      Text(
+                                                          listValue.details.toString(),
+                                                          style: GoogleFonts.inter(
+                                                              fontSize: 12.sp,
+                                                              fontWeight: FontWeight.w400,
+                                                              color: AppColors.blackColor.withOpacity(0.5)
+                                                          )
+                                                      )
+                                                    ]
+                                                ),
+                                                subtitle: Text(
+                                                    listValue.name.toString(),
+                                                    style: GoogleFonts.inter(
+                                                        fontSize: 12.sp,
+                                                        fontWeight: FontWeight.w400,
+                                                        color: AppColors.blackColor
+                                                    )
+                                                )
+                                            )
+                                          ]
                                       )
-                                  ),
-                                  Text(
-                                      _data[index]['quantity'].toString(),
-                                      style: GoogleFonts.inter(
-                                          fontSize: 12.sp,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.blackColor.withOpacity(0.5)
-                                      )
-                                  )
-                                ]
-                              ),
-                              subtitle: Text(
-                                  _data[index]['name'].toString(),
-                                  style: GoogleFonts.inter(
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.blackColor
-                                  )
-                              )
+                                  );
+
+                                }
                             )
                           ]
                       )
                   );
 
-                }
+                case ProductErrorState:
+                  return const Center(
+                      child: Text(
+                          'something went wrong'
+                      )
+                  );
+
+                default:
+                  return Container();
+
+              }
+
+            }
+        ),
+        floatingActionButton: FloatingActionButton(
+            elevation: 0,
+            backgroundColor: Colors.transparent,
+            shape: const CircleBorder(),
+            onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity),
+            child: SvgPicture.asset(
+                'assets/images/ic_add.svg'
             )
-          ]
         )
-      ),
-      floatingActionButton: FloatingActionButton(
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-        shape: const CircleBorder(),
-        onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity),
-        child: SvgPicture.asset(
-          'assets/images/ic_add.svg'
-        )
-      )
     );
 
   }
