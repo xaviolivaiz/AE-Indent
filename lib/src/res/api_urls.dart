@@ -6,5 +6,6 @@ class ApiUrls{
   static const String outletsActionEndPoint = '$baseUrl/outlet';
   static const String productsEndPoint = '$baseUrl/products/';
   static const String productsActionEndPoint = '$baseUrl/product';
+  static const String authEndPoint = '$baseUrl/auth/';
 
 }

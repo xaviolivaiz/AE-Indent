@@ -124,6 +124,27 @@ class NetworkApiService extends BaseApiService{
 
   }
 
+  @override
+  Future<dynamic> getQueryApiResponse(String url, Map<String,String> query) async{
+
+    dynamic responseJSON;
+
+    try{
+
+      final http.Response response = await http.post(Uri.parse(url).replace(queryParameters: query)).timeout(const Duration(seconds: 10));
+      responseJSON = _returnResponse(response);
+
+    }on SocketDirection{
+
+      throw FetchDataException('No internet connection');
+
+    }
+
+    return responseJSON;
+
+  }
+
+
   dynamic _returnFormResponse(Response<dynamic> response){
 
     switch(response.statusCode){

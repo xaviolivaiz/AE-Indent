@@ -1,9 +1,13 @@
+import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
+import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -19,6 +23,15 @@ class _CashInHandState extends State<CashInHand> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   int _firstSwitchValue = 1;
+  final OutletBloc _outletBloc = OutletBloc();
+
+  @override
+  void initState() {
+
+    super.initState();
+    _outletBloc.add(OutletInitialFetchEvent());
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -189,59 +202,88 @@ class _CashInHandState extends State<CashInHand> {
             ),
             SizedBox(
               height: screenHeight / 1.8,
-              child: ListView.builder(
-                shrinkWrap: true,
-                  padding: EdgeInsets.symmetric(
-                      vertical: screenHeight * 0.022
-                  ),
-                  itemCount: 2,
-                  itemBuilder: (BuildContext context, int index){
+              child: BlocConsumer<OutletBloc,OutletState>(
+                  bloc: _outletBloc,
+                  listener: (BuildContext context, OutletState state){},
+                  builder: (BuildContext context, OutletState state){
 
-                    return Padding(
-                        padding: EdgeInsets.symmetric(
-                            vertical: screenHeight * 0.013
-                        ),
-                        child: ListTile(
-                            onTap: ()=> Navigator.pushNamed(context, RoutesName.cashInHandDetailActivity),
-                            tileColor: AppColors.outletBgColor,
-                            title: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: <Widget>[
-                                  Text(
-                                      'Milk Factory',
-                                      style: GoogleFonts.inter(
-                                          fontSize: 12.sp,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.blackColor
-                                      )
-                                  ),
-                                  Text(
-                                      '#12345',
-                                      style: GoogleFonts.inter(
-                                          fontSize: 12.sp,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.blackColor.withOpacity(0.6)
-                                      )
-                                  )
-                                ]
+                    switch(state.runtimeType){
+
+                      case OutletLoadingState:
+                        return const Center(
+                            child: CircularProgressIndicator()
+                        );
+
+                      case OutletSuccessState:
+                        final OutletSuccessState successState = state as OutletSuccessState;
+                        return ListView.builder(
+                            shrinkWrap: true,
+                            padding: EdgeInsets.symmetric(
+                                vertical: screenHeight * 0.022
                             ),
-                            subtitle: Row(
-                                children: <Widget>[
-                                  SvgPicture.asset(
-                                      'assets/images/location_navigator.svg'
+                            itemCount: 2,
+                            itemBuilder: (BuildContext context, int index){
+
+                              return Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: screenHeight * 0.013
                                   ),
-                                  Text(
-                                      'Coimbatore',
-                                      style: GoogleFonts.inter(
-                                          fontSize: 11.sp,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.primaryColor
+                                  child: ListTile(
+                                      onTap: ()=> Navigator.pushNamed(context, RoutesName.cashInHandDetailActivity),
+                                      tileColor: AppColors.outletBgColor,
+                                      title: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: <Widget>[
+                                            Text(
+                                                successState.items.data![index].name.toString(),
+                                                style: GoogleFonts.inter(
+                                                    fontSize: 12.sp,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppColors.blackColor
+                                                )
+                                            ),
+                                            Text(
+                                                successState.items.data![index].storeId.toString(),
+                                                style: GoogleFonts.inter(
+                                                    fontSize: 12.sp,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppColors.blackColor.withOpacity(0.6)
+                                                )
+                                            )
+                                          ]
+                                      ),
+                                      subtitle: Row(
+                                          children: <Widget>[
+                                            SvgPicture.asset(
+                                                'assets/images/location_navigator.svg'
+                                            ),
+                                            Text(
+                                                successState.items.data![index].location.toString(),
+                                                style: GoogleFonts.inter(
+                                                    fontSize: 11.sp,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppColors.primaryColor
+                                                )
+                                            )
+                                          ]
                                       )
                                   )
-                                ]
+                              );
+
+                            }
+                        );
+
+                      case OutletErrorState:
+                        return const Center(
+                            child: Text(
+                                'something went wrong'
                             )
-                        )
-                    );
+                        );
+
+                      default:
+                        return Container();
+
+                    }
 
                   }
               )

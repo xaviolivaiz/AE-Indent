@@ -8,4 +8,6 @@ abstract class BaseApiService{
 
   Future<dynamic> getPostFormApiResponse(String url, Map<String,dynamic> data);
 
+  Future<dynamic> getQueryApiResponse(String url, Map<String,String> query);
+
 }

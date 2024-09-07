@@ -90,6 +90,7 @@ class _SortSalesState extends State<SortSales> {
             )
         ),
         floatingActionButton: FloatingActionButton.large(
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             focusColor: Colors.transparent,
             backgroundColor: Colors.transparent,
             elevation: 0,
