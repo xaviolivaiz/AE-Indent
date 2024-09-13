@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -17,6 +19,7 @@ class UpdateProduct extends StatefulWidget {
 class _UpdateProductState extends State<UpdateProduct> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
+  DateTime _chosenDate = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +84,13 @@ class _UpdateProductState extends State<UpdateProduct> {
               ),
               child: TableCalendar<dynamic>(
                 daysOfWeekVisible: false,
+                  onDaySelected: (DateTime date, DateTime events) {
+                    setState(() {
+                      _chosenDate = date;
+                    });
+                    log(_chosenDate.toString());
+                  },
+                  currentDay: _chosenDate,
                   focusedDay: DateTime.now(),
                   firstDay: DateTime(2023),
                   lastDay: DateTime(2222)
@@ -94,7 +104,7 @@ class _UpdateProductState extends State<UpdateProduct> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.transparent,
-        onPressed: ()=> Navigator.pushNamed(context, RoutesName.updateProductShiftActivity),
+        onPressed: ()=> Navigator.pushNamed(context, RoutesName.updateProductShiftActivity, arguments: _chosenDate.toString().split(' ').first),
         child: Container(
           width: screenWidth * 0.3,
           height: screenHeight * 0.05,

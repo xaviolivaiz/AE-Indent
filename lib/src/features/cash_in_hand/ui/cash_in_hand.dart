@@ -221,7 +221,7 @@ class _CashInHandState extends State<CashInHand> {
                             padding: EdgeInsets.symmetric(
                                 vertical: screenHeight * 0.022
                             ),
-                            itemCount: 2,
+                            itemCount: successState.items.data!.length,
                             itemBuilder: (BuildContext context, int index){
 
                               return Padding(

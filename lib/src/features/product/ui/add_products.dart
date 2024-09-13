@@ -39,6 +39,8 @@ class _AddProductsState extends State<AddProducts> {
   final ImagePicker _imagePicker = ImagePicker();
   String _selectedImage = '';
   final ProductBloc _productBloc = ProductBloc();
+  final TextEditingController _category = TextEditingController();
+  final FocusNode _categoryFocus = FocusNode();
 
   Future<void> _selectImages() async{
 
@@ -49,8 +51,6 @@ class _AddProductsState extends State<AddProducts> {
     if(selectedImage != null){
 
       _selectedImage = selectedImage.path;
-
-      // provider.setImageName(selectedImage.path.split('/').last);
 
     }
 
@@ -81,6 +81,8 @@ class _AddProductsState extends State<AddProducts> {
     _detailFocus.dispose();
     _details.dispose();
     _selectedImage = '';
+    _category.dispose();
+    _categoryFocus.dispose();
 
   }
 
@@ -154,6 +156,43 @@ class _AddProductsState extends State<AddProducts> {
                                 textColor: AppColors.blackColor,
                                 textWeight: FontWeight.w500,
                                 label: 'Product Name',
+                                height: screenHeight * 0.15,
+                                child: SizedBox(
+                                    height: screenHeight * 0.066,
+                                    child: TextFormField(
+                                        focusNode: _productNameFocus,
+                                        keyboardType: TextInputType.text,
+                                        controller: _productName,
+                                        textInputAction: TextInputAction.next,
+                                        decoration: InputDecoration(
+                                            hintText: 'Enter Here',
+                                            hintStyle: GoogleFonts.inter(
+                                                color: AppColors.blackColor.withOpacity(0.5),
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 12.sp
+                                            ),
+                                            border: outlinedBorder,
+                                            enabledBorder: outlinedBorder,
+                                            focusedBorder: outlinedBorder
+                                        ),
+                                        // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                                        onFieldSubmitted: (String val){
+
+                                          Utils.fieldFocusChange(
+                                              context: context,
+                                              currentFocus: _productNameFocus,
+                                              nextFocus: _priceFocus
+                                          );
+
+                                        }
+                                    )
+                                )
+                            ),
+                            AuthWidgets.fullWidthTextField(
+                                context: context,
+                                textColor: AppColors.blackColor,
+                                textWeight: FontWeight.w500,
+                                label: 'Product Category',
                                 height: screenHeight * 0.15,
                                 child: SizedBox(
                                     height: screenHeight * 0.066,
@@ -441,7 +480,7 @@ class _AddProductsState extends State<AddProducts> {
                   loading: state is AddProductLoadingState ? true : false,
                   onPressed: () async{
 
-                    if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_details.text) || FormValidation.isEmpty(_selectedImage)){
+                    if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_details.text) || FormValidation.isEmpty(_selectedImage) || FormValidation.isEmpty(_category.text)){
 
                       Utils.toastMessage(
                           message: 'Please fill all fields',
@@ -454,7 +493,8 @@ class _AddProductsState extends State<AddProducts> {
                           name: _productName.text,
                           price: _price.text,
                           details: _details.text,
-                          image: await MultipartFile.fromFile(_selectedImage)
+                          image: await MultipartFile.fromFile(_selectedImage),
+                        category: _category.text
                       ).toJson();
 
                       _productBloc.add(

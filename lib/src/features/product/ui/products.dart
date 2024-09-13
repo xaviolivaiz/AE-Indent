@@ -2,9 +2,9 @@ import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
 import 'package:ae_indent/src/models/products_data_model.dart';
-import 'package:ae_indent/src/res/api_urls.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
+import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -26,20 +26,6 @@ class _ProductsState extends State<Products> {
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   final FocusNode _searchFocus = FocusNode();
   final TextEditingController _search = TextEditingController();
-  final List<Map<String,String>> _data = <Map<String, String>>[
-    <String, String>{
-      'image' : 'milk-1.png',
-      'price' : '210',
-      'quantity' : '100g',
-      'name' : 'Milk'
-    },
-    <String, String>{
-      'image' : 'milk-2.png',
-      'price' : '170',
-      'quantity' : '1L',
-      'name' : 'Yogu'
-    }
-  ];
   final ProductBloc _productBloc = ProductBloc();
 
   @override

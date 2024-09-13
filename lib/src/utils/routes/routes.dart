@@ -108,12 +108,18 @@ class Routes{
 
       case RoutesName.updateProductShiftActivity:
         return MaterialPageRoute<UpdateProductShift>(
-            builder: (BuildContext context) => const UpdateProductShift()
+            builder: (BuildContext context) => UpdateProductShift(
+              date: settings.arguments.toString()
+            )
         );
 
       case RoutesName.updateAddProductActivity:
+        final List<String> args = settings.arguments as List<String>;
         return MaterialPageRoute<UpdateAddProduct>(
-            builder: (BuildContext context) => const UpdateAddProduct()
+            builder: (BuildContext context) => UpdateAddProduct(
+              date: args.first,
+              shift: args.last
+            )
         );
 
       case RoutesName.updateOutletProductActivity:

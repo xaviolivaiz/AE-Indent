@@ -44,7 +44,7 @@ class _HomeState extends State<Home> {
     },
     <String, String>{
       'image' : 'update_product.png',
-      'name' : 'Product Update',
+      'name' : 'Load',
       'navigation' : RoutesName.updateProductActivity
     },
     <String, String>{

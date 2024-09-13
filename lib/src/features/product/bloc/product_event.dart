@@ -20,3 +20,13 @@ class DeleteProductEvent extends ProductEvent{
   DeleteProductEvent({required this.id});
 
 }
+
+class CategoryInitialFetchEvent extends ProductEvent{}
+
+class AddLoadProductEvent extends ProductEvent{
+
+  final Map<String,dynamic> data;
+
+  AddLoadProductEvent({required this.data});
+
+}

@@ -11,3 +11,11 @@ class LoginEvent extends AuthEvent{
   LoginEvent({required this.email, required this.password});
 
 }
+
+class VerifyEmailEvent extends AuthEvent{
+
+  final String email;
+
+  VerifyEmailEvent({required this.email});
+
+}

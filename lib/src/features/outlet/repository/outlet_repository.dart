@@ -3,7 +3,7 @@ import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/create_outlet_response_model.dart';
 import 'package:ae_indent/src/models/delete_outlet_response_model.dart';
 import 'package:ae_indent/src/models/outlets_data_model.dart';
-import 'package:ae_indent/src/res/api_urls.dart';
+import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 
 class OutletRepository{
 

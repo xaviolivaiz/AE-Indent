@@ -7,7 +7,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class UpdateProductShift extends StatefulWidget {
-  const UpdateProductShift({super.key});
+
+  final String date;
+
+  const UpdateProductShift({super.key, required this.date});
 
   @override
   State<UpdateProductShift> createState() => _UpdateProductShiftState();
@@ -43,7 +46,7 @@ class _UpdateProductShiftState extends State<UpdateProductShift> {
         ),
         children: <Widget>[
           ListTile(
-            onTap: ()=> Navigator.pushNamed(context, RoutesName.updateAddProductActivity),
+            onTap: ()=> Navigator.pushNamed(context, RoutesName.updateAddProductActivity, arguments: <String>[widget.date, '1']),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15)
             ),
@@ -65,6 +68,7 @@ class _UpdateProductShiftState extends State<UpdateProductShift> {
             height: screenHeight * 0.03
           ),
           ListTile(
+              onTap: ()=> Navigator.pushNamed(context, RoutesName.updateAddProductActivity, arguments: <String>[widget.date, '2']),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15)
               ),
