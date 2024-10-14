@@ -1,3 +1,4 @@
+import 'package:ae_indent/src/features/auth/reposiory/auth_repository.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -12,11 +13,31 @@ class Splash extends StatefulWidget {
 
 class _SplashState extends State<Splash> {
 
+  final AuthRepository _authRepository = AuthRepository();
+
+  Future<void> _navigateToActivity(BuildContext context) async {
+
+    await _authRepository.getUserLogged().then((bool val){
+
+      if(val == false){
+
+        Navigator.pushNamed(context, RoutesName.loginActivity);
+
+      }else{
+
+        Navigator.pushNamed(context, RoutesName.homeActivity);
+
+      }
+
+    });
+
+  }
+
   @override
   void initState() {
 
     super.initState();
-    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.homeActivity));
+    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> _navigateToActivity(context));
 
   }
 

@@ -1,7 +1,7 @@
 import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
-import 'package:ae_indent/src/models/products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/products_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
@@ -33,6 +33,23 @@ class _ProductsState extends State<Products> {
 
     super.initState();
     _productBloc.add(ProductsInitialFetchEvent());
+
+    _search.addListener(() {
+
+      if(_search.text == ''){
+
+        _productBloc.add(ProductsInitialFetchEvent());
+
+      }else{
+
+        _productBloc.add(SearchProductsEvent(
+            keyword: _search.text
+        ));
+
+      }
+
+    });
+
   }
 
   @override
@@ -73,7 +90,28 @@ class _ProductsState extends State<Products> {
         ),
         body: BlocConsumer<ProductBloc,ProductState>(
             bloc: _productBloc,
-            listener: (BuildContext context, ProductState state){},
+            listenWhen: (ProductState previous, ProductState current) => current is ProductActionState,
+            buildWhen: (ProductState previous, ProductState current) => current is !ProductActionState,
+            listener: (BuildContext context, ProductState state){
+
+              if(state is SuccessNavigationState){
+
+                Navigator.pushNamed(context, RoutesName.productsActivity);
+
+              }
+
+              if(state is FailureToastState){
+
+                Utils.flushBarMessage(
+                    title: 'Error',
+                    message: state.message,
+                    context: context,
+                    bgColor: AppColors.errorBgColor
+                );
+
+              }
+
+            },
             builder: (BuildContext context, ProductState state){
 
               switch(state.runtimeType){

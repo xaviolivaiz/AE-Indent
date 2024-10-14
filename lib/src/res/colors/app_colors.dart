@@ -41,5 +41,6 @@ class AppColors{
   static const Color productImageBgColor = Color(0xFFCCEFFF);
   static const Color searchHintTextColor = Color(0xFF999999);
   static const Color dottedBorderColor = Color(0xFFD2D2D2);
+  static const Color deleteBgColor = Color(0xFFCBF1CD);
 
 }

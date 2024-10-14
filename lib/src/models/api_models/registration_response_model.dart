@@ -1,35 +1,31 @@
-class ProductsDataModel {
+class RegistrationResponseModel {
 
-  List<Data>? data;
+  bool? status;
+  Data? data;
+  String? message;
 
-  ProductsDataModel({this.data});
+  RegistrationResponseModel({this.status, this.data, this.message});
 
-  ProductsDataModel.fromJson(Map<String, dynamic> json) {
+  RegistrationResponseModel.fromJson(Map<String, dynamic> json) {
 
-    if (json['data'] != null) {
-
-      data = <Data>[];
-
-      json['data'].forEach((dynamic v) {
-
-        data!.add(Data.fromJson(v));
-
-      });
-
-    }
+    status = json['status'];
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    message = json['message'];
 
   }
 
   Map<String, dynamic> toJson() {
 
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
 
     if (this.data != null) {
 
-      data['data'] = this.data!.map((Data v) => v.toJson()).toList();
+      data['data'] = this.data!.toJson();
 
     }
 
+    data['message'] = message;
     return data;
 
   }
@@ -40,18 +36,16 @@ class Data {
 
   int? id;
   String? name;
-  String? price;
-  String? details;
-  String? image;
+  String? email;
+  String? password;
   String? updated;
   String? created;
 
   Data(
       {this.id,
         this.name,
-        this.price,
-        this.details,
-        this.image,
+        this.email,
+        this.password,
         this.updated,
         this.created});
 
@@ -59,9 +53,8 @@ class Data {
 
     id = json['id'];
     name = json['name'];
-    price = json['price'];
-    details = json['details'];
-    image = json['image'];
+    email = json['email'];
+    password = json['password'];
     updated = json['updated'];
     created = json['created'];
 
@@ -72,9 +65,8 @@ class Data {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['name'] = name;
-    data['price'] = price;
-    data['details'] = details;
-    data['image'] = image;
+    data['email'] = email;
+    data['password'] = password;
     data['updated'] = updated;
     data['created'] = created;
     return data;

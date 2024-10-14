@@ -6,16 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class SalesShift extends StatefulWidget {
-  const SalesShift({super.key});
+class SalesShift extends StatelessWidget {
 
-  @override
-  State<SalesShift> createState() => _SalesShiftState();
-}
+  final String date;
 
-class _SalesShiftState extends State<SalesShift> {
-
-  final AppbarWidgets _appbarWidgets = AppbarWidgets();
+  const SalesShift({super.key, required this.date});
 
   @override
   Widget build(BuildContext context) {
@@ -23,14 +18,15 @@ class _SalesShiftState extends State<SalesShift> {
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
+    final AppbarWidgets appbarWidgets = AppbarWidgets();
 
     return Scaffold(
         backgroundColor: AppColors.whiteColor,
         appBar: AppBar(
-            leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.sortSalesActivity)
+            leading: appbarWidgets.leadingBackButton(
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.saleDateActivity)
             ),
-            title: _appbarWidgets.appbarTitle(
+            title: appbarWidgets.appbarTitle(
                 title: 'Sales'
             ),
             centerTitle: true,
@@ -44,7 +40,7 @@ class _SalesShiftState extends State<SalesShift> {
             ),
             children: <Widget>[
               ListTile(
-                  onTap: ()=> Navigator.pushNamed(context, RoutesName.salesActivity),
+                  onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[date, '1']),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15)
                   ),
@@ -66,6 +62,7 @@ class _SalesShiftState extends State<SalesShift> {
                   height: screenHeight * 0.03
               ),
               ListTile(
+                  onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[date, '2']),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15)
                   ),
@@ -88,5 +85,4 @@ class _SalesShiftState extends State<SalesShift> {
     );
 
   }
-
 }

@@ -1,0 +1,42 @@
+import 'package:ae_indent/src/data/network/base_api_service.dart';
+import 'package:ae_indent/src/data/network/network_api_service.dart';
+import 'package:ae_indent/src/models/api_models/add_sale_response_model.dart';
+import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
+import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
+import 'package:ae_indent/src/res/data_urls/api_urls.dart';
+
+class SalesRepository{
+
+  final BaseApiService _apiService = NetworkApiService();
+
+  Future<AddSaleResponseModel> addSale({required Map<String,dynamic> data}) async{
+
+    try{
+
+      dynamic response = await _apiService.getPostApiResponse(ApiUrls.saleProductsEndPoint, data);
+      return response = AddSaleResponseModel.fromJson(response);
+
+    }catch(e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<SalesFilterModel> fetchSalesFilter(Map<String,String> data) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.salesFilterEndPoint, data);
+      return response = SalesFilterModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+}

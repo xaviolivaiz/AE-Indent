@@ -62,7 +62,7 @@ class _LoginState extends State<Login> {
           bloc: _authBloc,
           listenWhen: (AuthState previous, AuthState current) => current is AuthActionState,
           buildWhen: (AuthState previous, AuthState current) => current is !AuthActionState,
-          listener: (BuildContext context , AuthState state){
+          listener: (BuildContext context, AuthState state){
 
             if(state is LoggedInNavigationState){
 
@@ -220,7 +220,7 @@ class _LoginState extends State<Login> {
                               title: 'Sign In',
                               btnWidth: double.infinity,
                               btnHeight: screenHeight * 0.07,
-                              loading: state is LoggingInState ? true : false,
+                              loading: state is SavingUsersDataState || state is LoggingInState ? true : false,
                               onPressed: (){
 
                                 if(_email.text == '' || _password.text == ''){

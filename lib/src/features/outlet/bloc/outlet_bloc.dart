@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
 import 'package:ae_indent/src/features/outlet/repository/outlet_repository.dart';
-import 'package:ae_indent/src/models/create_outlet_response_model.dart';
-import 'package:ae_indent/src/models/delete_outlet_response_model.dart';
-import 'package:ae_indent/src/models/outlets_data_model.dart';
+import 'package:ae_indent/src/models/api_models/create_outlet_response_model.dart';
+import 'package:ae_indent/src/models/api_models/delete_outlet_response_model.dart';
+import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
 import 'package:bloc/bloc.dart';
 
 class OutletBloc extends Bloc<OutletEvent,OutletState>{
@@ -44,7 +44,9 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
     }else{
 
       emit(AddOutletErrorState());
-      emit(FailureToastState());
+      emit(FailureToastState(
+        message: response.message.toString()
+      ));
 
     }
 
@@ -58,19 +60,19 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
         id: event.id
     );
 
-    // log(response.status.toString());
-
-    // if(bool.parse(response.status.toString().toLowerCase()) == true){
+    if(bool.parse(response.status.toString().toLowerCase()) == true){
 
       emit(DeleteOutletSuccessState());
       emit(SuccessNavigationState());
 
-    // }else{
+    }else{
 
-      // emit(DeleteOutletErrorState());
-      // emit(FailureToastState());
+      emit(DeleteOutletErrorState());
+      emit(FailureToastState(
+          message: response.message.toString()
+      ));
 
-    // }
+    }
 
   }
 

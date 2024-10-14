@@ -1,23 +1,22 @@
-class AddProductResponse {
-  bool? status;
-  Data? data;
-  String? message;
+class ProductsDataModel {
+  List<Data>? data;
 
-  AddProductResponse({this.status, this.data, this.message});
+  ProductsDataModel({this.data});
 
-  AddProductResponse.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
-    message = json['message'];
+  ProductsDataModel.fromJson(Map<String, dynamic> json) {
+    if (json['data'] != null) {
+      data = <Data>[];
+      json['data'].forEach((v) {
+        data!.add(new Data.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
     if (this.data != null) {
-      data['data'] = this.data!.toJson();
+      data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    data['message'] = this.message;
     return data;
   }
 }
@@ -27,7 +26,9 @@ class Data {
   String? name;
   String? price;
   String? details;
+  String? category;
   String? image;
+  String? quantity;
   String? updated;
   String? created;
 
@@ -36,7 +37,9 @@ class Data {
         this.name,
         this.price,
         this.details,
+        this.category,
         this.image,
+        this.quantity,
         this.updated,
         this.created});
 
@@ -45,7 +48,9 @@ class Data {
     name = json['name'];
     price = json['price'];
     details = json['details'];
+    category = json['category'];
     image = json['image'];
+    quantity = json['quantity'];
     updated = json['updated'];
     created = json['created'];
   }
@@ -56,7 +61,9 @@ class Data {
     data['name'] = this.name;
     data['price'] = this.price;
     data['details'] = this.details;
+    data['category'] = this.category;
     data['image'] = this.image;
+    data['quantity'] = this.quantity;
     data['updated'] = this.updated;
     data['created'] = this.created;
     return data;

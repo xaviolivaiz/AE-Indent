@@ -1,3 +1,7 @@
+import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
+import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
+import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
+import 'package:ae_indent/src/models/api_models/registration_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
@@ -6,6 +10,7 @@ import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -28,6 +33,7 @@ class _RegisterState extends State<Register> {
   final TextEditingController _confirmPassword = TextEditingController();
   final ValueNotifier<bool> _passwordObserver = ValueNotifier<bool>(true);
   final ValueNotifier<bool> _confirmPasswordObserver = ValueNotifier<bool>(true);
+  final AuthBloc _authBloc = AuthBloc();
 
   @override
   void dispose() {
@@ -108,15 +114,15 @@ class _RegisterState extends State<Register> {
                                   controller: _name,
                                   textInputAction: TextInputAction.done,
                                   decoration: InputDecoration(
-                                    hintText: 'Enter your name',
-                                    hintStyle: GoogleFonts.inter(
-                                        color: AppColors.outlineBorderColor,
-                                        fontWeight: FontWeight.w400,
-                                        fontSize: 12.sp
-                                    ),
-                                    border: outlinedBorder,
-                                    enabledBorder: outlinedBorder,
-                                    focusedBorder: outlinedBorder
+                                      hintText: 'Enter your name',
+                                      hintStyle: GoogleFonts.inter(
+                                          color: AppColors.outlineBorderColor,
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 12.sp
+                                      ),
+                                      border: outlinedBorder,
+                                      enabledBorder: outlinedBorder,
+                                      focusedBorder: outlinedBorder
                                   ),
                                   onFieldSubmitted: (String val){
 
@@ -227,7 +233,7 @@ class _RegisterState extends State<Register> {
                           child: SizedBox(
                               height: screenHeight * 0.066,
                               child: ValueListenableBuilder<bool>(
-                                  valueListenable: _passwordObserver,
+                                  valueListenable: _confirmPasswordObserver,
                                   builder: (BuildContext context, bool visibility, Widget? child){
 
                                     return TextFormField(
@@ -268,15 +274,125 @@ class _RegisterState extends State<Register> {
                           )
                       ),
                       Padding(
-                        padding:  EdgeInsets.symmetric(
-                            vertical: screenHeight * 0.03
-                        ),
-                        child: LoadingButton(
-                            title: 'Create Account',
-                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.otpAuthActivity),
-                            btnWidth: double.infinity,
-                            btnHeight: screenHeight * 0.07
-                        )
+                          padding:  EdgeInsets.symmetric(
+                              vertical: screenHeight * 0.03
+                          ),
+                          child: BlocConsumer<AuthBloc,AuthState>(
+                            bloc: _authBloc,
+                            listenWhen: (AuthState previous, AuthState current)=> current is AuthActionState,
+                            buildWhen: (AuthState previous, AuthState current)=> current is !AuthActionState,
+                            listener: (BuildContext context, AuthState state){
+
+                              if(state is VerifiedEmailNavigationState){
+
+                                _authBloc.add(SendOtpEvent(
+                                    email: _email.text
+                                ));
+
+                              }
+
+                              if(state is VerifyEmailFailureToastState){
+
+                                Utils.flushBarMessage(
+                                    title: 'Error',
+                                    message: state.message,
+                                    bgColor: AppColors.errorBgColor,
+                                    context: context
+                                );
+
+                              }
+
+                              if(state is NavigateToVerifyOtpState){
+
+                                final RegistrationDataModel data = RegistrationDataModel(
+                                    name: _name.text,
+                                    email: _email.text,
+                                    password: _password.text
+                                );
+
+                                Navigator.pushNamed(context, RoutesName.otpAuthActivity, arguments: <dynamic>[data, state.responseData.data.toString()]);
+
+                              }
+
+                              if(state is FailedOtpToastState){
+
+                                Utils.flushBarMessage(
+                                    title: 'Error',
+                                    message: state.message,
+                                    bgColor: AppColors.errorBgColor,
+                                    context: context
+                                );
+
+                              }
+
+                            },
+                            builder: (BuildContext context, AuthState state){
+
+                              return LoadingButton(
+                                  title: 'Create Account',
+                                  loading: state is VerifyingEmailState || state is SendingOtpState ? true : false,
+                                  onPressed: state is VerifyingEmailState || state is SendingOtpState ? (){} : (){
+
+                                    if(FormValidation.isEmpty(_name.text)){
+
+                                      Utils.flushBarMessage(
+                                          title: 'Invalid',
+                                          message: 'Enter the name',
+                                          context: context,
+                                          bgColor: AppColors.errorBgColor
+                                      );
+
+                                    }else if(FormValidation.isEmpty(_email.text)){
+
+                                      Utils.flushBarMessage(
+                                          title: 'Invalid',
+                                          message: 'Enter the email',
+                                          context: context,
+                                          bgColor: AppColors.errorBgColor
+                                      );
+
+                                    }else if(FormValidation.isEmpty(_password.text)){
+
+                                      Utils.flushBarMessage(
+                                          title: 'Invalid',
+                                          message: 'Enter the password',
+                                          context: context,
+                                          bgColor: AppColors.errorBgColor
+                                      );
+
+                                    }else if(_password.text != _confirmPassword.text){
+
+                                      Utils.flushBarMessage(
+                                          title: 'Invalid',
+                                          message: "Passwords didn't match",
+                                          context: context,
+                                          bgColor: AppColors.errorBgColor
+                                      );
+
+                                    }else if(FormValidation.isWeakPassword(_password.text)){
+
+                                      Utils.flushBarMessage(
+                                          title: 'Invalid',
+                                          message: 'Password too weak',
+                                          context: context,
+                                          bgColor: AppColors.errorBgColor
+                                      );
+
+                                    }else{
+
+                                      _authBloc.add(VerifyEmailEvent(
+                                          email: _email.text
+                                      ));
+
+                                    }
+
+                                  },
+                                  btnWidth: double.infinity,
+                                  btnHeight: screenHeight * 0.07
+                              );
+
+                            }
+                          )
                       )
                     ]
                 )

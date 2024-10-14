@@ -21,12 +21,35 @@ class DeleteProductEvent extends ProductEvent{
 
 }
 
-class CategoryInitialFetchEvent extends ProductEvent{}
+class SearchProductsEvent extends ProductEvent{
 
-class AddLoadProductEvent extends ProductEvent{
+  final String keyword;
 
-  final Map<String,dynamic> data;
+  SearchProductsEvent({required this.keyword});
 
-  AddLoadProductEvent({required this.data});
+}
+
+class PickImageEvent extends ProductEvent{
+
+  final String image;
+
+  PickImageEvent({required this.image});
+
+}
+
+class SwitchedEvent extends ProductEvent{
+
+  final String value;
+
+  SwitchedEvent({required this.value});
+
+}
+
+class ChangeQuantityEvent extends ProductEvent{
+
+  final String value;
+  final int index;
+
+  ChangeQuantityEvent({required this.value, required this.index});
 
 }

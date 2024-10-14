@@ -1,7 +1,7 @@
 import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
-import 'package:ae_indent/src/models/outlets_data_model.dart';
+import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';

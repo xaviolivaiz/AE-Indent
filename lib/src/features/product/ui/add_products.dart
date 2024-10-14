@@ -1,7 +1,7 @@
 import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
-import 'package:ae_indent/src/models/add_product_model.dart';
+import 'package:ae_indent/src/models/api_models/add_product_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
@@ -13,6 +13,7 @@ import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:dio/dio.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -34,10 +35,8 @@ class _AddProductsState extends State<AddProducts> {
   final FocusNode _productNameFocus = FocusNode();
   final FocusNode _priceFocus = FocusNode();
   final FocusNode _detailFocus = FocusNode();
-  String _firstSwitchValue = 'Kg';
   final TextEditingController _details = TextEditingController();
   final ImagePicker _imagePicker = ImagePicker();
-  String _selectedImage = '';
   final ProductBloc _productBloc = ProductBloc();
   final TextEditingController _category = TextEditingController();
   final FocusNode _categoryFocus = FocusNode();
@@ -50,7 +49,9 @@ class _AddProductsState extends State<AddProducts> {
 
     if(selectedImage != null){
 
-      _selectedImage = selectedImage.path;
+      _productBloc.add(PickImageEvent(
+          image: selectedImage.path
+      ));
 
     }
 
@@ -64,7 +65,9 @@ class _AddProductsState extends State<AddProducts> {
 
     if(image != null){
 
-      _selectedImage = image.path;
+      _productBloc.add(PickImageEvent(
+          image: image.path
+      ));
 
     }
 
@@ -80,7 +83,6 @@ class _AddProductsState extends State<AddProducts> {
     _priceFocus.dispose();
     _detailFocus.dispose();
     _details.dispose();
-    _selectedImage = '';
     _category.dispose();
     _categoryFocus.dispose();
 
@@ -92,7 +94,7 @@ class _AddProductsState extends State<AddProducts> {
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
-    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
         ),
@@ -118,7 +120,7 @@ class _AddProductsState extends State<AddProducts> {
 
             Utils.flushBarMessage(
                 title: 'Error',
-                message: 'Product not added',
+                message: state.message,
                 context: context,
                 bgColor: AppColors.errorBgColor
             );
@@ -197,9 +199,9 @@ class _AddProductsState extends State<AddProducts> {
                                 child: SizedBox(
                                     height: screenHeight * 0.066,
                                     child: TextFormField(
-                                        focusNode: _productNameFocus,
+                                        focusNode: _categoryFocus,
                                         keyboardType: TextInputType.text,
-                                        controller: _productName,
+                                        controller: _category,
                                         textInputAction: TextInputAction.next,
                                         decoration: InputDecoration(
                                             hintText: 'Enter Here',
@@ -253,6 +255,9 @@ class _AddProductsState extends State<AddProducts> {
                                                 keyboardType: TextInputType.number,
                                                 controller: _price,
                                                 textInputAction: TextInputAction.next,
+                                                inputFormatters: <TextInputFormatter>[
+                                                  FormValidation.allowedIntegers
+                                                ],
                                                 decoration: InputDecoration(
                                                     hintText: 'Enter Here',
                                                     hintStyle: GoogleFonts.inter(
@@ -302,7 +307,7 @@ class _AddProductsState extends State<AddProducts> {
                                                       borderWidth: 1,
                                                       indicatorSize: Size.fromWidth(screenWidth * 0.08),
                                                       height: screenHeight * 0.033,
-                                                      current: _firstSwitchValue,
+                                                      current: _productBloc.switchValue,
                                                       style: const ToggleStyle(
                                                           borderColor: AppColors.whiteColor,
                                                           indicatorColor: AppColors.primaryColor,
@@ -325,16 +330,10 @@ class _AddProductsState extends State<AddProducts> {
                                                         );
 
                                                       },
-                                                      values: const <String>['Kg','ML'],
-                                                      onChanged: (String val){
-
-                                                        setState(() {
-
-                                                          _firstSwitchValue = val;
-
-                                                        });
-
-                                                      }
+                                                      values: const <String>['G','L'],
+                                                      onChanged: (String val)=> _productBloc.add(SwitchedEvent(
+                                                          value: val
+                                                      ))
                                                   )
                                                 ]
                                             )
@@ -346,7 +345,10 @@ class _AddProductsState extends State<AddProducts> {
                                                 focusNode: _detailFocus,
                                                 keyboardType: TextInputType.number,
                                                 controller: _details,
-                                                textInputAction: TextInputAction.next,
+                                                textInputAction: TextInputAction.done,
+                                                inputFormatters: <TextInputFormatter>[
+                                                  FormValidation.allowedIntegers
+                                                ],
                                                 decoration: InputDecoration(
                                                     hintText: 'Enter Here',
                                                     hintStyle: GoogleFonts.inter(
@@ -451,16 +453,22 @@ class _AddProductsState extends State<AddProducts> {
                                     ),
                                     child: Row(
                                         children: <Widget>[
+                                          _productBloc.selectedImage == '' ?
                                           SvgPicture.asset(
                                               'assets/images/upload.svg'
+                                          ) :
+                                          const Icon(
+                                            Icons.done,
+                                            color: AppColors.greenColor
                                           ),
                                           SizedBox(
                                               width: screenWidth * 0.03
                                           ),
                                           Text(
-                                              'Upload Product Picture',
+                                              _productBloc.selectedImage != '' ?
+                                              'Image Selected' : 'Upload Product Picture',
                                               style: GoogleFonts.inter(
-                                                  color: AppColors.blackColor,
+                                                  color: _productBloc.selectedImage == '' ? AppColors.blackColor : AppColors.greenColor,
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 13.sp
                                               )
@@ -480,7 +488,7 @@ class _AddProductsState extends State<AddProducts> {
                   loading: state is AddProductLoadingState ? true : false,
                   onPressed: () async{
 
-                    if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_details.text) || FormValidation.isEmpty(_selectedImage) || FormValidation.isEmpty(_category.text)){
+                    if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_details.text) || FormValidation.isEmpty(_productBloc.selectedImage) || FormValidation.isEmpty(_category.text)){
 
                       Utils.toastMessage(
                           message: 'Please fill all fields',
@@ -492,8 +500,8 @@ class _AddProductsState extends State<AddProducts> {
                       final Map<String,dynamic> data = AddProductModel(
                           name: _productName.text,
                           price: _price.text,
-                          details: _details.text,
-                          image: await MultipartFile.fromFile(_selectedImage),
+                          details: '${_details.text} ${_productBloc.switchValue}',
+                          image: await MultipartFile.fromFile(_productBloc.selectedImage),
                         category: _category.text
                       ).toJson();
 

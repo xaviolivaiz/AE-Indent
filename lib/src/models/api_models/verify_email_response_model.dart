@@ -25,6 +25,7 @@ class VerifyEmailResponseModel {
 class Data {
 
   Data({required this.json});
+
   final Map<String,dynamic> json;
 
   factory Data.fromJson(Map<String, dynamic> json){

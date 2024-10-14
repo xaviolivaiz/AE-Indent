@@ -12,24 +12,26 @@ import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance_detail.dart';
 import 'package:ae_indent/src/features/product/ui/add_products.dart';
+import 'package:ae_indent/src/features/product/ui/load/add_load.dart';
+import 'package:ae_indent/src/features/product/ui/load/load.dart';
+import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
+import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products.dart';
+import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_date.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_shift.dart';
-import 'package:ae_indent/src/features/product/ui/remaining/sort_remaining_products.dart';
-import 'package:ae_indent/src/features/product/ui/update_add_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_added_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_outlet_product.dart';
-import 'package:ae_indent/src/features/product/ui/update_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_product_response.dart';
-import 'package:ae_indent/src/features/product/ui/update_product_shift.dart';
 import 'package:ae_indent/src/features/sales/ui/sales.dart';
-import 'package:ae_indent/src/features/sales/ui/sales_detail.dart';
+import 'package:ae_indent/src/features/sales/ui/sales_date.dart';
+import 'package:ae_indent/src/features/sales/ui/sales_outlet.dart';
+import 'package:ae_indent/src/features/sales/ui/sales_product.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_shift.dart';
-import 'package:ae_indent/src/features/sales/ui/sales_updated.dart';
-import 'package:ae_indent/src/features/sales/ui/sort_sales.dart';
 import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
-import 'package:ae_indent/src/models/outlets_data_model.dart' as outlets_data;
+import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlets_data;
+import 'package:ae_indent/src/models/api_models/registration_data_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
 
@@ -65,8 +67,12 @@ class Routes{
         );
 
       case RoutesName.otpAuthActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
         return MaterialPageRoute<OtpAuth>(
-            builder: (BuildContext context) => const OtpAuth()
+            builder: (BuildContext context) => OtpAuth(
+              data: args.first as RegistrationDataModel,
+              otp: args.last
+            )
         );
 
       case RoutesName.verificationResultActivity:
@@ -101,22 +107,22 @@ class Routes{
             )
         );
 
-      case RoutesName.updateProductActivity:
-        return MaterialPageRoute<UpdateProduct>(
-            builder: (BuildContext context) => const UpdateProduct()
+      case RoutesName.loadDateActivity:
+        return MaterialPageRoute<LoadDate>(
+            builder: (BuildContext context) => const LoadDate()
         );
 
-      case RoutesName.updateProductShiftActivity:
-        return MaterialPageRoute<UpdateProductShift>(
-            builder: (BuildContext context) => UpdateProductShift(
+      case RoutesName.loadShiftActivity:
+        return MaterialPageRoute<LoadShift>(
+            builder: (BuildContext context) => LoadShift(
               date: settings.arguments.toString()
             )
         );
 
-      case RoutesName.updateAddProductActivity:
+      case RoutesName.addLoadActivity:
         final List<String> args = settings.arguments as List<String>;
-        return MaterialPageRoute<UpdateAddProduct>(
-            builder: (BuildContext context) => UpdateAddProduct(
+        return MaterialPageRoute<AddLoad>(
+            builder: (BuildContext context) => AddLoad(
               date: args.first,
               shift: args.last
             )
@@ -132,9 +138,9 @@ class Routes{
             builder: (BuildContext context) => const UpdateProductResponse()
         );
 
-      case RoutesName.sortRemainingProductActivity:
-        return MaterialPageRoute<SortRemainingProducts>(
-            builder: (BuildContext context) => const SortRemainingProducts()
+      case RoutesName.remainingProductDateActivity:
+        return MaterialPageRoute<RemainingProductsDate>(
+            builder: (BuildContext context) => const RemainingProductsDate()
         );
 
       case RoutesName.updateAddedProductActivity:
@@ -144,32 +150,49 @@ class Routes{
 
       case RoutesName.remainingProductShiftActivity:
         return MaterialPageRoute<RemainingProductsShift>(
-            builder: (BuildContext context) => const RemainingProductsShift()
+            builder: (BuildContext context) => RemainingProductsShift(
+              date: settings.arguments.toString()
+            )
         );
 
       case RoutesName.remainingProductActivity:
+        final List<String> args = settings.arguments as List<String>;
         return MaterialPageRoute<RemainingProducts>(
-            builder: (BuildContext context) => const RemainingProducts()
+            builder: (BuildContext context) => RemainingProducts(
+              date: args.first,
+              shift: args.last
+            )
         );
 
-      case RoutesName.sortSalesActivity:
-        return MaterialPageRoute<SortSales>(
-            builder: (BuildContext context) => const SortSales()
+      case RoutesName.saleDateActivity:
+        return MaterialPageRoute<SalesDate>(
+            builder: (BuildContext context) => const SalesDate()
         );
 
       case RoutesName.salesShiftActivity:
         return MaterialPageRoute<SalesShift>(
-            builder: (BuildContext context) => const SalesShift()
+            builder: (BuildContext context) => SalesShift(
+              date: settings.arguments.toString()
+            )
         );
 
-      case RoutesName.salesActivity:
-        return MaterialPageRoute<Sales>(
-            builder: (BuildContext context) => const Sales()
+      case RoutesName.salesOutletActivity:
+        final List<String> args = settings.arguments as List<String>;
+        return MaterialPageRoute<SalesOutlet>(
+            builder: (BuildContext context) => SalesOutlet(
+                date: args.first,
+                shift: args.last
+            )
         );
 
-      case RoutesName.salesDetailActivity:
-        return MaterialPageRoute<SalesDetail>(
-            builder: (BuildContext context) => const SalesDetail()
+      case RoutesName.salesProductActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
+        return MaterialPageRoute<SalesProduct>(
+            builder: (BuildContext context) => SalesProduct(
+              date: args[0],
+              shift: args[1],
+              data: args[2]
+            )
         );
 
       case RoutesName.updateSalesResponseActivity:
@@ -177,9 +200,9 @@ class Routes{
             builder: (BuildContext context) => const UpdateSalesResponse()
         );
 
-      case RoutesName.salesUpdatedActivity:
-        return MaterialPageRoute<SalesUpdated>(
-            builder: (BuildContext context) => const SalesUpdated()
+      case RoutesName.salesActivity:
+        return MaterialPageRoute<Sales>(
+            builder: (BuildContext context) => const Sales()
         );
 
       case RoutesName.cashInHandActivity:
@@ -200,6 +223,11 @@ class Routes{
       case RoutesName.outstandingBalanceDetailActivity:
         return MaterialPageRoute<OutstandingBalanceDetail>(
             builder: (BuildContext context) => const OutstandingBalanceDetail()
+        );
+
+      case RoutesName.loadActivity:
+        return MaterialPageRoute<Products>(
+            builder: (BuildContext context) => const Load()
         );
 
       default:

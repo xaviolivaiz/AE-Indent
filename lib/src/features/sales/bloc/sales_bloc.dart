@@ -1,0 +1,90 @@
+import 'dart:async';
+import 'dart:developer';
+
+import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
+import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
+import 'package:ae_indent/src/features/sales/repository/sales_repository.dart';
+import 'package:ae_indent/src/models/api_models/add_sale_response_model.dart';
+import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
+import 'package:bloc/bloc.dart';
+
+class SalesBloc extends Bloc<SalesEvent,SalesState>{
+
+  final SalesRepository _salesRepository = SalesRepository();
+
+  SalesBloc() : super(SalesInitialState()){
+    on<DatePickedEvent>(_datePickedEvent);
+    on<AddSalesEvent>(_addSalesEvent);
+    on<SalesFilteredProductEvent>(_salesFilteredProductEvent);
+  }
+
+  DateTime _chosenDate = DateTime.now();
+  int _cashTotal = 0;
+
+  DateTime get chosenDate => _chosenDate;
+  int get cashTotal => _cashTotal;
+
+  FutureOr<void> _datePickedEvent(DatePickedEvent event, Emitter<SalesState> emit) async {
+
+    _chosenDate = event.dateTime;
+
+    emit(DateSelectedState());
+
+  }
+
+  FutureOr<void> _addSalesEvent(AddSalesEvent event, Emitter<SalesState> emit) async {
+
+    emit(AddSalesLoadingState());
+
+    final AddSaleResponseModel response = await _salesRepository.addSale(
+        data: event.data
+    );
+
+    if(bool.parse(response.status.toString()) == true){
+
+      emit(AddSalesSuccessState());
+      emit(SalesSuccessNavigationState());
+
+    }else{
+
+      emit(AddSalesErrorState());
+      emit(SalesFailureToastState(
+          message: response.message.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _salesFilteredProductEvent(SalesFilteredProductEvent event, Emitter<SalesState> emit) async {
+
+    emit(SalesFilteredProductFetchState());
+
+    try{
+
+      final SalesFilterModel response = await _salesRepository.fetchSalesFilter(event.data);
+
+      for(int i=0; i<response.data!.length; i++){
+
+        _cashTotal += int.parse(response.data![i].cash.toString());
+
+      }
+
+      emit(SalesFilteredProductSuccessState(
+          items: response
+      ));
+
+    }catch(e){
+
+      emit(SalesFilteredProductErrorState(
+          message: e.toString()
+      ));
+      emit(SalesFailureToastState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+}

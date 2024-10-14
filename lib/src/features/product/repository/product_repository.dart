@@ -1,10 +1,12 @@
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
-import 'package:ae_indent/src/models/add_load_product_response_model.dart';
-import 'package:ae_indent/src/models/add_product_response.dart';
-import 'package:ae_indent/src/models/category_data_model.dart';
-import 'package:ae_indent/src/models/delete_product_response_model.dart';
-import 'package:ae_indent/src/models/products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/add_load_product_response_model.dart';
+import 'package:ae_indent/src/models/api_models/add_product_response.dart';
+import 'package:ae_indent/src/models/api_models/category_data_model.dart';
+import 'package:ae_indent/src/models/api_models/delete_load_product_response_model.dart';
+import 'package:ae_indent/src/models/api_models/delete_product_response_model.dart';
+import 'package:ae_indent/src/models/api_models/load_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/products_data_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 
 class ProductRepository{
@@ -30,7 +32,7 @@ class ProductRepository{
 
     try{
 
-      dynamic response = await _apiService.getPostFormApiResponse(ApiUrls.outletsEndPoint, data);
+      dynamic response = await _apiService.getPostFormApiResponse(ApiUrls.productsEndPoint, data);
       return response = AddProductResponse.fromJson(response);
 
     }catch(e){
@@ -75,8 +77,53 @@ class ProductRepository{
 
     try{
 
-      dynamic response = await _apiService.getPostApiResponse(ApiUrls.outletProductsEndPoint, data);
+      dynamic response = await _apiService.getPostApiResponse(ApiUrls.loadProductsEndPoint, data);
       return response = AddLoadProductResponseModel.fromJson(response);
+
+    }catch(e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<LoadProductsDataModel> fetchLoadProductsByCategory(String category) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.loadProductsByCategoryEndPoint, <String, String>{'category' : category});
+      return response = LoadProductsDataModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<LoadProductsDataModel> fetchLoadProducts() async {
+
+    try{
+
+      dynamic response = await _apiService.getApiResponse(ApiUrls.loadProductsEndPoint);
+      return response = LoadProductsDataModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<DeleteLoadProductResponseModel> deleteLoadProduct({required String id}) async{
+
+    try{
+
+      dynamic response = await _apiService.getDeleteApiResponse('${ApiUrls.loadProductsActionEndPoint}/$id/');
+      return response = DeleteLoadProductResponseModel.fromJson(response);
 
     }catch(e){
 

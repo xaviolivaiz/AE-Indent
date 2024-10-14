@@ -35,7 +35,7 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
             ),
             actions: <Widget>[
               GestureDetector(
-                onTap: ()=> Navigator.pushNamed(context, RoutesName.updateProductShiftActivity),
+                onTap: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity),
                 child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
@@ -90,7 +90,7 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
                           )
                       ),
                       ListTile(
-                          onTap: ()=> Navigator.pushNamed(context, RoutesName.updateAddProductActivity),
+                          onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity),
                           tileColor: AppColors.whiteColor,
                           title: Text(
                               'Add Products',

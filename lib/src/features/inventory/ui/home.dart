@@ -30,7 +30,7 @@ class _HomeState extends State<Home> {
     <String, String>{
       'image' : 'sales.png',
       'name' : 'Sales',
-      'navigation' : RoutesName.sortSalesActivity
+      'navigation' : RoutesName.saleDateActivity
     },
     <String, String>{
       'image' : 'add_product.png',
@@ -45,12 +45,12 @@ class _HomeState extends State<Home> {
     <String, String>{
       'image' : 'update_product.png',
       'name' : 'Load',
-      'navigation' : RoutesName.updateProductActivity
+      'navigation' : RoutesName.loadDateActivity
     },
     <String, String>{
       'image' : 'remaining_product.png',
       'name' : 'Remaining Products',
-      'navigation' : RoutesName.sortRemainingProductActivity
+      'navigation' : RoutesName.remainingProductDateActivity
     }
   ];
 

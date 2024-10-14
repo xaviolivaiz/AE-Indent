@@ -7,7 +7,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RemainingProductsShift extends StatefulWidget {
-  const RemainingProductsShift({super.key});
+
+  final String date;
+
+  const RemainingProductsShift({super.key, required this.date});
 
   @override
   State<RemainingProductsShift> createState() => _RemainingProductsShiftState();
@@ -28,7 +31,7 @@ class _RemainingProductsShiftState extends State<RemainingProductsShift> {
         backgroundColor: AppColors.whiteColor,
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.sortRemainingProductActivity)
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.remainingProductDateActivity)
             ),
             title: _appbarWidgets.appbarTitle(
                 title: 'Remaining Product'
@@ -43,7 +46,7 @@ class _RemainingProductsShiftState extends State<RemainingProductsShift> {
             ),
             children: <Widget>[
               ListTile(
-                  onTap: ()=> Navigator.pushNamed(context, RoutesName.remainingProductActivity),
+                  onTap: ()=> Navigator.pushNamed(context, RoutesName.remainingProductActivity, arguments: <String>[widget.date, '1']),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15)
                   ),
@@ -65,6 +68,7 @@ class _RemainingProductsShiftState extends State<RemainingProductsShift> {
                   height: screenHeight * 0.03
               ),
               ListTile(
+                  onTap: ()=> Navigator.pushNamed(context, RoutesName.remainingProductActivity, arguments: <String>[widget.date, '2']),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15)
                   ),

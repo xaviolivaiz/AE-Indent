@@ -1,7 +1,7 @@
 import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
-import 'package:ae_indent/src/models/outlets_data_model.dart';
+import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -52,7 +52,28 @@ class _OutletState extends State<Outlet> {
       ),
       body: BlocConsumer<OutletBloc,OutletState>(
           bloc: _outletBloc,
-          listener: (BuildContext context, OutletState state){},
+          listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
+          buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
+          listener: (BuildContext context, OutletState state){
+
+            if(state is SuccessNavigationState){
+
+              Navigator.pushNamed(context, RoutesName.outletActivity);
+
+            }
+
+            if(state is FailureToastState){
+
+              Utils.flushBarMessage(
+                  title: 'Error',
+                  message: state.message,
+                  context: context,
+                  bgColor: AppColors.errorBgColor
+              );
+
+            }
+
+          },
           builder: (BuildContext context, OutletState state){
 
             switch(state.runtimeType){

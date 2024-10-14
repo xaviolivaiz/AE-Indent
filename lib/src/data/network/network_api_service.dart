@@ -91,7 +91,7 @@ class NetworkApiService extends BaseApiService{
           }
       ));
 
-      responseJSON = _returnFormResponse(response);
+      responseJSON = response.data;
 
     }on SocketDirection{
 
@@ -131,7 +131,7 @@ class NetworkApiService extends BaseApiService{
 
     try{
 
-      final http.Response response = await http.post(Uri.parse(url).replace(queryParameters: query)).timeout(const Duration(seconds: 10));
+      final http.Response response = await http.get(Uri.parse(url).replace(queryParameters: query)).timeout(const Duration(seconds: 10));
       responseJSON = _returnResponse(response);
 
     }on SocketDirection{
@@ -141,31 +141,6 @@ class NetworkApiService extends BaseApiService{
     }
 
     return responseJSON;
-
-  }
-
-
-  dynamic _returnFormResponse(Response<dynamic> response){
-
-    switch(response.statusCode){
-
-      case 200:
-        final dynamic responseJson = jsonDecode(response.data);
-        return responseJson;
-
-      case 400:
-        throw BadRequestException(response.data.toString());
-
-      case 404:
-        throw UnauthorisedException(response.data.toString());
-
-      case 422:
-        throw RequiredFieldException(response.data.toString());
-
-      default:
-        throw FetchDataException('Error occurs while communicating with the sever with response code : ${response.statusCode}');
-
-    }
 
   }
 

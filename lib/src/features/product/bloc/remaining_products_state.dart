@@ -1,27 +1,31 @@
-import 'package:ae_indent/src/models/remaining_products_model.dart';
+import 'package:ae_indent/src/models/api_models/remaining_products_data_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
-abstract class RemainingProductState{}
+abstract class RemainingProductsState{}
 
-class RemainingProductInitialState extends RemainingProductState{}
+abstract class RemainingProductsActionState extends RemainingProductsState{}
 
-class RemainingProductFetchState extends RemainingProductState{}
+class RemainingProductsInitialState extends RemainingProductsState{}
 
-class RemainingProductLoadingState extends RemainingProductState{}
+class RemainingProductsFetchState extends RemainingProductsState{}
 
-class RemainingProductSuccessState extends RemainingProductState{
+class RemainingProductsLoadingState extends RemainingProductsState{}
 
-  final RemainingProductsModel items;
+class RemainingProductsSuccessState extends RemainingProductsState{
 
-  RemainingProductSuccessState({required this.items});
+  final RemainingProductsDataModel items;
+
+  RemainingProductsSuccessState({required this.items});
 
 }
 
-class RemainingProductErrorState extends RemainingProductState{
+class RemainingProductsErrorState extends RemainingProductsState{
 
   final String message;
 
-  RemainingProductErrorState({required this.message});
+  RemainingProductsErrorState({required this.message});
 
 }
+
+class DateSelectedState extends RemainingProductsState{}

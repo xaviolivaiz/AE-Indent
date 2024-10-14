@@ -1,0 +1,71 @@
+import 'package:ae_indent/src/models/api_models/products_data_model.dart';
+import 'package:meta/meta.dart';
+
+@immutable
+abstract class LoadEvent{}
+
+class AddLoadDatePickedEvent extends LoadEvent{
+
+  final DateTime dateTime;
+
+  AddLoadDatePickedEvent({required this.dateTime});
+
+}
+
+class AddLoadSelectedFormatEvent extends LoadEvent{
+
+  final String format;
+
+  AddLoadSelectedFormatEvent({required this.format});
+
+}
+
+class AddLoadSelectedCategoryEvent extends LoadEvent{
+
+  final String category;
+
+  AddLoadSelectedCategoryEvent({required this.category});
+
+}
+
+class AddLoadSelectedProductEvent extends LoadEvent{
+
+  final int index;
+  final Data products;
+
+  AddLoadSelectedProductEvent({required this.index, required this.products});
+
+}
+
+class AddLoadProductEvent extends LoadEvent{
+
+  final Map<String,dynamic> data;
+
+  AddLoadProductEvent({required this.data});
+
+}
+
+class LoadProductsFetchEvent extends LoadEvent{
+
+  final String category;
+
+  LoadProductsFetchEvent({required this.category});
+
+}
+
+class DeleteLoadProductEvent extends LoadEvent{
+
+  final String id;
+
+  DeleteLoadProductEvent({required this.id});
+
+}
+
+class LoadProductQuantityValueChangedEvent extends LoadEvent{
+
+  final int index;
+  final String quantity;
+
+  LoadProductQuantityValueChangedEvent({required this.index, required this.quantity});
+
+}

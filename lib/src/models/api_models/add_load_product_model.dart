@@ -1,5 +1,6 @@
 class AddLoadProductModel {
 
+  int? id;
   int? shift;
   String? imageUrl;
   String? productName;
@@ -7,18 +8,23 @@ class AddLoadProductModel {
   String? productDetails;
   String? productCategory;
   String? date;
+  String? quantity;
 
   AddLoadProductModel(
-      {this.shift,
+      {this.id,
+        this.shift,
         this.imageUrl,
         this.productName,
         this.productPrice,
         this.productDetails,
         this.productCategory,
-        this.date});
+        this.date,
+        this.quantity
+      });
 
   AddLoadProductModel.fromJson(Map<String, dynamic> json) {
 
+    id = json['product_id'];
     shift = json['shift'];
     imageUrl = json['image_url'];
     productName = json['product_name'];
@@ -26,12 +32,14 @@ class AddLoadProductModel {
     productDetails = json['product_details'];
     productCategory = json['product_category'];
     date = json['date'];
+    quantity = json['quantity'];
 
   }
 
   Map<String, dynamic> toJson() {
 
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['product_id'] = id;
     data['shift'] = shift;
     data['image_url'] = imageUrl;
     data['product_name'] = productName;
@@ -39,6 +47,7 @@ class AddLoadProductModel {
     data['product_details'] = productDetails;
     data['product_category'] = productCategory;
     data['date'] = date;
+    data['quantity'] = quantity;
     return data;
 
   }

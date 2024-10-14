@@ -1,4 +1,4 @@
-import 'package:ae_indent/src/models/outlets_data_model.dart';
+import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -44,4 +44,10 @@ class DeleteOutletErrorState extends OutletState{}
 
 class SuccessNavigationState extends OutletActionState{}
 
-class FailureToastState extends OutletActionState{}
+class FailureToastState extends OutletActionState{
+
+  final String message;
+
+  FailureToastState({required this.message});
+
+}

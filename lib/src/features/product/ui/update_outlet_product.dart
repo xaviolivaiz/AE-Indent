@@ -45,7 +45,7 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
       backgroundColor: AppColors.whiteColor,
       appBar: AppBar(
           leading: _appbarWidgets.leadingBackButton(
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.updateProductShiftActivity)
+              onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity)
           ),
           centerTitle: true,
           forceMaterialTransparency: true
@@ -111,7 +111,7 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
                       )
                   ),
                   ListTile(
-                      onTap: ()=> Navigator.pushNamed(context, RoutesName.updateAddProductActivity),
+                      onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity),
                       tileColor: AppColors.whiteColor,
                       title: Text(
                           'Add Products',
