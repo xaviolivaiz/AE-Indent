@@ -32,6 +32,7 @@ import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlets_data;
 import 'package:ae_indent/src/models/api_models/registration_data_model.dart';
+import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
 
@@ -212,7 +213,9 @@ class Routes{
 
       case RoutesName.cashInHandDetailActivity:
         return MaterialPageRoute<CashInHandDetail>(
-            builder: (BuildContext context) => const CashInHandDetail()
+            builder: (BuildContext context) => CashInHandDetail(
+              data: settings.arguments as Data
+            )
         );
 
       case RoutesName.outstandingBalanceActivity:
@@ -222,7 +225,9 @@ class Routes{
 
       case RoutesName.outstandingBalanceDetailActivity:
         return MaterialPageRoute<OutstandingBalanceDetail>(
-            builder: (BuildContext context) => const OutstandingBalanceDetail()
+            builder: (BuildContext context) => OutstandingBalanceDetail(
+                data: settings.arguments as Data
+            )
         );
 
       case RoutesName.loadActivity:

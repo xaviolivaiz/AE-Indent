@@ -1,8 +1,8 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
+import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
+import 'package:ae_indent/src/models/provider_models/cash_in_hand_provider.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
@@ -14,6 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class CashInHand extends StatefulWidget {
   const CashInHand({super.key});
@@ -27,6 +28,7 @@ class _CashInHandState extends State<CashInHand> {
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   int _firstSwitchValue = 1;
   final SalesBloc _salesBloc = SalesBloc();
+  bool _loaded = false;
 
   @override
   void initState() {
@@ -48,6 +50,7 @@ class _CashInHandState extends State<CashInHand> {
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
+    final CashInHandProvider cashInHandProvider = Provider.of<CashInHandProvider>(context);
 
     return BlocConsumer<SalesBloc,SalesState>(
         bloc: _salesBloc,
@@ -57,12 +60,28 @@ class _CashInHandState extends State<CashInHand> {
           switch(state.runtimeType){
 
             case SalesFilteredProductLoadingState:
-              return const Center(
-                  child: CircularProgressIndicator()
+              return const Scaffold(
+                  backgroundColor: AppColors.whiteColor,
+                body: Center(
+                    child: CircularProgressIndicator()
+                )
               );
 
             case SalesFilteredProductSuccessState:
               final SalesFilteredProductSuccessState successState = state as SalesFilteredProductSuccessState;
+
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+
+                if(!_loaded){
+
+                  cashInHandProvider.setInitialTotal(successState.items.data as List<Data>);
+
+                }
+
+                _loaded = true;
+
+              });
+
               return Scaffold(
                   backgroundColor: AppColors.whiteColor,
                   appBar: AppBar(
@@ -139,6 +158,12 @@ class _CashInHandState extends State<CashInHand> {
                                                           lastDate: DateTime(2222)
                                                       );
 
+                                                      setState(() {
+                                                        _loaded = false;
+                                                      });
+
+                                                      cashInHandProvider.flushValues();
+
                                                       _salesBloc.add(SalesFilteredProductEvent(
                                                           data: <String, String>{
                                                             'date' : DateFormat.changeDateFormat(pickedDate.toString().split(' ').first),
@@ -175,7 +200,7 @@ class _CashInHandState extends State<CashInHand> {
                                           height: screenHeight * 0.007
                                       ),
                                       Text(
-                                          '₹${_salesBloc.cashTotal}',
+                                          '₹${cashInHandProvider.totalValue}',
                                           style: GoogleFonts.inter(
                                               fontSize: 36.sp,
                                               fontWeight: FontWeight.w700,
@@ -214,8 +239,12 @@ class _CashInHandState extends State<CashInHand> {
                                           },
                                           values: const <int>[1,2],
                                           onChanged: (int val){
+
+                                            cashInHandProvider.flushValues();
+
                                             setState(() {
                                               _firstSwitchValue = val;
+                                              _loaded = false;
                                             });
                                             _salesBloc.add(SalesFilteredProductEvent(
                                                 data: <String, String>{
@@ -251,7 +280,7 @@ class _CashInHandState extends State<CashInHand> {
                                               vertical: screenHeight * 0.013
                                           ),
                                           child: ListTile(
-                                              onTap: ()=> Navigator.pushNamed(context, RoutesName.cashInHandDetailActivity),
+                                              onTap: ()=> Navigator.pushNamed(context, RoutesName.cashInHandDetailActivity, arguments: successState.items.data![index]),
                                               tileColor: AppColors.outletBgColor,
                                               title: Row(
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -301,10 +330,12 @@ class _CashInHandState extends State<CashInHand> {
               );
 
             case SalesFilteredProductErrorState:
-              return const Center(
-                  child: Text(
-                      'something went wrong'
-                  )
+              return const Scaffold(
+                body: Center(
+                    child: Text(
+                        'something went wrong'
+                    )
+                )
               );
 
             default:

@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/features/sales/repository/sales_repository.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_response_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
+import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
 import 'package:bloc/bloc.dart';
 
 class SalesBloc extends Bloc<SalesEvent,SalesState>{
@@ -16,13 +16,16 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     on<DatePickedEvent>(_datePickedEvent);
     on<AddSalesEvent>(_addSalesEvent);
     on<SalesFilteredProductEvent>(_salesFilteredProductEvent);
+    on<SalesOutletDetailEvent>(_salesOutletDetailEvent);
   }
 
   DateTime _chosenDate = DateTime.now();
   int _cashTotal = 0;
+  int _balance = 0;
 
   DateTime get chosenDate => _chosenDate;
   int get cashTotal => _cashTotal;
+  int get balance => _balance;
 
   FutureOr<void> _datePickedEvent(DatePickedEvent event, Emitter<SalesState> emit) async {
 
@@ -77,6 +80,38 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     }catch(e){
 
       emit(SalesFilteredProductErrorState(
+          message: e.toString()
+      ));
+      emit(SalesFailureToastState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _salesOutletDetailEvent(SalesOutletDetailEvent event, Emitter<SalesState> emit) async {
+
+    emit(SalesOutletDetailLoadingState());
+
+    try{
+
+      final SalesOutletDetailModel response = await _salesRepository.salesOutletDetail(event.outletName);
+
+      for(int i=0; i<response.data!.length; i++){
+
+        _cashTotal += int.parse(response.data![i].cash.toString());
+        _balance += int.parse(response.data![i].balance.toString());
+
+      }
+
+      emit(SalesOutletDetailSuccessState(
+          items: response
+      ));
+
+    }catch(e){
+
+      emit(SalesOutletDetailErrorState(
           message: e.toString()
       ));
       emit(SalesFailureToastState(

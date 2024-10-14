@@ -1,8 +1,8 @@
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_response_model.dart';
-import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
+import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 
 class SalesRepository{
@@ -30,6 +30,23 @@ class SalesRepository{
 
       dynamic response = await _apiService.getQueryApiResponse(ApiUrls.salesFilterEndPoint, data);
       return response = SalesFilterModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<SalesOutletDetailModel> salesOutletDetail(String outletName) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(
+        ApiUrls.salesOutletsDetailEndPoint, <String, String>{'outlet' : outletName}
+      );
+      return response = SalesOutletDetailModel.fromJson(response);
 
     }catch (e){
 

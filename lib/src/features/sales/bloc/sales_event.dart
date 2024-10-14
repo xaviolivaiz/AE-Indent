@@ -26,3 +26,11 @@ class SalesFilteredProductEvent extends SalesEvent{
   SalesFilteredProductEvent({required this.data});
 
 }
+
+class SalesOutletDetailEvent extends SalesEvent{
+
+  final String outletName;
+
+  SalesOutletDetailEvent({required this.outletName});
+
+}

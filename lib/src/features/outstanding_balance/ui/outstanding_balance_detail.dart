@@ -1,14 +1,22 @@
+import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
+import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
+import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
+import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class OutstandingBalanceDetail extends StatefulWidget {
-  const OutstandingBalanceDetail({super.key});
+
+  final Data data;
+
+  const OutstandingBalanceDetail({super.key, required this.data});
 
   @override
   State<OutstandingBalanceDetail> createState() => _OutstandingBalanceDetailState();
@@ -17,6 +25,17 @@ class OutstandingBalanceDetail extends StatefulWidget {
 class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
+  final SalesBloc _salesBloc = SalesBloc();
+
+  @override
+  void initState() {
+
+    super.initState();
+    _salesBloc.add(SalesOutletDetailEvent(
+        outletName: widget.data.outletName.toString()
+    ));
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,208 +44,240 @@ class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
 
-    return Scaffold(
-      backgroundColor: AppColors.whiteColor,
-      appBar: AppBar(
-          leading: _appbarWidgets.leadingBackButton(
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceActivity)
-          ),
-          title: _appbarWidgets.appbarTitle(
-              title: 'Outstanding Balance'
-          ),
-          centerTitle: true,
-          forceMaterialTransparency: true
-      ),
-      body: Padding(
-          padding: EdgeInsets.symmetric(
-              vertical: screenHeight * 0.01,
-              horizontal: screenWidth * 0.05
-          ),
-          child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                SizedBox(
-                    height: screenHeight * 0.03
-                ),
-                Text(
-                    'Milk Factory',
-                    style: GoogleFonts.inter(
-                        fontSize: 26.sp,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryColor
-                    )
-                ),
-                Padding(
-                    padding: EdgeInsets.symmetric(
-                        vertical: screenHeight * 0.015
-                    ),
-                    child: Divider(
-                        color: AppColors.blackColor.withOpacity(0.2)
-                    )
-                ),
-                Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                          'Store ID',
-                          style: GoogleFonts.inter(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.blackColor.withOpacity(0.5)
-                          )
+    return BlocConsumer<SalesBloc,SalesState>(
+        bloc: _salesBloc,
+        listener: (BuildContext context, SalesState state){},
+        builder: (BuildContext context, SalesState state){
+
+          switch(state.runtimeType){
+
+            case SalesOutletDetailLoadingState:
+              return const Scaffold(
+                  backgroundColor: AppColors.whiteColor,
+                  body: Center(
+                      child: CircularProgressIndicator()
+                  )
+              );
+
+            case SalesOutletDetailSuccessState:
+              final SalesOutletDetailSuccessState successState = state as SalesOutletDetailSuccessState;
+              return Scaffold(
+                  backgroundColor: AppColors.whiteColor,
+                  appBar: AppBar(
+                      leading: _appbarWidgets.leadingBackButton(
+                          onPressed: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceActivity)
                       ),
-                      Text(
-                          '#12345',
-                          style: GoogleFonts.inter(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.blackColor
-                          )
-                      )
-                    ]
-                ),
-                SizedBox(
-                    height: screenHeight * 0.03
-                ),
-                Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                          'Location',
-                          style: GoogleFonts.inter(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.blackColor.withOpacity(0.5)
-                          )
+                      title: _appbarWidgets.appbarTitle(
+                          title: 'Outstanding Balance'
                       ),
-                      Row(
+                      centerTitle: true,
+                      forceMaterialTransparency: true
+                  ),
+                  body: Padding(
+                      padding: EdgeInsets.symmetric(
+                          vertical: screenHeight * 0.01,
+                          horizontal: screenWidth * 0.05
+                      ),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            SvgPicture.asset(
-                              'assets/images/location_navigator.svg',
-                              colorFilter: const ColorFilter.mode(AppColors.blackColor, BlendMode.srcIn),
+                            SizedBox(
+                                height: screenHeight * 0.03
                             ),
                             Text(
-                                'Coimbatore',
+                                widget.data.outletName.toString(),
                                 style: GoogleFonts.inter(
-                                    fontSize: 12.sp,
+                                    fontSize: 26.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.primaryColor
+                                )
+                            ),
+                            Padding(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: screenHeight * 0.015
+                                ),
+                                child: Divider(
+                                    color: AppColors.blackColor.withOpacity(0.2)
+                                )
+                            ),
+                            Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  Text(
+                                      'Store ID',
+                                      style: GoogleFonts.inter(
+                                          fontSize: 12.sp,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.blackColor.withOpacity(0.5)
+                                      )
+                                  ),
+                                  Text(
+                                      widget.data.outletStoreId.toString(),
+                                      style: GoogleFonts.inter(
+                                          fontSize: 12.sp,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.blackColor
+                                      )
+                                  )
+                                ]
+                            ),
+                            SizedBox(
+                                height: screenHeight * 0.03
+                            ),
+                            Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  Text(
+                                      'Location',
+                                      style: GoogleFonts.inter(
+                                          fontSize: 12.sp,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.blackColor.withOpacity(0.5)
+                                      )
+                                  ),
+                                  Row(
+                                      children: <Widget>[
+                                        SvgPicture.asset(
+                                          'assets/images/location_navigator.svg',
+                                          colorFilter: const ColorFilter.mode(AppColors.blackColor, BlendMode.srcIn),
+                                        ),
+                                        Text(
+                                            widget.data.outletLocation.toString(),
+                                            style: GoogleFonts.inter(
+                                                fontSize: 12.sp,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppColors.blackColor
+                                            )
+                                        )
+                                      ]
+                                  )
+                                ]
+                            ),
+                            SizedBox(
+                                height: screenHeight * 0.03
+                            ),
+                            Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: <Widget>[
+                                  Text(
+                                      'Phone Number',
+                                      style: GoogleFonts.inter(
+                                          fontSize: 12.sp,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.blackColor.withOpacity(0.5)
+                                      )
+                                  ),
+                                  Text(
+                                      widget.data.outletNumber.toString(),
+                                      style: GoogleFonts.inter(
+                                          fontSize: 12.sp,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.blackColor
+                                      )
+                                  )
+                                ]
+                            ),
+                            SizedBox(
+                                height: screenHeight * 0.045
+                            ),
+                            Text(
+                                'Payment details',
+                                style: GoogleFonts.inter(
+                                    fontSize: 13.sp,
                                     fontWeight: FontWeight.w400,
                                     color: AppColors.blackColor
+                                )
+                            ),
+                            SizedBox(
+                                height: screenHeight * 0.03
+                            ),
+                            SizedBox(
+                                height: screenHeight / 2.1,
+                                child: ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: successState.items.data!.length,
+                                    itemBuilder: (BuildContext context, int index){
+
+                                      return Column(
+                                          children: <Widget>[
+                                            ListTile(
+                                                title: Text(
+                                                    'Outstanding Balance on ${successState.items.data![index].date}',
+                                                    style: GoogleFonts.inter(
+                                                        fontSize: 12.sp,
+                                                        fontWeight: FontWeight.w400,
+                                                        color: AppColors.blackColor
+                                                    )
+                                                ),
+                                                trailing: Text(
+                                                    '₹${successState.items.data![index].balance}',
+                                                    style: GoogleFonts.inter(
+                                                        fontSize: 12.sp,
+                                                        fontWeight: FontWeight.w700,
+                                                        color: AppColors.primaryColor
+                                                    )
+                                                )
+                                            ),
+                                            Divider(
+                                                color: AppColors.blackColor.withOpacity(0.2)
+                                            )
+                                          ]
+                                      );
+
+                                    }
                                 )
                             )
                           ]
                       )
-                    ]
-                ),
-                SizedBox(
-                    height: screenHeight * 0.03
-                ),
-                Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                          'Phone Number',
-                          style: GoogleFonts.inter(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.blackColor.withOpacity(0.5)
-                          )
+                  ),
+                  floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+                  floatingActionButton: Container(
+                      height: screenHeight * 0.07,
+                      decoration: BoxDecoration(
+                          color: AppColors.primaryColor,
+                          borderRadius: BorderRadius.circular(8)
                       ),
-                      Text(
-                          '+91 235 8579 125',
-                          style: GoogleFonts.inter(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.blackColor
-                          )
-                      )
-                    ]
-                ),
-                SizedBox(
-                    height: screenHeight * 0.045
-                ),
-                Text(
-                    'Payment details',
-                    style: GoogleFonts.inter(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.blackColor
-                    )
-                ),
-                SizedBox(
-                    height: screenHeight * 0.03
-                ),
-                SizedBox(
-                    height: screenHeight / 2.1,
-                    child: ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: 3,
-                        itemBuilder: (BuildContext context, int index){
-
-                          return Column(
-                              children: <Widget>[
-                                ListTile(
-                                    title: Text(
-                                        'Outstanding Balance on Dec 0${5 + index}, 2024',
-                                        style: GoogleFonts.inter(
-                                            fontSize: 12.sp,
-                                            fontWeight: FontWeight.w400,
-                                            color: AppColors.blackColor
-                                        )
-                                    ),
-                                    trailing: Text(
-                                        '₹${99 + index}',
-                                        style: GoogleFonts.inter(
-                                            fontSize: 12.sp,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.primaryColor
-                                        )
-                                    )
-                                ),
-                                Divider(
-                                    color: AppColors.blackColor.withOpacity(0.2)
+                      width: screenWidth / 1.1,
+                      padding: EdgeInsets.symmetric(
+                          horizontal: screenWidth * 0.03
+                      ),
+                      child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: <Widget>[
+                            Text(
+                                'Outstanding Total',
+                                style: GoogleFonts.inter(
+                                    fontSize: 16.sp,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.whiteColor
                                 )
-                              ]
-                          );
+                            ),
+                            Text(
+                                '₹${_salesBloc.balance}',
+                                style: GoogleFonts.inter(
+                                    fontSize: 16.sp,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.whiteColor
+                                )
+                            )
+                          ]
+                      )
+                  )
+              );
 
-                        }
-                    )
-                )
-              ]
-          )
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: Container(
-          height: screenHeight * 0.07,
-          decoration: BoxDecoration(
-              color: AppColors.primaryColor,
-              borderRadius: BorderRadius.circular(8)
-          ),
-          width: screenWidth / 1.1,
-          padding: EdgeInsets.symmetric(
-              horizontal: screenWidth * 0.03
-          ),
-          child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text(
-                    'Outstanding Total',
-                    style: GoogleFonts.inter(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.whiteColor
-                    )
-                ),
-                Text(
-                    '₹440',
-                    style: GoogleFonts.inter(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.whiteColor
-                    )
-                )
-              ]
-          )
-      )
+            case SalesOutletDetailErrorState:
+              return const Center(
+                  child: Text(
+                      'something went wrong'
+                  )
+              );
+
+            default:
+              return Container();
+
+          }
+
+        }
     );
 
   }
