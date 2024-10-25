@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -12,6 +14,7 @@ import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
+import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -19,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AddLoad extends StatefulWidget {
@@ -39,7 +43,8 @@ class _AddLoadState extends State<AddLoad> {
   final FocusNode _passwordFocus = FocusNode();
   final LoadBloc _loadBloc = LoadBloc();
   final TextEditingController _password = TextEditingController();
-  String _quantity = '1';
+  final FocusNode _searchFocus = FocusNode();
+  final TextEditingController _search = TextEditingController();
 
   @override
   void initState() {
@@ -47,6 +52,22 @@ class _AddLoadState extends State<AddLoad> {
     super.initState();
 
     _productBloc.add(ProductsInitialFetchEvent());
+
+    _search.addListener(() {
+
+      if(_search.text == ''){
+
+        _productBloc.add(ProductsInitialFetchEvent());
+
+      }else{
+
+        _productBloc.add(SearchProductsEvent(
+            keyword: _search.text
+        ));
+
+      }
+
+    });
 
   }
 
@@ -65,6 +86,15 @@ class _AddLoadState extends State<AddLoad> {
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
+    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+        borderRadius: BorderRadius.all(
+            Radius.circular(8)
+        ),
+        borderSide: BorderSide(
+            color: AppColors.outlineBorderColor,
+            width: 1.3
+        )
+    );
 
     return BlocConsumer<LoadBloc,LoadState>(
         bloc: _loadBloc,
@@ -123,6 +153,38 @@ class _AddLoadState extends State<AddLoad> {
                                     color: AppColors.primaryColor
                                 )
                             ),
+                            SizedBox(
+                                height: screenHeight * 0.03
+                            ),
+                            SizedBox(
+                                height: screenHeight * 0.066,
+                                child: TextFormField(
+                                    focusNode: _searchFocus,
+                                    keyboardType: TextInputType.text,
+                                    controller: _search,
+                                    textInputAction: TextInputAction.done,
+                                    decoration: InputDecoration(
+                                        prefixIcon: Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: screenHeight * 0.013
+                                          ),
+                                          child: SvgPicture.asset(
+                                              'assets/images/ic_search.svg'
+                                          )
+                                        ),
+                                        hintText: 'Search',
+                                        hintStyle: GoogleFonts.inter(
+                                            color: AppColors.outlineBorderColor,
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 12.sp
+                                        ),
+                                        border: outlinedBorder,
+                                        enabledBorder: outlinedBorder,
+                                        focusedBorder: outlinedBorder
+                                    ),
+                                    onFieldSubmitted: (String val){}
+                                )
+                            ),
                             Padding(
                                 padding: EdgeInsets.symmetric(
                                     vertical: screenHeight * 0.015
@@ -162,7 +224,7 @@ class _AddLoadState extends State<AddLoad> {
                                                         index: index,
                                                         products: listValue
                                                     )),
-                                                    tileColor:_loadBloc.selectedIndexes == index ? AppColors.greenColor : AppColors.productTileColor,
+                                                    tileColor: _loadBloc.selectedIndexes.contains(index) ? AppColors.greenColor : AppColors.productTileColor,
                                                     leading: Container(
                                                         width: screenWidth * 0.13,
                                                         height: double.infinity,
@@ -171,10 +233,13 @@ class _AddLoadState extends State<AddLoad> {
                                                         ),
                                                         decoration: BoxDecoration(
                                                             borderRadius: BorderRadius.circular(18),
-                                                            color: AppColors.productImageBgColor
-                                                        ),
-                                                        child: CachedNetworkImage(
-                                                            imageUrl: '${ApiUrls.imageUrl}/${listValue.image}'
+                                                            color: AppColors.productImageBgColor,
+                                                          image: DecorationImage(
+                                                            fit: BoxFit.cover,
+                                                              image: CachedNetworkImageProvider(
+                                                                  '${ApiUrls.imageUrl}${listValue.image}'
+                                                              )
+                                                          )
                                                         )
                                                     ),
                                                     title: Text(
@@ -187,7 +252,7 @@ class _AddLoadState extends State<AddLoad> {
                                                     ),
                                                     subtitle: RichText(
                                                         text: TextSpan(
-                                                            text: listValue.quantity ?? '1',
+                                                            text: '1',
                                                             style: GoogleFonts.inter(
                                                                 fontSize: 16.sp,
                                                                 fontWeight: FontWeight.w700,
@@ -195,7 +260,7 @@ class _AddLoadState extends State<AddLoad> {
                                                             ),
                                                             children: <InlineSpan>[
                                                               TextSpan(
-                                                                  text: ' ₹${listValue.price}',
+                                                                  text: ' ${int.parse(listValue.price.toString()).inRupeesFormat()}',
                                                                   style: GoogleFonts.inter(
                                                                       fontSize: 12.sp,
                                                                       fontWeight: FontWeight.w400,
@@ -226,11 +291,12 @@ class _AddLoadState extends State<AddLoad> {
                                                             textAlign: TextAlign.center,
                                                             onChanged: (String val){
 
-                                                            setState(() {
-
-                                                              _quantity = val;
-
-                                                            });
+                                                              _productBloc.add(
+                                                                UpdateLoadProductsValue(
+                                                                    itemId: listValue.id!.toInt(), 
+                                                                    newQuantity: val == '' ? 1 : int.parse(val)
+                                                                )
+                                                              );
 
                                                             },
                                                             decoration: InputDecoration(
@@ -362,7 +428,7 @@ class _AddLoadState extends State<AddLoad> {
 
                                                       if(_password.text == 'ae123'){
 
-                                                        if(_loadBloc.selectedIndexes == -1){
+                                                        if(_loadBloc.selectedIndexes.isEmpty){
 
                                                           Utils.toastMessage(
                                                               message: 'Pick atleast one product',
@@ -371,44 +437,28 @@ class _AddLoadState extends State<AddLoad> {
 
                                                         }else{
 
-                                                          final Map<String,dynamic> data = AddLoadProductModel(
-                                                              id: _loadBloc.selectedProducts.id,
-                                                              shift: int.parse(widget.shift),
-                                                              imageUrl: _loadBloc.selectedProducts.image,
-                                                              productPrice: _loadBloc.selectedProducts.price,
-                                                              productDetails: _loadBloc.selectedProducts.details,
-                                                              productCategory: _loadBloc.selectedProducts.category,
-                                                              productName: _loadBloc.selectedProducts.name,
-                                                              date: DateFormat.changeDateFormat(widget.date),
-                                                            quantity: _quantity
-                                                          ).toJson();
+                                                          for(int i=0; i<_loadBloc.selectedProducts.length; i++){
 
-                                                          _loadBloc.add(
-                                                              AddLoadProductEvent(
-                                                                  data: data
-                                                              )
-                                                          );
+                                                            final Map<String,dynamic> data = AddLoadProductModel(
+                                                              id: _loadBloc.selectedProducts[i].id,
+                                                                shift: int.parse(widget.shift),
+                                                                imageUrl: _loadBloc.selectedProducts[i].image,
+                                                                productPrice: _loadBloc.selectedProducts[i].price,
+                                                                productDetails: _loadBloc.selectedProducts[i].details,
+                                                                productCategory: _loadBloc.selectedProducts[i].category,
+                                                                productName: _loadBloc.selectedProducts[i].name,
+                                                                date: DateFormat.changeDateFormat(widget.date),
+                                                                quantity: _loadBloc.selectedProducts[i].quantity.toString(),
+                                                              maximumQuantity: _loadBloc.selectedProducts[i].quantity.toString()
+                                                            ).toJson();
 
-                                                          // for(int i=0; i<_loadBloc.selectedProducts.length; i++){
-                                                          //
-                                                          //   final Map<String,dynamic> data = AddLoadProductModel(
-                                                          //     id: _loadBloc.selectedProducts[i].id,
-                                                          //       shift: int.parse(widget.shift),
-                                                          //       imageUrl: _loadBloc.selectedProducts[i].image,
-                                                          //       productPrice: _loadBloc.selectedProducts[i].price,
-                                                          //       productDetails: _loadBloc.selectedProducts[i].details,
-                                                          //       productCategory: _loadBloc.selectedProducts[i].category,
-                                                          //       productName: _loadBloc.selectedProducts[i].name,
-                                                          //       date: DateFormat.changeDateFormat(widget.date)
-                                                          //   ).toJson();
-                                                          //
-                                                          //   _loadBloc.add(
-                                                          //       AddLoadProductEvent(
-                                                          //           data: data
-                                                          //       )
-                                                          //   );
-                                                          //
-                                                          // }
+                                                            _loadBloc.add(
+                                                                AddLoadProductEvent(
+                                                                    data: data
+                                                                )
+                                                            );
+
+                                                          }
 
                                                         }
 
@@ -437,7 +487,7 @@ class _AddLoadState extends State<AddLoad> {
                       )
                   );
 
-                },
+                }
               )
           );
 

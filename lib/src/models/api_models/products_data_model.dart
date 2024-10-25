@@ -28,7 +28,7 @@ class Data {
   String? details;
   String? category;
   String? image;
-  String? quantity;
+  int? quantity;
   String? updated;
   String? created;
 
@@ -50,7 +50,7 @@ class Data {
     details = json['details'];
     category = json['category'];
     image = json['image'];
-    quantity = json['quantity'];
+    quantity = int.parse(json['quantity'].toString());
     updated = json['updated'];
     created = json['created'];
   }

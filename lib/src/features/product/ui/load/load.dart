@@ -9,6 +9,7 @@ import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' a
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
+import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -237,10 +238,13 @@ class _LoadState extends State<Load> {
                                                           ),
                                                           decoration: BoxDecoration(
                                                               borderRadius: BorderRadius.circular(8),
-                                                              color: AppColors.productImageBgColor
-                                                          ),
-                                                          child: CachedNetworkImage(
-                                                              imageUrl: '${ApiUrls.imageUrl}/${listValue.imageUrl}'
+                                                              color: AppColors.productImageBgColor,
+                                                            image: DecorationImage(
+                                                              fit: BoxFit.cover,
+                                                                image: CachedNetworkImageProvider(
+                                                                    '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                                )
+                                                            )
                                                           )
                                                       ),
                                                       title: Text(
@@ -261,7 +265,7 @@ class _LoadState extends State<Load> {
                                                             ),
                                                           children: <InlineSpan>[
                                                             TextSpan(
-                                                              text: ' ₹${listValue.productPrice}',
+                                                              text: ' ${int.parse(listValue.productPrice.toString()).inRupeesFormat()}',
                                                                 style: GoogleFonts.inter(
                                                                     fontSize: 12.sp,
                                                                     fontWeight: FontWeight.w400,
@@ -284,7 +288,7 @@ class _LoadState extends State<Load> {
                                                           alignment: Alignment.center,
                                                           height: screenHeight * 0.05,
                                                           child: Text(
-                                                              listValue.quantity ?? '1',
+                                                              listValue.quantity.toString() ?? '1',
                                                               style: GoogleFonts.inter(
                                                                   color: AppColors.whiteColor,
                                                                   fontWeight: FontWeight.w500,

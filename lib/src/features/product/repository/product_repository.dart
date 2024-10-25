@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/add_load_product_response_model.dart';
@@ -81,6 +83,8 @@ class ProductRepository{
       return response = AddLoadProductResponseModel.fromJson(response);
 
     }catch(e){
+
+      log(e.toString());
 
       rethrow;
 

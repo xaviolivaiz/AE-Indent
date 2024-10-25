@@ -55,7 +55,7 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
                             color: AppColors.whiteColor
                         )
                     )
-                ),
+                )
               )
             ],
             centerTitle: true,

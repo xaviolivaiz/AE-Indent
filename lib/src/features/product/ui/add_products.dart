@@ -9,7 +9,6 @@ import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
-import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:dio/dio.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
@@ -303,37 +302,43 @@ class _AddProductsState extends State<AddProducts> {
                                                           fontSize: 12.sp
                                                       )
                                                   ),
-                                                  AnimatedToggleSwitch<String>.size(
-                                                      borderWidth: 1,
-                                                      indicatorSize: Size.fromWidth(screenWidth * 0.08),
-                                                      height: screenHeight * 0.033,
-                                                      current: _productBloc.switchValue,
-                                                      style: const ToggleStyle(
-                                                          borderColor: AppColors.whiteColor,
-                                                          indicatorColor: AppColors.primaryColor,
-                                                          backgroundColor: AppColors.activeToggleColor
-                                                      ),
-                                                      customIconBuilder: (BuildContext context, StyledToggleProperties<String> local, GlobalToggleProperties<String> global){
-
-                                                        return Container(
-                                                            padding: EdgeInsets.symmetric(
-                                                                horizontal: screenWidth * 0.01
-                                                            ),
-                                                            child: Text(
-                                                                local.value,
-                                                                style: GoogleFonts.inter(
-                                                                    fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
-                                                                    fontWeight: FontWeight.w400,
-                                                                    color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
-                                                                )
+                                                  SizedBox(
+                                                    width: screenWidth * 0.18,
+                                                    child: DropdownButton<String>(
+                                                        borderRadius: BorderRadius.circular(8),
+                                                        underline: const SizedBox(),
+                                                        value: _productBloc.switchValue,
+                                                        icon: const Icon(
+                                                            Icons.keyboard_arrow_down,
+                                                          color: AppColors.blackColor
+                                                        ),
+                                                        style: TextStyle(
+                                                            fontWeight: FontWeight.w400,
+                                                            fontSize: 12.00.sp,
+                                                            color: AppColors.blackColor
+                                                        ),
+                                                        hint: Text(
+                                                            'Details',
+                                                            style: TextStyle(
+                                                                fontWeight: FontWeight.w400,
+                                                                fontSize: 12.00.sp,
+                                                                color: AppColors.blackColor
                                                             )
-                                                        );
+                                                        ),
+                                                        items: _productBloc.ddList.map<DropdownMenuItem<String>>((String val){
 
-                                                      },
-                                                      values: const <String>['G','L'],
-                                                      onChanged: (String val)=> _productBloc.add(SwitchedEvent(
-                                                          value: val
-                                                      ))
+                                                          return DropdownMenuItem<String>(
+                                                              value: val,
+                                                              child: Text(
+                                                                  val
+                                                              )
+                                                          );
+
+                                                        }).toList(),
+                                                        onChanged: (String? val)=> _productBloc.add(SwitchedEvent(
+                                                            value: val.toString()
+                                                        ))
+                                                    )
                                                   )
                                                 ]
                                             )
@@ -347,7 +352,8 @@ class _AddProductsState extends State<AddProducts> {
                                                 controller: _details,
                                                 textInputAction: TextInputAction.done,
                                                 inputFormatters: <TextInputFormatter>[
-                                                  FormValidation.allowedIntegers
+                                                  FormValidation.allowedIntegers,
+                                                  FormValidation.ignoreDots
                                                 ],
                                                 decoration: InputDecoration(
                                                     hintText: 'Enter Here',

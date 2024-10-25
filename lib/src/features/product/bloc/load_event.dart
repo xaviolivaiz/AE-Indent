@@ -61,11 +61,12 @@ class DeleteLoadProductEvent extends LoadEvent{
 
 }
 
-class LoadProductQuantityValueChangedEvent extends LoadEvent{
+class UpdateSalesLoadProductsValue extends LoadEvent {
 
-  final int index;
-  final String quantity;
+  final int itemId;
+  final int newQuantity;
+  final int totalProductPrice;
 
-  LoadProductQuantityValueChangedEvent({required this.index, required this.quantity});
+  UpdateSalesLoadProductsValue({required this.itemId, required this.newQuantity, required this.totalProductPrice});
 
 }

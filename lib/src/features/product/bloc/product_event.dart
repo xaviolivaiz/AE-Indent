@@ -53,3 +53,12 @@ class ChangeQuantityEvent extends ProductEvent{
   ChangeQuantityEvent({required this.value, required this.index});
 
 }
+
+class UpdateLoadProductsValue extends ProductEvent {
+
+  final int itemId;
+  final int newQuantity;
+
+  UpdateLoadProductsValue({required this.itemId, required this.newQuantity});
+
+}

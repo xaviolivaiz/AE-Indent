@@ -33,7 +33,8 @@ class Data {
   String? productPrice;
   String? productDetails;
   String? productCategory;
-  String? quantity;
+  int? quantity;
+  int? maxQuantity;
   String? date;
   String? totalProductPrice;
   String? updated;
@@ -49,6 +50,7 @@ class Data {
         this.productDetails,
         this.productCategory,
         this.quantity,
+        this.maxQuantity,
         this.date,
         this.totalProductPrice,
         this.updated,
@@ -63,7 +65,8 @@ class Data {
     productPrice = json['product_price'];
     productDetails = json['product_details'];
     productCategory = json['product_category'];
-    quantity = json['quantity'];
+    quantity = int.parse(json['quantity'].toString());
+    maxQuantity = json['max_quantity'];
     date = json['date'];
     totalProductPrice = json['total_product_price'];
     updated = json['updated'];
@@ -81,6 +84,7 @@ class Data {
     data['product_details'] = this.productDetails;
     data['product_category'] = this.productCategory;
     data['quantity'] = this.quantity;
+    data['max_quantity'] = this.maxQuantity;
     data['date'] = this.date;
     data['total_product_price'] = this.totalProductPrice;
     data['updated'] = this.updated;

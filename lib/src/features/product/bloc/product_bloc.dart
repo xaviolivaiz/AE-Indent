@@ -19,13 +19,16 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
     on<SearchProductsEvent>(_searchProductsEvent);
     on<PickImageEvent>(_pickImageEvent);
     on<SwitchedEvent>(_switchedEvent);
+    on<UpdateLoadProductsValue>(_updateLoadProductsValue);
   }
 
   String _selectedImage = '';
   String _switchValue = 'G';
+  final List<String> _ddList = <String>['G','L'];
 
   String get selectedImage => _selectedImage;
   String get switchValue => _switchValue;
+  List<String> get ddList => _ddList;
 
   FutureOr<void> _productInitialFetchEvent(ProductsInitialFetchEvent event, Emitter<ProductState> emit) async {
 
@@ -136,6 +139,43 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
     _switchValue = event.value;
 
     emit(SwitchedState());
+
+  }
+
+  FutureOr<void> _updateLoadProductsValue(UpdateLoadProductsValue event, Emitter<ProductState> emit) async {
+
+    if (state is ProductSuccessState) {
+
+      final ProductSuccessState currentState = state as ProductSuccessState;
+      final List<product_model.Data> updatedItems = currentState.items.data!.map((product_model.Data item) {
+
+        if (item.id == event.itemId) {
+
+          return product_model.Data(
+              id: item.id,
+              name: item.name,
+              details: item.details,
+              price: item.price,
+              category: item.category,
+              image: item.image,
+              quantity: event.newQuantity,
+            updated: item.updated,
+            created: item.created
+          );
+
+        }
+
+        return item;
+
+      }).toList();
+
+      emit(ProductSuccessState(
+          items: product_model.ProductsDataModel(
+            data: updatedItems
+          )
+      ));
+
+    }
 
   }
 

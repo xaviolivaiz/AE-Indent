@@ -18,7 +18,7 @@ class SalesProvider with ChangeNotifier{
 
   void setQuantity(int index, String value){
 
-    tempItems.data![index].quantity = value;
+    tempItems.data![index].quantity = int.parse(value);
     notifyListeners();
 
   }
@@ -27,7 +27,7 @@ class SalesProvider with ChangeNotifier{
 
     for(int i=0; i<data.length; i++){
 
-      _totalValue += int.parse(data[i].totalProductPrice.toString());
+      _totalValue += int.parse(data[i].totalProductPrice == null ? '0' :data[i].totalProductPrice.toString());
 
     }
 

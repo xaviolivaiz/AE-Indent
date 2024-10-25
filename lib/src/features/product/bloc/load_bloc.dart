@@ -5,7 +5,7 @@ import 'package:ae_indent/src/features/product/bloc/load_state.dart';
 import 'package:ae_indent/src/features/product/repository/product_repository.dart';
 import 'package:ae_indent/src/models/api_models/add_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_load_product_response_model.dart';
-import 'package:ae_indent/src/models/api_models/load_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_product_model;
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product;
 import 'package:bloc/bloc.dart';
 
@@ -21,22 +21,22 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
     on<AddLoadProductEvent>(_addLoadProductEvent);
     on<LoadProductsFetchEvent>(_loadProductFetchEvent);
     on<DeleteLoadProductEvent>(_deleteLoadProductEvent);
-    on<LoadProductQuantityValueChangedEvent>(_loadProductQuantityValueChangedEvent);
+    on<UpdateSalesLoadProductsValue>(_updateLoadProductsValue);
   }
 
   DateTime _chosenDate = DateTime.now();
   String _selectedFormat = 'L';
   String _selectedCategory = '';
-  int _selectedIndexes = -1;
-  product.Data _selectedProducts = product.Data();
-  LoadProductsDataModel _tempItems = LoadProductsDataModel();
+  final List<int> _selectedIndexes = <int>[];
+  final List<product.Data> _selectedProducts = <product.Data>[];
+  int _grandTotal = 0;
 
   DateTime get chosenDate => _chosenDate;
   String get selectedFormat => _selectedFormat;
   String get selectedCategory => _selectedCategory;
-  int get selectedIndexes => _selectedIndexes;
-  product.Data get selectedProducts => _selectedProducts;
-  LoadProductsDataModel get tempItems => _tempItems;
+  List<int> get selectedIndexes => _selectedIndexes;
+  List<product.Data> get selectedProducts => _selectedProducts;
+  int get grandTotal => _grandTotal;
 
   FutureOr<void> _addLoadDatePickedEvent(AddLoadDatePickedEvent event, Emitter<LoadState> emit) async {
 
@@ -64,20 +64,17 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
   FutureOr<void> _addLoadSelectedProductEvent(AddLoadSelectedProductEvent event, Emitter<LoadState> emit) async {
 
-    _selectedIndexes = event.index;
-    _selectedProducts = event.products;
+   if(_selectedIndexes.contains(event.index)){
 
-   // if(_selectedIndexes.contains(event.index)){
-   //
-   //   _selectedProducts.remove(event.products);
-   //   _selectedIndexes.remove(event.index);
-   //
-   // }else{
-   //
-   //   _selectedProducts.add(event.products);
-   //   _selectedIndexes.add(event.index);
-   //
-   // }
+     _selectedProducts.remove(event.products);
+     _selectedIndexes.remove(event.index);
+
+   }else{
+
+     _selectedProducts.add(event.products);
+     _selectedIndexes.add(event.index);
+
+   }
 
     emit(AddLoadSelectedProductState());
 
@@ -115,15 +112,31 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       if(event.category == 'All'){
 
-        final LoadProductsDataModel items = await _productRepository.fetchLoadProducts();
-        _tempItems = items;
+        _grandTotal = 0;
+
+        final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProducts();
+
+        for(int i=0; i<items.data!.length; i++){
+
+          _grandTotal += double.parse(items.data![i].productPrice.toString()).toInt() * double.parse(items.data![i].quantity.toString()).toInt();
+
+        }
+
         emit(LoadProductsSuccessState(
             items: items
         ));
 
       }else{
 
-        final LoadProductsDataModel items = await _productRepository.fetchLoadProductsByCategory(event.category);
+        _grandTotal = 0;
+
+        final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProductsByCategory(event.category);
+
+        for(int i=0; i<items.data!.length; i++){
+
+          _grandTotal += double.parse(items.data![i].productPrice.toString()).toInt() * double.parse(items.data![i].quantity.toString()).toInt();
+
+        }
 
         emit(LoadProductsSuccessState(
             items: items
@@ -164,11 +177,48 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
   }
 
-  FutureOr<void> _loadProductQuantityValueChangedEvent(LoadProductQuantityValueChangedEvent event, Emitter<LoadState> emit) async {
+  FutureOr<void> _updateLoadProductsValue(UpdateSalesLoadProductsValue event, Emitter<LoadState> emit) async {
 
-    _tempItems.data![event.index].quantity = event.quantity;
+    if (state is LoadProductsSuccessState) {
 
-    emit(LoadProductQuantityChangedState());
+      _grandTotal = 0;
+      final LoadProductsSuccessState currentState = state as LoadProductsSuccessState;
+      final List<load_product_model.Data> updatedItems = currentState.items.data!.map((load_product_model.Data item) {
+
+        if (item.id == event.itemId) {
+
+          return load_product_model.Data(
+              id: item.id,
+              productId: item.productId,
+              shift: item.shift,
+              productName: item.productName,
+              productDetails: item.productDetails,
+              productPrice: item.productPrice,
+              productCategory: item.productCategory,
+              imageUrl: item.imageUrl,
+              quantity: event.newQuantity,
+              maxQuantity: item.maxQuantity,
+              date: item.date,
+              totalProductPrice: event.totalProductPrice.toString(),
+              updated: item.updated,
+              created: item.created
+          );
+
+        }
+
+        _grandTotal += event.totalProductPrice;
+
+        return item;
+
+      }).toList();
+
+      emit(LoadProductsSuccessState(
+          items: load_product_model.LoadProductsDataModel(
+              data: updatedItems
+          )
+      ));
+
+    }
 
   }
 

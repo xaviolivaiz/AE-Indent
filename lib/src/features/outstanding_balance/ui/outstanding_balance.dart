@@ -6,6 +6,7 @@ import 'package:ae_indent/src/models/provider_models/outstanding_balance_provide
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
+import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
@@ -200,7 +201,7 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                           height: screenHeight * 0.007
                                       ),
                                       Text(
-                                          '₹${outstandingBalanceProvider.totalValue}',
+                                          int.parse(outstandingBalanceProvider.totalValue.toString()).inRupeesFormat(),
                                           style: GoogleFonts.inter(
                                               fontSize: 36.sp,
                                               fontWeight: FontWeight.w700,
