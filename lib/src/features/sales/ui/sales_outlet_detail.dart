@@ -7,14 +7,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class Sales extends StatefulWidget {
-  const Sales({super.key});
+class SalesOutletDetail extends StatefulWidget {
+
+  final String date;
+  final String shift;
+  final String outletName;
+
+  const SalesOutletDetail({super.key, required this.date, required this.shift, required this.outletName});
 
   @override
-  State<Sales> createState() => _SalesState();
+  State<SalesOutletDetail> createState() => _SalesOutletDetailState();
 }
 
-class _SalesState extends State<Sales> {
+class _SalesOutletDetailState extends State<SalesOutletDetail> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
 

@@ -1,8 +1,6 @@
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
-import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
-import 'package:ae_indent/src/models/provider_models/outstanding_balance_provider.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
@@ -15,7 +13,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 
 class OutstandingBalance extends StatefulWidget {
   const OutstandingBalance({super.key});
@@ -29,7 +26,6 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   int _firstSwitchValue = 1;
   final SalesBloc _salesBloc = SalesBloc();
-  bool _loaded = false;
 
   @override
   void initState() {
@@ -51,7 +47,6 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
     ScreenUtil.init(context);
-    final OutstandingBalanceProvider outstandingBalanceProvider = Provider.of<OutstandingBalanceProvider>(context);
 
     return BlocConsumer<SalesBloc,SalesState>(
         bloc: _salesBloc,
@@ -69,19 +64,8 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
               );
 
             case SalesFilteredProductSuccessState:
+
               final SalesFilteredProductSuccessState successState = state as SalesFilteredProductSuccessState;
-
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-
-                if(!_loaded){
-
-                  outstandingBalanceProvider.setInitialTotal(successState.items.data as List<Data>);
-
-                }
-
-                _loaded = true;
-
-              });
 
               return Scaffold(
                   backgroundColor: AppColors.whiteColor,
@@ -159,18 +143,16 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                                           lastDate: DateTime(2222)
                                                       );
 
-                                                      setState(() {
-                                                        _loaded = false;
-                                                      });
+                                                      if(pickedDate != null) {
 
-                                                      outstandingBalanceProvider.flushValues();
-
-                                                      _salesBloc.add(SalesFilteredProductEvent(
+                                                        _salesBloc.add(SalesFilteredProductEvent(
                                                           data: <String, String>{
                                                             'date' : DateFormat.changeDateFormat(pickedDate.toString().split(' ').first),
                                                             'shift' : _firstSwitchValue.toString()
                                                           }
-                                                      ));
+                                                        ));
+
+                                                      }
 
                                                     },
                                                     child: Row(
@@ -201,7 +183,7 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                           height: screenHeight * 0.007
                                       ),
                                       Text(
-                                          int.parse(outstandingBalanceProvider.totalValue.toString()).inRupeesFormat(),
+                                          _salesBloc.balance.inRupeesFormat(),
                                           style: GoogleFonts.inter(
                                               fontSize: 36.sp,
                                               fontWeight: FontWeight.w700,
@@ -244,11 +226,8 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                             setState(() {
 
                                               _firstSwitchValue = val;
-                                              _loaded = false;
 
                                             });
-
-                                            outstandingBalanceProvider.flushValues();
 
                                             _salesBloc.add(SalesFilteredProductEvent(
                                                 data: <String, String>{
@@ -270,8 +249,7 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                     color: AppColors.blackColor.withOpacity(0.5)
                                 )
                             ),
-                            SizedBox(
-                                height: screenHeight / 1.8,
+                            Expanded(
                                 child: ListView.builder(
                                     shrinkWrap: true,
                                     padding: EdgeInsets.symmetric(
@@ -335,9 +313,22 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
               );
 
             case SalesFilteredProductErrorState:
-              return const Center(
-                  child: Text(
-                      'something went wrong'
+              return const Scaffold(
+                  backgroundColor: AppColors.whiteColor,
+                  body: Center(
+                      child: Text(
+                          'something went wrong'
+                      )
+                  )
+              );
+
+            case SalesFilteredProductFetchState:
+              return const Scaffold(
+                  backgroundColor: AppColors.whiteColor,
+                  body: Center(
+                      child: CircularProgressIndicator(
+                          color: AppColors.primaryColor
+                      )
                   )
               );
 

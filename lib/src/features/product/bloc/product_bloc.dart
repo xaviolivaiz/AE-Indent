@@ -23,8 +23,8 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
   }
 
   String _selectedImage = '';
-  String _switchValue = 'G';
-  final List<String> _ddList = <String>['G','L'];
+  String _switchValue = 'Gram';
+  final List<String> _ddList = <String>['Gram','Litre', 'Piece', 'Box'];
 
   String get selectedImage => _selectedImage;
   String get switchValue => _switchValue;

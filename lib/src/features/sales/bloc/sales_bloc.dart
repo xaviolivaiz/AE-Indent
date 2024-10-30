@@ -63,6 +63,9 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
     emit(SalesFilteredProductFetchState());
 
+    _cashTotal = 0;
+    _balance = 0;
+
     try{
 
       final SalesFilterModel response = await _salesRepository.fetchSalesFilter(event.data);
@@ -70,6 +73,7 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
       for(int i=0; i<response.data!.length; i++){
 
         _cashTotal += int.parse(response.data![i].cash.toString());
+        _balance += int.parse(response.data![i].balance.toString());
 
       }
 
@@ -93,6 +97,9 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
   FutureOr<void> _salesOutletDetailEvent(SalesOutletDetailEvent event, Emitter<SalesState> emit) async {
 
     emit(SalesOutletDetailLoadingState());
+
+    _cashTotal = 0;
+    _balance = 0;
 
     try{
 

@@ -229,69 +229,71 @@ class _AddOutletState extends State<AddOutlet> {
           )
         )
       ),
-      floatingActionButton: BlocConsumer<OutletBloc,OutletState>(
-          bloc: _outletBloc,
-          listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
-          buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
-          listener: (BuildContext context , OutletState state){
+      bottomNavigationBar: BottomAppBar(
+          color: Colors.transparent,
+        child: BlocConsumer<OutletBloc,OutletState>(
+            bloc: _outletBloc,
+            listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
+            buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
+            listener: (BuildContext context , OutletState state){
 
-            if(state is SuccessNavigationState){
+              if(state is SuccessNavigationState){
 
-              Navigator.pushNamed(context, RoutesName.outletActivity);
+                Navigator.pushNamed(context, RoutesName.outletActivity);
 
-            }
+              }
 
-            if(state is FailureToastState){
+              if(state is FailureToastState){
 
-              Utils.flushBarMessage(
-                  title: 'Error',
-                  message: 'Outlet not created',
-                  context: context,
-                  bgColor: AppColors.errorBgColor
+                Utils.flushBarMessage(
+                    title: 'Error',
+                    message: 'Outlet not created',
+                    context: context,
+                    bgColor: AppColors.errorBgColor
+                );
+
+              }
+
+            },
+            builder: (BuildContext context, OutletState state){
+
+              return LoadingButton(
+                  loading: state is AddOutletLoadingState ? true : false,
+                  title: 'Submit',
+                  btnWidth: screenWidth / 1.2,
+                  btnHeight: screenHeight * 0.07,
+                  onPressed: (){
+
+                    if(FormValidation.isEmpty(_storeId.text) || FormValidation.isEmpty(_storeName.text) || FormValidation.isEmpty(_phone.text) || FormValidation.isEmpty(_location.text)){
+
+                      Utils.toastMessage(
+                          message: 'Please fill all fields',
+                          bgColor: AppColors.errorBgColor
+                      );
+
+                    }else{
+
+                      final Map<String,dynamic> data = CreateOutletModel(
+                          name: _storeName.text,
+                          number: _phone.text,
+                          location: _location.text,
+                          storeId: _storeId.text
+                      ).toJson();
+
+                      _outletBloc.add(
+                          AddOutletEvent(
+                              data: data
+                          )
+                      );
+
+                    }
+
+                  }
               );
 
             }
-
-          },
-          builder: (BuildContext context, OutletState state){
-
-            return LoadingButton(
-                loading: state is AddOutletLoadingState ? true : false,
-                title: 'Submit',
-                btnWidth: screenWidth / 1.2,
-                btnHeight: screenHeight * 0.07,
-                onPressed: (){
-
-                  if(FormValidation.isEmpty(_storeId.text) || FormValidation.isEmpty(_storeName.text) || FormValidation.isEmpty(_phone.text) || FormValidation.isEmpty(_location.text)){
-
-                    Utils.toastMessage(
-                        message: 'Please fill all fields',
-                        bgColor: AppColors.errorBgColor
-                    );
-
-                  }else{
-
-                    final Map<String,dynamic> data = CreateOutletModel(
-                        name: _storeName.text,
-                        number: _phone.text,
-                        location: _location.text,
-                        storeId: _storeId.text
-                    ).toJson();
-
-                    _outletBloc.add(
-                        AddOutletEvent(
-                            data: data
-                        )
-                    );
-
-                  }
-
-                }
-            );
-
-          }
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
+        )
+      )
     );
 
   }

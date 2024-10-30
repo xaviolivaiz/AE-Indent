@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/features/product/bloc/remaining_products_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_event.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_state.dart';
@@ -59,8 +57,13 @@ class _RemainingProductsState extends State<RemainingProducts> {
           switch(state.runtimeType){
 
             case RemainingProductsLoadingState:
-              return const Center(
-                  child: CircularProgressIndicator()
+              return const Scaffold(
+                backgroundColor: AppColors.whiteColor,
+                body: Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primaryColor
+                    )
+                )
               );
 
             case RemainingProductsSuccessState:
@@ -101,10 +104,12 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                   ),
                                   decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(18),
-                                      color: AppColors.productImageBgColor
-                                  ),
-                                  child: CachedNetworkImage(
-                                      imageUrl: '${ApiUrls.imageUrl}/${listValue.imageUrl}'
+                                      color: AppColors.productImageBgColor,
+                                    image: DecorationImage(
+                                        image: CachedNetworkImageProvider(
+                                            '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                        )
+                                    )
                                   )
                               ),
                               title: Text(
@@ -148,12 +153,13 @@ class _RemainingProductsState extends State<RemainingProducts> {
               );
 
             case RemainingProductsErrorState:
-              final RemainingProductsErrorState errorState = state as RemainingProductsErrorState;
-              log(errorState.message);
-              return const Center(
-                  child: Text(
-                      'something went wrong'
-                  )
+              return const Scaffold(
+                  backgroundColor: AppColors.whiteColor,
+                body: Center(
+                    child: Text(
+                        'something went wrong'
+                    )
+                )
               );
 
             default:

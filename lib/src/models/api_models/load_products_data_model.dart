@@ -66,7 +66,7 @@ class Data {
     productDetails = json['product_details'];
     productCategory = json['product_category'];
     quantity = int.parse(json['quantity'].toString());
-    maxQuantity = json['max_quantity'];
+    maxQuantity = int.parse(json['max_quantity']);
     date = json['date'];
     totalProductPrice = json['total_product_price'];
     updated = json['updated'];

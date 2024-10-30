@@ -28,7 +28,7 @@ class RoutesName{
   static const String salesOutletActivity = 'sales_outlet_activity';
   static const String salesProductActivity = 'sales_product_activity';
   static const String updateSalesResponseActivity = 'update_sales_response_activity';
-  static const String salesActivity = 'sales_activity';
+  static const String salesOutletDetailActivity = 'sales_outlet_detail_activity';
   static const String cashInHandActivity = 'cash_in_hand_activity';
   static const String cashInHandDetailActivity = 'cash_in_hand_detail_activity';
   static const String outstandingBalanceActivity = 'outstanding_balance_activity';

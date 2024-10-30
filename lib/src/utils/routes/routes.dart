@@ -23,7 +23,7 @@ import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_s
 import 'package:ae_indent/src/features/product/ui/update_added_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_outlet_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_product_response.dart';
-import 'package:ae_indent/src/features/sales/ui/sales.dart';
+import 'package:ae_indent/src/features/sales/ui/sales_outlet_detail.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_date.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_outlet.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_product.dart';
@@ -201,9 +201,14 @@ class Routes{
             builder: (BuildContext context) => const UpdateSalesResponse()
         );
 
-      case RoutesName.salesActivity:
-        return MaterialPageRoute<Sales>(
-            builder: (BuildContext context) => const Sales()
+      case RoutesName.salesOutletDetailActivity:
+        final List<String> args = settings.arguments as List<String>;
+        return MaterialPageRoute<SalesOutletDetail>(
+            builder: (BuildContext context) => SalesOutletDetail(
+                date: args[0],
+                shift: args[1],
+                outletName: args[2]
+            )
         );
 
       case RoutesName.cashInHandActivity:

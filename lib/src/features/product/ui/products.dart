@@ -163,119 +163,119 @@ class _ProductsState extends State<Products> {
                                       onFieldSubmitted: (String val){}
                                   )
                               ),
-                              GridView.builder(
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: screenHeight * 0.016
-                                  ),
-                                  shrinkWrap: true,
-                                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 2,
-                                      childAspectRatio: 0.8
-                                  ),
-                                  itemCount: successState.items.data!.length,
-                                  itemBuilder: (BuildContext context, int index){
-
-                                    final Data listValue = successState.items.data![index];
-
-                                    return Container(
-                                        margin: EdgeInsets.fromLTRB(0, screenHeight * 0.013, screenWidth * 0.03, screenHeight * 0.013
-                                        ),
-                                        height: screenHeight * 0.16,
-                                        decoration: BoxDecoration(
-                                            color: AppColors.whiteColor,
-                                            borderRadius: BorderRadius.circular(8),
-                                            boxShadow: <BoxShadow>[
-                                              BoxShadow(
-                                                  color: AppColors.blackColor.withOpacity(0.1),
-                                                  offset: const Offset(0, 1),
-                                                  blurRadius: 3
+                              Expanded(
+                                child: GridView.builder(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: screenHeight * 0.016
+                                    ),
+                                    shrinkWrap: true,
+                                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                        crossAxisCount: 2,
+                                        childAspectRatio: 0.77
+                                    ),
+                                    itemCount: successState.items.data!.length,
+                                    itemBuilder: (BuildContext context, int index){
+                                
+                                      final Data listValue = successState.items.data![index];
+                                
+                                      return Container(
+                                          margin: EdgeInsets.fromLTRB(0, screenHeight * 0.013, screenWidth * 0.03, screenHeight * 0.013),
+                                          decoration: BoxDecoration(
+                                              color: AppColors.whiteColor,
+                                              borderRadius: BorderRadius.circular(8),
+                                              boxShadow: <BoxShadow>[
+                                                BoxShadow(
+                                                    color: AppColors.blackColor.withOpacity(0.1),
+                                                    offset: const Offset(0, 1),
+                                                    blurRadius: 3
+                                                )
+                                              ],
+                                              border: Border.all(
+                                                  color: AppColors.blackColor.withOpacity(0.1)
                                               )
-                                            ],
-                                            border: Border.all(
-                                                color: AppColors.blackColor.withOpacity(0.1)
-                                            )
-                                        ),
-                                        child: Column(
-                                            children: <Widget>[
-                                              Container(
-                                                  width: double.infinity,
-                                                  height: screenHeight * 0.13,
-                                                  margin: EdgeInsets.symmetric(
-                                                      horizontal: screenWidth * 0.015,
-                                                      vertical: screenHeight * 0.01
-                                                  ),
-                                                  padding: EdgeInsets.symmetric(
-                                                      vertical: screenHeight * 0.011,
-                                                      horizontal: screenWidth * 0.01
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                      color: AppColors.productBgColor,
-                                                      borderRadius: BorderRadius.circular(8)
-                                                  ),
-                                                  child: Stack(
-                                                      children: <Widget>[
-                                                        const SizedBox(),
-                                                        Align(
-                                                          child: CachedNetworkImage(
-                                                              imageUrl: '${ApiUrls.imageUrl}${listValue.image}'
-                                                          )
-                                                        ),
-                                                        Positioned(
-                                                          top: 1,
-                                                          right: 3,
-                                                          child: InkWell(
-                                                            onTap: ()=> _productBloc.add(
-                                                              DeleteProductEvent(
-                                                                  id: listValue.id.toString()
-                                                              )
-                                                            ),
-                                                            child: state is DeleteProductLoadingState ?
-                                                            const CircularProgressIndicator()  :
-                                                            SvgPicture.asset(
-                                                                'assets/images/ic_delete.svg',
-                                                                width: screenWidth * 0.05
+                                          ),
+                                          child: Column(
+                                              children: <Widget>[
+                                                Container(
+                                                    width: double.infinity,
+                                                    height: screenHeight * 0.13,
+                                                    margin: EdgeInsets.symmetric(
+                                                        horizontal: screenWidth * 0.015,
+                                                        vertical: screenHeight * 0.01
+                                                    ),
+                                                    padding: EdgeInsets.symmetric(
+                                                        vertical: screenHeight * 0.011,
+                                                        horizontal: screenWidth * 0.01
+                                                    ),
+                                                    decoration: BoxDecoration(
+                                                        color: AppColors.productBgColor,
+                                                        borderRadius: BorderRadius.circular(8)
+                                                    ),
+                                                    child: Stack(
+                                                        children: <Widget>[
+                                                          const SizedBox(),
+                                                          Align(
+                                                            child: CachedNetworkImage(
+                                                                imageUrl: '${ApiUrls.imageUrl}${listValue.image}'
                                                             )
                                                           ),
+                                                          Positioned(
+                                                            top: 1,
+                                                            right: 3,
+                                                            child: InkWell(
+                                                              onTap: ()=> _productBloc.add(
+                                                                DeleteProductEvent(
+                                                                    id: listValue.id.toString()
+                                                                )
+                                                              ),
+                                                              child: state is DeleteProductLoadingState ?
+                                                              const CircularProgressIndicator()  :
+                                                              SvgPicture.asset(
+                                                                  'assets/images/ic_delete.svg',
+                                                                  width: screenWidth * 0.05
+                                                              )
+                                                            ),
+                                                          )
+                                                        ]
+                                                    )
+                                                ),
+                                                ListTile(
+                                                    title: Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        children: <Text>[
+                                                          Text(
+                                                              int.parse(listValue.price.toString()).inRupeesFormat(),
+                                                              style: GoogleFonts.inter(
+                                                                  fontSize: 16.sp,
+                                                                  fontWeight: FontWeight.w700,
+                                                                  color: AppColors.primaryColor
+                                                              )
+                                                          ),
+                                                          Text(
+                                                              listValue.details.toString(),
+                                                              style: GoogleFonts.inter(
+                                                                  fontSize: 12.sp,
+                                                                  fontWeight: FontWeight.w400,
+                                                                  color: AppColors.blackColor.withOpacity(0.5)
+                                                              )
+                                                          )
+                                                        ]
+                                                    ),
+                                                    subtitle: Text(
+                                                        listValue.name.toString(),
+                                                        style: GoogleFonts.inter(
+                                                            fontSize: 12.sp,
+                                                            fontWeight: FontWeight.w400,
+                                                            color: AppColors.blackColor
                                                         )
-                                                      ]
-                                                  )
-                                              ),
-                                              ListTile(
-                                                  title: Row(
-                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                      children: <Text>[
-                                                        Text(
-                                                            int.parse(listValue.price.toString()).inRupeesFormat(),
-                                                            style: GoogleFonts.inter(
-                                                                fontSize: 16.sp,
-                                                                fontWeight: FontWeight.w700,
-                                                                color: AppColors.primaryColor
-                                                            )
-                                                        ),
-                                                        Text(
-                                                            listValue.details.toString(),
-                                                            style: GoogleFonts.inter(
-                                                                fontSize: 12.sp,
-                                                                fontWeight: FontWeight.w400,
-                                                                color: AppColors.blackColor.withOpacity(0.5)
-                                                            )
-                                                        )
-                                                      ]
-                                                  ),
-                                                  subtitle: Text(
-                                                      listValue.name.toString(),
-                                                      style: GoogleFonts.inter(
-                                                          fontSize: 12.sp,
-                                                          fontWeight: FontWeight.w400,
-                                                          color: AppColors.blackColor
-                                                      )
-                                                  )
-                                              )
-                                            ]
-                                        )
-                                    );
-
-                                  }
+                                                    )
+                                                )
+                                              ]
+                                          )
+                                      );
+                                
+                                    }
+                                )
                               )
                             ]
                         )

@@ -30,6 +30,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
   final List<int> _selectedIndexes = <int>[];
   final List<product.Data> _selectedProducts = <product.Data>[];
   int _grandTotal = 0;
+  final List<int> _selectedSaleIds = <int>[];
 
   DateTime get chosenDate => _chosenDate;
   String get selectedFormat => _selectedFormat;
@@ -37,6 +38,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
   List<int> get selectedIndexes => _selectedIndexes;
   List<product.Data> get selectedProducts => _selectedProducts;
   int get grandTotal => _grandTotal;
+  List<int> get selectedSaleIds => _selectedSaleIds;
 
   FutureOr<void> _addLoadDatePickedEvent(AddLoadDatePickedEvent event, Emitter<LoadState> emit) async {
 
@@ -112,15 +114,15 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       if(event.category == 'All'){
 
-        _grandTotal = 0;
+        // _grandTotal = 0;
 
         final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProducts();
 
-        for(int i=0; i<items.data!.length; i++){
-
-          _grandTotal += double.parse(items.data![i].productPrice.toString()).toInt() * double.parse(items.data![i].quantity.toString()).toInt();
-
-        }
+        // for(int i=0; i<items.data!.length; i++){
+        //
+        //   _grandTotal += double.parse(items.data![i].productPrice.toString()).toInt() * double.parse(items.data![i].quantity.toString()).toInt();
+        //
+        // }
 
         emit(LoadProductsSuccessState(
             items: items
@@ -128,15 +130,15 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       }else{
 
-        _grandTotal = 0;
+        // _grandTotal = 0;
 
         final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProductsByCategory(event.category);
 
-        for(int i=0; i<items.data!.length; i++){
-
-          _grandTotal += double.parse(items.data![i].productPrice.toString()).toInt() * double.parse(items.data![i].quantity.toString()).toInt();
-
-        }
+        // for(int i=0; i<items.data!.length; i++){
+        //
+        //   _grandTotal += double.parse(items.data![i].productPrice.toString()).toInt() * double.parse(items.data![i].quantity.toString()).toInt();
+        //
+        // }
 
         emit(LoadProductsSuccessState(
             items: items
@@ -181,11 +183,14 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
     if (state is LoadProductsSuccessState) {
 
-      _grandTotal = 0;
+      // _grandTotal = 0;
       final LoadProductsSuccessState currentState = state as LoadProductsSuccessState;
       final List<load_product_model.Data> updatedItems = currentState.items.data!.map((load_product_model.Data item) {
 
         if (item.id == event.itemId) {
+
+          _grandTotal += event.totalProductPrice;
+          _selectedSaleIds.add(item.id!.toInt());
 
           return load_product_model.Data(
               id: item.id,
@@ -205,8 +210,6 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
           );
 
         }
-
-        _grandTotal += event.totalProductPrice;
 
         return item;
 

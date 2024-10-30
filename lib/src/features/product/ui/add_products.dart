@@ -33,8 +33,6 @@ class _AddProductsState extends State<AddProducts> {
   final TextEditingController _price = TextEditingController();
   final FocusNode _productNameFocus = FocusNode();
   final FocusNode _priceFocus = FocusNode();
-  final FocusNode _detailFocus = FocusNode();
-  final TextEditingController _details = TextEditingController();
   final ImagePicker _imagePicker = ImagePicker();
   final ProductBloc _productBloc = ProductBloc();
   final TextEditingController _category = TextEditingController();
@@ -80,8 +78,6 @@ class _AddProductsState extends State<AddProducts> {
     _price.dispose();
     _productNameFocus.dispose();
     _priceFocus.dispose();
-    _detailFocus.dispose();
-    _details.dispose();
     _category.dispose();
     _categoryFocus.dispose();
 
@@ -286,88 +282,98 @@ class _AddProductsState extends State<AddProducts> {
                                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: <Widget>[
-                                        Container(
-                                            width: screenWidth / 2.5,
+                                        Padding(
                                             padding: EdgeInsets.symmetric(
-                                                vertical: screenHeight * 0.02
+                                                vertical: screenHeight * 0.025
                                             ),
-                                            child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: <Widget>[
-                                                  Text(
-                                                      'Details',
-                                                      style: GoogleFonts.inter(
-                                                          color: AppColors.blackColor,
-                                                          fontWeight: FontWeight.w500,
-                                                          fontSize: 12.sp
-                                                      )
-                                                  ),
-                                                  SizedBox(
-                                                    width: screenWidth * 0.18,
-                                                    child: DropdownButton<String>(
-                                                        borderRadius: BorderRadius.circular(8),
-                                                        underline: const SizedBox(),
-                                                        value: _productBloc.switchValue,
-                                                        icon: const Icon(
-                                                            Icons.keyboard_arrow_down,
-                                                          color: AppColors.blackColor
-                                                        ),
-                                                        style: TextStyle(
-                                                            fontWeight: FontWeight.w400,
-                                                            fontSize: 12.00.sp,
-                                                            color: AppColors.blackColor
-                                                        ),
-                                                        hint: Text(
-                                                            'Details',
-                                                            style: TextStyle(
-                                                                fontWeight: FontWeight.w400,
-                                                                fontSize: 12.00.sp,
-                                                                color: AppColors.blackColor
-                                                            )
-                                                        ),
-                                                        items: _productBloc.ddList.map<DropdownMenuItem<String>>((String val){
-
-                                                          return DropdownMenuItem<String>(
-                                                              value: val,
-                                                              child: Text(
-                                                                  val
-                                                              )
-                                                          );
-
-                                                        }).toList(),
-                                                        onChanged: (String? val)=> _productBloc.add(SwitchedEvent(
-                                                            value: val.toString()
-                                                        ))
-                                                    )
-                                                  )
-                                                ]
-                                            )
-                                        ),
-                                        SizedBox(
-                                            height: screenHeight * 0.066,
-                                            width: screenWidth / 2.5,
-                                            child: TextFormField(
-                                                focusNode: _detailFocus,
-                                                keyboardType: TextInputType.number,
-                                                controller: _details,
-                                                textInputAction: TextInputAction.done,
-                                                inputFormatters: <TextInputFormatter>[
-                                                  FormValidation.allowedIntegers,
-                                                  FormValidation.ignoreDots
-                                                ],
-                                                decoration: InputDecoration(
-                                                    hintText: 'Enter Here',
-                                                    hintStyle: GoogleFonts.inter(
-                                                        color: AppColors.blackColor.withOpacity(0.5),
-                                                        fontWeight: FontWeight.w400,
-                                                        fontSize: 12.sp
-                                                    ),
-                                                    border: outlinedBorder,
-                                                    enabledBorder: outlinedBorder,
-                                                    focusedBorder: outlinedBorder
+                                            child: Text(
+                                                'Details',
+                                                style: GoogleFonts.inter(
+                                                    color: AppColors.blackColor,
+                                                    fontWeight: FontWeight.w500,
+                                                    fontSize: 12.sp
                                                 )
                                             )
+                                        ),
+                                        Container(
+                                            height: screenHeight * 0.066,
+                                            width: screenWidth / 2.5,
+                                            alignment: Alignment.center,
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: screenWidth * 0.03
+                                            ),
+                                            decoration: BoxDecoration(
+                                                borderRadius: const BorderRadius.all(
+                                                    Radius.circular(8)
+                                                ),
+                                                border: Border.all(
+                                                    color: AppColors.outlineBorderColor,
+                                                    width: 1.3
+                                                )
+                                            ),
+                                            child: DropdownButton<String>(
+                                                borderRadius: BorderRadius.circular(8),
+                                                underline: const SizedBox(),
+                                                value: _productBloc.switchValue,
+                                                icon: const Icon(
+                                                    Icons.keyboard_arrow_down,
+                                                    color: AppColors.blackColor
+                                                ),
+                                                isDense: true,
+                                                isExpanded: true,
+                                                style: TextStyle(
+                                                    fontWeight: FontWeight.w400,
+                                                    fontSize: 12.00.sp,
+                                                    color: AppColors.blackColor
+                                                ),
+                                                hint: Text(
+                                                    'Details',
+                                                    style: TextStyle(
+                                                        fontWeight: FontWeight.w400,
+                                                        fontSize: 12.00.sp,
+                                                        color: AppColors.blackColor
+                                                    )
+                                                ),
+                                                items: _productBloc.ddList.map<DropdownMenuItem<String>>((String val){
+
+                                                  return DropdownMenuItem<String>(
+                                                      value: val,
+                                                      child: Text(
+                                                          val
+                                                      )
+                                                  );
+
+                                                }).toList(),
+                                                onChanged: (String? val)=> _productBloc.add(SwitchedEvent(
+                                                    value: val.toString()
+                                                ))
+                                            )
                                         )
+                                        // SizedBox(
+                                        //     height: screenHeight * 0.066,
+                                        //     width: screenWidth / 2.5,
+                                        //     child: TextFormField(
+                                        //         focusNode: _detailFocus,
+                                        //         keyboardType: TextInputType.number,
+                                        //         controller: _details,
+                                        //         textInputAction: TextInputAction.done,
+                                        //         inputFormatters: <TextInputFormatter>[
+                                        //           FormValidation.allowedIntegers,
+                                        //           FormValidation.ignoreDots
+                                        //         ],
+                                        //         decoration: InputDecoration(
+                                        //             hintText: 'Enter Here',
+                                        //             hintStyle: GoogleFonts.inter(
+                                        //                 color: AppColors.blackColor.withOpacity(0.5),
+                                        //                 fontWeight: FontWeight.w400,
+                                        //                 fontSize: 12.sp
+                                        //             ),
+                                        //             border: outlinedBorder,
+                                        //             enabledBorder: outlinedBorder,
+                                        //             focusedBorder: outlinedBorder
+                                        //         )
+                                        //     )
+                                        // )
                                       ]
                                   )
                                 ]
@@ -487,41 +493,43 @@ class _AddProductsState extends State<AddProducts> {
                       )
                   )
               ),
-              floatingActionButton: LoadingButton(
-                  title: 'Add Product',
-                  btnWidth: screenWidth / 1.1,
-                  btnHeight: screenHeight * 0.066,
-                  loading: state is AddProductLoadingState ? true : false,
-                  onPressed: () async{
+              bottomNavigationBar: BottomAppBar(
+                color: Colors.transparent,
+                child: LoadingButton(
+                    title: 'Add Product',
+                    btnWidth: screenWidth / 1.1,
+                    btnHeight: screenHeight * 0.066,
+                    loading: state is AddProductLoadingState ? true : false,
+                    onPressed: () async{
 
-                    if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_details.text) || FormValidation.isEmpty(_productBloc.selectedImage) || FormValidation.isEmpty(_category.text)){
+                      if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_productBloc.selectedImage) || FormValidation.isEmpty(_category.text)){
 
-                      Utils.toastMessage(
-                          message: 'Please fill all fields',
-                          bgColor: AppColors.errorBgColor
-                      );
+                        Utils.toastMessage(
+                            message: 'Please fill all fields',
+                            bgColor: AppColors.errorBgColor
+                        );
 
-                    }else{
+                      }else{
 
-                      final Map<String,dynamic> data = AddProductModel(
-                          name: _productName.text,
-                          price: _price.text,
-                          details: '${_details.text} ${_productBloc.switchValue}',
-                          image: await MultipartFile.fromFile(_productBloc.selectedImage),
-                        category: _category.text
-                      ).toJson();
+                        final Map<String,dynamic> data = AddProductModel(
+                            name: _productName.text,
+                            price: _price.text,
+                            details: '1 ${_productBloc.switchValue}',
+                            image: await MultipartFile.fromFile(_productBloc.selectedImage),
+                            category: _category.text
+                        ).toJson();
 
-                      _productBloc.add(
-                        AddProductEvent(
-                            data: data
-                        )
-                      );
+                        _productBloc.add(
+                            AddProductEvent(
+                                data: data
+                            )
+                        );
+
+                      }
 
                     }
-
-                  }
-              ),
-              floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
+                )
+              )
           );
 
         }

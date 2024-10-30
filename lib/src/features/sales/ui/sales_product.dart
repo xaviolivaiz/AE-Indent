@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
@@ -293,54 +292,54 @@ class _SalesProductState extends State<SalesProduct> {
                                                   width: screenWidth * 0.18,
                                                   alignment: Alignment.center,
                                                   height: screenHeight * 0.05,
-                                                  child: Row(
-                                                      children: <Widget>[
-                                                        Container(
-                                                            decoration: BoxDecoration(
-                                                                borderRadius: BorderRadius.circular(8),
-                                                                border: Border.all(
-                                                                    color: AppColors.outlineBorderColor,
-                                                                    width: 1.3
-                                                                )
-                                                            ),
-                                                            width: screenWidth * 0.18,
-                                                            alignment: Alignment.center,
-                                                            height: screenHeight * 0.05,
-                                                            child: TextFormField(
-                                                                maxLength: 2,
-                                                                keyboardType: TextInputType.number,
-                                                                textInputAction: TextInputAction.next,
-                                                                inputFormatters: <TextInputFormatter>[
-                                                                  FormValidation.allowedIntegers,
-                                                                  FormValidation.ignoreDots,
-                                                                  TextFieldRangeValidation(1, int.parse(listValue.maxQuantity.toString()) - 1)
-                                                                ],
-                                                                textAlign: TextAlign.center,
-                                                                onChanged: (String val){
+                                                  child: Container(
+                                                      decoration: BoxDecoration(
+                                                          borderRadius: BorderRadius.circular(8),
+                                                          border: Border.all(
+                                                              color: AppColors.outlineBorderColor,
+                                                              width: 1.3
+                                                          )
+                                                      ),
+                                                      width: screenWidth * 0.18,
+                                                      alignment: Alignment.center,
+                                                      height: screenHeight * 0.05,
+                                                      child: TextFormField(
+                                                          maxLength: 3,
+                                                          keyboardType: TextInputType.number,
+                                                          textInputAction: TextInputAction.next,
+                                                          inputFormatters: <TextInputFormatter>[
+                                                            FormValidation.allowedIntegers,
+                                                            FormValidation.ignoreDots,
+                                                            TextFieldRangeValidation(0, int.parse(listValue.maxQuantity.toString()))
+                                                          ],
+                                                          textAlign: TextAlign.center,
+                                                          onChanged: (String val){
 
-                                                                  _loadBloc.add(
-                                                                      UpdateSalesLoadProductsValue(
-                                                                          itemId: listValue.id!.toInt(),
-                                                                          newQuantity: val == '' ? 1 : int.parse(val),
-                                                                          totalProductPrice: int.parse(val) * int.parse(listValue.productPrice.toString())
-                                                                      )
-                                                                  );
+                                                            if(val != '' || val != '0'){
 
-                                                                },
-                                                                decoration: InputDecoration(
-                                                                    counterText: '',
-                                                                    hintText: 'qty',
-                                                                    hintStyle: GoogleFonts.inter(
-                                                                        color: AppColors.blackColor.withOpacity(0.5),
-                                                                        fontWeight: FontWeight.w400,
-                                                                        fontSize: 11.sp
-                                                                    ),
-                                                                    border: InputBorder.none,
-                                                                    enabledBorder: InputBorder.none
-                                                                )
-                                                            )
-                                                        )
-                                                      ]
+                                                              _loadBloc.add(
+                                                                  UpdateSalesLoadProductsValue(
+                                                                      itemId: listValue.id!.toInt(),
+                                                                      newQuantity: val == '' || val == '0' ? 1 : int.parse(val),
+                                                                      totalProductPrice: int.parse(val) * int.parse(listValue.productPrice.toString())
+                                                                  )
+                                                              );
+
+                                                            }
+
+                                                          },
+                                                          decoration: InputDecoration(
+                                                              counterText: '',
+                                                              hintText: 'qty',
+                                                              hintStyle: GoogleFonts.inter(
+                                                                  color: AppColors.blackColor.withOpacity(0.5),
+                                                                  fontWeight: FontWeight.w400,
+                                                                  fontSize: 11.sp
+                                                              ),
+                                                              border: InputBorder.none,
+                                                              enabledBorder: InputBorder.none
+                                                          )
+                                                      )
                                                   )
                                               )
                                           )
@@ -455,8 +454,20 @@ class _SalesProductState extends State<SalesProduct> {
 
                                         }else{
 
+                                          final List<Data> productData = <Data>[];
+
+                                          for(int i=0; i<successState.items.data!.length; i++){
+
+                                            if(_loadBloc.selectedSaleIds.contains(successState.items.data![i].id!.toInt())){
+
+                                              productData.add(successState.items.data![i]);
+
+                                            }
+
+                                          }
+
                                           final Map<String,dynamic> data = AddSaleModel(
-                                              productDetails: jsonEncode(successState.items.data),
+                                              productDetails: jsonEncode(productData),
                                               date: DateFormat.changeDateFormat(widget.date),
                                               outletName: widget.data.name,
                                               outletNumber: widget.data.number,
@@ -494,7 +505,6 @@ class _SalesProductState extends State<SalesProduct> {
               );
 
             default:
-              log(state.runtimeType.toString());
               return Container();
 
           }

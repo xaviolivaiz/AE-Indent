@@ -98,6 +98,10 @@ class _SalesOutletState extends State<SalesOutlet> {
                                       child: ListTile(
                                           onTap: ()=> Navigator.pushNamed(context, RoutesName.salesProductActivity, arguments: <dynamic>[widget.date, widget.shift, successState.items.data![index]]),
                                           tileColor: AppColors.outletBgColor,
+                                          // leading: const Icon(
+                                          //   Icons.info_outlined,
+                                          //   color: AppColors.primaryColor
+                                          // ),
                                           title: Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: <Widget>[
