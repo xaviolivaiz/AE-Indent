@@ -1,4 +1,5 @@
 class AddSaleResponseModel {
+
   bool? status;
   Data? data;
   String? message;
@@ -6,23 +7,34 @@ class AddSaleResponseModel {
   AddSaleResponseModel({this.status, this.data, this.message});
 
   AddSaleResponseModel.fromJson(Map<String, dynamic> json) {
+
     status = json['status'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
     message = json['message'];
+
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
+
+    final Map<String, dynamic> data = <String, dynamic>{};
+
+    data['status'] = status;
+
     if (this.data != null) {
+
       data['data'] = this.data!.toJson();
+
     }
-    data['message'] = this.message;
+
+    data['message'] = message;
     return data;
+
   }
+
 }
 
 class Data {
+
   int? id;
   String? productDetails;
   String? outletName;
@@ -49,6 +61,7 @@ class Data {
         this.created});
 
   Data.fromJson(Map<String, dynamic> json) {
+
     id = json['id'];
     productDetails = json['product_details'];
     outletName = json['outlet_name'];
@@ -60,21 +73,25 @@ class Data {
     balance = json['balance'];
     updated = json['updated'];
     created = json['created'];
+
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['product_details'] = this.productDetails;
-    data['outlet_name'] = this.outletName;
-    data['outlet_location'] = this.outletLocation;
-    data['outlet_number'] = this.outletNumber;
-    data['outlet_store_id'] = this.outletStoreId;
-    data['total'] = this.total;
-    data['cash'] = this.cash;
-    data['balance'] = this.balance;
-    data['updated'] = this.updated;
-    data['created'] = this.created;
+
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['product_details'] = productDetails;
+    data['outlet_name'] = outletName;
+    data['outlet_location'] = outletLocation;
+    data['outlet_number'] = outletNumber;
+    data['outlet_store_id'] = outletStoreId;
+    data['total'] = total;
+    data['cash'] = cash;
+    data['balance'] = balance;
+    data['updated'] = updated;
+    data['created'] = created;
     return data;
+
   }
+
 }

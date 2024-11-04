@@ -1,4 +1,5 @@
 class AddSaleModel {
+
   String? productDetails;
   String? date;
   String? outletName;
@@ -23,6 +24,7 @@ class AddSaleModel {
         this.shift});
 
   AddSaleModel.fromJson(Map<String, dynamic> json) {
+
     productDetails = json['product_details'];
     date = json['date'];
     outletName = json['outlet_name'];
@@ -33,20 +35,24 @@ class AddSaleModel {
     balance = json['balance'];
     total = json['total'];
     shift = json['shift'];
+
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['product_details'] = this.productDetails;
-    data['date'] = this.date;
-    data['outlet_name'] = this.outletName;
-    data['outlet_location'] = this.outletLocation;
-    data['outlet_number'] = this.outletNumber;
-    data['outlet_store_id'] = this.outletStoreId;
-    data['cash'] = this.cash;
-    data['balance'] = this.balance;
-    data['total'] = this.total;
-    data['shift'] = this.shift;
+
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['product_details'] = productDetails;
+    data['date'] = date;
+    data['outlet_name'] = outletName;
+    data['outlet_location'] = outletLocation;
+    data['outlet_number'] = outletNumber;
+    data['outlet_store_id'] = outletStoreId;
+    data['cash'] = cash;
+    data['balance'] = balance;
+    data['total'] = total;
+    data['shift'] = shift;
     return data;
+
   }
+
 }

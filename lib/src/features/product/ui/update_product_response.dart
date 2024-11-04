@@ -27,41 +27,43 @@ class _UpdateProductResponseState extends State<UpdateProductResponse> {
   Widget build(BuildContext context) {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
-    ScreenUtil.init(context);
 
-    return Scaffold(
-      backgroundColor: AppColors.primaryColor,
-      body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            SvgPicture.asset(
-                'assets/images/verified.svg'
-            ),
-            Text(
-                'Successful',
-                style: TextStyle(
-                    fontSize: 17.sp,
-                    fontFamily: CustomFonts.creatoDisplay,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.whiteColor
-                )
-            ),
-            SizedBox(
-                height: screenHeight * 0.01
-            ),
-            Center(
-                child: Text(
-                    'Successfully Assigned Products',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: 13.sp,
-                        fontFamily: CustomFonts.airbnbCerealWBk,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.whiteColor
-                    )
-                )
-            )
-          ]
+    return PopScope(
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      child: Scaffold(
+        backgroundColor: AppColors.primaryColor,
+        body: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              SvgPicture.asset(
+                  'assets/images/verified.svg'
+              ),
+              Text(
+                  'Successful',
+                  style: TextStyle(
+                      fontSize: 17.sp,
+                      fontFamily: CustomFonts.creatoDisplay,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.whiteColor
+                  )
+              ),
+              SizedBox(
+                  height: screenHeight * 0.01
+              ),
+              Center(
+                  child: Text(
+                      'Successfully Assigned Products',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 13.sp,
+                          fontFamily: CustomFonts.airbnbCerealWBk,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.whiteColor
+                      )
+                  )
+              )
+            ]
+        )
       )
     );
 

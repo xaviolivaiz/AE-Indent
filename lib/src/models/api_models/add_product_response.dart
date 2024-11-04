@@ -17,6 +17,7 @@ class AddProductResponse {
   Map<String, dynamic> toJson() {
 
     final Map<String, dynamic> data = <String, dynamic>{};
+
     data['status'] = status;
 
     if (this.data != null) {

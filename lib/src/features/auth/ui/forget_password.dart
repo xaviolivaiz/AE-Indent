@@ -35,7 +35,6 @@ class _ForgetPasswordState extends State<ForgetPassword> {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
-    ScreenUtil.init(context);
     const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)

@@ -40,127 +40,129 @@ class _SalesOutletState extends State<SalesOutlet> {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
-    ScreenUtil.init(context);
 
-    return Scaffold(
-        appBar: AppBar(
-            leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift])
-            ),
-            title: _appbarWidgets.appbarTitle(
-                title: 'Sales'
-            ),
-            centerTitle: true,
-            forceMaterialTransparency: true
-        ),
-        body: BlocConsumer<OutletBloc,OutletState>(
-            bloc: _outletBloc,
-            listener: (BuildContext context, OutletState state){},
-            builder: (BuildContext context, OutletState state){
+    return PopScope(
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift]),
+      child: Scaffold(
+          appBar: AppBar(
+              leading: _appbarWidgets.leadingBackButton(
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift])
+              ),
+              title: _appbarWidgets.appbarTitle(
+                  title: 'Sales'
+              ),
+              centerTitle: true,
+              forceMaterialTransparency: true
+          ),
+          body: BlocConsumer<OutletBloc,OutletState>(
+              bloc: _outletBloc,
+              listener: (BuildContext context, OutletState state){},
+              builder: (BuildContext context, OutletState state){
 
-              switch(state.runtimeType){
+                switch(state.runtimeType){
 
-                case OutletLoadingState:
-                  return const Center(
-                      child: CircularProgressIndicator()
-                  );
+                  case OutletLoadingState:
+                    return const Center(
+                        child: CircularProgressIndicator()
+                    );
 
-                case OutletSuccessState:
-                  final OutletSuccessState successState = state as OutletSuccessState;
-                  return Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: screenWidth * 0.05,
-                          vertical: screenHeight * 0.013
-                      ),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                                'Store Name',
-                                style: GoogleFonts.inter(
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.w400,
-                                    color: AppColors.blackColor.withOpacity(0.5)
-                                )
-                            ),
-                            ListView.builder(
-                                shrinkWrap: true,
-                                padding: EdgeInsets.symmetric(
-                                    vertical: screenHeight * 0.013
-                                ),
-                                itemCount: successState.items.data!.length,
-                                itemBuilder: (BuildContext context, int index){
+                  case OutletSuccessState:
+                    final OutletSuccessState successState = state as OutletSuccessState;
+                    return Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: screenWidth * 0.05,
+                            vertical: screenHeight * 0.013
+                        ),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                  'Store Name',
+                                  style: GoogleFonts.inter(
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.blackColor.withOpacity(0.5)
+                                  )
+                              ),
+                              ListView.builder(
+                                  shrinkWrap: true,
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: screenHeight * 0.013
+                                  ),
+                                  itemCount: successState.items.data!.length,
+                                  itemBuilder: (BuildContext context, int index){
 
-                                  return Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: screenHeight * 0.013
-                                      ),
-                                      child: ListTile(
-                                          onTap: ()=> Navigator.pushNamed(context, RoutesName.salesProductActivity, arguments: <dynamic>[widget.date, widget.shift, successState.items.data![index]]),
-                                          tileColor: AppColors.outletBgColor,
-                                          // leading: const Icon(
-                                          //   Icons.info_outlined,
-                                          //   color: AppColors.primaryColor
-                                          // ),
-                                          title: Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: <Widget>[
-                                                Text(
-                                                    successState.items.data![index].name.toString(),
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 12.sp,
-                                                        fontWeight: FontWeight.w400,
-                                                        color: AppColors.blackColor
-                                                    )
-                                                ),
-                                                Text(
-                                                    successState.items.data![index].storeId.toString(),
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 12.sp,
-                                                        fontWeight: FontWeight.w400,
-                                                        color: AppColors.blackColor.withOpacity(0.6)
-                                                    )
-                                                )
-                                              ]
-                                          ),
-                                          subtitle: Row(
-                                              children: <Widget>[
-                                                SvgPicture.asset(
-                                                    'assets/images/location_navigator.svg'
-                                                ),
-                                                Text(
-                                                    successState.items.data![index].location.toString(),
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 11.sp,
-                                                        fontWeight: FontWeight.w400,
-                                                        color: AppColors.primaryColor
-                                                    )
-                                                )
-                                              ]
-                                          )
-                                      )
-                                  );
+                                    return Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: screenHeight * 0.013
+                                        ),
+                                        child: ListTile(
+                                            onTap: ()=> Navigator.pushNamed(context, RoutesName.salesProductActivity, arguments: <dynamic>[widget.date, widget.shift, successState.items.data![index]]),
+                                            tileColor: AppColors.outletBgColor,
+                                            // leading: const Icon(
+                                            //   Icons.info_outlined,
+                                            //   color: AppColors.primaryColor
+                                            // ),
+                                            title: Row(
+                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                children: <Widget>[
+                                                  Text(
+                                                      successState.items.data![index].name.toString(),
+                                                      style: GoogleFonts.inter(
+                                                          fontSize: 12.sp,
+                                                          fontWeight: FontWeight.w400,
+                                                          color: AppColors.blackColor
+                                                      )
+                                                  ),
+                                                  Text(
+                                                      successState.items.data![index].storeId.toString(),
+                                                      style: GoogleFonts.inter(
+                                                          fontSize: 12.sp,
+                                                          fontWeight: FontWeight.w400,
+                                                          color: AppColors.blackColor.withOpacity(0.6)
+                                                      )
+                                                  )
+                                                ]
+                                            ),
+                                            subtitle: Row(
+                                                children: <Widget>[
+                                                  SvgPicture.asset(
+                                                      'assets/images/location_navigator.svg'
+                                                  ),
+                                                  Text(
+                                                      successState.items.data![index].location.toString(),
+                                                      style: GoogleFonts.inter(
+                                                          fontSize: 11.sp,
+                                                          fontWeight: FontWeight.w400,
+                                                          color: AppColors.primaryColor
+                                                      )
+                                                  )
+                                                ]
+                                            )
+                                        )
+                                    );
 
-                                }
-                            )
-                          ]
-                      )
-                  );
+                                  }
+                              )
+                            ]
+                        )
+                    );
 
-                case OutletErrorState:
-                  return const Center(
-                      child: Text(
-                          'something went wrong'
-                      )
-                  );
+                  case OutletErrorState:
+                    return const Center(
+                        child: Text(
+                            'something went wrong'
+                        )
+                    );
 
-                default:
-                  return Container();
+                  default:
+                    return Container();
+
+                }
 
               }
-
-            }
-        )
+          )
+      )
     );
 
   }

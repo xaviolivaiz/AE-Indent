@@ -45,7 +45,7 @@ class NetworkApiService extends BaseApiService{
 
     try{
 
-      final http.Response response = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 10));
+      final http.Response response = await http.get(Uri.parse(url));
       responseJSON = _returnResponse(response);
 
     }on SocketDirection{
@@ -65,7 +65,7 @@ class NetworkApiService extends BaseApiService{
 
     try{
 
-      final http.Response response = await http.delete(Uri.parse(url)).timeout(const Duration(seconds: 10));
+      final http.Response response = await http.delete(Uri.parse(url));
       responseJSON = _returnResponse(response);
 
     }on SocketDirection{
@@ -121,6 +121,7 @@ class NetworkApiService extends BaseApiService{
         throw UnauthorisedException(response.body.toString());
 
       default:
+        log(response.body);
         throw FetchDataException('Error occurs while communicating with the sever with response code : ${response.statusCode}');
 
     }

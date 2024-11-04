@@ -1,30 +1,48 @@
 class RemainingProductsDataModel {
+
   List<Data>? data;
   int? status;
 
   RemainingProductsDataModel({this.data, this.status});
 
   RemainingProductsDataModel.fromJson(Map<String, dynamic> json) {
+
     if (json['data'] != null) {
+
       data = <Data>[];
-      json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+
+      json['data'].forEach((dynamic v) {
+
+        data!.add(Data.fromJson(v));
+
       });
+
     }
+
     status = json['status'];
+
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+
+    final Map<String, dynamic> data = <String, dynamic>{};
+
     if (this.data != null) {
-      data['data'] = this.data!.map((v) => v.toJson()).toList();
+
+      data['data'] = this.data!.map((Data v) => v.toJson()).toList();
+
     }
-    data['status'] = this.status;
+
+    data['status'] = status;
+
     return data;
+
   }
+
 }
 
 class Data {
+
   int? id;
   String? productId;
   int? shift;
@@ -55,6 +73,7 @@ class Data {
         this.created});
 
   Data.fromJson(Map<String, dynamic> json) {
+
     id = json['id'];
     productId = json['product_id'];
     shift = json['shift'];
@@ -68,23 +87,28 @@ class Data {
     totalProductPrice = json['total_product_price'];
     updated = json['updated'];
     created = json['created'];
+
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['product_id'] = this.productId;
-    data['shift'] = this.shift;
-    data['image_url'] = this.imageUrl;
-    data['product_name'] = this.productName;
-    data['product_price'] = this.productPrice;
-    data['product_details'] = this.productDetails;
-    data['product_category'] = this.productCategory;
-    data['quantity'] = this.quantity;
-    data['date'] = this.date;
-    data['total_product_price'] = this.totalProductPrice;
-    data['updated'] = this.updated;
-    data['created'] = this.created;
+
+    final Map<String, dynamic> data = <String, dynamic>{};
+
+    data['id'] = id;
+    data['product_id'] = productId;
+    data['shift'] = shift;
+    data['image_url'] = imageUrl;
+    data['product_name'] = productName;
+    data['product_price'] = productPrice;
+    data['product_details'] = productDetails;
+    data['product_category'] = productCategory;
+    data['quantity'] = quantity;
+    data['date'] = date;
+    data['total_product_price'] = totalProductPrice;
+    data['updated'] = updated;
+    data['created'] = created;
     return data;
+
   }
+
 }

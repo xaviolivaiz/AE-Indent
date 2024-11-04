@@ -54,7 +54,6 @@ class _AddOutletState extends State<AddOutlet> {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
-    ScreenUtil.init(context);
     const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -65,233 +64,236 @@ class _AddOutletState extends State<AddOutlet> {
         )
     );
 
-    return Scaffold(
-      appBar: AppBar(
-          leading: _appbarWidgets.leadingBackButton(
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
-          ),
-          title: _appbarWidgets.appbarTitle(
-              title: 'Add Outlet'
-          ),
-          centerTitle: true,
-          forceMaterialTransparency: true
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-              vertical: screenHeight * 0.01,
-              horizontal: screenWidth * 0.05
-          ),
-          child: Column(
-            children: <Widget>[
-              SizedBox(
-                  height: screenHeight * 0.015
-              ),
-              AuthWidgets.fullWidthTextField(
-                  context: context,
-                  textColor: AppColors.blackColor,
-                  textWeight: FontWeight.w500,
-                  label: 'Store Name',
-                  height: screenHeight * 0.15,
-                  child: SizedBox(
-                      height: screenHeight * 0.066,
-                      child: TextFormField(
-                          focusNode: _storeNameFocus,
-                          keyboardType: TextInputType.text,
-                          controller: _storeName,
-                          textInputAction: TextInputAction.next,
-                          decoration: InputDecoration(
-                              hintText: 'Enter Here',
-                              hintStyle: GoogleFonts.inter(
-                                  color: AppColors.blackColor.withOpacity(0.5),
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 12.sp
-                              ),
-                              border: outlinedBorder,
-                              enabledBorder: outlinedBorder,
-                              focusedBorder: outlinedBorder
-                          ),
-                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                          onFieldSubmitted: (String val){
-
-                            Utils.fieldFocusChange(
-                                context: context,
-                                currentFocus: _storeNameFocus,
-                                nextFocus: _storeIdFocus
-                            );
-
-                          }
-                      )
-                  )
-              ),
-              AuthWidgets.fullWidthTextField(
-                  context: context,
-                  textColor: AppColors.blackColor,
-                  textWeight: FontWeight.w500,
-                  label: 'Store ID',
-                  height: screenHeight * 0.15,
-                  child: SizedBox(
-                      height: screenHeight * 0.066,
-                      child: TextFormField(
-                          focusNode: _storeIdFocus,
-                          keyboardType: TextInputType.text,
-                          controller: _storeId,
-                          textInputAction: TextInputAction.next,
-                          decoration: InputDecoration(
-                              hintText: 'Enter Here',
-                              hintStyle: GoogleFonts.inter(
-                                  color: AppColors.blackColor.withOpacity(0.5),
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 12.sp
-                              ),
-                              border: outlinedBorder,
-                              enabledBorder: outlinedBorder,
-                              focusedBorder: outlinedBorder
-                          ),
-                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                          onFieldSubmitted: (String val){
-
-                            Utils.fieldFocusChange(
-                                context: context,
-                                currentFocus: _storeIdFocus,
-                                nextFocus: _locationFocus
-                            );
-
-                          }
-                      )
-                  )
-              ),
-              AuthWidgets.fullWidthTextField(
-                  context: context,
-                  textColor: AppColors.blackColor,
-                  textWeight: FontWeight.w500,
-                  label: 'Location',
-                  height: screenHeight * 0.15,
-                  child: SizedBox(
-                      height: screenHeight * 0.066,
-                      child: TextFormField(
-                          focusNode: _locationFocus,
-                          keyboardType: TextInputType.text,
-                          controller: _location,
-                          textInputAction: TextInputAction.next,
-                          decoration: InputDecoration(
-                              hintText: 'Enter Here',
-                              hintStyle: GoogleFonts.inter(
-                                  color: AppColors.blackColor.withOpacity(0.5),
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 12.sp
-                              ),
-                              border: outlinedBorder,
-                              enabledBorder: outlinedBorder,
-                              focusedBorder: outlinedBorder
-                          ),
-                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                          onFieldSubmitted: (String val){
-
-                            Utils.fieldFocusChange(
-                                context: context,
-                                currentFocus: _locationFocus,
-                                nextFocus: _phoneFocus
-                            );
-
-                          }
-                      )
-                  )
-              ),
-              AuthWidgets.fullWidthTextField(
-                  context: context,
-                  textColor: AppColors.blackColor,
-                  textWeight: FontWeight.w500,
-                  label: 'Phone Number',
-                  height: screenHeight * 0.15,
-                  child: SizedBox(
-                      height: screenHeight * 0.066,
-                      child: TextFormField(
-                          focusNode: _phoneFocus,
-                          keyboardType: TextInputType.phone,
-                          controller: _phone,
-                          textInputAction: TextInputAction.done,
-                          decoration: InputDecoration(
-                              hintText: 'Enter Here',
-                              hintStyle: GoogleFonts.inter(
-                                  color: AppColors.blackColor.withOpacity(0.5),
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 12.sp
-                              ),
-                              border: outlinedBorder,
-                              enabledBorder: outlinedBorder,
-                              focusedBorder: outlinedBorder
-                          )
-                      )
-                  )
-              )
-            ]
-          )
-        )
-      ),
-      bottomNavigationBar: BottomAppBar(
-          color: Colors.transparent,
-        child: BlocConsumer<OutletBloc,OutletState>(
-            bloc: _outletBloc,
-            listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
-            buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
-            listener: (BuildContext context , OutletState state){
-
-              if(state is SuccessNavigationState){
-
-                Navigator.pushNamed(context, RoutesName.outletActivity);
-
-              }
-
-              if(state is FailureToastState){
-
-                Utils.flushBarMessage(
-                    title: 'Error',
-                    message: 'Outlet not created',
+    return PopScope(
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.outletActivity),
+      child: Scaffold(
+        appBar: AppBar(
+            leading: _appbarWidgets.leadingBackButton(
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
+            ),
+            title: _appbarWidgets.appbarTitle(
+                title: 'Add Outlet'
+            ),
+            centerTitle: true,
+            forceMaterialTransparency: true
+        ),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+                vertical: screenHeight * 0.01,
+                horizontal: screenWidth * 0.05
+            ),
+            child: Column(
+              children: <Widget>[
+                SizedBox(
+                    height: screenHeight * 0.015
+                ),
+                AuthWidgets.fullWidthTextField(
                     context: context,
-                    bgColor: AppColors.errorBgColor
+                    textColor: AppColors.blackColor,
+                    textWeight: FontWeight.w500,
+                    label: 'Store Name',
+                    height: screenHeight * 0.15,
+                    child: SizedBox(
+                        height: screenHeight * 0.066,
+                        child: TextFormField(
+                            focusNode: _storeNameFocus,
+                            keyboardType: TextInputType.text,
+                            controller: _storeName,
+                            textInputAction: TextInputAction.next,
+                            decoration: InputDecoration(
+                                hintText: 'Enter Here',
+                                hintStyle: GoogleFonts.inter(
+                                    color: AppColors.blackColor.withOpacity(0.5),
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 12.sp
+                                ),
+                                border: outlinedBorder,
+                                enabledBorder: outlinedBorder,
+                                focusedBorder: outlinedBorder
+                            ),
+                            // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                            onFieldSubmitted: (String val){
+
+                              Utils.fieldFocusChange(
+                                  context: context,
+                                  currentFocus: _storeNameFocus,
+                                  nextFocus: _storeIdFocus
+                              );
+
+                            }
+                        )
+                    )
+                ),
+                AuthWidgets.fullWidthTextField(
+                    context: context,
+                    textColor: AppColors.blackColor,
+                    textWeight: FontWeight.w500,
+                    label: 'Store ID',
+                    height: screenHeight * 0.15,
+                    child: SizedBox(
+                        height: screenHeight * 0.066,
+                        child: TextFormField(
+                            focusNode: _storeIdFocus,
+                            keyboardType: TextInputType.text,
+                            controller: _storeId,
+                            textInputAction: TextInputAction.next,
+                            decoration: InputDecoration(
+                                hintText: 'Enter Here',
+                                hintStyle: GoogleFonts.inter(
+                                    color: AppColors.blackColor.withOpacity(0.5),
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 12.sp
+                                ),
+                                border: outlinedBorder,
+                                enabledBorder: outlinedBorder,
+                                focusedBorder: outlinedBorder
+                            ),
+                            // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                            onFieldSubmitted: (String val){
+
+                              Utils.fieldFocusChange(
+                                  context: context,
+                                  currentFocus: _storeIdFocus,
+                                  nextFocus: _locationFocus
+                              );
+
+                            }
+                        )
+                    )
+                ),
+                AuthWidgets.fullWidthTextField(
+                    context: context,
+                    textColor: AppColors.blackColor,
+                    textWeight: FontWeight.w500,
+                    label: 'Location',
+                    height: screenHeight * 0.15,
+                    child: SizedBox(
+                        height: screenHeight * 0.066,
+                        child: TextFormField(
+                            focusNode: _locationFocus,
+                            keyboardType: TextInputType.text,
+                            controller: _location,
+                            textInputAction: TextInputAction.next,
+                            decoration: InputDecoration(
+                                hintText: 'Enter Here',
+                                hintStyle: GoogleFonts.inter(
+                                    color: AppColors.blackColor.withOpacity(0.5),
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 12.sp
+                                ),
+                                border: outlinedBorder,
+                                enabledBorder: outlinedBorder,
+                                focusedBorder: outlinedBorder
+                            ),
+                            // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                            onFieldSubmitted: (String val){
+
+                              Utils.fieldFocusChange(
+                                  context: context,
+                                  currentFocus: _locationFocus,
+                                  nextFocus: _phoneFocus
+                              );
+
+                            }
+                        )
+                    )
+                ),
+                AuthWidgets.fullWidthTextField(
+                    context: context,
+                    textColor: AppColors.blackColor,
+                    textWeight: FontWeight.w500,
+                    label: 'Phone Number',
+                    height: screenHeight * 0.15,
+                    child: SizedBox(
+                        height: screenHeight * 0.066,
+                        child: TextFormField(
+                            focusNode: _phoneFocus,
+                            keyboardType: TextInputType.phone,
+                            controller: _phone,
+                            textInputAction: TextInputAction.done,
+                            decoration: InputDecoration(
+                                hintText: 'Enter Here',
+                                hintStyle: GoogleFonts.inter(
+                                    color: AppColors.blackColor.withOpacity(0.5),
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 12.sp
+                                ),
+                                border: outlinedBorder,
+                                enabledBorder: outlinedBorder,
+                                focusedBorder: outlinedBorder
+                            )
+                        )
+                    )
+                )
+              ]
+            )
+          )
+        ),
+        bottomNavigationBar: BottomAppBar(
+            color: Colors.transparent,
+          child: BlocConsumer<OutletBloc,OutletState>(
+              bloc: _outletBloc,
+              listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
+              buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
+              listener: (BuildContext context , OutletState state){
+
+                if(state is SuccessNavigationState){
+
+                  Navigator.pushNamed(context, RoutesName.outletActivity);
+
+                }
+
+                if(state is FailureToastState){
+
+                  Utils.flushBarMessage(
+                      title: 'Error',
+                      message: 'Outlet not created',
+                      context: context,
+                      bgColor: AppColors.errorBgColor
+                  );
+
+                }
+
+              },
+              builder: (BuildContext context, OutletState state){
+
+                return LoadingButton(
+                    loading: state is AddOutletLoadingState ? true : false,
+                    title: 'Submit',
+                    btnWidth: screenWidth / 1.2,
+                    btnHeight: screenHeight * 0.07,
+                    onPressed: (){
+
+                      if(FormValidation.isEmpty(_storeId.text) || FormValidation.isEmpty(_storeName.text) || FormValidation.isEmpty(_phone.text) || FormValidation.isEmpty(_location.text)){
+
+                        Utils.toastMessage(
+                            message: 'Please fill all fields',
+                            bgColor: AppColors.errorBgColor
+                        );
+
+                      }else{
+
+                        final Map<String,dynamic> data = CreateOutletModel(
+                            name: _storeName.text,
+                            number: _phone.text,
+                            location: _location.text,
+                            storeId: _storeId.text
+                        ).toJson();
+
+                        _outletBloc.add(
+                            AddOutletEvent(
+                                data: data
+                            )
+                        );
+
+                      }
+
+                    }
                 );
 
               }
-
-            },
-            builder: (BuildContext context, OutletState state){
-
-              return LoadingButton(
-                  loading: state is AddOutletLoadingState ? true : false,
-                  title: 'Submit',
-                  btnWidth: screenWidth / 1.2,
-                  btnHeight: screenHeight * 0.07,
-                  onPressed: (){
-
-                    if(FormValidation.isEmpty(_storeId.text) || FormValidation.isEmpty(_storeName.text) || FormValidation.isEmpty(_phone.text) || FormValidation.isEmpty(_location.text)){
-
-                      Utils.toastMessage(
-                          message: 'Please fill all fields',
-                          bgColor: AppColors.errorBgColor
-                      );
-
-                    }else{
-
-                      final Map<String,dynamic> data = CreateOutletModel(
-                          name: _storeName.text,
-                          number: _phone.text,
-                          location: _location.text,
-                          storeId: _storeId.text
-                      ).toJson();
-
-                      _outletBloc.add(
-                          AddOutletEvent(
-                              data: data
-                          )
-                      );
-
-                    }
-
-                  }
-              );
-
-            }
+          )
         )
       )
     );

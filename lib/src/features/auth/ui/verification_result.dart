@@ -27,41 +27,43 @@ class _VerificationResultState extends State<VerificationResult> {
   Widget build(BuildContext context) {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
-    ScreenUtil.init(context);
 
-    return Scaffold(
-      backgroundColor: AppColors.primaryColor,
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          SvgPicture.asset(
-            'assets/images/verified.svg'
-          ),
-          Text(
-              'Your Gmail is Verified',
-              style: TextStyle(
-                  fontSize: 17.sp,
-                  fontFamily: CustomFonts.creatoDisplay,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.whiteColor
-              )
-          ),
-          SizedBox(
-              height: screenHeight * 0.01
-          ),
-          Center(
-            child: Text(
-                'You will be redirected to the main page in a\nfew moments',
-                textAlign: TextAlign.center,
+    return PopScope(
+        onPopInvoked: (bool val)=>Navigator.pushNamed(context, RoutesName.loginActivity),
+      child: Scaffold(
+        backgroundColor: AppColors.primaryColor,
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            SvgPicture.asset(
+              'assets/images/verified.svg'
+            ),
+            Text(
+                'Your Gmail is Verified',
                 style: TextStyle(
-                    fontSize: 13.sp,
-                    fontFamily: CustomFonts.airbnbCerealWBk,
-                    fontWeight: FontWeight.w400,
+                    fontSize: 17.sp,
+                    fontFamily: CustomFonts.creatoDisplay,
+                    fontWeight: FontWeight.w800,
                     color: AppColors.whiteColor
                 )
+            ),
+            SizedBox(
+                height: screenHeight * 0.01
+            ),
+            Center(
+              child: Text(
+                  'You will be redirected to the main page in a\nfew moments',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 13.sp,
+                      fontFamily: CustomFonts.airbnbCerealWBk,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.whiteColor
+                  )
+              )
             )
-          )
-        ]
+          ]
+        )
       )
     );
 

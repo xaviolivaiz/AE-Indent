@@ -114,15 +114,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       if(event.category == 'All'){
 
-        // _grandTotal = 0;
-
         final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProducts();
-
-        // for(int i=0; i<items.data!.length; i++){
-        //
-        //   _grandTotal += double.parse(items.data![i].productPrice.toString()).toInt() * double.parse(items.data![i].quantity.toString()).toInt();
-        //
-        // }
 
         emit(LoadProductsSuccessState(
             items: items
@@ -130,15 +122,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       }else{
 
-        // _grandTotal = 0;
-
         final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProductsByCategory(event.category);
-
-        // for(int i=0; i<items.data!.length; i++){
-        //
-        //   _grandTotal += double.parse(items.data![i].productPrice.toString()).toInt() * double.parse(items.data![i].quantity.toString()).toInt();
-        //
-        // }
 
         emit(LoadProductsSuccessState(
             items: items
@@ -183,14 +167,20 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
     if (state is LoadProductsSuccessState) {
 
-      // _grandTotal = 0;
+      _grandTotal = 0;
+
       final LoadProductsSuccessState currentState = state as LoadProductsSuccessState;
       final List<load_product_model.Data> updatedItems = currentState.items.data!.map((load_product_model.Data item) {
 
         if (item.id == event.itemId) {
 
+          if(!_selectedSaleIds.contains(event.itemId)){
+
+            _selectedSaleIds.add(item.id!.toInt());
+
+          }
+
           _grandTotal += event.totalProductPrice;
-          _selectedSaleIds.add(item.id!.toInt());
 
           return load_product_model.Data(
               id: item.id,
@@ -209,9 +199,17 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
               created: item.created
           );
 
-        }
+        }else{
 
-        return item;
+          if(_selectedSaleIds.contains(item.id)){
+
+            _grandTotal += int.parse(item.totalProductPrice.toString());
+
+          }
+
+          return item;
+
+        }
 
       }).toList();
 

@@ -50,280 +50,282 @@ class _LoadState extends State<Load> {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
-    ScreenUtil.init(context);
 
-    return BlocConsumer<LoadBloc,LoadState>(
-        bloc: _loadBloc,
-        buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
-        listener: (BuildContext context , LoadState state){
+    return PopScope(
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      child: BlocConsumer<LoadBloc,LoadState>(
+          bloc: _loadBloc,
+          buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
+          listener: (BuildContext context , LoadState state){
 
-          if(state is LoadSuccessNavigationState){
+            if(state is LoadSuccessNavigationState){
 
-            Navigator.pushNamed(context, RoutesName.loadActivity);
+              Navigator.pushNamed(context, RoutesName.loadActivity);
 
-          }
+            }
 
-          if(state is LoadFailureToastState){
+            if(state is LoadFailureToastState){
 
-            Utils.flushBarMessage(
-                title: 'Error',
-                message: 'Product not added',
-                context: context,
-                bgColor: AppColors.errorBgColor
+              Utils.flushBarMessage(
+                  title: 'Error',
+                  message: 'Product not added',
+                  context: context,
+                  bgColor: AppColors.errorBgColor
+              );
+
+            }
+
+          },
+          builder: (BuildContext context, LoadState state){
+
+            return Scaffold(
+                backgroundColor: AppColors.whiteColor,
+                appBar: AppBar(
+                    leading: _appbarWidgets.leadingBackButton(
+                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                    ),
+                    title: _appbarWidgets.appbarTitle(
+                        title: 'Load'
+                    ),
+                    centerTitle: true,
+                    forceMaterialTransparency: true
+                ),
+                body: SingleChildScrollView(
+                    child: Padding(
+                        padding: EdgeInsets.symmetric(
+                            vertical: screenHeight * 0.01,
+                            horizontal: screenWidth * 0.05
+                        ),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              SizedBox(
+                                  height: screenHeight * 0.03
+                              ),
+                              BlocConsumer<CategoryBloc,CategoryState>(
+                                  bloc: _categoryBloc,
+                                  listener: (BuildContext context, CategoryState state){},
+                                  builder: (BuildContext context, CategoryState state){
+
+                                    switch(state.runtimeType){
+
+                                      case CategoryLoadingState:
+                                        return const Center(
+                                            child: CircularProgressIndicator()
+                                        );
+
+                                      case CategorySuccessState:
+                                        final CategorySuccessState successState = state as CategorySuccessState;
+                                        return Container(
+                                            decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(8),
+                                                border: Border.all(
+                                                    color: AppColors.blackColor.withOpacity(0.2)
+                                                )
+                                            ),
+                                            width: double.infinity,
+                                            height: screenHeight * 0.07,
+                                            alignment: Alignment.center,
+                                            child: DropdownButton<String>(
+                                              // focusNode: _countryCodeFocus,
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 20
+                                                ),
+                                                borderRadius: BorderRadius.circular(8),
+                                                underline: const SizedBox(),
+                                                dropdownColor: AppColors.primaryColor,
+                                                isDense: true,
+                                                isExpanded: true,
+                                                icon: const Icon(
+                                                    Icons.keyboard_arrow_down
+                                                ),
+                                                style: TextStyle(
+                                                    fontWeight: FontWeight.w400,
+                                                    fontSize: 12.00.sp,
+                                                    color: AppColors.blackColor
+                                                ),
+                                                hint: Text(
+                                                    'Category',
+                                                    style: TextStyle(
+                                                        fontWeight: FontWeight.w400,
+                                                        fontSize: 12.00.sp,
+                                                        color: AppColors.blackColor
+                                                    )
+                                                ),
+                                                items: successState.items.data!.map<DropdownMenuItem<String>>((String val){
+
+                                                  return DropdownMenuItem<String>(
+                                                      value: val,
+                                                      child: Text(
+                                                          val
+                                                      )
+                                                  );
+
+                                                }).toList(),
+                                                onChanged: (String? val)=> _loadBloc.add(LoadProductsFetchEvent(
+                                                    category: val.toString()
+                                                ))
+                                            )
+                                        );
+
+                                      case ProductErrorState:
+                                        return const Center(
+                                            child: Text(
+                                                'something went wrong'
+                                            )
+                                        );
+
+                                      default:
+                                        return Container();
+
+                                    }
+
+                                  }
+                              ),
+                              Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: screenHeight * 0.015
+                                  ),
+                                  child: Divider(
+                                      color: AppColors.blackColor.withOpacity(0.2)
+                                  )
+                              ),
+                              BlocConsumer<LoadBloc,LoadState>(
+                                  bloc: _loadBloc,
+                                  listener: (BuildContext context, LoadState state){},
+                                  builder: (BuildContext context, LoadState state){
+
+                                    switch(state.runtimeType){
+
+                                      case ProductLoadingState:
+                                        return const Center(
+                                            child: CircularProgressIndicator()
+                                        );
+
+                                      case LoadProductsSuccessState:
+                                        final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
+                                        return ListView.builder(
+                                            shrinkWrap: true,
+                                            physics: const NeverScrollableScrollPhysics(),
+                                            itemCount: successState.items.data!.length,
+                                            itemBuilder: (BuildContext context, int index){
+
+                                              final load_model.Data listValue = successState.items.data![index];
+
+                                              return Padding(
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: screenHeight * 0.013
+                                                  ),
+                                                  child: SwipeActionCell(
+                                                    key: ObjectKey(index),
+                                                      trailingActions: <SwipeAction>[
+                                                        SwipeAction(
+                                                            icon: const Icon(
+                                                              Icons.delete_forever,
+                                                              color: AppColors.errorBgColor
+                                                            ),
+                                                            onTap: (CompletionHandler handler) async => _loadBloc.add(DeleteLoadProductEvent(
+                                                                id: listValue.id.toString()
+                                                            )),
+                                                            color: AppColors.deleteBgColor
+                                                        )
+                                                      ],
+                                                    child: ListTile(
+                                                        leading: Container(
+                                                            width: screenWidth * 0.13,
+                                                            height: double.infinity,
+                                                            padding: EdgeInsets.symmetric(
+                                                                vertical: screenHeight * 0.01
+                                                            ),
+                                                            decoration: BoxDecoration(
+                                                                borderRadius: BorderRadius.circular(8),
+                                                                color: AppColors.productImageBgColor,
+                                                              image: DecorationImage(
+                                                                fit: BoxFit.cover,
+                                                                  image: CachedNetworkImageProvider(
+                                                                      '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                                  )
+                                                              )
+                                                            )
+                                                        ),
+                                                        title: Text(
+                                                            listValue.productName.toString(),
+                                                            style: GoogleFonts.inter(
+                                                                fontSize: 12.sp,
+                                                                fontWeight: FontWeight.w400,
+                                                                color: AppColors.blackColor
+                                                            )
+                                                        ),
+                                                        subtitle: RichText(
+                                                          text: TextSpan(
+                                                            text: listValue.productDetails,
+                                                              style: GoogleFonts.inter(
+                                                                  fontSize: 16.sp,
+                                                                  fontWeight: FontWeight.w700,
+                                                                  color: AppColors.primaryColor
+                                                              ),
+                                                            children: <InlineSpan>[
+                                                              TextSpan(
+                                                                text: ' ${int.parse(listValue.productPrice.toString()).inRupeesFormat()}',
+                                                                  style: GoogleFonts.inter(
+                                                                      fontSize: 12.sp,
+                                                                      fontWeight: FontWeight.w400,
+                                                                      color: AppColors.primaryColor
+                                                                  )
+                                                              )
+                                                            ]
+                                                          )
+                                                        ),
+                                                        trailing: Container(
+                                                            decoration: BoxDecoration(
+                                                              color: AppColors.greenColor,
+                                                                borderRadius: BorderRadius.circular(8),
+                                                                border: Border.all(
+                                                                    color: AppColors.outlineBorderColor,
+                                                                    width: 1.3
+                                                                )
+                                                            ),
+                                                            width: screenWidth * 0.18,
+                                                            alignment: Alignment.center,
+                                                            height: screenHeight * 0.05,
+                                                            child: Text(
+                                                                listValue.quantity.toString(),
+                                                                style: GoogleFonts.inter(
+                                                                    color: AppColors.whiteColor,
+                                                                    fontWeight: FontWeight.w500,
+                                                                    fontSize: 11.sp
+                                                                )
+                                                            )
+                                                        )
+                                                    )
+                                                  )
+                                              );
+
+                                            }
+                                        );
+
+                                      case ProductErrorState:
+                                        return const Center(
+                                            child: Text(
+                                                'something went wrong'
+                                            )
+                                        );
+
+                                      default:
+                                        return Container();
+
+                                    }
+
+                                  }
+                              )
+                            ]
+                        )
+                    )
+                )
             );
 
           }
-
-        },
-        builder: (BuildContext context, LoadState state){
-
-          return Scaffold(
-              backgroundColor: AppColors.whiteColor,
-              appBar: AppBar(
-                  leading: _appbarWidgets.leadingBackButton(
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
-                  ),
-                  title: _appbarWidgets.appbarTitle(
-                      title: 'Load'
-                  ),
-                  centerTitle: true,
-                  forceMaterialTransparency: true
-              ),
-              body: SingleChildScrollView(
-                  child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          vertical: screenHeight * 0.01,
-                          horizontal: screenWidth * 0.05
-                      ),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            SizedBox(
-                                height: screenHeight * 0.03
-                            ),
-                            BlocConsumer<CategoryBloc,CategoryState>(
-                                bloc: _categoryBloc,
-                                listener: (BuildContext context, CategoryState state){},
-                                builder: (BuildContext context, CategoryState state){
-
-                                  switch(state.runtimeType){
-
-                                    case CategoryLoadingState:
-                                      return const Center(
-                                          child: CircularProgressIndicator()
-                                      );
-
-                                    case CategorySuccessState:
-                                      final CategorySuccessState successState = state as CategorySuccessState;
-                                      return Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(8),
-                                              border: Border.all(
-                                                  color: AppColors.blackColor.withOpacity(0.2)
-                                              )
-                                          ),
-                                          width: double.infinity,
-                                          height: screenHeight * 0.07,
-                                          alignment: Alignment.center,
-                                          child: DropdownButton<String>(
-                                            // focusNode: _countryCodeFocus,
-                                              padding: const EdgeInsets.symmetric(
-                                                  horizontal: 20
-                                              ),
-                                              borderRadius: BorderRadius.circular(8),
-                                              underline: const SizedBox(),
-                                              dropdownColor: AppColors.primaryColor,
-                                              isDense: true,
-                                              isExpanded: true,
-                                              icon: const Icon(
-                                                  Icons.keyboard_arrow_down
-                                              ),
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.w400,
-                                                  fontSize: 12.00.sp,
-                                                  color: AppColors.blackColor
-                                              ),
-                                              hint: Text(
-                                                  'Category',
-                                                  style: TextStyle(
-                                                      fontWeight: FontWeight.w400,
-                                                      fontSize: 12.00.sp,
-                                                      color: AppColors.blackColor
-                                                  )
-                                              ),
-                                              items: successState.items.data!.map<DropdownMenuItem<String>>((String val){
-
-                                                return DropdownMenuItem<String>(
-                                                    value: val,
-                                                    child: Text(
-                                                        val
-                                                    )
-                                                );
-
-                                              }).toList(),
-                                              onChanged: (String? val)=> _loadBloc.add(LoadProductsFetchEvent(
-                                                  category: val.toString()
-                                              ))
-                                          )
-                                      );
-
-                                    case ProductErrorState:
-                                      return const Center(
-                                          child: Text(
-                                              'something went wrong'
-                                          )
-                                      );
-
-                                    default:
-                                      return Container();
-
-                                  }
-
-                                }
-                            ),
-                            Padding(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: screenHeight * 0.015
-                                ),
-                                child: Divider(
-                                    color: AppColors.blackColor.withOpacity(0.2)
-                                )
-                            ),
-                            BlocConsumer<LoadBloc,LoadState>(
-                                bloc: _loadBloc,
-                                listener: (BuildContext context, LoadState state){},
-                                builder: (BuildContext context, LoadState state){
-
-                                  switch(state.runtimeType){
-
-                                    case ProductLoadingState:
-                                      return const Center(
-                                          child: CircularProgressIndicator()
-                                      );
-
-                                    case LoadProductsSuccessState:
-                                      final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
-                                      return ListView.builder(
-                                          shrinkWrap: true,
-                                          physics: const NeverScrollableScrollPhysics(),
-                                          itemCount: successState.items.data!.length,
-                                          itemBuilder: (BuildContext context, int index){
-
-                                            final load_model.Data listValue = successState.items.data![index];
-
-                                            return Padding(
-                                                padding: EdgeInsets.symmetric(
-                                                    vertical: screenHeight * 0.013
-                                                ),
-                                                child: SwipeActionCell(
-                                                  key: ObjectKey(index),
-                                                    trailingActions: <SwipeAction>[
-                                                      SwipeAction(
-                                                          icon: const Icon(
-                                                            Icons.delete_forever,
-                                                            color: AppColors.errorBgColor
-                                                          ),
-                                                          onTap: (CompletionHandler handler) async => _loadBloc.add(DeleteLoadProductEvent(
-                                                              id: listValue.id.toString()
-                                                          )),
-                                                          color: AppColors.deleteBgColor
-                                                      )
-                                                    ],
-                                                  child: ListTile(
-                                                      leading: Container(
-                                                          width: screenWidth * 0.13,
-                                                          height: double.infinity,
-                                                          padding: EdgeInsets.symmetric(
-                                                              vertical: screenHeight * 0.01
-                                                          ),
-                                                          decoration: BoxDecoration(
-                                                              borderRadius: BorderRadius.circular(8),
-                                                              color: AppColors.productImageBgColor,
-                                                            image: DecorationImage(
-                                                              fit: BoxFit.cover,
-                                                                image: CachedNetworkImageProvider(
-                                                                    '${ApiUrls.imageUrl}${listValue.imageUrl}'
-                                                                )
-                                                            )
-                                                          )
-                                                      ),
-                                                      title: Text(
-                                                          listValue.productName.toString(),
-                                                          style: GoogleFonts.inter(
-                                                              fontSize: 12.sp,
-                                                              fontWeight: FontWeight.w400,
-                                                              color: AppColors.blackColor
-                                                          )
-                                                      ),
-                                                      subtitle: RichText(
-                                                        text: TextSpan(
-                                                          text: listValue.productDetails,
-                                                            style: GoogleFonts.inter(
-                                                                fontSize: 16.sp,
-                                                                fontWeight: FontWeight.w700,
-                                                                color: AppColors.primaryColor
-                                                            ),
-                                                          children: <InlineSpan>[
-                                                            TextSpan(
-                                                              text: ' ${int.parse(listValue.productPrice.toString()).inRupeesFormat()}',
-                                                                style: GoogleFonts.inter(
-                                                                    fontSize: 12.sp,
-                                                                    fontWeight: FontWeight.w400,
-                                                                    color: AppColors.primaryColor
-                                                                )
-                                                            )
-                                                          ]
-                                                        )
-                                                      ),
-                                                      trailing: Container(
-                                                          decoration: BoxDecoration(
-                                                            color: AppColors.greenColor,
-                                                              borderRadius: BorderRadius.circular(8),
-                                                              border: Border.all(
-                                                                  color: AppColors.outlineBorderColor,
-                                                                  width: 1.3
-                                                              )
-                                                          ),
-                                                          width: screenWidth * 0.18,
-                                                          alignment: Alignment.center,
-                                                          height: screenHeight * 0.05,
-                                                          child: Text(
-                                                              listValue.quantity.toString() ?? '1',
-                                                              style: GoogleFonts.inter(
-                                                                  color: AppColors.whiteColor,
-                                                                  fontWeight: FontWeight.w500,
-                                                                  fontSize: 11.sp
-                                                              )
-                                                          )
-                                                      )
-                                                  )
-                                                )
-                                            );
-
-                                          }
-                                      );
-
-                                    case ProductErrorState:
-                                      return const Center(
-                                          child: Text(
-                                              'something went wrong'
-                                          )
-                                      );
-
-                                    default:
-                                      return Container();
-
-                                  }
-
-                                }
-                            )
-                          ]
-                      )
-                  )
-              )
-          );
-
-        }
+      )
     );
 
   }

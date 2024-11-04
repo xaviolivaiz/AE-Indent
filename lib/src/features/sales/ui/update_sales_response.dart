@@ -25,30 +25,31 @@ class _UpdateSalesResponseState extends State<UpdateSalesResponse> {
   @override
   Widget build(BuildContext context) {
 
-    ScreenUtil.init(context);
-
-    return Scaffold(
-        backgroundColor: AppColors.primaryColor,
-        body: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              SvgPicture.asset(
-                  'assets/images/verified.svg'
-              ),
-              Center(
-                child: Text(
-                    'Successfully Payment\nUpdated',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: 17.sp,
-                        fontFamily: CustomFonts.creatoDisplay,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.whiteColor
-                    )
+    return PopScope(
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      child: Scaffold(
+          backgroundColor: AppColors.primaryColor,
+          body: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                SvgPicture.asset(
+                    'assets/images/verified.svg'
+                ),
+                Center(
+                  child: Text(
+                      'Successfully Payment\nUpdated',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: 17.sp,
+                          fontFamily: CustomFonts.creatoDisplay,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.whiteColor
+                      )
+                  )
                 )
-              )
-            ]
-        )
+              ]
+          )
+      )
     );
 
   }

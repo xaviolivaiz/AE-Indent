@@ -26,104 +26,49 @@ class OutletDetail extends StatelessWidget {
     final OutletBloc outletBloc = OutletBloc();
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
-    ScreenUtil.init(context);
 
-    return Scaffold(
-      appBar: AppBar(
-          leading: appbarWidgets.leadingBackButton(
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
-          ),
-          centerTitle: true,
-          forceMaterialTransparency: true
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-            vertical: screenHeight * 0.01,
-            horizontal: screenWidth * 0.05
+    return PopScope(
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      child: Scaffold(
+        appBar: AppBar(
+            leading: appbarWidgets.leadingBackButton(
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+            ),
+            centerTitle: true,
+            forceMaterialTransparency: true
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            SizedBox(
-                height: screenHeight * 0.03
-            ),
-            Text(
-                data.name.toString(),
-                style: GoogleFonts.inter(
-                    fontSize: 26.sp,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primaryColor
-                )
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                vertical: screenHeight * 0.015
+        body: Padding(
+          padding: EdgeInsets.symmetric(
+              vertical: screenHeight * 0.01,
+              horizontal: screenWidth * 0.05
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              SizedBox(
+                  height: screenHeight * 0.03
               ),
-              child: Divider(
-                color: AppColors.blackColor.withOpacity(0.2)
-              )
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text(
-                    'Store ID',
-                    style: GoogleFonts.inter(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.blackColor
-                    )
+              Text(
+                  data.name.toString(),
+                  style: GoogleFonts.inter(
+                      fontSize: 26.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primaryColor
+                  )
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: screenHeight * 0.015
                 ),
-                Text(
-                    data.storeId.toString(),
-                    style: GoogleFonts.inter(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.blackColor
-                    )
+                child: Divider(
+                  color: AppColors.blackColor.withOpacity(0.2)
                 )
-              ]
-            ),
-            SizedBox(
-                height: screenHeight * 0.03
-            ),
-            Row(
+              ),
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
                   Text(
-                      'Location',
-                      style: GoogleFonts.inter(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.blackColor
-                      )
-                  ),
-                  Row(
-                    children: <Widget>[
-                      SvgPicture.asset(
-                          'assets/images/location_navigator.svg',
-                        colorFilter: const ColorFilter.mode(AppColors.blackColor, BlendMode.srcIn),
-                      ),
-                      Text(
-                          data.location.toString(),
-                          style: GoogleFonts.inter(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.blackColor
-                          )
-                      )
-                    ],
-                  )
-                ]
-            ),
-            SizedBox(
-                height: screenHeight * 0.03
-            ),
-            Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Text(
-                      'Phone Number',
+                      'Store ID',
                       style: GoogleFonts.inter(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w400,
@@ -131,7 +76,7 @@ class OutletDetail extends StatelessWidget {
                       )
                   ),
                   Text(
-                      data.number.toString(),
+                      data.storeId.toString(),
                       style: GoogleFonts.inter(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w400,
@@ -139,53 +84,111 @@ class OutletDetail extends StatelessWidget {
                       )
                   )
                 ]
-            )
-          ]
-        )
-      ),
-        floatingActionButton: BlocConsumer<OutletBloc,OutletState>(
-            bloc: outletBloc,
-            listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
-            buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
-            listener: (BuildContext context , OutletState state){
+              ),
+              SizedBox(
+                  height: screenHeight * 0.03
+              ),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Text(
+                        'Location',
+                        style: GoogleFonts.inter(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blackColor
+                        )
+                    ),
+                    Row(
+                      children: <Widget>[
+                        SvgPicture.asset(
+                            'assets/images/location_navigator.svg',
+                          colorFilter: const ColorFilter.mode(AppColors.blackColor, BlendMode.srcIn),
+                        ),
+                        Text(
+                            data.location.toString(),
+                            style: GoogleFonts.inter(
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.blackColor
+                            )
+                        )
+                      ],
+                    )
+                  ]
+              ),
+              SizedBox(
+                  height: screenHeight * 0.03
+              ),
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Text(
+                        'Phone Number',
+                        style: GoogleFonts.inter(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blackColor
+                        )
+                    ),
+                    Text(
+                        data.number.toString(),
+                        style: GoogleFonts.inter(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blackColor
+                        )
+                    )
+                  ]
+              )
+            ]
+          )
+        ),
+          floatingActionButton: BlocConsumer<OutletBloc,OutletState>(
+              bloc: outletBloc,
+              listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
+              buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
+              listener: (BuildContext context , OutletState state){
 
-              if(state is SuccessNavigationState){
+                if(state is SuccessNavigationState){
 
-                Navigator.pushNamed(context, RoutesName.outletActivity);
+                  Navigator.pushNamed(context, RoutesName.outletActivity);
 
-              }
+                }
 
-              if(state is FailureToastState){
+                if(state is FailureToastState){
 
-                Utils.flushBarMessage(
-                    title: 'Error',
-                    message: 'Outlet not deletede',
-                    context: context,
-                    bgColor: AppColors.errorBgColor
+                  Utils.flushBarMessage(
+                      title: 'Error',
+                      message: 'Outlet not deletede',
+                      context: context,
+                      bgColor: AppColors.errorBgColor
+                  );
+
+                }
+
+              },
+              builder: (BuildContext context, OutletState state){
+
+                return LoadingButton(
+                  loading: state is DeleteOutletLoadingState ? true : false,
+                    bgColor: AppColors.deleteColor,
+                    title: 'Delete Store',
+                    btnWidth: screenWidth / 1.2,
+                    btnHeight: screenHeight * 0.07,
+                    onPressed: ()=> outletBloc.add(
+                      DeleteOutletEvent(
+                          id: data.id.toString()
+                      )
+                    )
                 );
 
               }
-
-            },
-            builder: (BuildContext context, OutletState state){
-
-              return LoadingButton(
-                loading: state is DeleteOutletLoadingState ? true : false,
-                  bgColor: AppColors.deleteColor,
-                  title: 'Delete Store',
-                  btnWidth: screenWidth / 1.2,
-                  btnHeight: screenHeight * 0.07,
-                  onPressed: ()=> outletBloc.add(
-                    DeleteOutletEvent(
-                        id: data.id.toString()
-                    )
-                  )
-              );
-
-            }
-        ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
+          ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
+      )
     );
 
   }
+
 }

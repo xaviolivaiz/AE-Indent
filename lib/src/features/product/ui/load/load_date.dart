@@ -28,129 +28,131 @@ class _LoadDateState extends State<LoadDate> {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
-    ScreenUtil.init(context);
 
-    return BlocBuilder<LoadBloc,LoadState>(
-        bloc: _loadBloc,
-        buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
-        builder: (BuildContext context, LoadState state){
+    return PopScope(
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      child: BlocBuilder<LoadBloc,LoadState>(
+          bloc: _loadBloc,
+          buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
+          builder: (BuildContext context, LoadState state){
 
-          return Scaffold(
-              backgroundColor: AppColors.whiteColor,
-              appBar: AppBar(
-                  leading: _appbarWidgets.leadingBackButton(
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
-                  ),
-                  title: _appbarWidgets.appbarTitle(
-                      title: 'Load'
-                  ),
-                  actions: <Widget>[
-                    InkWell(
-                      onTap: ()=> Navigator.pushNamed(context, RoutesName.loadActivity),
-                      child: const Icon(
-                          Icons.list,
-                          color: AppColors.primaryColor
-                      )
+            return Scaffold(
+                backgroundColor: AppColors.whiteColor,
+                appBar: AppBar(
+                    leading: _appbarWidgets.leadingBackButton(
+                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
                     ),
-                    SizedBox(
-                        width: screenWidth * 0.05
-                    )
-                  ],
-                  centerTitle: true,
-                  forceMaterialTransparency: true
-              ),
-              body: Padding(
-                  padding: EdgeInsets.symmetric(
-                      vertical: screenHeight * 0.01,
-                      horizontal: screenWidth * 0.05
-                  ),
-                  child: Column(
-                      children: <Widget>[
-                        Container(
-                            width: double.infinity,
-                            height: screenHeight * 0.055,
-                            decoration: BoxDecoration(
-                                color: AppColors.calenderTitleBgColor,
-                                borderRadius: BorderRadius.circular(5)
-                            ),
-                            margin: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.055
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                                'Select Date',
-                                style: GoogleFonts.inter(
-                                    color: AppColors.blackColor,
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 12.sp
-                                )
-                            )
-                        ),
-                        Container(
-                            decoration: BoxDecoration(
-                                color: AppColors.whiteColor,
-                                borderRadius: BorderRadius.circular(10),
-                                boxShadow: <BoxShadow>[
-                                  BoxShadow(
-                                      color: AppColors.calenderShadowColor.withOpacity(0.2),
-                                      offset: const Offset(0, 3),
-                                      blurRadius: 23
-                                  )
-                                ]
-                            ),
-                            padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.01
-                            ),
-                            child: TableCalendar<dynamic>(
-                                daysOfWeekVisible: false,
-                                onDaySelected: (DateTime date, DateTime events)=> _loadBloc.add(AddLoadDatePickedEvent(
-                                    dateTime: date
-                                )),
-                                currentDay: _loadBloc.chosenDate,
-                                focusedDay: DateTime.now(),
-                                firstDay: DateTime(2023),
-                                lastDay: DateTime(2222)
-                            )
+                    title: _appbarWidgets.appbarTitle(
+                        title: 'Load'
+                    ),
+                    actions: <Widget>[
+                      InkWell(
+                        onTap: ()=> Navigator.pushNamed(context, RoutesName.loadActivity),
+                        child: const Icon(
+                            Icons.list,
+                            color: AppColors.primaryColor
                         )
-                      ]
-                  )
-              ),
-              floatingActionButton: FloatingActionButton.large(
-                  focusColor: Colors.transparent,
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                  foregroundColor: Colors.transparent,
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity, arguments: _loadBloc.chosenDate.toString().split(' ').first),
-                  child: Container(
-                      width: screenWidth * 0.3,
-                      height: screenHeight * 0.05,
-                      decoration: BoxDecoration(
-                          color: AppColors.primaryColor,
-                          borderRadius: BorderRadius.circular(8)
                       ),
-                      child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: <Widget>[
-                            Text(
-                                'Continue',
-                                style: GoogleFonts.inter(
-                                    color: AppColors.whiteColor,
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 12.sp
-                                )
-                            ),
-                            Icon(
-                                Icons.arrow_forward_ios,
-                                color: AppColors.whiteColor,
-                                size: screenWidth * 0.03
-                            )
-                          ]
+                      SizedBox(
+                          width: screenWidth * 0.05
                       )
-                  )
-              )
-          );
+                    ],
+                    centerTitle: true,
+                    forceMaterialTransparency: true
+                ),
+                body: Padding(
+                    padding: EdgeInsets.symmetric(
+                        vertical: screenHeight * 0.01,
+                        horizontal: screenWidth * 0.05
+                    ),
+                    child: Column(
+                        children: <Widget>[
+                          Container(
+                              width: double.infinity,
+                              height: screenHeight * 0.055,
+                              decoration: BoxDecoration(
+                                  color: AppColors.calenderTitleBgColor,
+                                  borderRadius: BorderRadius.circular(5)
+                              ),
+                              margin: EdgeInsets.symmetric(
+                                  vertical: screenHeight * 0.055
+                              ),
+                              alignment: Alignment.center,
+                              child: Text(
+                                  'Select Date',
+                                  style: GoogleFonts.inter(
+                                      color: AppColors.blackColor,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 12.sp
+                                  )
+                              )
+                          ),
+                          Container(
+                              decoration: BoxDecoration(
+                                  color: AppColors.whiteColor,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: <BoxShadow>[
+                                    BoxShadow(
+                                        color: AppColors.calenderShadowColor.withOpacity(0.2),
+                                        offset: const Offset(0, 3),
+                                        blurRadius: 23
+                                    )
+                                  ]
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                  vertical: screenHeight * 0.01
+                              ),
+                              child: TableCalendar<dynamic>(
+                                  daysOfWeekVisible: false,
+                                  onDaySelected: (DateTime date, DateTime events)=> _loadBloc.add(AddLoadDatePickedEvent(
+                                      dateTime: date
+                                  )),
+                                  currentDay: _loadBloc.chosenDate,
+                                  focusedDay: DateTime.now(),
+                                  firstDay: DateTime(2023),
+                                  lastDay: DateTime(2222)
+                              )
+                          )
+                        ]
+                    )
+                ),
+                floatingActionButton: FloatingActionButton.large(
+                    focusColor: Colors.transparent,
+                    backgroundColor: Colors.transparent,
+                    elevation: 0,
+                    foregroundColor: Colors.transparent,
+                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity, arguments: _loadBloc.chosenDate.toString().split(' ').first),
+                    child: Container(
+                        width: screenWidth * 0.3,
+                        height: screenHeight * 0.05,
+                        decoration: BoxDecoration(
+                            color: AppColors.primaryColor,
+                            borderRadius: BorderRadius.circular(8)
+                        ),
+                        child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: <Widget>[
+                              Text(
+                                  'Continue',
+                                  style: GoogleFonts.inter(
+                                      color: AppColors.whiteColor,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 12.sp
+                                  )
+                              ),
+                              Icon(
+                                  Icons.arrow_forward_ios,
+                                  color: AppColors.whiteColor,
+                                  size: screenWidth * 0.03
+                              )
+                            ]
+                        )
+                    )
+                )
+            );
 
-        }
+          }
+      )
     );
 
   }

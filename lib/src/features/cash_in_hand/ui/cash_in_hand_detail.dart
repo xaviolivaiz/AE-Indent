@@ -43,7 +43,6 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
-    ScreenUtil.init(context);
 
     return BlocConsumer<SalesBloc,SalesState>(
         bloc: _salesBloc,

@@ -55,7 +55,6 @@ class _RegisterState extends State<Register> {
 
     final double screenHeight = Utils.getActivityScreenHeight(context);
     final double screenWidth = Utils.getActivityScreenWidth(context);
-    ScreenUtil.init(context);
     const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -66,338 +65,341 @@ class _RegisterState extends State<Register> {
         )
     );
 
-    return Scaffold(
-        backgroundColor: AppColors.whiteColor,
-        body: SingleChildScrollView(
-            child: Padding(
-                padding: EdgeInsets.symmetric(
-                    vertical: screenHeight * 0.01,
-                    horizontal: screenWidth * 0.05
-                ),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      SizedBox(
-                          height: screenHeight * 0.15
-                      ),
-                      Text(
-                          'Register',
-                          style: GoogleFonts.inter(
-                              fontSize: 25.sp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primaryColor
-                          )
-                      ),
-                      SizedBox(
-                          height: screenHeight * 0.007
-                      ),
-                      Text(
-                          'Please Register your Account',
-                          style: GoogleFonts.inter(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.blackColor.withOpacity(0.5)
-                          )
-                      ),
-                      SizedBox(
-                          height: screenHeight * 0.03
-                      ),
-                      AuthWidgets.fullWidthTextField(
-                          context: context,
-                          label: 'First Name',
-                          height: screenHeight * 0.13,
-                          child: SizedBox(
-                              height: screenHeight * 0.066,
-                              child: TextFormField(
-                                  focusNode: _nameFocus,
-                                  keyboardType: TextInputType.name,
-                                  controller: _name,
-                                  textInputAction: TextInputAction.done,
-                                  decoration: InputDecoration(
-                                      hintText: 'Enter your name',
-                                      hintStyle: GoogleFonts.inter(
-                                          color: AppColors.outlineBorderColor,
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 12.sp
-                                      ),
-                                      border: outlinedBorder,
-                                      enabledBorder: outlinedBorder,
-                                      focusedBorder: outlinedBorder
-                                  ),
-                                  onFieldSubmitted: (String val){
-
-                                    Utils.fieldFocusChange(
-                                        context: context,
-                                        currentFocus: _nameFocus,
-                                        nextFocus: _emailFocus
-                                    );
-
-                                  }
-                              )
-                          )
-                      ),
-                      AuthWidgets.fullWidthTextField(
-                          context: context,
-                          label: 'E-mail',
-                          height: screenHeight * 0.13,
-                          child: SizedBox(
-                              height: screenHeight * 0.066,
-                              child: TextFormField(
-                                  focusNode: _emailFocus,
-                                  keyboardType: TextInputType.emailAddress,
-                                  controller: _email,
-                                  textInputAction: TextInputAction.done,
-                                  decoration: InputDecoration(
-                                      hintText: 'Enter your email',
-                                      hintStyle: GoogleFonts.inter(
-                                          color: AppColors.outlineBorderColor,
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 12.sp
-                                      ),
-                                      border: outlinedBorder,
-                                      enabledBorder: outlinedBorder,
-                                      focusedBorder: outlinedBorder
-                                  ),
-                                  // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                                  onFieldSubmitted: (String val){
-
-                                    Utils.fieldFocusChange(
-                                        context: context,
-                                        currentFocus: _emailFocus,
-                                        nextFocus: _passwordFocus
-                                    );
-
-                                  }
-                              )
-                          )
-                      ),
-                      AuthWidgets.fullWidthTextField(
-                          context: context,
-                          label: 'Password',
-                          height: screenHeight * 0.13,
-                          child: SizedBox(
-                              height: screenHeight * 0.066,
-                              child: ValueListenableBuilder<bool>(
-                                  valueListenable: _passwordObserver,
-                                  builder: (BuildContext context, bool visibility, Widget? child){
-
-                                    return TextFormField(
-                                        focusNode: _passwordFocus,
-                                        controller: _password,
-                                        keyboardType: TextInputType.text,
-                                        textInputAction: TextInputAction.done,
-                                        inputFormatters: <TextInputFormatter>[
-                                          FormValidation.ignoreDots
-                                        ],
-                                        obscureText: _passwordObserver.value,
-                                        obscuringCharacter: '*',
-                                        decoration: InputDecoration(
-                                            suffixIcon: InkWell(
-                                                onTap: () => _passwordObserver.value = !_passwordObserver.value,
-                                                child: Icon(
-                                                    _passwordObserver.value == false ?
-                                                    Icons.visibility : Icons.visibility_off,
-                                                    color: AppColors.eyeIconColor
-                                                )
-                                            ),
-                                            hintText: 'Enter your password',
-                                            hintStyle: GoogleFonts.inter(
-                                                color: AppColors.outlineBorderColor,
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 12.sp
-                                            ),
-                                            border: outlinedBorder,
-                                            enabledBorder: outlinedBorder,
-                                            focusedBorder: outlinedBorder
+    return PopScope(
+        onPopInvoked: (bool val)=>Navigator.pushNamed(context, RoutesName.loginActivity),
+      child: Scaffold(
+          backgroundColor: AppColors.whiteColor,
+          body: SingleChildScrollView(
+              child: Padding(
+                  padding: EdgeInsets.symmetric(
+                      vertical: screenHeight * 0.01,
+                      horizontal: screenWidth * 0.05
+                  ),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        SizedBox(
+                            height: screenHeight * 0.15
+                        ),
+                        Text(
+                            'Register',
+                            style: GoogleFonts.inter(
+                                fontSize: 25.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primaryColor
+                            )
+                        ),
+                        SizedBox(
+                            height: screenHeight * 0.007
+                        ),
+                        Text(
+                            'Please Register your Account',
+                            style: GoogleFonts.inter(
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.blackColor.withOpacity(0.5)
+                            )
+                        ),
+                        SizedBox(
+                            height: screenHeight * 0.03
+                        ),
+                        AuthWidgets.fullWidthTextField(
+                            context: context,
+                            label: 'First Name',
+                            height: screenHeight * 0.13,
+                            child: SizedBox(
+                                height: screenHeight * 0.066,
+                                child: TextFormField(
+                                    focusNode: _nameFocus,
+                                    keyboardType: TextInputType.name,
+                                    controller: _name,
+                                    textInputAction: TextInputAction.done,
+                                    decoration: InputDecoration(
+                                        hintText: 'Enter your name',
+                                        hintStyle: GoogleFonts.inter(
+                                            color: AppColors.outlineBorderColor,
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 12.sp
                                         ),
-                                        // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                                        onFieldSubmitted: (String val){
+                                        border: outlinedBorder,
+                                        enabledBorder: outlinedBorder,
+                                        focusedBorder: outlinedBorder
+                                    ),
+                                    onFieldSubmitted: (String val){
 
-                                          Utils.fieldFocusChange(
-                                              context: context,
-                                              currentFocus: _passwordFocus,
-                                              nextFocus: _confirmPasswordFocus
-                                          );
-
-                                        }
-                                    );
-
-                                  }
-                              )
-                          )
-                      ),
-                      AuthWidgets.fullWidthTextField(
-                          context: context,
-                          label: 'Confirm Password',
-                          height: screenHeight * 0.13,
-                          child: SizedBox(
-                              height: screenHeight * 0.066,
-                              child: ValueListenableBuilder<bool>(
-                                  valueListenable: _confirmPasswordObserver,
-                                  builder: (BuildContext context, bool visibility, Widget? child){
-
-                                    return TextFormField(
-                                        focusNode: _confirmPasswordFocus,
-                                        controller: _confirmPassword,
-                                        keyboardType: TextInputType.text,
-                                        textInputAction: TextInputAction.done,
-                                        inputFormatters: <TextInputFormatter>[
-                                          FormValidation.ignoreDots
-                                        ],
-                                        obscureText: _confirmPasswordObserver.value,
-                                        obscuringCharacter: '*',
-                                        decoration: InputDecoration(
-                                            suffixIcon: InkWell(
-                                                onTap: () => _confirmPasswordObserver.value = !_confirmPasswordObserver.value,
-                                                child: Icon(
-                                                    _confirmPasswordObserver.value == false ?
-                                                    Icons.visibility : Icons.visibility_off,
-                                                    color: AppColors.eyeIconColor
-                                                )
-                                            ),
-                                            hintText: 'Enter your password',
-                                            hintStyle: GoogleFonts.inter(
-                                                color: AppColors.outlineBorderColor,
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 12.sp
-                                            ),
-                                            border: outlinedBorder,
-                                            enabledBorder: outlinedBorder,
-                                            focusedBorder: outlinedBorder
-                                        ),
-                                        // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                                        onFieldSubmitted: (String val){}
-                                    );
-
-                                  }
-                              )
-                          )
-                      ),
-                      Padding(
-                          padding:  EdgeInsets.symmetric(
-                              vertical: screenHeight * 0.03
-                          ),
-                          child: BlocConsumer<AuthBloc,AuthState>(
-                            bloc: _authBloc,
-                            listenWhen: (AuthState previous, AuthState current)=> current is AuthActionState,
-                            buildWhen: (AuthState previous, AuthState current)=> current is !AuthActionState,
-                            listener: (BuildContext context, AuthState state){
-
-                              if(state is VerifiedEmailNavigationState){
-
-                                _authBloc.add(SendOtpEvent(
-                                    email: _email.text
-                                ));
-
-                              }
-
-                              if(state is VerifyEmailFailureToastState){
-
-                                Utils.flushBarMessage(
-                                    title: 'Error',
-                                    message: state.message,
-                                    bgColor: AppColors.errorBgColor,
-                                    context: context
-                                );
-
-                              }
-
-                              if(state is NavigateToVerifyOtpState){
-
-                                final RegistrationDataModel data = RegistrationDataModel(
-                                    name: _name.text,
-                                    email: _email.text,
-                                    password: _password.text
-                                );
-
-                                Navigator.pushNamed(context, RoutesName.otpAuthActivity, arguments: <dynamic>[data, state.responseData.data.toString()]);
-
-                              }
-
-                              if(state is FailedOtpToastState){
-
-                                Utils.flushBarMessage(
-                                    title: 'Error',
-                                    message: state.message,
-                                    bgColor: AppColors.errorBgColor,
-                                    context: context
-                                );
-
-                              }
-
-                            },
-                            builder: (BuildContext context, AuthState state){
-
-                              return LoadingButton(
-                                  title: 'Create Account',
-                                  loading: state is VerifyingEmailState || state is SendingOtpState ? true : false,
-                                  onPressed: state is VerifyingEmailState || state is SendingOtpState ? (){} : (){
-
-                                    if(FormValidation.isEmpty(_name.text)){
-
-                                      Utils.flushBarMessage(
-                                          title: 'Invalid',
-                                          message: 'Enter the name',
+                                      Utils.fieldFocusChange(
                                           context: context,
-                                          bgColor: AppColors.errorBgColor
+                                          currentFocus: _nameFocus,
+                                          nextFocus: _emailFocus
                                       );
-
-                                    }else if(FormValidation.isEmpty(_email.text)){
-
-                                      Utils.flushBarMessage(
-                                          title: 'Invalid',
-                                          message: 'Enter the email',
-                                          context: context,
-                                          bgColor: AppColors.errorBgColor
-                                      );
-
-                                    }else if(FormValidation.isEmpty(_password.text)){
-
-                                      Utils.flushBarMessage(
-                                          title: 'Invalid',
-                                          message: 'Enter the password',
-                                          context: context,
-                                          bgColor: AppColors.errorBgColor
-                                      );
-
-                                    }else if(_password.text != _confirmPassword.text){
-
-                                      Utils.flushBarMessage(
-                                          title: 'Invalid',
-                                          message: "Passwords didn't match",
-                                          context: context,
-                                          bgColor: AppColors.errorBgColor
-                                      );
-
-                                    }else if(FormValidation.isWeakPassword(_password.text)){
-
-                                      Utils.flushBarMessage(
-                                          title: 'Invalid',
-                                          message: 'Password too weak',
-                                          context: context,
-                                          bgColor: AppColors.errorBgColor
-                                      );
-
-                                    }else{
-
-                                      _authBloc.add(VerifyEmailEvent(
-                                          email: _email.text
-                                      ));
 
                                     }
+                                )
+                            )
+                        ),
+                        AuthWidgets.fullWidthTextField(
+                            context: context,
+                            label: 'E-mail',
+                            height: screenHeight * 0.13,
+                            child: SizedBox(
+                                height: screenHeight * 0.066,
+                                child: TextFormField(
+                                    focusNode: _emailFocus,
+                                    keyboardType: TextInputType.emailAddress,
+                                    controller: _email,
+                                    textInputAction: TextInputAction.done,
+                                    decoration: InputDecoration(
+                                        hintText: 'Enter your email',
+                                        hintStyle: GoogleFonts.inter(
+                                            color: AppColors.outlineBorderColor,
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 12.sp
+                                        ),
+                                        border: outlinedBorder,
+                                        enabledBorder: outlinedBorder,
+                                        focusedBorder: outlinedBorder
+                                    ),
+                                    // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                                    onFieldSubmitted: (String val){
 
-                                  },
-                                  btnWidth: double.infinity,
-                                  btnHeight: screenHeight * 0.07
-                              );
+                                      Utils.fieldFocusChange(
+                                          context: context,
+                                          currentFocus: _emailFocus,
+                                          nextFocus: _passwordFocus
+                                      );
 
-                            }
-                          )
-                      )
-                    ]
-                )
-            )
-        )
+                                    }
+                                )
+                            )
+                        ),
+                        AuthWidgets.fullWidthTextField(
+                            context: context,
+                            label: 'Password',
+                            height: screenHeight * 0.13,
+                            child: SizedBox(
+                                height: screenHeight * 0.066,
+                                child: ValueListenableBuilder<bool>(
+                                    valueListenable: _passwordObserver,
+                                    builder: (BuildContext context, bool visibility, Widget? child){
+
+                                      return TextFormField(
+                                          focusNode: _passwordFocus,
+                                          controller: _password,
+                                          keyboardType: TextInputType.text,
+                                          textInputAction: TextInputAction.done,
+                                          inputFormatters: <TextInputFormatter>[
+                                            FormValidation.ignoreDots
+                                          ],
+                                          obscureText: _passwordObserver.value,
+                                          obscuringCharacter: '*',
+                                          decoration: InputDecoration(
+                                              suffixIcon: InkWell(
+                                                  onTap: () => _passwordObserver.value = !_passwordObserver.value,
+                                                  child: Icon(
+                                                      _passwordObserver.value == false ?
+                                                      Icons.visibility : Icons.visibility_off,
+                                                      color: AppColors.eyeIconColor
+                                                  )
+                                              ),
+                                              hintText: 'Enter your password',
+                                              hintStyle: GoogleFonts.inter(
+                                                  color: AppColors.outlineBorderColor,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 12.sp
+                                              ),
+                                              border: outlinedBorder,
+                                              enabledBorder: outlinedBorder,
+                                              focusedBorder: outlinedBorder
+                                          ),
+                                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                                          onFieldSubmitted: (String val){
+
+                                            Utils.fieldFocusChange(
+                                                context: context,
+                                                currentFocus: _passwordFocus,
+                                                nextFocus: _confirmPasswordFocus
+                                            );
+
+                                          }
+                                      );
+
+                                    }
+                                )
+                            )
+                        ),
+                        AuthWidgets.fullWidthTextField(
+                            context: context,
+                            label: 'Confirm Password',
+                            height: screenHeight * 0.13,
+                            child: SizedBox(
+                                height: screenHeight * 0.066,
+                                child: ValueListenableBuilder<bool>(
+                                    valueListenable: _confirmPasswordObserver,
+                                    builder: (BuildContext context, bool visibility, Widget? child){
+
+                                      return TextFormField(
+                                          focusNode: _confirmPasswordFocus,
+                                          controller: _confirmPassword,
+                                          keyboardType: TextInputType.text,
+                                          textInputAction: TextInputAction.done,
+                                          inputFormatters: <TextInputFormatter>[
+                                            FormValidation.ignoreDots
+                                          ],
+                                          obscureText: _confirmPasswordObserver.value,
+                                          obscuringCharacter: '*',
+                                          decoration: InputDecoration(
+                                              suffixIcon: InkWell(
+                                                  onTap: () => _confirmPasswordObserver.value = !_confirmPasswordObserver.value,
+                                                  child: Icon(
+                                                      _confirmPasswordObserver.value == false ?
+                                                      Icons.visibility : Icons.visibility_off,
+                                                      color: AppColors.eyeIconColor
+                                                  )
+                                              ),
+                                              hintText: 'Enter your password',
+                                              hintStyle: GoogleFonts.inter(
+                                                  color: AppColors.outlineBorderColor,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 12.sp
+                                              ),
+                                              border: outlinedBorder,
+                                              enabledBorder: outlinedBorder,
+                                              focusedBorder: outlinedBorder
+                                          ),
+                                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                                          onFieldSubmitted: (String val){}
+                                      );
+
+                                    }
+                                )
+                            )
+                        ),
+                        Padding(
+                            padding:  EdgeInsets.symmetric(
+                                vertical: screenHeight * 0.03
+                            ),
+                            child: BlocConsumer<AuthBloc,AuthState>(
+                              bloc: _authBloc,
+                              listenWhen: (AuthState previous, AuthState current)=> current is AuthActionState,
+                              buildWhen: (AuthState previous, AuthState current)=> current is !AuthActionState,
+                              listener: (BuildContext context, AuthState state){
+
+                                if(state is VerifiedEmailNavigationState){
+
+                                  _authBloc.add(SendOtpEvent(
+                                      email: _email.text
+                                  ));
+
+                                }
+
+                                if(state is VerifyEmailFailureToastState){
+
+                                  Utils.flushBarMessage(
+                                      title: 'Error',
+                                      message: state.message,
+                                      bgColor: AppColors.errorBgColor,
+                                      context: context
+                                  );
+
+                                }
+
+                                if(state is NavigateToVerifyOtpState){
+
+                                  final RegistrationDataModel data = RegistrationDataModel(
+                                      name: _name.text,
+                                      email: _email.text,
+                                      password: _password.text
+                                  );
+
+                                  Navigator.pushNamed(context, RoutesName.otpAuthActivity, arguments: <dynamic>[data, state.responseData.data.toString()]);
+
+                                }
+
+                                if(state is FailedOtpToastState){
+
+                                  Utils.flushBarMessage(
+                                      title: 'Error',
+                                      message: state.message,
+                                      bgColor: AppColors.errorBgColor,
+                                      context: context
+                                  );
+
+                                }
+
+                              },
+                              builder: (BuildContext context, AuthState state){
+
+                                return LoadingButton(
+                                    title: 'Create Account',
+                                    loading: state is VerifyingEmailState || state is SendingOtpState ? true : false,
+                                    onPressed: state is VerifyingEmailState || state is SendingOtpState ? (){} : (){
+
+                                      if(FormValidation.isEmpty(_name.text)){
+
+                                        Utils.flushBarMessage(
+                                            title: 'Invalid',
+                                            message: 'Enter the name',
+                                            context: context,
+                                            bgColor: AppColors.errorBgColor
+                                        );
+
+                                      }else if(FormValidation.isEmpty(_email.text)){
+
+                                        Utils.flushBarMessage(
+                                            title: 'Invalid',
+                                            message: 'Enter the email',
+                                            context: context,
+                                            bgColor: AppColors.errorBgColor
+                                        );
+
+                                      }else if(FormValidation.isEmpty(_password.text)){
+
+                                        Utils.flushBarMessage(
+                                            title: 'Invalid',
+                                            message: 'Enter the password',
+                                            context: context,
+                                            bgColor: AppColors.errorBgColor
+                                        );
+
+                                      }else if(_password.text != _confirmPassword.text){
+
+                                        Utils.flushBarMessage(
+                                            title: 'Invalid',
+                                            message: "Passwords didn't match",
+                                            context: context,
+                                            bgColor: AppColors.errorBgColor
+                                        );
+
+                                      }else if(FormValidation.isWeakPassword(_password.text)){
+
+                                        Utils.flushBarMessage(
+                                            title: 'Invalid',
+                                            message: 'Password too weak',
+                                            context: context,
+                                            bgColor: AppColors.errorBgColor
+                                        );
+
+                                      }else{
+
+                                        _authBloc.add(VerifyEmailEvent(
+                                            email: _email.text
+                                        ));
+
+                                      }
+
+                                    },
+                                    btnWidth: double.infinity,
+                                    btnHeight: screenHeight * 0.07
+                                );
+
+                              }
+                            )
+                        )
+                      ]
+                  )
+              )
+          )
+      )
     );
 
   }
