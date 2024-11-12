@@ -1,7 +1,6 @@
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/custom_fonts.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -26,8 +25,6 @@ class _UpdateProductResponseState extends State<UpdateProductResponse> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-
     return PopScope(
         onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
       child: Scaffold(
@@ -48,7 +45,7 @@ class _UpdateProductResponseState extends State<UpdateProductResponse> {
                   )
               ),
               SizedBox(
-                  height: screenHeight * 0.01
+                  height: MediaQuery.sizeOf(context).height * 0.01
               ),
               Center(
                   child: Text(

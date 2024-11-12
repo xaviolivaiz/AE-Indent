@@ -52,8 +52,6 @@ class _AddOutletState extends State<AddOutlet> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -80,22 +78,22 @@ class _AddOutletState extends State<AddOutlet> {
         body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.symmetric(
-                vertical: screenHeight * 0.01,
-                horizontal: screenWidth * 0.05
+                vertical: MediaQuery.sizeOf(context).height * 0.01,
+                horizontal: MediaQuery.sizeOf(context).width * 0.05
             ),
             child: Column(
               children: <Widget>[
                 SizedBox(
-                    height: screenHeight * 0.015
+                    height: MediaQuery.sizeOf(context).height * 0.015
                 ),
                 AuthWidgets.fullWidthTextField(
                     context: context,
                     textColor: AppColors.blackColor,
                     textWeight: FontWeight.w500,
                     label: 'Store Name',
-                    height: screenHeight * 0.15,
+                    height: MediaQuery.sizeOf(context).height * 0.15,
                     child: SizedBox(
-                        height: screenHeight * 0.066,
+                        height: MediaQuery.sizeOf(context).height * 0.066,
                         child: TextFormField(
                             focusNode: _storeNameFocus,
                             keyboardType: TextInputType.text,
@@ -130,9 +128,9 @@ class _AddOutletState extends State<AddOutlet> {
                     textColor: AppColors.blackColor,
                     textWeight: FontWeight.w500,
                     label: 'Store ID',
-                    height: screenHeight * 0.15,
+                    height: MediaQuery.sizeOf(context).height * 0.15,
                     child: SizedBox(
-                        height: screenHeight * 0.066,
+                        height: MediaQuery.sizeOf(context).height * 0.066,
                         child: TextFormField(
                             focusNode: _storeIdFocus,
                             keyboardType: TextInputType.text,
@@ -167,9 +165,9 @@ class _AddOutletState extends State<AddOutlet> {
                     textColor: AppColors.blackColor,
                     textWeight: FontWeight.w500,
                     label: 'Location',
-                    height: screenHeight * 0.15,
+                    height: MediaQuery.sizeOf(context).height * 0.15,
                     child: SizedBox(
-                        height: screenHeight * 0.066,
+                        height: MediaQuery.sizeOf(context).height * 0.066,
                         child: TextFormField(
                             focusNode: _locationFocus,
                             keyboardType: TextInputType.text,
@@ -186,7 +184,6 @@ class _AddOutletState extends State<AddOutlet> {
                                 enabledBorder: outlinedBorder,
                                 focusedBorder: outlinedBorder
                             ),
-                            // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                             onFieldSubmitted: (String val){
 
                               Utils.fieldFocusChange(
@@ -204,9 +201,9 @@ class _AddOutletState extends State<AddOutlet> {
                     textColor: AppColors.blackColor,
                     textWeight: FontWeight.w500,
                     label: 'Phone Number',
-                    height: screenHeight * 0.15,
+                    height: MediaQuery.sizeOf(context).height * 0.15,
                     child: SizedBox(
-                        height: screenHeight * 0.066,
+                        height: MediaQuery.sizeOf(context).height * 0.066,
                         child: TextFormField(
                             focusNode: _phoneFocus,
                             keyboardType: TextInputType.phone,
@@ -261,8 +258,8 @@ class _AddOutletState extends State<AddOutlet> {
                 return LoadingButton(
                     loading: state is AddOutletLoadingState ? true : false,
                     title: 'Submit',
-                    btnWidth: screenWidth / 1.2,
-                    btnHeight: screenHeight * 0.07,
+                    btnWidth: MediaQuery.sizeOf(context).width / 1.2,
+                    btnHeight: MediaQuery.sizeOf(context).height * 0.07,
                     onPressed: (){
 
                       if(FormValidation.isEmpty(_storeId.text) || FormValidation.isEmpty(_storeName.text) || FormValidation.isEmpty(_phone.text) || FormValidation.isEmpty(_location.text)){

@@ -10,7 +10,7 @@ class TextFieldRangeValidation extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
 
-    final int value = int.parse(newValue.text);
+    final int value = int.parse(newValue.text == '' ? '0' : newValue.text);
 
     if (value < minRange) {
 

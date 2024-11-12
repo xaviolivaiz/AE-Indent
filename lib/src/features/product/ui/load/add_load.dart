@@ -81,8 +81,6 @@ class _AddLoadState extends State<AddLoad> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -135,14 +133,14 @@ class _AddLoadState extends State<AddLoad> {
                 body: SingleChildScrollView(
                   child: Padding(
                       padding: EdgeInsets.symmetric(
-                          vertical: screenHeight * 0.01,
-                          horizontal: screenWidth * 0.05
+                          vertical: MediaQuery.sizeOf(context).height * 0.01,
+                          horizontal: MediaQuery.sizeOf(context).width * 0.05
                       ),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             SizedBox(
-                                height: screenHeight * 0.03
+                                height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             Text(
                                 'Shift ${widget.shift}',
@@ -153,10 +151,10 @@ class _AddLoadState extends State<AddLoad> {
                                 )
                             ),
                             SizedBox(
-                                height: screenHeight * 0.03
+                                height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             SizedBox(
-                                height: screenHeight * 0.066,
+                                height: MediaQuery.sizeOf(context).height * 0.066,
                                 child: TextFormField(
                                     focusNode: _searchFocus,
                                     keyboardType: TextInputType.text,
@@ -165,7 +163,7 @@ class _AddLoadState extends State<AddLoad> {
                                     decoration: InputDecoration(
                                         prefixIcon: Padding(
                                           padding: EdgeInsets.symmetric(
-                                              vertical: screenHeight * 0.013
+                                              vertical: MediaQuery.sizeOf(context).height * 0.013
                                           ),
                                           child: SvgPicture.asset(
                                               'assets/images/ic_search.svg'
@@ -186,7 +184,7 @@ class _AddLoadState extends State<AddLoad> {
                             ),
                             Padding(
                                 padding: EdgeInsets.symmetric(
-                                    vertical: screenHeight * 0.015
+                                    vertical: MediaQuery.sizeOf(context).height * 0.015
                                 ),
                                 child: Divider(
                                     color: AppColors.blackColor.withOpacity(0.2)
@@ -216,7 +214,7 @@ class _AddLoadState extends State<AddLoad> {
 
                                             return Padding(
                                                 padding: EdgeInsets.symmetric(
-                                                    vertical: screenHeight * 0.013
+                                                    vertical: MediaQuery.sizeOf(context).height * 0.013
                                                 ),
                                                 child: ListTile(
                                                     onTap: ()=> _loadBloc.add(AddLoadSelectedProductEvent(
@@ -225,10 +223,10 @@ class _AddLoadState extends State<AddLoad> {
                                                     )),
                                                     tileColor: _loadBloc.selectedIndexes.contains(index) ? AppColors.greenColor : AppColors.productTileColor,
                                                     leading: Container(
-                                                        width: screenWidth * 0.13,
+                                                        width: MediaQuery.sizeOf(context).width * 0.13,
                                                         height: double.infinity,
                                                         padding: EdgeInsets.symmetric(
-                                                            vertical: screenHeight * 0.01
+                                                            vertical: MediaQuery.sizeOf(context).height * 0.01
                                                         ),
                                                         decoration: BoxDecoration(
                                                             borderRadius: BorderRadius.circular(18),
@@ -265,9 +263,9 @@ class _AddLoadState extends State<AddLoad> {
                                                             width: 1.3
                                                         )
                                                       ),
-                                                      width: screenWidth * 0.18,
+                                                      width: MediaQuery.sizeOf(context).width * 0.18,
                                                         alignment: Alignment.center,
-                                                        height: screenHeight * 0.05,
+                                                        height: MediaQuery.sizeOf(context).height * 0.05,
                                                         child: TextFormField(
                                                           maxLength: 3,
                                                             keyboardType: TextInputType.number,
@@ -320,7 +318,7 @@ class _AddLoadState extends State<AddLoad> {
                                 }
                             ),
                             SizedBox(
-                                height: screenHeight * 0.1
+                                height: MediaQuery.sizeOf(context).height * 0.1
                             )
                           ]
                       )
@@ -350,20 +348,20 @@ class _AddLoadState extends State<AddLoad> {
                                             borderRadius: BorderRadius.circular(18)
                                         ),
                                         child: Container(
-                                            height: screenHeight / 4,
+                                            height: MediaQuery.sizeOf(context).height / 4,
                                             decoration: BoxDecoration(
                                                 color: AppColors.whiteColor,
                                                 borderRadius: BorderRadius.circular(18)
                                             ),
-                                            width: screenWidth / 1.2,
+                                            width: MediaQuery.sizeOf(context).width / 1.2,
                                             padding: EdgeInsets.symmetric(
-                                                horizontal: screenWidth * 0.03
+                                                horizontal: MediaQuery.sizeOf(context).width * 0.03
                                             ),
                                             child: Column(
                                                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                                 children: <Widget>[
                                                   SizedBox(
-                                                      height: screenHeight * 0.066,
+                                                      height: MediaQuery.sizeOf(context).height * 0.066,
                                                       child: TextFormField(
                                                           focusNode: _passwordFocus,
                                                           controller: _password,
@@ -463,7 +461,7 @@ class _AddLoadState extends State<AddLoad> {
 
                                                       },
                                                       btnWidth: double.infinity,
-                                                      btnHeight: screenHeight * 0.07
+                                                      btnHeight: MediaQuery.sizeOf(context).height * 0.07
                                                   )
                                                 ]
                                             )

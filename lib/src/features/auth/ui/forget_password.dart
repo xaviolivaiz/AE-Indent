@@ -3,7 +3,6 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -33,8 +32,6 @@ class _ForgetPasswordState extends State<ForgetPassword> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -48,8 +45,8 @@ class _ForgetPasswordState extends State<ForgetPassword> {
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.symmetric(
-            vertical: screenHeight * 0.055,
-            horizontal: screenWidth * 0.045
+            vertical: MediaQuery.sizeOf(context).height * 0.055,
+            horizontal: MediaQuery.sizeOf(context).width * 0.045
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +55,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.loginActivity)
             ),
             SizedBox(
-                height: screenHeight * 0.015
+                height: MediaQuery.sizeOf(context).height * 0.015
             ),
             Text(
                 'Forget Password ?',
@@ -69,7 +66,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                 )
             ),
             SizedBox(
-                height: screenHeight * 0.007
+                height: MediaQuery.sizeOf(context).height * 0.007
             ),
             Text(
                 'Please Enter Your Mail',
@@ -80,14 +77,14 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                 )
             ),
             SizedBox(
-                height: screenHeight * 0.03
+                height: MediaQuery.sizeOf(context).height * 0.03
             ),
             AuthWidgets.fullWidthTextField(
                 context: context,
                 label: 'E-mail',
-                height: screenHeight * 0.13,
+                height: MediaQuery.sizeOf(context).height * 0.13,
                 child: SizedBox(
-                    height: screenHeight * 0.066,
+                    height: MediaQuery.sizeOf(context).height * 0.066,
                     child: TextFormField(
                         focusNode: _emailFocus,
                         keyboardType: TextInputType.emailAddress,
@@ -103,21 +100,19 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                             border: outlinedBorder,
                             enabledBorder: outlinedBorder,
                             focusedBorder: outlinedBorder
-                        ),
-                        // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
-                        onFieldSubmitted: (String val){}
+                        )
                     )
                 )
             ),
             Padding(
                 padding:  EdgeInsets.symmetric(
-                    vertical: screenHeight * 0.03
+                    vertical: MediaQuery.sizeOf(context).height * 0.03
                 ),
                 child: LoadingButton(
                     title: 'Continue',
                     onPressed: ()=> Navigator.pushNamed(context, RoutesName.otpAuthActivity),
                     btnWidth: double.infinity,
-                    btnHeight: screenHeight * 0.07
+                    btnHeight: MediaQuery.sizeOf(context).height * 0.07
                 )
             )
           ]

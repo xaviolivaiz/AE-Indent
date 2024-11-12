@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -68,8 +67,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
 
     }catch(e){
 
-      log(e.toString());
-
+      emit(LoginErrorState());
+      emit(SaveUsersDataErrorState());
+      emit(LogInFailureToastState());
 
     }
 
@@ -104,7 +104,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
 
     }catch(e){
 
-      log(e.toString());
       emit(VerifyEmailErrorState(
           message: 'Something went wrong with server'
       ));
@@ -147,7 +146,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
 
     }catch(e){
 
-      log(e.toString());
       emit(FailedOtpState(
           message: 'Something went wrong with server'
       ));
@@ -201,7 +199,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
 
     }catch(e){
 
-      log(e.toString());
       emit(RegistrationErrorState());
       emit(RegistrationFailedToastState(
           message: 'Something went wrong'
@@ -240,6 +237,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
       await _authRepository.deleteUserData().then((void val){
 
         emit(LoggedOutState());
+
+        emit(LogoutSuccessNavigationState());
 
       }).onError((Object? err, StackTrace trace){
 

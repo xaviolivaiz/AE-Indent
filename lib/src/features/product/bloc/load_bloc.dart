@@ -174,13 +174,17 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
         if (item.id == event.itemId) {
 
-          if(!_selectedSaleIds.contains(event.itemId)){
+          if(event.totalProductPrice != 0){
 
-            _selectedSaleIds.add(item.id!.toInt());
+            if(!_selectedSaleIds.contains(event.itemId)){
+
+              _selectedSaleIds.add(item.id!.toInt());
+
+            }
+
+            _grandTotal += event.totalProductPrice;
 
           }
-
-          _grandTotal += event.totalProductPrice;
 
           return load_product_model.Data(
               id: item.id,

@@ -90,8 +90,6 @@ class _SalesProductState extends State<SalesProduct> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -121,6 +119,7 @@ class _SalesProductState extends State<SalesProduct> {
                 );
 
               case LoadProductsSuccessState:
+
                 final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
 
                 return Scaffold(
@@ -129,23 +128,35 @@ class _SalesProductState extends State<SalesProduct> {
                         leading: _appbarWidgets.leadingBackButton(
                             onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[widget.date, widget.shift])
                         ),
+                        actions: <Widget>[
+                          InkWell(
+                            onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletDetailActivity, arguments: <dynamic>[widget.date, widget.shift, widget.data]),
+                            child: const Icon(
+                              Icons.list,
+                              color: AppColors.primaryColor
+                            )
+                          ),
+                          SizedBox(
+                            width: MediaQuery.sizeOf(context).width * 0.05
+                          )
+                        ],
                         centerTitle: true,
                         forceMaterialTransparency: true
                     ),
                     body: SingleChildScrollView(
                         child: Padding(
                             padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.01,
-                                horizontal: screenWidth * 0.05
+                                vertical: MediaQuery.sizeOf(context).height * 0.01,
+                                horizontal: MediaQuery.sizeOf(context).width * 0.05
                             ),
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   SizedBox(
-                                      height: screenHeight * 0.03
+                                      height: MediaQuery.sizeOf(context).height * 0.03
                                   ),
                                   SizedBox(
-                                      height: screenHeight * 0.066,
+                                      height: MediaQuery.sizeOf(context).height * 0.066,
                                       child: TextFormField(
                                           focusNode: _searchFocus,
                                           keyboardType: TextInputType.text,
@@ -154,7 +165,7 @@ class _SalesProductState extends State<SalesProduct> {
                                           decoration: InputDecoration(
                                               prefixIcon: Padding(
                                                   padding: EdgeInsets.symmetric(
-                                                      vertical: screenHeight * 0.013
+                                                      vertical: MediaQuery.sizeOf(context).height * 0.013
                                                   ),
                                                   child: SvgPicture.asset(
                                                       'assets/images/ic_search.svg'
@@ -214,7 +225,7 @@ class _SalesProductState extends State<SalesProduct> {
                                   ),
                                   Padding(
                                       padding: EdgeInsets.symmetric(
-                                          vertical: screenHeight * 0.015
+                                          vertical: MediaQuery.sizeOf(context).height * 0.015
                                       ),
                                       child: Divider(
                                           color: AppColors.blackColor.withOpacity(0.2)
@@ -230,7 +241,7 @@ class _SalesProductState extends State<SalesProduct> {
                                   ),
                                   ListView.builder(
                                       padding: EdgeInsets.only(
-                                          bottom: screenHeight * 0.13
+                                          bottom: MediaQuery.sizeOf(context).height * 0.13
                                       ),
                                       shrinkWrap: true,
                                       physics: const NeverScrollableScrollPhysics(),
@@ -241,14 +252,14 @@ class _SalesProductState extends State<SalesProduct> {
 
                                         return Padding(
                                             padding: EdgeInsets.symmetric(
-                                                vertical: screenHeight * 0.013
+                                                vertical: MediaQuery.sizeOf(context).height * 0.013
                                             ),
                                             child: ListTile(
                                                 leading: Container(
-                                                    width: screenWidth * 0.13,
+                                                    width: MediaQuery.sizeOf(context).width * 0.13,
                                                     height: double.infinity,
                                                     padding: EdgeInsets.symmetric(
-                                                        vertical: screenHeight * 0.01
+                                                        vertical: MediaQuery.sizeOf(context).height * 0.01
                                                     ),
                                                     decoration: BoxDecoration(
                                                         borderRadius: BorderRadius.circular(8),
@@ -290,9 +301,9 @@ class _SalesProductState extends State<SalesProduct> {
                                                     )
                                                 ),
                                                 trailing: Container(
-                                                    width: screenWidth * 0.18,
+                                                    width: MediaQuery.sizeOf(context).width * 0.18,
                                                     alignment: Alignment.center,
-                                                    height: screenHeight * 0.05,
+                                                    height: MediaQuery.sizeOf(context).height * 0.05,
                                                     child: Container(
                                                         decoration: BoxDecoration(
                                                             borderRadius: BorderRadius.circular(8),
@@ -301,9 +312,9 @@ class _SalesProductState extends State<SalesProduct> {
                                                                 width: 1.3
                                                             )
                                                         ),
-                                                        width: screenWidth * 0.18,
+                                                        width: MediaQuery.sizeOf(context).width * 0.18,
                                                         alignment: Alignment.center,
-                                                        height: screenHeight * 0.05,
+                                                        height: MediaQuery.sizeOf(context).height * 0.05,
                                                         child: TextFormField(
                                                             maxLength: 3,
                                                             keyboardType: TextInputType.number,
@@ -316,17 +327,13 @@ class _SalesProductState extends State<SalesProduct> {
                                                             textAlign: TextAlign.center,
                                                             onChanged: (String val){
 
-                                                              if(val != '' || val != '0'){
-
-                                                                _loadBloc.add(
-                                                                    UpdateSalesLoadProductsValue(
-                                                                        itemId: listValue.id!.toInt(),
-                                                                        newQuantity: val == '' || val == '0' ? 1 : int.parse(val),
-                                                                        totalProductPrice: int.parse(val) * int.parse(listValue.productPrice.toString())
-                                                                    )
-                                                                );
-
-                                                              }
+                                                              _loadBloc.add(
+                                                                  UpdateSalesLoadProductsValue(
+                                                                      itemId: listValue.id!.toInt(),
+                                                                      newQuantity: val == '' || val == '0' ? 0 : int.parse(val),
+                                                                      totalProductPrice: int.parse(val == '' || val == '0' ? '0' : val) * int.parse(listValue.productPrice.toString())
+                                                                  )
+                                                              );
 
                                                             },
                                                             decoration: InputDecoration(
@@ -379,7 +386,7 @@ class _SalesProductState extends State<SalesProduct> {
                         builder: (BuildContext context, SalesState salesState){
 
                           return BottomAppBar(
-                              height: screenHeight * 0.25,
+                              height: MediaQuery.sizeOf(context).height * 0.25,
                               color: AppColors.whiteColor,
                               shadowColor: AppColors.whiteColor,
                               elevation: 0,
@@ -409,7 +416,7 @@ class _SalesProductState extends State<SalesProduct> {
                                     ),
                                     Container(
                                         alignment: Alignment.center,
-                                        height: screenHeight * 0.05,
+                                        height: MediaQuery.sizeOf(context).height * 0.05,
                                         child: TextFormField(
                                             focusNode: _cashFocus,
                                             keyboardType: TextInputType.number,
@@ -488,7 +495,7 @@ class _SalesProductState extends State<SalesProduct> {
 
                                         },
                                         btnWidth: double.infinity,
-                                        btnHeight: screenHeight * 0.066
+                                        btnHeight: MediaQuery.sizeOf(context).height * 0.066
                                     )
                                   ]
                               )

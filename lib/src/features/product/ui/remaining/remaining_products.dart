@@ -7,7 +7,6 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,9 +44,6 @@ class _RemainingProductsState extends State<RemainingProducts> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
-
     return PopScope(
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
       child: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
@@ -84,8 +80,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
                     body: ListView.builder(
                         itemCount: successState.items.data!.length,
                         padding: EdgeInsets.symmetric(
-                            vertical: screenHeight * 0.013,
-                            horizontal: screenWidth * 0.05
+                            vertical: MediaQuery.sizeOf(context).height * 0.013,
+                            horizontal: MediaQuery.sizeOf(context).width * 0.05
                         ),
                         itemBuilder: (BuildContext context, int index){
 
@@ -93,15 +89,15 @@ class _RemainingProductsState extends State<RemainingProducts> {
 
                           return Padding(
                             padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.018
+                                vertical: MediaQuery.sizeOf(context).height * 0.018
                             ),
                             child: ListTile(
                                 tileColor: AppColors.productTileColor,
                                 leading: Container(
-                                    width: screenWidth * 0.13,
+                                    width: MediaQuery.sizeOf(context).width * 0.13,
                                     height: double.infinity,
                                     padding: EdgeInsets.symmetric(
-                                        vertical: screenHeight * 0.01
+                                        vertical: MediaQuery.sizeOf(context).height * 0.01
                                     ),
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(18),
@@ -135,8 +131,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                         color: AppColors.primaryColor,
                                         borderRadius: BorderRadius.circular(8)
                                     ),
-                                    width: screenWidth * 0.25,
-                                    height: screenHeight * 0.04,
+                                    width: MediaQuery.sizeOf(context).width * 0.25,
+                                    height: MediaQuery.sizeOf(context).height * 0.04,
                                     child: Text(
                                         'Remaining ${listValue.quantity}',
                                         style: GoogleFonts.inter(

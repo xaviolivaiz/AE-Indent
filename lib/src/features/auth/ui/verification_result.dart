@@ -26,8 +26,6 @@ class _VerificationResultState extends State<VerificationResult> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-
     return PopScope(
         onPopInvoked: (bool val)=>Navigator.pushNamed(context, RoutesName.loginActivity),
       child: Scaffold(
@@ -48,7 +46,7 @@ class _VerificationResultState extends State<VerificationResult> {
                 )
             ),
             SizedBox(
-                height: screenHeight * 0.01
+                height: MediaQuery.sizeOf(context).height * 0.01
             ),
             Center(
               child: Text(

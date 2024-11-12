@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -7,6 +6,7 @@ import 'package:ae_indent/src/features/sales/repository/sales_repository.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_response_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
+import 'package:ae_indent/src/models/api_models/sales_outlet_product_detail_model.dart';
 import 'package:bloc/bloc.dart';
 
 class SalesBloc extends Bloc<SalesEvent,SalesState>{
@@ -18,15 +18,18 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     on<AddSalesEvent>(_addSalesEvent);
     on<SalesFilteredProductEvent>(_salesFilteredProductEvent);
     on<SalesOutletDetailEvent>(_salesOutletDetailEvent);
+    on<SalesOutletProductDetailEvent>(_salesOutletProductDetailEvent);
   }
 
   DateTime _chosenDate = DateTime.now();
   int _cashTotal = 0;
   int _balance = 0;
+  int _totalDetailValue = 0;
 
   DateTime get chosenDate => _chosenDate;
   int get cashTotal => _cashTotal;
   int get balance => _balance;
+  int get totalDetailValue => _totalDetailValue;
 
   FutureOr<void> _datePickedEvent(DatePickedEvent event, Emitter<SalesState> emit) async {
 
@@ -120,6 +123,45 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     }catch(e){
 
       emit(SalesOutletDetailErrorState(
+          message: e.toString()
+      ));
+      emit(SalesFailureToastState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _salesOutletProductDetailEvent(SalesOutletProductDetailEvent event, Emitter<SalesState> emit) async {
+
+    emit(SalesOutletProductDetailLoadingState());
+
+    _totalDetailValue = 0;
+
+    try{
+
+      final Map<String,String> data = <String, String>{
+        'outlet' : event.outletName,
+        'date' : event.date,
+        'shift' : event.shift
+      };
+
+      final SalesOutletProductDetailModel response = await _salesRepository.salesOutletProductDetail(data);
+
+      for(int i=0; i<response.data!.length; i++){
+
+        _totalDetailValue += int.parse(response.data![i].quantity.toString()) * int.parse(response.data![i].productPrice.toString());
+
+      }
+
+      emit(SalesOutletProductDetailSuccessState(
+          items: response
+      ));
+
+    }catch(e){
+
+      emit(SalesOutletProductDetailErrorState(
           message: e.toString()
       ));
       emit(SalesFailureToastState(

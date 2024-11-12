@@ -24,8 +24,6 @@ class OutletDetail extends StatelessWidget {
 
     final AppbarWidgets appbarWidgets = AppbarWidgets();
     final OutletBloc outletBloc = OutletBloc();
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
 
     return PopScope(
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
@@ -39,14 +37,14 @@ class OutletDetail extends StatelessWidget {
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(
-              vertical: screenHeight * 0.01,
-              horizontal: screenWidth * 0.05
+              vertical: MediaQuery.sizeOf(context).height * 0.01,
+              horizontal: MediaQuery.sizeOf(context).width * 0.05
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               SizedBox(
-                  height: screenHeight * 0.03
+                  height: MediaQuery.sizeOf(context).height * 0.03
               ),
               Text(
                   data.name.toString(),
@@ -58,7 +56,7 @@ class OutletDetail extends StatelessWidget {
               ),
               Padding(
                 padding: EdgeInsets.symmetric(
-                  vertical: screenHeight * 0.015
+                  vertical: MediaQuery.sizeOf(context).height * 0.015
                 ),
                 child: Divider(
                   color: AppColors.blackColor.withOpacity(0.2)
@@ -86,7 +84,7 @@ class OutletDetail extends StatelessWidget {
                 ]
               ),
               SizedBox(
-                  height: screenHeight * 0.03
+                  height: MediaQuery.sizeOf(context).height * 0.03
               ),
               Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,7 +116,7 @@ class OutletDetail extends StatelessWidget {
                   ]
               ),
               SizedBox(
-                  height: screenHeight * 0.03
+                  height: MediaQuery.sizeOf(context).height * 0.03
               ),
               Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -174,8 +172,8 @@ class OutletDetail extends StatelessWidget {
                   loading: state is DeleteOutletLoadingState ? true : false,
                     bgColor: AppColors.deleteColor,
                     title: 'Delete Store',
-                    btnWidth: screenWidth / 1.2,
-                    btnHeight: screenHeight * 0.07,
+                    btnWidth: MediaQuery.sizeOf(context).width / 1.2,
+                    btnHeight: MediaQuery.sizeOf(context).height * 0.07,
                     onPressed: ()=> outletBloc.add(
                       DeleteOutletEvent(
                           id: data.id.toString()

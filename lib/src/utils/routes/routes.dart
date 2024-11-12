@@ -202,12 +202,12 @@ class Routes{
         );
 
       case RoutesName.salesOutletDetailActivity:
-        final List<String> args = settings.arguments as List<String>;
+        final List<dynamic> args = settings.arguments as List<dynamic>;
         return MaterialPageRoute<SalesOutletDetail>(
             builder: (BuildContext context) => SalesOutletDetail(
                 date: args[0],
                 shift: args[1],
-                outletName: args[2]
+                outlet: args[2] as outlets_data.Data
             )
         );
 

@@ -6,7 +6,6 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,9 +43,6 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
-
     return PopScope(
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
       child: BlocConsumer<SalesBloc,SalesState>(
@@ -82,8 +78,8 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                     ),
                     body: Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: screenWidth * 0.05,
-                            vertical: screenHeight * 0.033
+                            horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                            vertical: MediaQuery.sizeOf(context).height * 0.033
                         ),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,11 +101,11 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                   ),
                                   width: double.infinity,
                                   margin: EdgeInsets.symmetric(
-                                      vertical: screenHeight * 0.03
+                                      vertical: MediaQuery.sizeOf(context).height * 0.03
                                   ),
                                   padding: EdgeInsets.symmetric(
-                                      horizontal: screenWidth * 0.03,
-                                      vertical: screenHeight * 0.018
+                                      horizontal: MediaQuery.sizeOf(context).width * 0.03,
+                                      vertical: MediaQuery.sizeOf(context).height * 0.018
                                   ),
                                   child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,8 +127,8 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                                       borderRadius: BorderRadius.circular(18)
                                                   ),
                                                   padding: EdgeInsets.symmetric(
-                                                      horizontal: screenWidth * 0.022,
-                                                      vertical: screenHeight * 0.008
+                                                      horizontal: MediaQuery.sizeOf(context).width * 0.022,
+                                                      vertical: MediaQuery.sizeOf(context).height * 0.008
                                                   ),
                                                   child: InkWell(
                                                       onTap: () async{
@@ -167,12 +163,12 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                                                 )
                                                             ),
                                                             SizedBox(
-                                                                width: screenWidth * 0.01
+                                                                width: MediaQuery.sizeOf(context).width * 0.01
                                                             ),
                                                             Icon(
                                                                 Icons.calendar_month,
                                                                 color: AppColors.whiteColor,
-                                                                size: screenHeight * 0.02
+                                                                size: MediaQuery.sizeOf(context).height * 0.02
                                                             )
                                                           ]
                                                       )
@@ -181,7 +177,7 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                             ]
                                         ),
                                         SizedBox(
-                                            height: screenHeight * 0.007
+                                            height: MediaQuery.sizeOf(context).height * 0.007
                                         ),
                                         Text(
                                             _salesBloc.balance.inRupeesFormat(),
@@ -192,12 +188,12 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                             )
                                         ),
                                         SizedBox(
-                                            height: screenHeight * 0.007
+                                            height: MediaQuery.sizeOf(context).height * 0.007
                                         ),
                                         AnimatedToggleSwitch<int>.size(
                                             borderWidth: 1,
-                                            indicatorSize: Size.fromWidth(screenWidth * 0.16),
-                                            height: screenHeight * 0.033,
+                                            indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
+                                            height: MediaQuery.sizeOf(context).height * 0.033,
                                             current: _firstSwitchValue,
                                             style: ToggleStyle(
                                                 borderColor: AppColors.blackColor.withOpacity(0.2),
@@ -208,7 +204,7 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
 
                                               return Container(
                                                   padding: EdgeInsets.symmetric(
-                                                      horizontal: screenWidth * 0.01
+                                                      horizontal: MediaQuery.sizeOf(context).width * 0.01
                                                   ),
                                                   child: Text(
                                                       'Shift ${local.index + 1}',
@@ -254,14 +250,14 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                   child: ListView.builder(
                                       shrinkWrap: true,
                                       padding: EdgeInsets.symmetric(
-                                          vertical: screenHeight * 0.022
+                                          vertical: MediaQuery.sizeOf(context).height * 0.022
                                       ),
                                       itemCount: successState.items.data!.length,
                                       itemBuilder: (BuildContext context, int index){
 
                                         return Padding(
                                             padding: EdgeInsets.symmetric(
-                                                vertical: screenHeight * 0.013
+                                                vertical: MediaQuery.sizeOf(context).height * 0.013
                                             ),
                                             child: ListTile(
                                                 onTap: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceDetailActivity, arguments: successState.items.data![index]),

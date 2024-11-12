@@ -3,7 +3,6 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,9 +36,6 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
-
     return PopScope(
         onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.loadShiftActivity),
       child: Scaffold(
@@ -54,14 +50,14 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
         body: SingleChildScrollView(
           child: Padding(
               padding: EdgeInsets.symmetric(
-                  vertical: screenHeight * 0.01,
-                  horizontal: screenWidth * 0.05
+                  vertical: MediaQuery.sizeOf(context).height * 0.01,
+                  horizontal: MediaQuery.sizeOf(context).width * 0.05
               ),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     SizedBox(
-                        height: screenHeight * 0.03
+                        height: MediaQuery.sizeOf(context).height * 0.03
                     ),
                     ListTile(
                         onTap: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity),
@@ -105,7 +101,7 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
                     ),
                     Padding(
                         padding: EdgeInsets.symmetric(
-                            vertical: screenHeight * 0.015
+                            vertical: MediaQuery.sizeOf(context).height * 0.015
                         ),
                         child: Divider(
                             color: AppColors.blackColor.withOpacity(0.2)
@@ -131,10 +127,10 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
                         onTap: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity),
                         tileColor: AppColors.productTileColor,
                         leading: Container(
-                            width: screenWidth * 0.13,
+                            width: MediaQuery.sizeOf(context).width * 0.13,
                             height: double.infinity,
                             padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.01
+                                vertical: MediaQuery.sizeOf(context).height * 0.01
                             ),
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(18),
@@ -222,20 +218,20 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
                                 borderRadius: BorderRadius.circular(18)
                             ),
                             child: Container(
-                              height: screenHeight / 4,
+                              height: MediaQuery.sizeOf(context).height / 4,
                               decoration: BoxDecoration(
                                 color: AppColors.whiteColor,
                                 borderRadius: BorderRadius.circular(18)
                               ),
-                              width: screenWidth / 1.2,
+                              width: MediaQuery.sizeOf(context).width / 1.2,
                               padding: EdgeInsets.symmetric(
-                                horizontal: screenWidth * 0.03
+                                horizontal: MediaQuery.sizeOf(context).width * 0.03
                               ),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                 children: <Widget>[
                                   SizedBox(
-                                      height: screenHeight * 0.066,
+                                      height: MediaQuery.sizeOf(context).height * 0.066,
                                       child: TextFormField(
                                           focusNode: _passwordFocus,
                                           controller: _password,
@@ -287,7 +283,7 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
                                       title: 'Update',
                                       onPressed: ()=> Navigator.pushNamed(context, RoutesName.updateProductResponseActivity),
                                       btnWidth: double.infinity,
-                                    btnHeight: screenHeight * 0.07
+                                    btnHeight: MediaQuery.sizeOf(context).height * 0.07
                                   )
                                 ]
                               )

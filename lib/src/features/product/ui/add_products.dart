@@ -86,8 +86,6 @@ class _AddProductsState extends State<AddProducts> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -140,23 +138,23 @@ class _AddProductsState extends State<AddProducts> {
                 body: SingleChildScrollView(
                     child: Padding(
                         padding: EdgeInsets.symmetric(
-                            vertical: screenHeight * 0.01,
-                            horizontal: screenWidth * 0.05
+                            vertical: MediaQuery.sizeOf(context).height * 0.01,
+                            horizontal: MediaQuery.sizeOf(context).width * 0.05
                         ),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               SizedBox(
-                                  height: screenHeight * 0.015
+                                  height: MediaQuery.sizeOf(context).height * 0.015
                               ),
                               AuthWidgets.fullWidthTextField(
                                   context: context,
                                   textColor: AppColors.blackColor,
                                   textWeight: FontWeight.w500,
                                   label: 'Product Name',
-                                  height: screenHeight * 0.15,
+                                  height: MediaQuery.sizeOf(context).height * 0.15,
                                   child: SizedBox(
-                                      height: screenHeight * 0.066,
+                                      height: MediaQuery.sizeOf(context).height * 0.066,
                                       child: TextFormField(
                                           focusNode: _productNameFocus,
                                           keyboardType: TextInputType.text,
@@ -191,9 +189,9 @@ class _AddProductsState extends State<AddProducts> {
                                   textColor: AppColors.blackColor,
                                   textWeight: FontWeight.w500,
                                   label: 'Product Category',
-                                  height: screenHeight * 0.15,
+                                  height: MediaQuery.sizeOf(context).height * 0.15,
                                   child: SizedBox(
-                                      height: screenHeight * 0.066,
+                                      height: MediaQuery.sizeOf(context).height * 0.066,
                                       child: TextFormField(
                                           focusNode: _categoryFocus,
                                           keyboardType: TextInputType.text,
@@ -232,7 +230,7 @@ class _AddProductsState extends State<AddProducts> {
                                         children: <Widget>[
                                           Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: screenHeight * 0.025
+                                                  vertical: MediaQuery.sizeOf(context).height * 0.025
                                               ),
                                               child: Text(
                                                   'Price',
@@ -244,8 +242,8 @@ class _AddProductsState extends State<AddProducts> {
                                               )
                                           ),
                                           SizedBox(
-                                              height: screenHeight * 0.066,
-                                              width: screenWidth / 2.5,
+                                              height: MediaQuery.sizeOf(context).height * 0.066,
+                                              width: MediaQuery.sizeOf(context).width / 2.5,
                                               child: TextFormField(
                                                   focusNode: _priceFocus,
                                                   keyboardType: TextInputType.number,
@@ -285,7 +283,7 @@ class _AddProductsState extends State<AddProducts> {
                                         children: <Widget>[
                                           Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: screenHeight * 0.025
+                                                  vertical: MediaQuery.sizeOf(context).height * 0.025
                                               ),
                                               child: Text(
                                                   'Details',
@@ -297,11 +295,11 @@ class _AddProductsState extends State<AddProducts> {
                                               )
                                           ),
                                           Container(
-                                              height: screenHeight * 0.066,
-                                              width: screenWidth / 2.5,
+                                              height: MediaQuery.sizeOf(context).height * 0.066,
+                                              width: MediaQuery.sizeOf(context).width / 2.5,
                                               alignment: Alignment.center,
                                               padding: EdgeInsets.symmetric(
-                                                horizontal: screenWidth * 0.03
+                                                horizontal: MediaQuery.sizeOf(context).width * 0.03
                                               ),
                                               decoration: BoxDecoration(
                                                   borderRadius: const BorderRadius.all(
@@ -350,37 +348,12 @@ class _AddProductsState extends State<AddProducts> {
                                                   ))
                                               )
                                           )
-                                          // SizedBox(
-                                          //     height: screenHeight * 0.066,
-                                          //     width: screenWidth / 2.5,
-                                          //     child: TextFormField(
-                                          //         focusNode: _detailFocus,
-                                          //         keyboardType: TextInputType.number,
-                                          //         controller: _details,
-                                          //         textInputAction: TextInputAction.done,
-                                          //         inputFormatters: <TextInputFormatter>[
-                                          //           FormValidation.allowedIntegers,
-                                          //           FormValidation.ignoreDots
-                                          //         ],
-                                          //         decoration: InputDecoration(
-                                          //             hintText: 'Enter Here',
-                                          //             hintStyle: GoogleFonts.inter(
-                                          //                 color: AppColors.blackColor.withOpacity(0.5),
-                                          //                 fontWeight: FontWeight.w400,
-                                          //                 fontSize: 12.sp
-                                          //             ),
-                                          //             border: outlinedBorder,
-                                          //             enabledBorder: outlinedBorder,
-                                          //             focusedBorder: outlinedBorder
-                                          //         )
-                                          //     )
-                                          // )
                                         ]
                                     )
                                   ]
                               ),
                               SizedBox(
-                                  height: screenHeight * 0.033
+                                  height: MediaQuery.sizeOf(context).height * 0.033
                               ),
                               InkWell(
                                   onTap: (){
@@ -392,7 +365,7 @@ class _AddProductsState extends State<AddProducts> {
                                           return Dialog(
                                               insetPadding: const EdgeInsets.all(20),
                                               child: SizedBox(
-                                                  height: screenHeight / 4,
+                                                  height: MediaQuery.sizeOf(context).height / 4,
                                                   child: Column(
                                                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                       children: <Widget>[
@@ -421,7 +394,7 @@ class _AddProductsState extends State<AddProducts> {
                                                                           padding: const EdgeInsets.all(8),
                                                                           child: Image.asset(
                                                                               'assets/images/gallery.png',
-                                                                              height: screenHeight * 0.1
+                                                                              height: MediaQuery.sizeOf(context).height * 0.1
                                                                           )
                                                                       )
                                                                   )
@@ -440,7 +413,7 @@ class _AddProductsState extends State<AddProducts> {
                                                                           padding: const EdgeInsets.all(8),
                                                                           child: Image.asset(
                                                                               'assets/images/camera.png',
-                                                                              height: screenHeight * 0.1
+                                                                              height: MediaQuery.sizeOf(context).height * 0.1
                                                                           )
                                                                       )
                                                                   )
@@ -461,8 +434,8 @@ class _AddProductsState extends State<AddProducts> {
                                       borderType: BorderType.RRect,
                                       radius: const Radius.circular(8),
                                       padding: EdgeInsets.symmetric(
-                                          vertical: screenWidth * 0.03,
-                                          horizontal: screenWidth * 0.022
+                                          vertical: MediaQuery.sizeOf(context).width * 0.03,
+                                          horizontal: MediaQuery.sizeOf(context).width * 0.022
                                       ),
                                       child: Row(
                                           children: <Widget>[
@@ -475,7 +448,7 @@ class _AddProductsState extends State<AddProducts> {
                                               color: AppColors.greenColor
                                             ),
                                             SizedBox(
-                                                width: screenWidth * 0.03
+                                                width: MediaQuery.sizeOf(context).width * 0.03
                                             ),
                                             Text(
                                                 _productBloc.selectedImage != '' ?
@@ -498,8 +471,8 @@ class _AddProductsState extends State<AddProducts> {
                   color: Colors.transparent,
                   child: LoadingButton(
                       title: 'Add Product',
-                      btnWidth: screenWidth / 1.1,
-                      btnHeight: screenHeight * 0.066,
+                      btnWidth: MediaQuery.sizeOf(context).width / 1.1,
+                      btnHeight: MediaQuery.sizeOf(context).height * 0.066,
                       loading: state is AddProductLoadingState ? true : false,
                       onPressed: () async{
 

@@ -84,7 +84,7 @@ class AuthRepository{
 
   }
 
-  Future<bool> saveUser(Map<String,dynamic> data) async{
+  Future<bool> saveUser(Map<dynamic,dynamic> data) async{
 
     try{
 

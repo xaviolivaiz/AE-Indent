@@ -1,10 +1,13 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:ae_indent/firebase_options.dart';
 import 'package:ae_indent/src/res/data_urls/local_keys.dart';
 import 'package:ae_indent/src/utils/routes/routes.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
+import 'package:connectivity_wrapper/connectivity_wrapper.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hive/hive.dart';
@@ -17,6 +20,20 @@ void main() async{
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform
   );
+
+  FlutterError.onError = (FlutterErrorDetails errorDetails) {
+
+    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+
+  };
+
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+
+    return true;
+
+  };
 
   final Directory appDocumentDirectory = await getApplicationDocumentsDirectory();
   Hive.init(appDocumentDirectory.path);
@@ -38,10 +55,22 @@ class MyApp extends StatelessWidget {
 
     ScreenUtil.init(context);
 
-    return const MaterialApp(
-        debugShowCheckedModeBanner: false,
-        onGenerateRoute: Routes.generateRouteSettings,
-        initialRoute: RoutesName.splashActivity
+    return ConnectivityAppWrapper(
+      app: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          onGenerateRoute: Routes.generateRouteSettings,
+          initialRoute: RoutesName.splashActivity,
+          builder: (BuildContext buildContext, Widget? widget) {
+
+            return ConnectivityWidgetWrapper(
+                disableInteraction: true,
+                height: 55,
+                message: 'No internet connection',
+                child: widget!
+            );
+
+          }
+      )
     );
 
   }

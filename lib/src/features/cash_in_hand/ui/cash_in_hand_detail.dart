@@ -6,7 +6,6 @@ import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -41,9 +40,6 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
-
     return BlocConsumer<SalesBloc,SalesState>(
         bloc: _salesBloc,
         listener: (BuildContext context, SalesState state){},
@@ -75,14 +71,14 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                   ),
                   body: Padding(
                       padding: EdgeInsets.symmetric(
-                          vertical: screenHeight * 0.01,
-                          horizontal: screenWidth * 0.05
+                          vertical: MediaQuery.sizeOf(context).height * 0.01,
+                          horizontal: MediaQuery.sizeOf(context).width * 0.05
                       ),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             SizedBox(
-                                height: screenHeight * 0.03
+                                height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             Text(
                                 widget.data.outletName.toString(),
@@ -94,7 +90,7 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                             ),
                             Padding(
                                 padding: EdgeInsets.symmetric(
-                                    vertical: screenHeight * 0.015
+                                    vertical: MediaQuery.sizeOf(context).height * 0.015
                                 ),
                                 child: Divider(
                                     color: AppColors.blackColor.withOpacity(0.2)
@@ -122,7 +118,7 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                                 ]
                             ),
                             SizedBox(
-                                height: screenHeight * 0.03
+                                height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -154,7 +150,7 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                                 ]
                             ),
                             SizedBox(
-                                height: screenHeight * 0.03
+                                height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -178,7 +174,7 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                                 ]
                             ),
                             SizedBox(
-                                height: screenHeight * 0.045
+                                height: MediaQuery.sizeOf(context).height * 0.045
                             ),
                             Text(
                                 'Payment details',
@@ -189,10 +185,10 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                                 )
                             ),
                             SizedBox(
-                                height: screenHeight * 0.03
+                                height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             SizedBox(
-                                height: screenHeight / 2.1,
+                                height: MediaQuery.sizeOf(context).height / 2.1,
                                 child: ListView.builder(
                                     shrinkWrap: true,
                                     itemCount: successState.items.data!.length,
@@ -232,14 +228,14 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                   ),
                   floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
                   floatingActionButton: Container(
-                      height: screenHeight * 0.07,
+                      height: MediaQuery.sizeOf(context).height * 0.07,
                       decoration: BoxDecoration(
                           color: AppColors.primaryColor,
                           borderRadius: BorderRadius.circular(8)
                       ),
-                      width: screenWidth / 1.1,
+                      width: MediaQuery.sizeOf(context).width / 1.1,
                       padding: EdgeInsets.symmetric(
-                          horizontal: screenWidth * 0.03
+                          horizontal: MediaQuery.sizeOf(context).width * 0.03
                       ),
                       child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

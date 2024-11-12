@@ -34,3 +34,13 @@ class SalesOutletDetailEvent extends SalesEvent{
   SalesOutletDetailEvent({required this.outletName});
 
 }
+
+class SalesOutletProductDetailEvent extends SalesEvent{
+
+  final String outletName;
+  final String date;
+  final String shift;
+
+  SalesOutletProductDetailEvent({required this.outletName, required this.date, required this.shift});
+
+}

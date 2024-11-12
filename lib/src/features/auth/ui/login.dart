@@ -43,8 +43,6 @@ class _LoginState extends State<Login> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -77,14 +75,14 @@ class _LoginState extends State<Login> {
               return SingleChildScrollView(
                   child: Padding(
                       padding: EdgeInsets.symmetric(
-                          vertical: screenHeight * 0.01,
-                          horizontal: screenWidth * 0.05
+                          vertical: MediaQuery.sizeOf(context).height * 0.01,
+                          horizontal: MediaQuery.sizeOf(context).width * 0.05
                       ),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             SizedBox(
-                                height: screenHeight * 0.15
+                                height: MediaQuery.sizeOf(context).height * 0.15
                             ),
                             Text(
                                 'Hi, Welcome Back! 👋',
@@ -95,7 +93,7 @@ class _LoginState extends State<Login> {
                                 )
                             ),
                             SizedBox(
-                                height: screenHeight * 0.007
+                                height: MediaQuery.sizeOf(context).height * 0.007
                             ),
                             Text(
                                 'Please Sign in to continue',
@@ -106,14 +104,14 @@ class _LoginState extends State<Login> {
                                 )
                             ),
                             SizedBox(
-                                height: screenHeight * 0.03
+                                height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
                                 label: 'E-mail',
-                                height: screenHeight * 0.13,
+                                height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: SizedBox(
-                                    height: screenHeight * 0.066,
+                                    height: MediaQuery.sizeOf(context).height * 0.066,
                                     child: TextFormField(
                                         focusNode: _emailFocus,
                                         keyboardType: TextInputType.emailAddress,
@@ -145,9 +143,9 @@ class _LoginState extends State<Login> {
                             AuthWidgets.fullWidthTextField(
                                 context: context,
                                 label: 'Password',
-                                height: screenHeight * 0.13,
+                                height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: SizedBox(
-                                    height: screenHeight * 0.066,
+                                    height: MediaQuery.sizeOf(context).height * 0.066,
                                     child: ValueListenableBuilder<bool>(
                                         valueListenable: _passwordObserver,
                                         builder: (BuildContext context, bool visibility, Widget? child){
@@ -194,33 +192,13 @@ class _LoginState extends State<Login> {
                                     )
                                 )
                             ),
-                            Container(
-                                width: double.infinity,
-                                margin: EdgeInsets.symmetric(
-                                    vertical: screenHeight * 0.03
-                                ),
-                                alignment: Alignment.centerRight,
-                                child: InkWell(
-                                    onTap: ()=> Navigator.pushNamed(context, RoutesName.forgetPasswordActivity),
-                                    child: Text(
-                                        'Forgot Password?',
-                                        style: GoogleFonts.inter(
-                                            decoration: TextDecoration.underline,
-                                            decorationColor: AppColors.blackColor.withOpacity(0.4),
-                                            color: AppColors.blackColor.withOpacity(0.4),
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 12.sp
-                                        )
-                                    )
-                                )
-                            ),
                             SizedBox(
-                                height: screenHeight * 0.03
+                                height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             LoadingButton(
                                 title: 'Sign In',
                                 btnWidth: double.infinity,
-                                btnHeight: screenHeight * 0.07,
+                                btnHeight: MediaQuery.sizeOf(context).height * 0.07,
                                 loading: state is SavingUsersDataState || state is LoggingInState ? true : false,
                                 onPressed: (){
 
@@ -246,10 +224,10 @@ class _LoginState extends State<Login> {
                                 onTap: ()=> Navigator.pushNamed(context, RoutesName.registerActivity),
                                 child: Container(
                                     margin: EdgeInsets.symmetric(
-                                        vertical: screenHeight * 0.03
+                                        vertical: MediaQuery.sizeOf(context).height * 0.03
                                     ),
                                     width: double.infinity,
-                                    height: screenHeight * 0.07,
+                                    height: MediaQuery.sizeOf(context).height * 0.07,
                                     decoration: BoxDecoration(
                                         border: Border.all(
                                           color: AppColors.primaryColor,

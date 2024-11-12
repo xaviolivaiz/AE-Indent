@@ -1,7 +1,6 @@
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -15,8 +14,6 @@ class SalesShift extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     final AppbarWidgets appbarWidgets = AppbarWidgets();
 
     return PopScope(
@@ -36,8 +33,8 @@ class SalesShift extends StatelessWidget {
           body: ListView(
             shrinkWrap: true,
               padding: EdgeInsets.symmetric(
-                  vertical: screenHeight * 0.045,
-                  horizontal: screenWidth * 0.05
+                  vertical: MediaQuery.sizeOf(context).height * 0.045,
+                  horizontal: MediaQuery.sizeOf(context).width * 0.05
               ),
               children: <Widget>[
                 ListTile(
@@ -60,7 +57,7 @@ class SalesShift extends StatelessWidget {
                     )
                 ),
                 SizedBox(
-                    height: screenHeight * 0.03
+                    height: MediaQuery.sizeOf(context).height * 0.03
                 ),
                 ListTile(
                     onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[date, '2']),
@@ -87,4 +84,5 @@ class SalesShift extends StatelessWidget {
     );
 
   }
+
 }

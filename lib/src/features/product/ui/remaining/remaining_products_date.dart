@@ -4,45 +4,35 @@ import 'package:ae_indent/src/features/product/bloc/remaining_products_state.dar
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-class RemainingProductsDate extends StatefulWidget {
+class RemainingProductsDate extends StatelessWidget {
   const RemainingProductsDate({super.key});
-
-  @override
-  State<RemainingProductsDate> createState() => _RemainingProductsDateState();
-}
-
-class _RemainingProductsDateState extends State<RemainingProductsDate> {
-
-  final AppbarWidgets _appbarWidgets = AppbarWidgets();
-  final RemainingProductsBloc _remainingProductsBloc = RemainingProductsBloc();
 
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
+    final AppbarWidgets appbarWidgets = AppbarWidgets();
+    final RemainingProductsBloc remainingProductsBloc = RemainingProductsBloc();
 
     return PopScope(
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
       child: BlocBuilder<RemainingProductsBloc,RemainingProductsState>(
-          bloc: _remainingProductsBloc,
+          bloc: remainingProductsBloc,
           buildWhen: (RemainingProductsState previous, RemainingProductsState current) => current is !RemainingProductsActionState,
           builder: (BuildContext context, RemainingProductsState state){
 
             return Scaffold(
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
-                    leading: _appbarWidgets.leadingBackButton(
+                    leading: appbarWidgets.leadingBackButton(
                         onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
                     ),
-                    title: _appbarWidgets.appbarTitle(
+                    title: appbarWidgets.appbarTitle(
                         title: 'Remaining Product'
                     ),
                     centerTitle: true,
@@ -50,20 +40,20 @@ class _RemainingProductsDateState extends State<RemainingProductsDate> {
                 ),
                 body: Padding(
                     padding: EdgeInsets.symmetric(
-                        vertical: screenHeight * 0.01,
-                        horizontal: screenWidth * 0.05
+                        vertical: MediaQuery.sizeOf(context).height * 0.01,
+                        horizontal: MediaQuery.sizeOf(context).width * 0.05
                     ),
                     child: Column(
                         children: <Widget>[
                           Container(
                               width: double.infinity,
-                              height: screenHeight * 0.055,
+                              height: MediaQuery.sizeOf(context).height * 0.055,
                               decoration: BoxDecoration(
                                   color: AppColors.calenderTitleBgColor,
                                   borderRadius: BorderRadius.circular(5)
                               ),
                               margin: EdgeInsets.symmetric(
-                                  vertical: screenHeight * 0.055
+                                  vertical: MediaQuery.sizeOf(context).height * 0.055
                               ),
                               alignment: Alignment.center,
                               child: Text(
@@ -88,14 +78,14 @@ class _RemainingProductsDateState extends State<RemainingProductsDate> {
                                   ]
                               ),
                               padding: EdgeInsets.symmetric(
-                                  vertical: screenHeight * 0.01
+                                  vertical: MediaQuery.sizeOf(context).height * 0.01
                               ),
                               child: TableCalendar<dynamic>(
                                   daysOfWeekVisible: false,
-                                  onDaySelected: (DateTime date, DateTime events)=> _remainingProductsBloc.add(DatePickedEvent(
+                                  onDaySelected: (DateTime date, DateTime events)=> remainingProductsBloc.add(DatePickedEvent(
                                       dateTime: date
                                   )),
-                                  currentDay: _remainingProductsBloc.chosenDate,
+                                  currentDay: remainingProductsBloc.chosenDate,
                                   focusedDay: DateTime.now(),
                                   firstDay: DateTime(2023),
                                   lastDay: DateTime(2222)
@@ -109,10 +99,10 @@ class _RemainingProductsDateState extends State<RemainingProductsDate> {
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                     foregroundColor: Colors.transparent,
-                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.remainingProductShiftActivity, arguments: _remainingProductsBloc.chosenDate.toString().split(' ').first),
+                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.remainingProductShiftActivity, arguments: remainingProductsBloc.chosenDate.toString().split(' ').first),
                     child: Container(
-                        width: screenWidth * 0.3,
-                        height: screenHeight * 0.05,
+                        width: MediaQuery.sizeOf(context).width * 0.3,
+                        height: MediaQuery.sizeOf(context).height * 0.05,
                         decoration: BoxDecoration(
                             color: AppColors.primaryColor,
                             borderRadius: BorderRadius.circular(8)
@@ -131,7 +121,7 @@ class _RemainingProductsDateState extends State<RemainingProductsDate> {
                               Icon(
                                   Icons.arrow_forward_ios,
                                   color: AppColors.whiteColor,
-                                  size: screenWidth * 0.03
+                                  size: MediaQuery.sizeOf(context).width * 0.03
                               )
                             ]
                         )
@@ -144,5 +134,4 @@ class _RemainingProductsDateState extends State<RemainingProductsDate> {
     );
 
   }
-
 }

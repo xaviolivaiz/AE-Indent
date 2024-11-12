@@ -44,13 +44,11 @@ class _SplashState extends State<Splash> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenWidth = Utils.getActivityScreenWidth(context);
-
     return Scaffold(
       body: Center(
         child: SvgPicture.asset(
           'assets/images/app_logo.svg',
-          width: screenWidth / 1.3
+          width: MediaQuery.sizeOf(context).width / 1.3
         )
       )
     );

@@ -35,9 +35,6 @@ class _OutletState extends State<Outlet> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
-
     return PopScope(
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
       child: Scaffold(
@@ -88,8 +85,8 @@ class _OutletState extends State<Outlet> {
                   final OutletSuccessState successState = state as OutletSuccessState;
                   return ListView.builder(
                       padding: EdgeInsets.symmetric(
-                          horizontal: screenWidth * 0.05,
-                          vertical: screenHeight * 0.013
+                          horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                          vertical: MediaQuery.sizeOf(context).height * 0.013
                       ),
                       itemCount: successState.items.data!.length,
                       itemBuilder: (BuildContext context, int index){
@@ -98,7 +95,7 @@ class _OutletState extends State<Outlet> {
 
                         return Padding(
                             padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.013
+                                vertical: MediaQuery.sizeOf(context).height * 0.013
                             ),
                             child: ListTile(
                                 onTap: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity, arguments: listValue),

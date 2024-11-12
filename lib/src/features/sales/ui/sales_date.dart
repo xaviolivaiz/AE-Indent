@@ -4,7 +4,6 @@ import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,9 +24,6 @@ class _SalesDateState extends State<SalesDate> {
 
   @override
   Widget build(BuildContext context) {
-
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
 
     return PopScope(
         onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
@@ -50,20 +46,20 @@ class _SalesDateState extends State<SalesDate> {
                 ),
                 body: Padding(
                     padding: EdgeInsets.symmetric(
-                        vertical: screenHeight * 0.01,
-                        horizontal: screenWidth * 0.05
+                        vertical: MediaQuery.sizeOf(context).height * 0.01,
+                        horizontal: MediaQuery.sizeOf(context).width * 0.05
                     ),
                     child: Column(
                         children: <Widget>[
                           Container(
                               width: double.infinity,
-                              height: screenHeight * 0.055,
+                              height: MediaQuery.sizeOf(context).height * 0.055,
                               decoration: BoxDecoration(
                                   color: AppColors.calenderTitleBgColor,
                                   borderRadius: BorderRadius.circular(5)
                               ),
                               margin: EdgeInsets.symmetric(
-                                  vertical: screenHeight * 0.055
+                                  vertical: MediaQuery.sizeOf(context).height * 0.055
                               ),
                               alignment: Alignment.center,
                               child: Text(
@@ -88,7 +84,7 @@ class _SalesDateState extends State<SalesDate> {
                                   ]
                               ),
                               padding: EdgeInsets.symmetric(
-                                  vertical: screenHeight * 0.01
+                                  vertical: MediaQuery.sizeOf(context).height * 0.01
                               ),
                               child: TableCalendar<dynamic>(
                                   daysOfWeekVisible: false,
@@ -112,8 +108,8 @@ class _SalesDateState extends State<SalesDate> {
                     foregroundColor: Colors.transparent,
                     onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: _salesBloc.chosenDate.toString().split(' ').first),
                     child: Container(
-                        width: screenWidth * 0.3,
-                        height: screenHeight * 0.05,
+                        width: MediaQuery.sizeOf(context).width * 0.3,
+                        height: MediaQuery.sizeOf(context).height * 0.05,
                         decoration: BoxDecoration(
                             color: AppColors.primaryColor,
                             borderRadius: BorderRadius.circular(8)
@@ -132,7 +128,7 @@ class _SalesDateState extends State<SalesDate> {
                               Icon(
                                   Icons.arrow_forward_ios,
                                   color: AppColors.whiteColor,
-                                  size: screenWidth * 0.03
+                                  size: MediaQuery.sizeOf(context).width * 0.03
                               )
                             ]
                         )

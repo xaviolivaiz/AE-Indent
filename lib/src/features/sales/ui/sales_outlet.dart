@@ -4,7 +4,6 @@ import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,9 +37,6 @@ class _SalesOutletState extends State<SalesOutlet> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
-
     return PopScope(
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift]),
       child: Scaffold(
@@ -70,8 +66,8 @@ class _SalesOutletState extends State<SalesOutlet> {
                     final OutletSuccessState successState = state as OutletSuccessState;
                     return Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: screenWidth * 0.05,
-                            vertical: screenHeight * 0.013
+                            horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                            vertical: MediaQuery.sizeOf(context).height * 0.013
                         ),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,22 +83,18 @@ class _SalesOutletState extends State<SalesOutlet> {
                               ListView.builder(
                                   shrinkWrap: true,
                                   padding: EdgeInsets.symmetric(
-                                      vertical: screenHeight * 0.013
+                                      vertical: MediaQuery.sizeOf(context).height * 0.013
                                   ),
                                   itemCount: successState.items.data!.length,
                                   itemBuilder: (BuildContext context, int index){
 
                                     return Padding(
                                         padding: EdgeInsets.symmetric(
-                                            vertical: screenHeight * 0.013
+                                            vertical: MediaQuery.sizeOf(context).height * 0.013
                                         ),
                                         child: ListTile(
                                             onTap: ()=> Navigator.pushNamed(context, RoutesName.salesProductActivity, arguments: <dynamic>[widget.date, widget.shift, successState.items.data![index]]),
                                             tileColor: AppColors.outletBgColor,
-                                            // leading: const Icon(
-                                            //   Icons.info_outlined,
-                                            //   color: AppColors.primaryColor
-                                            // ),
                                             title: Row(
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                 children: <Widget>[

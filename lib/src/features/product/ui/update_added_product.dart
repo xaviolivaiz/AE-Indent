@@ -1,7 +1,6 @@
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -19,9 +18,6 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
 
   @override
   Widget build(BuildContext context) {
-
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
 
     return PopScope(
         onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
@@ -43,10 +39,10 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
                           color: AppColors.primaryColor,
                           borderRadius: BorderRadius.circular(18)
                       ),
-                      width: screenWidth * 0.15,
-                      height: screenHeight * 0.045,
+                      width: MediaQuery.sizeOf(context).width * 0.15,
+                      height: MediaQuery.sizeOf(context).height * 0.045,
                       margin: EdgeInsets.only(
-                          right: screenWidth * 0.03
+                          right: MediaQuery.sizeOf(context).width * 0.03
                       ),
                       child: Text(
                           'Edit',
@@ -65,14 +61,14 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
           body: SingleChildScrollView(
               child: Padding(
                   padding: EdgeInsets.symmetric(
-                      vertical: screenHeight * 0.01,
-                      horizontal: screenWidth * 0.05
+                      vertical: MediaQuery.sizeOf(context).height * 0.01,
+                      horizontal: MediaQuery.sizeOf(context).width * 0.05
                   ),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         SizedBox(
-                            height: screenHeight * 0.03
+                            height: MediaQuery.sizeOf(context).height * 0.03
                         ),
                         Text(
                             'Shift 1',
@@ -84,7 +80,7 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
                         ),
                         Padding(
                             padding: EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.015
+                                vertical: MediaQuery.sizeOf(context).height * 0.015
                             ),
                             child: Divider(
                                 color: AppColors.blackColor.withOpacity(0.2)
@@ -110,10 +106,10 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
                             onTap: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity),
                             tileColor: AppColors.productTileColor,
                             leading: Container(
-                                width: screenWidth * 0.13,
+                                width: MediaQuery.sizeOf(context).width * 0.13,
                                 height: double.infinity,
                                 padding: EdgeInsets.symmetric(
-                                    vertical: screenHeight * 0.01
+                                    vertical: MediaQuery.sizeOf(context).height * 0.01
                                 ),
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(18),
@@ -145,8 +141,8 @@ class _UpdateAddedProductState extends State<UpdateAddedProduct> {
                                     color: AppColors.greenColor,
                                     borderRadius: BorderRadius.circular(8)
                                 ),
-                                width: screenWidth * 0.13,
-                                height: screenHeight * 0.045,
+                                width: MediaQuery.sizeOf(context).width * 0.13,
+                                height: MediaQuery.sizeOf(context).height * 0.045,
                                 child: Text(
                                     'Qty 3',
                                     style: GoogleFonts.inter(

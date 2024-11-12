@@ -66,8 +66,6 @@ class _ProductsState extends State<Products> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -128,13 +126,13 @@ class _ProductsState extends State<Products> {
                     final ProductSuccessState successState = state as ProductSuccessState;
                     return Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: screenWidth * 0.05,
-                            vertical: screenHeight * 0.033
+                            horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                            vertical: MediaQuery.sizeOf(context).height * 0.033
                         ),
                         child: Column(
                             children: <Widget>[
                               SizedBox(
-                                  height: screenHeight * 0.066,
+                                  height: MediaQuery.sizeOf(context).height * 0.066,
                                   child: TextFormField(
                                       focusNode: _searchFocus,
                                       keyboardType: TextInputType.text,
@@ -143,7 +141,7 @@ class _ProductsState extends State<Products> {
                                       decoration: InputDecoration(
                                           prefixIcon: Padding(
                                             padding: EdgeInsets.symmetric(
-                                                vertical: screenHeight * 0.013
+                                                vertical: MediaQuery.sizeOf(context).height * 0.013
                                             ),
                                             child: SvgPicture.asset(
                                                 'assets/images/ic_search.svg'
@@ -165,7 +163,7 @@ class _ProductsState extends State<Products> {
                               Expanded(
                                 child: GridView.builder(
                                     padding: EdgeInsets.symmetric(
-                                        vertical: screenHeight * 0.016
+                                        vertical: MediaQuery.sizeOf(context).height * 0.016
                                     ),
                                     shrinkWrap: true,
                                     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -178,7 +176,7 @@ class _ProductsState extends State<Products> {
                                       final Data listValue = successState.items.data![index];
                                 
                                       return Container(
-                                          margin: EdgeInsets.fromLTRB(0, screenHeight * 0.013, screenWidth * 0.03, screenHeight * 0.013),
+                                          margin: EdgeInsets.fromLTRB(0, MediaQuery.sizeOf(context).height * 0.013, MediaQuery.sizeOf(context).width * 0.03, MediaQuery.sizeOf(context).height * 0.013),
                                           decoration: BoxDecoration(
                                               color: AppColors.whiteColor,
                                               borderRadius: BorderRadius.circular(8),
@@ -197,14 +195,14 @@ class _ProductsState extends State<Products> {
                                               children: <Widget>[
                                                 Container(
                                                     width: double.infinity,
-                                                    height: screenHeight * 0.13,
+                                                    height: MediaQuery.sizeOf(context).height * 0.13,
                                                     margin: EdgeInsets.symmetric(
-                                                        horizontal: screenWidth * 0.015,
-                                                        vertical: screenHeight * 0.01
+                                                        horizontal: MediaQuery.sizeOf(context).width * 0.015,
+                                                        vertical: MediaQuery.sizeOf(context).height * 0.01
                                                     ),
                                                     padding: EdgeInsets.symmetric(
-                                                        vertical: screenHeight * 0.011,
-                                                        horizontal: screenWidth * 0.01
+                                                        vertical: MediaQuery.sizeOf(context).height * 0.011,
+                                                        horizontal: MediaQuery.sizeOf(context).width * 0.01
                                                     ),
                                                     decoration: BoxDecoration(
                                                         color: AppColors.productBgColor,
@@ -231,9 +229,9 @@ class _ProductsState extends State<Products> {
                                                               const CircularProgressIndicator()  :
                                                               SvgPicture.asset(
                                                                   'assets/images/ic_delete.svg',
-                                                                  width: screenWidth * 0.05
+                                                                  width: MediaQuery.sizeOf(context).width * 0.05
                                                               )
-                                                            ),
+                                                            )
                                                           )
                                                         ]
                                                     )

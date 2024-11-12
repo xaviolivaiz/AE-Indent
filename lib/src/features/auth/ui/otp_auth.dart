@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -20,7 +18,7 @@ import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';
 import 'package:timer_count_down/timer_count_down.dart';
 
-class OtpAuth extends StatefulWidget {
+class OtpAuth extends StatelessWidget {
 
   final RegistrationDataModel data;
   final String otp;
@@ -28,28 +26,10 @@ class OtpAuth extends StatefulWidget {
   const OtpAuth({super.key, required this.data, required this.otp});
 
   @override
-  State<OtpAuth> createState() => _OtpAuthState();
-}
-
-class _OtpAuthState extends State<OtpAuth> {
-
-  final OtpFieldController _otpController = OtpFieldController();
-  final AuthBloc _authBloc = AuthBloc();
-
-  @override
-  void initState() {
-
-    super.initState();
-
-    log(widget.otp.toString());
-
-  }
-
-  @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
+    final OtpFieldController otpController = OtpFieldController();
+    final AuthBloc authBloc = AuthBloc();
 
     return PopScope(
       onPopInvoked: (bool val)=>Navigator.pushNamed(context, RoutesName.loginActivity),
@@ -58,18 +38,18 @@ class _OtpAuthState extends State<OtpAuth> {
           body: SingleChildScrollView(
               child: Padding(
                   padding: EdgeInsets.symmetric(
-                      vertical: screenHeight * 0.01,
-                      horizontal: screenWidth * 0.05
+                      vertical: MediaQuery.sizeOf(context).height * 0.01,
+                      horizontal: MediaQuery.sizeOf(context).width * 0.05
                   ),
                   child: BlocConsumer<AuthBloc,AuthState>(
-                      bloc: _authBloc,
+                      bloc: authBloc,
                       listenWhen: (AuthState previous, AuthState current)=> current is AuthActionState,
                       buildWhen: (AuthState previous, AuthState current)=> current is !AuthActionState,
                       listener: (BuildContext context, AuthState state){
 
                         if(state is NavigateToVerifyOtpState){
 
-                          Navigator.pushNamed(context, RoutesName.otpAuthActivity, arguments: <dynamic>[widget.data, state.responseData.data.toString()]);
+                          Navigator.pushNamed(context, RoutesName.otpAuthActivity, arguments: <dynamic>[data, state.responseData.data.toString()]);
 
                         }
 
@@ -108,7 +88,7 @@ class _OtpAuthState extends State<OtpAuth> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               SizedBox(
-                                  height: screenHeight * 0.15
+                                  height: MediaQuery.sizeOf(context).height * 0.15
                               ),
                               Text(
                                   'Verify Account',
@@ -119,7 +99,7 @@ class _OtpAuthState extends State<OtpAuth> {
                                   )
                               ),
                               SizedBox(
-                                  height: screenHeight * 0.007
+                                  height: MediaQuery.sizeOf(context).height * 0.007
                               ),
                               Text(
                                   'We’ve sent an SMS with an activation code to your Email',
@@ -130,15 +110,15 @@ class _OtpAuthState extends State<OtpAuth> {
                                   )
                               ),
                               SizedBox(
-                                  height: screenHeight * 0.03
+                                  height: MediaQuery.sizeOf(context).height * 0.03
                               ),
                               OTPTextField(
                                   textFieldAlignment: MainAxisAlignment.spaceAround,
-                                  controller: _otpController,
+                                  controller: otpController,
                                   length: 6,
                                   outlineBorderRadius: 4,
-                                  width: screenWidth / 1.1,
-                                  fieldWidth: screenWidth * 0.13,
+                                  width: MediaQuery.sizeOf(context).width / 1.1,
+                                  fieldWidth: MediaQuery.sizeOf(context).width * 0.13,
                                   fieldStyle: FieldStyle.box,
                                   inputFormatter: <TextInputFormatter>[
                                     FormValidation.allowedIntegers,
@@ -152,18 +132,18 @@ class _OtpAuthState extends State<OtpAuth> {
                                       focusBorderColor: AppColors.blackColor.withOpacity(0.2),
                                       enabledBorderColor: AppColors.blackColor.withOpacity(0.2)
                                   ),
-                                  onCompleted: (String val)=> _authBloc.add(SaveOtpEvent(
+                                  onCompleted: (String val)=> authBloc.add(SaveOtpEvent(
                                       otpCode: val.toString()
                                   ))
                               ),
                               SizedBox(
-                                  height: screenHeight * 0.045
+                                  height: MediaQuery.sizeOf(context).height * 0.045
                               ),
                               Center(
-                                  child: _authBloc.countdownCompleted == false ?
+                                  child: authBloc.countdownCompleted == false ?
                                   Countdown(
                                       seconds: 120,
-                                      onFinished: ()=> _authBloc.add(CompleteCountdownEvent()),
+                                      onFinished: ()=> authBloc.add(CompleteCountdownEvent()),
                                       build: (BuildContext context, double time){
 
                                         return RichText(
@@ -193,8 +173,8 @@ class _OtpAuthState extends State<OtpAuth> {
                                   ) :
                                   InkWell(
                                       onTap: state is SendingOtpState ? (){} :
-                                          ()=> _authBloc.add(SendOtpEvent(
-                                          email: widget.data.email.toString()
+                                          ()=> authBloc.add(SendOtpEvent(
+                                          email: data.email.toString()
                                       )),
                                       child: state is SendingOtpState ?
                                       const CircularProgressIndicator() :
@@ -209,15 +189,15 @@ class _OtpAuthState extends State<OtpAuth> {
                                   )
                               ),
                               Padding(
-                                  padding:  EdgeInsets.symmetric(
-                                      vertical: screenHeight * 0.03
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: MediaQuery.sizeOf(context).height * 0.03
                                   ),
                                   child: LoadingButton(
                                       title: 'Verify',
                                       loading: state is RegisteringState ? true : false,
                                       onPressed: (){
 
-                                        if(widget.otp != _authBloc.userOtpCode){
+                                        if(otp != authBloc.userOtpCode){
 
                                           Utils.toastMessage(
                                               message: 'Wrong otp',
@@ -226,15 +206,15 @@ class _OtpAuthState extends State<OtpAuth> {
 
                                         }else{
 
-                                          _authBloc.add(RegistrationEvent(
-                                              data: widget.data.toJson()
+                                          authBloc.add(RegistrationEvent(
+                                              data: data.toJson()
                                           ));
 
                                         }
 
                                       },
                                       btnWidth: double.infinity,
-                                      btnHeight: screenHeight * 0.07
+                                      btnHeight: MediaQuery.sizeOf(context).height * 0.07
                                   )
                               )
                             ]

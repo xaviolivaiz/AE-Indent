@@ -1,5 +1,6 @@
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
+import 'package:ae_indent/src/models/api_models/sales_outlet_product_detail_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -47,8 +48,6 @@ class SalesFilteredProductErrorState extends SalesState{
 
 }
 
-class SalesOutletDetailFetchState extends SalesState{}
-
 class SalesOutletDetailLoadingState extends SalesState{}
 
 class SalesOutletDetailSuccessState extends SalesState{
@@ -64,5 +63,23 @@ class SalesOutletDetailErrorState extends SalesState{
   final String message;
 
   SalesOutletDetailErrorState({required this.message});
+
+}
+
+class SalesOutletProductDetailLoadingState extends SalesState{}
+
+class SalesOutletProductDetailSuccessState extends SalesState{
+
+  final SalesOutletProductDetailModel items;
+
+  SalesOutletProductDetailSuccessState({required this.items});
+
+}
+
+class SalesOutletProductDetailErrorState extends SalesState{
+
+  final String message;
+
+  SalesOutletProductDetailErrorState({required this.message});
 
 }

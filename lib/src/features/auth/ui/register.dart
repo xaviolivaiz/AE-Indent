@@ -53,8 +53,6 @@ class _RegisterState extends State<Register> {
   @override
   Widget build(BuildContext context) {
 
-    final double screenHeight = Utils.getActivityScreenHeight(context);
-    final double screenWidth = Utils.getActivityScreenWidth(context);
     const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
@@ -72,14 +70,14 @@ class _RegisterState extends State<Register> {
           body: SingleChildScrollView(
               child: Padding(
                   padding: EdgeInsets.symmetric(
-                      vertical: screenHeight * 0.01,
-                      horizontal: screenWidth * 0.05
+                      vertical: MediaQuery.sizeOf(context).height * 0.01,
+                      horizontal: MediaQuery.sizeOf(context).width * 0.05
                   ),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         SizedBox(
-                            height: screenHeight * 0.15
+                            height: MediaQuery.sizeOf(context).height * 0.15
                         ),
                         Text(
                             'Register',
@@ -90,7 +88,7 @@ class _RegisterState extends State<Register> {
                             )
                         ),
                         SizedBox(
-                            height: screenHeight * 0.007
+                            height: MediaQuery.sizeOf(context).height * 0.007
                         ),
                         Text(
                             'Please Register your Account',
@@ -101,14 +99,14 @@ class _RegisterState extends State<Register> {
                             )
                         ),
                         SizedBox(
-                            height: screenHeight * 0.03
+                            height: MediaQuery.sizeOf(context).height * 0.03
                         ),
                         AuthWidgets.fullWidthTextField(
                             context: context,
                             label: 'First Name',
-                            height: screenHeight * 0.13,
+                            height: MediaQuery.sizeOf(context).height * 0.13,
                             child: SizedBox(
-                                height: screenHeight * 0.066,
+                                height: MediaQuery.sizeOf(context).height * 0.066,
                                 child: TextFormField(
                                     focusNode: _nameFocus,
                                     keyboardType: TextInputType.name,
@@ -140,9 +138,9 @@ class _RegisterState extends State<Register> {
                         AuthWidgets.fullWidthTextField(
                             context: context,
                             label: 'E-mail',
-                            height: screenHeight * 0.13,
+                            height: MediaQuery.sizeOf(context).height * 0.13,
                             child: SizedBox(
-                                height: screenHeight * 0.066,
+                                height: MediaQuery.sizeOf(context).height * 0.066,
                                 child: TextFormField(
                                     focusNode: _emailFocus,
                                     keyboardType: TextInputType.emailAddress,
@@ -175,9 +173,9 @@ class _RegisterState extends State<Register> {
                         AuthWidgets.fullWidthTextField(
                             context: context,
                             label: 'Password',
-                            height: screenHeight * 0.13,
+                            height: MediaQuery.sizeOf(context).height * 0.13,
                             child: SizedBox(
-                                height: screenHeight * 0.066,
+                                height: MediaQuery.sizeOf(context).height * 0.066,
                                 child: ValueListenableBuilder<bool>(
                                     valueListenable: _passwordObserver,
                                     builder: (BuildContext context, bool visibility, Widget? child){
@@ -230,9 +228,9 @@ class _RegisterState extends State<Register> {
                         AuthWidgets.fullWidthTextField(
                             context: context,
                             label: 'Confirm Password',
-                            height: screenHeight * 0.13,
+                            height: MediaQuery.sizeOf(context).height * 0.13,
                             child: SizedBox(
-                                height: screenHeight * 0.066,
+                                height: MediaQuery.sizeOf(context).height * 0.066,
                                 child: ValueListenableBuilder<bool>(
                                     valueListenable: _confirmPasswordObserver,
                                     builder: (BuildContext context, bool visibility, Widget? child){
@@ -276,7 +274,7 @@ class _RegisterState extends State<Register> {
                         ),
                         Padding(
                             padding:  EdgeInsets.symmetric(
-                                vertical: screenHeight * 0.03
+                                vertical: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             child: BlocConsumer<AuthBloc,AuthState>(
                               bloc: _authBloc,
@@ -389,7 +387,7 @@ class _RegisterState extends State<Register> {
 
                                     },
                                     btnWidth: double.infinity,
-                                    btnHeight: screenHeight * 0.07
+                                    btnHeight: MediaQuery.sizeOf(context).height * 0.07
                                 );
 
                               }
