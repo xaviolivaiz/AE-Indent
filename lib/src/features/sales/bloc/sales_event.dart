@@ -1,3 +1,4 @@
+import 'package:ae_indent/src/models/api_models/add_sale_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -13,7 +14,7 @@ class DatePickedEvent extends SalesEvent{
 
 class AddSalesEvent extends SalesEvent{
 
-  final Map<String,dynamic> data;
+  final AddSaleModel data;
 
   AddSalesEvent({required this.data});
 

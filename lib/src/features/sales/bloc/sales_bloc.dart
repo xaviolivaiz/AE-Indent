@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ae_indent/src/features/product/repository/outlet_pending_repository.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/features/sales/repository/sales_repository.dart';
@@ -12,6 +13,7 @@ import 'package:bloc/bloc.dart';
 class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
   final SalesRepository _salesRepository = SalesRepository();
+  final OutletPendingRepository _outletPendingRepository = OutletPendingRepository();
 
   SalesBloc() : super(SalesInitialState()){
     on<DatePickedEvent>(_datePickedEvent);
@@ -43,8 +45,15 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
     emit(AddSalesLoadingState());
 
+    await _outletPendingRepository.updateOutletPending(
+        data: <String, dynamic>{
+          'outlet' : event.data.outletName,
+          'pending' : event.data.balance
+        }
+    );
+
     final AddSaleResponseModel response = await _salesRepository.addSale(
-        data: event.data
+        data: event.data.toJson()
     );
 
     if(bool.parse(response.status.toString()) == true){

@@ -55,7 +55,8 @@ class _SalesProductState extends State<SalesProduct> {
     super.initState();
 
     _loadBloc.add(LoadProductsFetchEvent(
-        category: 'All'
+        category: 'All',
+      outlet: widget.data.name
     ));
 
     _search.addListener(() {
@@ -63,13 +64,15 @@ class _SalesProductState extends State<SalesProduct> {
       if(_search.text == ''){
 
         _loadBloc.add(LoadProductsFetchEvent(
-            category: 'All'
+            category: 'All',
+            outlet: widget.data.name
         ));
 
       }else{
 
         _loadBloc.add(LoadProductsFetchEvent(
-            category: _search.text
+            category: _search.text,
+            outlet: widget.data.name
         ));
 
       }
@@ -405,7 +408,7 @@ class _SalesProductState extends State<SalesProduct> {
                                               )
                                           ),
                                           Text(
-                                              '₹ ${_loadBloc.grandTotal}',
+                                              '₹ ${_loadBloc.grandTotal} + ${_loadBloc.pendingAmount}',
                                               style: GoogleFonts.inter(
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 16.sp,
@@ -474,7 +477,7 @@ class _SalesProductState extends State<SalesProduct> {
 
                                             }
 
-                                            final Map<String,dynamic> data = AddSaleModel(
+                                            final AddSaleModel data = AddSaleModel(
                                                 productDetails: jsonEncode(productData),
                                                 date: DateFormat.changeDateFormat(widget.date),
                                                 outletName: widget.data.name,
@@ -483,9 +486,9 @@ class _SalesProductState extends State<SalesProduct> {
                                                 outletStoreId: widget.data.storeId,
                                                 cash: _cash.text,
                                                 shift: widget.shift,
-                                                balance: (_loadBloc.grandTotal - int.parse(_cash.text)).toString(),
-                                                total: _loadBloc.grandTotal.toString()
-                                            ).toJson();
+                                                balance: ((_loadBloc.grandTotal + _loadBloc.pendingAmount) - int.parse(_cash.text)).toString(),
+                                                total: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString()
+                                            );
 
                                             _salesBloc.add(AddSalesEvent(
                                                 data: data

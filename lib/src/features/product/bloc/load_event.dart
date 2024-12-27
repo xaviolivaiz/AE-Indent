@@ -48,8 +48,9 @@ class AddLoadProductEvent extends LoadEvent{
 class LoadProductsFetchEvent extends LoadEvent{
 
   final String category;
+  final String? outlet;
 
-  LoadProductsFetchEvent({required this.category});
+  LoadProductsFetchEvent({required this.category, this.outlet});
 
 }
 
@@ -68,5 +69,13 @@ class UpdateSalesLoadProductsValue extends LoadEvent {
   final int totalProductPrice;
 
   UpdateSalesLoadProductsValue({required this.itemId, required this.newQuantity, required this.totalProductPrice});
+
+}
+
+class SaleProductsInitialFetchEvent extends LoadEvent{
+
+  final String outlet;
+
+  SaleProductsInitialFetchEvent({required this.outlet});
 
 }

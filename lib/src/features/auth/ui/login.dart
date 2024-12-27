@@ -219,32 +219,6 @@ class _LoginState extends State<Login> {
                                   }
 
                                 }
-                            ),
-                            GestureDetector(
-                                onTap: ()=> Navigator.pushNamed(context, RoutesName.registerActivity),
-                                child: Container(
-                                    margin: EdgeInsets.symmetric(
-                                        vertical: MediaQuery.sizeOf(context).height * 0.03
-                                    ),
-                                    width: double.infinity,
-                                    height: MediaQuery.sizeOf(context).height * 0.07,
-                                    decoration: BoxDecoration(
-                                        border: Border.all(
-                                          color: AppColors.primaryColor,
-                                        ),
-                                        color: AppColors.whiteColor,
-                                        borderRadius: BorderRadius.circular(10)
-                                    ),
-                                    alignment: Alignment.center,
-                                    child: Text(
-                                        'Create Account',
-                                        style: GoogleFonts.inter(
-                                            color: AppColors.blackColor,
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 13.sp
-                                        )
-                                    )
-                                )
                             )
                           ]
                       )

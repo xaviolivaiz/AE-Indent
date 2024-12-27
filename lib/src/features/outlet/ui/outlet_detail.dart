@@ -111,7 +111,7 @@ class OutletDetail extends StatelessWidget {
                                 color: AppColors.blackColor
                             )
                         )
-                      ],
+                      ]
                     )
                   ]
               ),

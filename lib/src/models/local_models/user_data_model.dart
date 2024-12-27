@@ -4,6 +4,7 @@ class UserDataModel {
   String? name;
   String? email;
   String? password;
+  String? type;
   String? updated;
   String? created;
 
@@ -12,6 +13,7 @@ class UserDataModel {
         this.name,
         this.email,
         this.password,
+        this.type,
         this.updated,
         this.created});
 
@@ -21,6 +23,7 @@ class UserDataModel {
     name = json['name'];
     email = json['email'];
     password = json['password'];
+    type = json['type'];
     updated = json['updated'];
     created = json['created'];
 
@@ -34,6 +37,7 @@ class UserDataModel {
     data['email'] = email;
     data['password'] = password;
     data['updated'] = updated;
+    data['type'] = type;
     data['created'] = created;
     return data;
 

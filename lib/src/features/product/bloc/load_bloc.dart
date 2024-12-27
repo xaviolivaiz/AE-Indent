@@ -2,16 +2,19 @@ import 'dart:async';
 
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
+import 'package:ae_indent/src/features/product/repository/outlet_pending_repository.dart';
 import 'package:ae_indent/src/features/product/repository/product_repository.dart';
 import 'package:ae_indent/src/models/api_models/add_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_product_model;
+import 'package:ae_indent/src/models/api_models/outlet_pending_data_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product;
 import 'package:bloc/bloc.dart';
 
 class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
   final ProductRepository _productRepository = ProductRepository();
+  final OutletPendingRepository _outletPendingRepository = OutletPendingRepository();
 
   LoadBloc() : super(LoadInitialState()){
     on<AddLoadDatePickedEvent>(_addLoadDatePickedEvent);
@@ -31,6 +34,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
   final List<product.Data> _selectedProducts = <product.Data>[];
   int _grandTotal = 0;
   final List<int> _selectedSaleIds = <int>[];
+  int _pendingAmount = 0;
 
   DateTime get chosenDate => _chosenDate;
   String get selectedFormat => _selectedFormat;
@@ -39,6 +43,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
   List<product.Data> get selectedProducts => _selectedProducts;
   int get grandTotal => _grandTotal;
   List<int> get selectedSaleIds => _selectedSaleIds;
+  int get pendingAmount => _pendingAmount;
 
   FutureOr<void> _addLoadDatePickedEvent(AddLoadDatePickedEvent event, Emitter<LoadState> emit) async {
 
@@ -111,6 +116,16 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
     try{
 
       emit(LoadProductsLoadingState());
+
+      if(event.outlet != null ){
+
+        final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
+          'outlet' : event.outlet.toString()
+        });
+
+        _pendingAmount = int.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+
+      }
 
       if(event.category == 'All'){
 
