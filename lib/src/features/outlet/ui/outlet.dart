@@ -36,11 +36,13 @@ class _OutletState extends State<Outlet> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      // onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
+                // onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
             ),
             title: _appbarWidgets.appbarTitle(
                 title: 'Add Outlet'

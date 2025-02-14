@@ -82,11 +82,13 @@ class _ProductsState extends State<Products> {
     );
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+      // onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
       child: Scaffold(
           appBar: AppBar(
               leading: _appbarWidgets.leadingBackButton(
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
+                  // onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
               ),
               title: _appbarWidgets.appbarTitle(
                   title: 'Add Product'

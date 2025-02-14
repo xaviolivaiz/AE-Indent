@@ -26,11 +26,13 @@ class OutletDetail extends StatelessWidget {
     final OutletBloc outletBloc = OutletBloc();
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      // onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
         appBar: AppBar(
             leading: appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
+                // onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
             ),
             centerTitle: true,
             forceMaterialTransparency: true
