@@ -106,6 +106,54 @@ class NetworkApiService extends BaseApiService{
 
   }
 
+  @override
+  Future<dynamic> getQueryApiResponse(String url, Map<String,String> query) async{
+
+    dynamic responseJSON;
+
+    try{
+
+      final http.Response response = await http.get(Uri.parse(url).replace(queryParameters: query)).timeout(const Duration(seconds: 10));
+      responseJSON = _returnResponse(response);
+
+    }on SocketDirection{
+
+      throw FetchDataException('No internet connection');
+
+    }
+
+    return responseJSON;
+
+  }
+
+  @override
+  Future<dynamic> getPutFormApiResponse(String url, Map<String,dynamic> data) async{
+
+    dynamic responseJSON;
+
+    try{
+
+      final Dio dio = Dio();
+      final FormData formData = FormData.fromMap(data);
+      final Response<dynamic> response = await dio.put(url, data: formData, options: Options(
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          }
+      ));
+
+      responseJSON = response.data;
+
+    }on SocketDirection{
+
+      throw FetchDataException('No internet connection');
+
+    }
+
+    return responseJSON;
+
+  }
+
   dynamic _returnResponse(http.Response response){
 
     switch(response.statusCode){
@@ -125,26 +173,6 @@ class NetworkApiService extends BaseApiService{
         throw FetchDataException('Error occurs while communicating with the sever with response code : ${response.statusCode}');
 
     }
-
-  }
-
-  @override
-  Future<dynamic> getQueryApiResponse(String url, Map<String,String> query) async{
-
-    dynamic responseJSON;
-
-    try{
-
-      final http.Response response = await http.get(Uri.parse(url).replace(queryParameters: query)).timeout(const Duration(seconds: 10));
-      responseJSON = _returnResponse(response);
-
-    }on SocketDirection{
-
-      throw FetchDataException('No internet connection');
-
-    }
-
-    return responseJSON;
 
   }
 

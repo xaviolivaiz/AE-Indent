@@ -20,7 +20,6 @@ class RoutesName{
   static const String updateOutletProductActivity = 'update_outlet_product_activity';
   static const String updateProductResponseActivity = 'update_product_response_activity';
   static const String remainingProductDateActivity = 'remaining_product_date_activity';
-  static const String updateAddedProductActivity = 'update_added_product_activity';
   static const String remainingProductShiftActivity = 'remaining_product_shift_activity';
   static const String remainingProductActivity = 'remaining_product_activity';
   static const String saleDateActivity = 'sales_date_activity';
@@ -34,5 +33,9 @@ class RoutesName{
   static const String outstandingBalanceActivity = 'outstanding_balance_activity';
   static const String outstandingBalanceDetailActivity = 'outstanding_balance_detail_activity';
   static const String loadActivity = 'load_activity';
+  static const String adminHomeActivity = 'admin_home_activity';
+  static const String addEmployeeActivity = 'add_employee_activity';
+  static const String employeesActivity = 'employees_activity';
+  static const String editEmployeeActivity = 'edit_employee_activity';
 
 }

@@ -5,6 +5,10 @@ import 'package:ae_indent/src/features/auth/ui/register.dart';
 import 'package:ae_indent/src/features/auth/ui/verification_result.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand_detail.dart';
+import 'package:ae_indent/src/features/employee/ui/add_employee.dart';
+import 'package:ae_indent/src/features/employee/ui/edit_employee.dart';
+import 'package:ae_indent/src/features/employee/ui/employees.dart';
+import 'package:ae_indent/src/features/inventory/ui/admin_home.dart';
 import 'package:ae_indent/src/features/inventory/ui/home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
@@ -20,16 +24,16 @@ import 'package:ae_indent/src/features/product/ui/products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_date.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_shift.dart';
-import 'package:ae_indent/src/features/product/ui/update_added_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_outlet_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_product_response.dart';
-import 'package:ae_indent/src/features/sales/ui/sales_outlet_detail.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_date.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_outlet.dart';
+import 'package:ae_indent/src/features/sales/ui/sales_outlet_detail.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_product.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_shift.dart';
 import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
+import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as employee_data;
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlets_data;
 import 'package:ae_indent/src/models/api_models/registration_data_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
@@ -144,11 +148,6 @@ class Routes{
             builder: (BuildContext context) => const RemainingProductsDate()
         );
 
-      case RoutesName.updateAddedProductActivity:
-        return MaterialPageRoute<UpdateAddedProduct>(
-            builder: (BuildContext context) => const UpdateAddedProduct()
-        );
-
       case RoutesName.remainingProductShiftActivity:
         return MaterialPageRoute<RemainingProductsShift>(
             builder: (BuildContext context) => RemainingProductsShift(
@@ -238,6 +237,28 @@ class Routes{
       case RoutesName.loadActivity:
         return MaterialPageRoute<Products>(
             builder: (BuildContext context) => const Load()
+        );
+
+      case RoutesName.adminHomeActivity:
+        return MaterialPageRoute<AdminHome>(
+            builder: (BuildContext context) => const AdminHome()
+        );
+
+      case RoutesName.addEmployeeActivity:
+        return MaterialPageRoute<AddEmployee>(
+            builder: (BuildContext context) => const AddEmployee()
+        );
+
+      case RoutesName.employeesActivity:
+        return MaterialPageRoute<Employees>(
+            builder: (BuildContext context) => const Employees()
+        );
+
+      case RoutesName.editEmployeeActivity:
+        return MaterialPageRoute<EditEmployee>(
+            builder: (BuildContext context) => EditEmployee(
+                data: settings.arguments as employee_data.Data
+            )
         );
 
       default:

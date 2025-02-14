@@ -71,7 +71,7 @@ class AuthRepository{
 
     try{
 
-      dynamic response = await _apiService.getPostApiResponse(
+      dynamic response = await _apiService.getPostFormApiResponse(
           ApiUrls.registerEndPoint, data
       );
       return response = RegistrationResponseModel.fromJson(response);

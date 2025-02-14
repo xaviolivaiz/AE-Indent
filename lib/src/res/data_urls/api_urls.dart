@@ -20,5 +20,8 @@ class ApiUrls{
   static const String salesOutletsDetailEndPoint = '$_baseUrl/sales/outlets/detail';
   static const String salesOutletProductDetailEndPoint = '$_baseUrl/sales/outlets/detail/date';
   static const String salesOutletPendingEndPoint = '$_baseUrl/outlet/pending';
+  static const String employeesEndPoint = '$_baseUrl/users/employees';
+  static const String recentEmployeesEndPoint = '$_baseUrl/users/employees/recent';
+  static const String employeeEndPoint = '$_baseUrl/users/employee';
 
 }

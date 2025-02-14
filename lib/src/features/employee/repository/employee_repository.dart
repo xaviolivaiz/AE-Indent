@@ -1,0 +1,76 @@
+import 'dart:developer';
+
+import 'package:ae_indent/src/data/network/base_api_service.dart';
+import 'package:ae_indent/src/data/network/network_api_service.dart';
+import 'package:ae_indent/src/models/api_models/delete_employee_response_model.dart';
+import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
+import 'package:ae_indent/src/models/api_models/updated_employee_response_model.dart';
+import 'package:ae_indent/src/res/data_urls/api_urls.dart';
+
+class EmployeeRepository{
+
+  final BaseApiService _apiService = NetworkApiService();
+
+  Future<EmployeeDataModel> fetchEmployees() async {
+
+    try{
+
+      dynamic response = await _apiService.getApiResponse(ApiUrls.employeesEndPoint);
+      return response = EmployeeDataModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<EmployeeDataModel> fetchRecentEmployees() async {
+
+    try{
+
+      dynamic response = await _apiService.getApiResponse(ApiUrls.recentEmployeesEndPoint);
+      return response = EmployeeDataModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<DeleteEmployeeResponseModel> deleteEmployee({required String id}) async{
+
+    try{
+
+      dynamic response = await _apiService.getDeleteApiResponse('${ApiUrls.employeeEndPoint}/$id/');
+      return response = DeleteEmployeeResponseModel.fromJson(response);
+
+    }catch(e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<UpdatedEmployeeResponseModel> updateEmployee({required int id, required Map<String,dynamic> data}) async{
+
+    try{
+
+      dynamic response = await _apiService.getPutFormApiResponse('${ApiUrls.employeeEndPoint}/$id/', data);
+      return response = UpdatedEmployeeResponseModel.fromJson(response);
+
+    }catch(e){
+
+      log(e.toString());
+
+      rethrow;
+
+    }
+
+  }
+
+}

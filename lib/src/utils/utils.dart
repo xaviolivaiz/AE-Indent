@@ -1,8 +1,13 @@
+import 'dart:io';
+
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:another_flushbar/flushbar.dart';
 import 'package:another_flushbar/flushbar_route.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:http/http.dart' as http;
+import 'package:path/path.dart';
+import 'package:path_provider/path_provider.dart';
 
 class Utils{
 
@@ -51,6 +56,20 @@ class Utils{
             )
         )..show(context)
     );
+
+  }
+
+  static Future<File> fileFromImageUrl(String url) async {
+
+    final http.Response response = await http.get(Uri.parse(url));
+
+    final Directory documentDirectory = await getApplicationDocumentsDirectory();
+
+    final File file = File(join(documentDirectory.path, url.split('/').last));
+
+    file.writeAsBytesSync(response.bodyBytes);
+
+    return file;
 
   }
 

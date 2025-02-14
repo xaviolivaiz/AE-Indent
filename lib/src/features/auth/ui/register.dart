@@ -306,7 +306,8 @@ class _RegisterState extends State<Register> {
                                   final RegistrationDataModel data = RegistrationDataModel(
                                       name: _name.text,
                                       email: _email.text,
-                                      password: _password.text
+                                      password: _password.text,
+                                    type: 'employee'
                                   );
 
                                   Navigator.pushNamed(context, RoutesName.otpAuthActivity, arguments: <dynamic>[data, state.responseData.data.toString()]);

@@ -59,7 +59,7 @@ class MyApp extends StatelessWidget {
       app: MaterialApp(
           debugShowCheckedModeBanner: false,
           onGenerateRoute: Routes.generateRouteSettings,
-          initialRoute: RoutesName.splashActivity,
+          initialRoute: RoutesName.employeesActivity,
           builder: (BuildContext buildContext, Widget? widget) {
 
             return ConnectivityWidgetWrapper(

@@ -1,0 +1,40 @@
+import 'package:meta/meta.dart';
+
+@immutable
+abstract class EmployeeEvent{}
+
+class PickImageEvent extends EmployeeEvent{
+
+  final String image;
+
+  PickImageEvent({required this.image});
+
+}
+
+class EmployeeFetchEvent extends EmployeeEvent{}
+
+class SearchEmployeeEvent extends EmployeeEvent{
+
+  final String keyword;
+
+  SearchEmployeeEvent({required this.keyword});
+
+}
+
+class RecentEmployeeFetchEvent extends EmployeeEvent{}
+
+class DeleteEmployeeEvent extends EmployeeEvent{
+
+  final String id;
+
+  DeleteEmployeeEvent({required this.id});
+
+}
+
+class UpdateEmployeeEvent extends EmployeeEvent{
+
+  final Map<String,dynamic> data;
+
+  UpdateEmployeeEvent({required this.data});
+
+}
