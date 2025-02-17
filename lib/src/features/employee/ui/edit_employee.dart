@@ -204,6 +204,11 @@ class _EditEmployeeState extends State<EditEmployee> {
                                             enabledBorder: outlinedBorder,
                                             focusedBorder: outlinedBorder
                                         ),
+                                        onChanged: (String val)=> _employeeBloc.add(
+                                            EditEnableClickedEvent(
+                                                isEnabled: true
+                                            )
+                                        ),
                                         onFieldSubmitted: (String val){
 
                                           Utils.fieldFocusChange(
@@ -237,6 +242,11 @@ class _EditEmployeeState extends State<EditEmployee> {
                                             border: outlinedBorder,
                                             enabledBorder: outlinedBorder,
                                             focusedBorder: outlinedBorder
+                                        ),
+                                        onChanged: (String val)=> _employeeBloc.add(
+                                            EditEnableClickedEvent(
+                                                isEnabled: true
+                                            )
                                         ),
                                         onFieldSubmitted: (String val){
 
@@ -286,6 +296,12 @@ class _EditEmployeeState extends State<EditEmployee> {
 
                                                                           _selectImages();
 
+                                                                          _employeeBloc.add(
+                                                                              EditEnableClickedEvent(
+                                                                                  isEnabled: true
+                                                                              )
+                                                                          );
+
                                                                           Navigator.pop(context);
 
                                                                         },
@@ -304,6 +320,12 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                                         onTap: (){
 
                                                                           _pickImageFromCamera();
+
+                                                                          _employeeBloc.add(
+                                                                              EditEnableClickedEvent(
+                                                                                  isEnabled: true
+                                                                              )
+                                                                          );
 
                                                                           Navigator.pop(context);
 
@@ -418,7 +440,11 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                   enabledBorder: outlinedBorder,
                                                   focusedBorder: outlinedBorder
                                               ),
-                                              // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
+                                              onChanged: (String val)=> _employeeBloc.add(
+                                                  EditEnableClickedEvent(
+                                                      isEnabled: true
+                                                  )
+                                              ),
                                               onFieldSubmitted: (String val){
 
                                                 _emailFocus.unfocus();
@@ -470,6 +496,11 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                   enabledBorder: outlinedBorder,
                                                   focusedBorder: outlinedBorder
                                               ),
+                                              onChanged: (String val)=> _employeeBloc.add(
+                                                  EditEnableClickedEvent(
+                                                      isEnabled: true
+                                                  )
+                                              ),
                                               onFieldSubmitted: (String val){
 
                                                 _emailFocus.unfocus();
@@ -485,6 +516,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             SizedBox(
                                 height: MediaQuery.sizeOf(context).height * 0.03
                             ),
+                            _employeeBloc.isEditEnabled == true ?
                             LoadingButton(
                                 title: 'Update',
                                 btnWidth: MediaQuery.sizeOf(context).width / 1.1,
@@ -526,67 +558,8 @@ class _EditEmployeeState extends State<EditEmployee> {
                                   }
 
                                 }
-                            ),
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).height * 0.03
-                            ),
-                            LoadingButton(
-                                title: 'Delete Employee',
-                                btnWidth: MediaQuery.sizeOf(context).width / 1.1,
-                                btnHeight: MediaQuery.sizeOf(context).height * 0.066,
-                                bgColor: AppColors.deleteBtnBgColor,
-                                onPressed: () {
-
-                                  showDialog(
-                                      context: context,
-                                      builder: (BuildContext context) {
-
-                                        return StatefulBuilder(
-                                            builder: (BuildContext context, StateSetter setState) {
-
-                                              return AlertDialog(
-                                                  title: Text(
-                                                      'Are you sure you want to delete employee?',
-                                                      textAlign: TextAlign.center,
-                                                      style: GoogleFonts.inter(
-                                                          fontWeight: FontWeight.w500,
-                                                          fontSize: 12.sp
-                                                      )
-                                                  ),
-                                                  content: Row(
-                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                      children: <Widget>[
-                                                        LoadingButton(
-                                                            title: 'Delete',
-                                                            btnWidth: MediaQuery.sizeOf(context).width / 3.5,
-                                                            btnHeight: MediaQuery.sizeOf(context).height * 0.045,
-                                                            loading: state is DeleteEmployeeLoadingState ? true : false,
-                                                            bgColor: AppColors.deleteBtnBgColor,
-                                                            onPressed: ()=> _employeeBloc.add(
-                                                                DeleteEmployeeEvent(
-                                                                    id: widget.data.id.toString()
-                                                                )
-                                                            )
-                                                        ),
-                                                        // Spacer(),
-                                                        LoadingButton(
-                                                            title: 'Close',
-                                                            btnWidth: MediaQuery.sizeOf(context).width / 3.5,
-                                                            btnHeight: MediaQuery.sizeOf(context).height * 0.045,
-                                                            onPressed: ()=> Navigator.pop(context)
-                                                        )
-                                                      ]
-                                                  )
-                                              );
-
-                                            }
-                                        );
-
-                                      }
-                                  );
-
-                                }
-                            ),
+                            ) :
+                            const SizedBox(),
                             SizedBox(
                                 height: MediaQuery.sizeOf(context).height * 0.03
                             )

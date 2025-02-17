@@ -38,3 +38,11 @@ class UpdateEmployeeEvent extends EmployeeEvent{
   UpdateEmployeeEvent({required this.data});
 
 }
+
+class EditEnableClickedEvent extends EmployeeEvent{
+
+  final bool isEnabled;
+
+  EditEnableClickedEvent({required this.isEnabled});
+
+}

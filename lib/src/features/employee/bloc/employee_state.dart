@@ -53,3 +53,5 @@ class DeleteEmployeeErrorState extends EmployeeState{}
 class UpdateEmployeeLoadingState extends EmployeeActionState{}
 
 class UpdateEmployeeSuccessState extends EmployeeActionState{}
+
+class EditEnabledState extends EmployeeState{}

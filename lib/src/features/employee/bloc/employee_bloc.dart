@@ -19,11 +19,14 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
     on<RecentEmployeeFetchEvent>(_recentEmployeeFetchEvent);
     on<DeleteEmployeeEvent>(_deleteProductEvent);
     on<UpdateEmployeeEvent>(_updateEmployeeEvent);
+    on<EditEnableClickedEvent>(_editEnableClickedEvent);
   }
 
   String _selectedImage = '';
+  bool _isEditEnabled = false;
 
   String get selectedImage => _selectedImage;
+  bool get isEditEnabled => _isEditEnabled;
 
   FutureOr<void> _pickImageEvent(PickImageEvent event, Emitter<EmployeeState> emit) async {
 
@@ -171,6 +174,14 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
       ));
 
     }
+
+  }
+
+  FutureOr<void> _editEnableClickedEvent(EditEnableClickedEvent event, Emitter<EmployeeState> emit) async {
+
+    _isEditEnabled = event.isEnabled;
+
+    emit(EditEnabledState());
 
   }
 

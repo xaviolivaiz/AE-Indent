@@ -38,10 +38,14 @@ class _AddEmployeeState extends State<AddEmployee> {
   final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
   final TextEditingController _confirmPassword = TextEditingController();
+  final TextEditingController _mobile = TextEditingController();
+  final TextEditingController _empId = TextEditingController();
   final FocusNode _nameFocus = FocusNode();
   final FocusNode _emailFocus = FocusNode();
   final FocusNode _passwordFocus = FocusNode();
   final FocusNode _confirmPasswordFocus = FocusNode();
+  final FocusNode _mobileFocus = FocusNode();
+  final FocusNode _empIdFocus = FocusNode();
   final ValueNotifier<bool> _passwordObserver = ValueNotifier<bool>(true);
   final ValueNotifier<bool> _confirmPasswordObserver = ValueNotifier<bool>(true);
   final ImagePicker _imagePicker = ImagePicker();
@@ -89,10 +93,14 @@ class _AddEmployeeState extends State<AddEmployee> {
     _email.dispose();
     _password.dispose();
     _confirmPassword.dispose();
+    _mobile.dispose();
+    _empId.dispose();
     _nameFocus.dispose();
     _emailFocus.dispose();
     _passwordFocus.dispose();
     _confirmPasswordFocus.dispose();
+    _mobileFocus.dispose();
+    _empIdFocus.dispose();
 
   }
 
@@ -195,7 +203,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   ),
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'First Name',
+                                      label: 'Name',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: SizedBox(
                                           height: MediaQuery.sizeOf(context).height * 0.066,
@@ -220,6 +228,40 @@ class _AddEmployeeState extends State<AddEmployee> {
                                                 Utils.fieldFocusChange(
                                                     context: context,
                                                     currentFocus: _nameFocus,
+                                                    nextFocus: _empIdFocus
+                                                );
+
+                                              }
+                                          )
+                                      )
+                                  ),
+                                  AuthWidgets.fullWidthTextField(
+                                      context: context,
+                                      label: 'Employee Id',
+                                      height: MediaQuery.sizeOf(context).height * 0.13,
+                                      child: SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: TextFormField(
+                                              focusNode: _empIdFocus,
+                                              keyboardType: TextInputType.text,
+                                              controller: _empId,
+                                              textInputAction: TextInputAction.next,
+                                              decoration: InputDecoration(
+                                                  hintText: 'Enter id',
+                                                  hintStyle: GoogleFonts.inter(
+                                                      color: AppColors.outlineBorderColor,
+                                                      fontWeight: FontWeight.w400,
+                                                      fontSize: 12.sp
+                                                  ),
+                                                  border: outlinedBorder,
+                                                  enabledBorder: outlinedBorder,
+                                                  focusedBorder: outlinedBorder
+                                              ),
+                                              onFieldSubmitted: (String val){
+
+                                                Utils.fieldFocusChange(
+                                                    context: context,
+                                                    currentFocus: _empIdFocus,
                                                     nextFocus: _emailFocus
                                                 );
 
@@ -251,13 +293,43 @@ class _AddEmployeeState extends State<AddEmployee> {
                                               ),
                                               onFieldSubmitted: (String val){
 
-                                                // Utils.fieldFocusChange(
-                                                //     context: context,
-                                                //     currentFocus: _emailFocus,
-                                                //     nextFocus: _passwordFocus
-                                                // );
+                                                Utils.fieldFocusChange(
+                                                    context: context,
+                                                    currentFocus: _emailFocus,
+                                                    nextFocus: _mobileFocus
+                                                );
 
                                               }
+                                          )
+                                      )
+                                  ),
+                                  AuthWidgets.fullWidthTextField(
+                                      context: context,
+                                      label: 'Phone Number',
+                                      height: MediaQuery.sizeOf(context).height * 0.13,
+                                      child: SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: TextFormField(
+                                              focusNode: _mobileFocus,
+                                              keyboardType: TextInputType.phone,
+                                              controller: _mobile,
+                                              textInputAction: TextInputAction.next,
+                                              maxLength: 10,
+                                              inputFormatters: <TextInputFormatter>[
+                                                FormValidation.allowedIntegers
+                                              ],
+                                              decoration: InputDecoration(
+                                                counterText: '',
+                                                  hintText: 'Enter phone number',
+                                                  hintStyle: GoogleFonts.inter(
+                                                      color: AppColors.outlineBorderColor,
+                                                      fontWeight: FontWeight.w400,
+                                                      fontSize: 12.sp
+                                                  ),
+                                                  border: outlinedBorder,
+                                                  enabledBorder: outlinedBorder,
+                                                  focusedBorder: outlinedBorder
+                                              )
                                           )
                                       )
                                   ),
@@ -476,8 +548,12 @@ class _AddEmployeeState extends State<AddEmployee> {
                                                     ),
                                                     onFieldSubmitted: (String val){
 
+                                                      _nameFocus.unfocus();
                                                       _emailFocus.unfocus();
                                                       _passwordFocus.unfocus();
+                                                      _confirmPasswordFocus.unfocus();
+                                                      _mobileFocus.unfocus();
+                                                      _empIdFocus.unfocus();
 
                                                     }
                                                 );
@@ -496,7 +572,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                       loading: state is RegisteringState ? true : false,
                                       onPressed: () async{
 
-                                        if(FormValidation.isEmpty(_name.text) || FormValidation.isEmpty(_email.text) || FormValidation.isEmpty(_employeeBloc.selectedImage) || FormValidation.isEmpty(_password.text) || FormValidation.isEmpty(_confirmPassword.text)){
+                                        if(FormValidation.isEmpty(_name.text) || FormValidation.isEmpty(_email.text) || FormValidation.isEmpty(_employeeBloc.selectedImage) || FormValidation.isEmpty(_password.text) || FormValidation.isEmpty(_confirmPassword.text) ||  FormValidation.isEmpty(_empId.text) ||  FormValidation.isEmpty(_mobile.text)){
 
                                           Utils.toastMessage(
                                               message: 'Please fill all fields',
@@ -510,14 +586,23 @@ class _AddEmployeeState extends State<AddEmployee> {
                                               bgColor: AppColors.errorBgColor
                                           );
 
-                                        }else{
+                                        }else if(FormValidation.isDuplicate(_mobile.text, 10)){
+
+                                          Utils.toastMessage(
+                                              message: 'Enter valid phone number',
+                                              bgColor: AppColors.errorBgColor
+                                          );
+
+                                        } else{
 
                                           final RegistrationDataModel data = RegistrationDataModel(
                                               name: _name.text,
                                               email: _email.text,
                                               password: _password.text,
                                               type: 'employee',
-                                              image: await MultipartFile.fromFile(_employeeBloc.selectedImage)
+                                              image: await MultipartFile.fromFile(_employeeBloc.selectedImage),
+                                            empId: _empId.text,
+                                            mobile: _mobile.text
                                           );
 
                                           _authBloc.add(RegistrationEvent(
