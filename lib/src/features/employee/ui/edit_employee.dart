@@ -41,10 +41,16 @@ class _EditEmployeeState extends State<EditEmployee> {
   final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
   final TextEditingController _confirmPassword = TextEditingController();
+  final TextEditingController _mobile = TextEditingController();
+  final TextEditingController _empId = TextEditingController();
+  final TextEditingController _address = TextEditingController();
   final FocusNode _nameFocus = FocusNode();
   final FocusNode _emailFocus = FocusNode();
   final FocusNode _passwordFocus = FocusNode();
   final FocusNode _confirmPasswordFocus = FocusNode();
+  final FocusNode _mobileFocus = FocusNode();
+  final FocusNode _empIdFocus = FocusNode();
+  final FocusNode _addressFocus = FocusNode();
   final ValueNotifier<bool> _passwordObserver = ValueNotifier<bool>(true);
   final ValueNotifier<bool> _confirmPasswordObserver = ValueNotifier<bool>(true);
   final ImagePicker _imagePicker = ImagePicker();
@@ -91,6 +97,9 @@ class _EditEmployeeState extends State<EditEmployee> {
     _email.text = widget.data.email.toString();
     _password.text = widget.data.password.toString();
     _confirmPassword.text = widget.data.password.toString();
+    _empId.text = widget.data.empId.toString();
+    _mobile.text = widget.data.mobile.toString();
+    _address.text = widget.data.address.toString();
 
   }
 
@@ -103,17 +112,23 @@ class _EditEmployeeState extends State<EditEmployee> {
     _email.dispose();
     _password.dispose();
     _confirmPassword.dispose();
+    _mobile.dispose();
+    _empId.dispose();
     _nameFocus.dispose();
     _emailFocus.dispose();
     _passwordFocus.dispose();
     _confirmPasswordFocus.dispose();
+    _mobileFocus.dispose();
+    _empIdFocus.dispose();
+    _address.dispose();
+    _addressFocus.dispose();
 
   }
 
   @override
   Widget build(BuildContext context) {
 
-    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
         ),
@@ -184,80 +199,239 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'First Name',
+                                label: 'Name',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
-                                child: SizedBox(
-                                    height: MediaQuery.sizeOf(context).height * 0.066,
-                                    child: TextFormField(
-                                        focusNode: _nameFocus,
-                                        keyboardType: TextInputType.name,
-                                        controller: _name,
-                                        textInputAction: TextInputAction.next,
-                                        decoration: InputDecoration(
-                                            hintText: 'Enter name',
-                                            hintStyle: GoogleFonts.inter(
-                                                color: AppColors.outlineBorderColor,
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 12.sp
-                                            ),
-                                            border: outlinedBorder,
-                                            enabledBorder: outlinedBorder,
-                                            focusedBorder: outlinedBorder
-                                        ),
-                                        onChanged: (String val)=> _employeeBloc.add(
-                                            EditEnableClickedEvent(
-                                                isEnabled: true
-                                            )
-                                        ),
-                                        onFieldSubmitted: (String val){
+                                child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: TextFormField(
+                                              focusNode: _nameFocus,
+                                              keyboardType: TextInputType.name,
+                                              controller: _name,
+                                              textInputAction: TextInputAction.next,
+                                              decoration: InputDecoration(
+                                                  hintText: 'Enter name',
+                                                  hintStyle: GoogleFonts.inter(
+                                                      color: AppColors.outlineBorderColor,
+                                                      fontWeight: FontWeight.w400,
+                                                      fontSize: 12.sp
+                                                  ),
+                                                  border: outlinedBorder,
+                                                  enabledBorder: outlinedBorder,
+                                                  focusedBorder: outlinedBorder
+                                              ),
+                                              onChanged: (String val){
 
-                                          Utils.fieldFocusChange(
-                                              context: context,
-                                              currentFocus: _nameFocus,
-                                              nextFocus: _emailFocus
-                                          );
+                                                if(val == ''){
 
-                                        }
-                                    )
+                                                  _employeeBloc.add(
+                                                      EmptyValidationClickedEvent(
+                                                          isEnabled: true
+                                                      )
+                                                  );
+
+                                                }
+
+                                              },
+                                              onFieldSubmitted: (String val){
+
+                                                Utils.fieldFocusChange(
+                                                    context: context,
+                                                    currentFocus: _nameFocus,
+                                                    nextFocus: _empIdFocus
+                                                );
+
+                                              }
+                                          )
+                                      ),
+                                      Text(
+                                          _employeeBloc.isEmptyValidation && _name.text != '' ? '' : 'enter valid name',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 10.sp,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.errorBgColor
+                                          )
+                                      )
+                                    ]
+                                )
+                            ),
+                            AuthWidgets.fullWidthTextField(
+                                context: context,
+                                label: 'Employee Id',
+                                height: MediaQuery.sizeOf(context).height * 0.13,
+                                child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: TextFormField(
+                                            readOnly: true,
+                                              focusNode: _empIdFocus,
+                                              keyboardType: TextInputType.text,
+                                              controller: _empId,
+                                              textInputAction: TextInputAction.next,
+                                              decoration: InputDecoration(
+                                                  hintText: 'Enter id',
+                                                  hintStyle: GoogleFonts.inter(
+                                                      color: AppColors.outlineBorderColor,
+                                                      fontWeight: FontWeight.w400,
+                                                      fontSize: 12.sp
+                                                  ),
+                                                  border: outlinedBorder,
+                                                  enabledBorder: outlinedBorder,
+                                                  focusedBorder: outlinedBorder
+                                              ),
+                                              onChanged: (String val){
+
+                                                if(val == ''){
+
+                                                  _employeeBloc.add(
+                                                      EmptyValidationClickedEvent(
+                                                          isEnabled: true
+                                                      )
+                                                  );
+
+                                                }
+
+                                              },
+                                              onFieldSubmitted: (String val){
+
+                                                Utils.fieldFocusChange(
+                                                    context: context,
+                                                    currentFocus: _empIdFocus,
+                                                    nextFocus: _emailFocus
+                                                );
+
+                                              }
+                                          )
+                                      ),
+                                      Text(
+                                          _employeeBloc.isEmptyValidation && _empId.text != '' ? '' : 'enter valid employee id',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 10.sp,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.errorBgColor
+                                          )
+                                      )
+                                    ]
                                 )
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
                                 label: 'E-mail',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
-                                child: SizedBox(
-                                    height: MediaQuery.sizeOf(context).height * 0.066,
-                                    child: TextFormField(
-                                        focusNode: _emailFocus,
-                                        keyboardType: TextInputType.emailAddress,
-                                        controller: _email,
-                                        textInputAction: TextInputAction.next,
-                                        decoration: InputDecoration(
-                                            hintText: 'Enter your email',
-                                            hintStyle: GoogleFonts.inter(
-                                                color: AppColors.outlineBorderColor,
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: 12.sp
-                                            ),
-                                            border: outlinedBorder,
-                                            enabledBorder: outlinedBorder,
-                                            focusedBorder: outlinedBorder
-                                        ),
-                                        onChanged: (String val)=> _employeeBloc.add(
-                                            EditEnableClickedEvent(
-                                                isEnabled: true
-                                            )
-                                        ),
-                                        onFieldSubmitted: (String val){
+                                child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: TextFormField(
+                                              focusNode: _emailFocus,
+                                              keyboardType: TextInputType.emailAddress,
+                                              controller: _email,
+                                              textInputAction: TextInputAction.next,
+                                              decoration: InputDecoration(
+                                                  hintText: 'Enter email',
+                                                  hintStyle: GoogleFonts.inter(
+                                                      color: AppColors.outlineBorderColor,
+                                                      fontWeight: FontWeight.w400,
+                                                      fontSize: 12.sp
+                                                  ),
+                                                  border: outlinedBorder,
+                                                  enabledBorder: outlinedBorder,
+                                                  focusedBorder: outlinedBorder
+                                              ),
+                                              onChanged: (String val){
 
-                                          // Utils.fieldFocusChange(
-                                          //     context: context,
-                                          //     currentFocus: _emailFocus,
-                                          //     nextFocus: _passwordFocus
-                                          // );
+                                                if(val == ''){
 
-                                        }
-                                    )
+                                                  _employeeBloc.add(
+                                                      EmptyValidationClickedEvent(
+                                                          isEnabled: true
+                                                      )
+                                                  );
+
+                                                }
+
+                                              },
+                                              onFieldSubmitted: (String val){
+
+                                                Utils.fieldFocusChange(
+                                                    context: context,
+                                                    currentFocus: _emailFocus,
+                                                    nextFocus: _mobileFocus
+                                                );
+
+                                              }
+                                          )
+                                      ),
+                                      Text(
+                                          _employeeBloc.isEmptyValidation && _email.text != '' ? '' : 'enter valid email',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 10.sp,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.errorBgColor
+                                          )
+                                      )
+                                    ]
+                                )
+                            ),
+                            AuthWidgets.fullWidthTextField(
+                                context: context,
+                                label: 'Phone Number',
+                                height: MediaQuery.sizeOf(context).height * 0.13,
+                                child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: TextFormField(
+                                              focusNode: _mobileFocus,
+                                              keyboardType: TextInputType.phone,
+                                              controller: _mobile,
+                                              textInputAction: TextInputAction.next,
+                                              maxLength: 10,
+                                              inputFormatters: <TextInputFormatter>[
+                                                FormValidation.allowedIntegers
+                                              ],
+                                              decoration: InputDecoration(
+                                                  counterText: '',
+                                                  hintText: 'Enter phone number',
+                                                  hintStyle: GoogleFonts.inter(
+                                                      color: AppColors.outlineBorderColor,
+                                                      fontWeight: FontWeight.w400,
+                                                      fontSize: 12.sp
+                                                  ),
+                                                  border: outlinedBorder,
+                                                  enabledBorder: outlinedBorder,
+                                                  focusedBorder: outlinedBorder
+                                              ),
+                                            onChanged: (String val){
+
+                                              if(val == ''){
+
+                                                _employeeBloc.add(
+                                                    EmptyValidationClickedEvent(
+                                                        isEnabled: true
+                                                    )
+                                                );
+
+                                              }
+
+                                            }
+                                          )
+                                      ),
+                                      Text(
+                                          _employeeBloc.isEmptyValidation && _mobile.text != '' ? '' : 'enter valid phone number',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 10.sp,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.errorBgColor
+                                          )
+                                      )
+                                    ]
                                 )
                             ),
                             AuthWidgets.fullWidthTextField(
@@ -374,7 +548,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                       width: MediaQuery.sizeOf(context).width * 0.03
                                                   ),
                                                   Text(
-                                                      _employeeBloc.selectedImage != '' ?
+                                                      _employeeBloc.isEmptyValidation && _employeeBloc.selectedImage != '' ?
                                                       'Image Selected' : 'Change Profile Picture',
                                                       style: GoogleFonts.inter(
                                                           color: _employeeBloc.selectedImage == '' ? AppColors.blackColor : AppColors.greenColor,
@@ -405,88 +579,175 @@ class _EditEmployeeState extends State<EditEmployee> {
                                 context: context,
                                 label: 'Password',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
-                                child: SizedBox(
-                                    height: MediaQuery.sizeOf(context).height * 0.066,
-                                    child: ValueListenableBuilder<bool>(
-                                        valueListenable: _passwordObserver,
-                                        builder: (BuildContext context, bool visibility, Widget? child){
+                                child: Column(
+                                    children: <Widget>[
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: ValueListenableBuilder<bool>(
+                                              valueListenable: _passwordObserver,
+                                              builder: (BuildContext context, bool visibility, Widget? child){
 
-                                          return TextFormField(
-                                              focusNode: _passwordFocus,
-                                              controller: _password,
-                                              keyboardType: TextInputType.text,
-                                              textInputAction: TextInputAction.done,
-                                              inputFormatters: <TextInputFormatter>[
-                                                FormValidation.ignoreDots
-                                              ],
-                                              obscureText: _passwordObserver.value,
-                                              obscuringCharacter: '*',
-                                              decoration: InputDecoration(
-                                                  suffixIcon: InkWell(
-                                                      onTap: () => _passwordObserver.value = !_passwordObserver.value,
-                                                      child: Icon(
-                                                          _passwordObserver.value == false ?
-                                                          Icons.visibility : Icons.visibility_off,
-                                                          color: AppColors.eyeIconColor
-                                                      )
-                                                  ),
-                                                  hintText: 'Enter your password',
-                                                  hintStyle: GoogleFonts.inter(
-                                                      color: AppColors.outlineBorderColor,
-                                                      fontWeight: FontWeight.w400,
-                                                      fontSize: 12.sp
-                                                  ),
-                                                  border: outlinedBorder,
-                                                  enabledBorder: outlinedBorder,
-                                                  focusedBorder: outlinedBorder
-                                              ),
-                                              onChanged: (String val)=> _employeeBloc.add(
-                                                  EditEnableClickedEvent(
-                                                      isEnabled: true
-                                                  )
-                                              ),
-                                              onFieldSubmitted: (String val){
+                                                return TextFormField(
+                                                    focusNode: _passwordFocus,
+                                                    controller: _password,
+                                                    keyboardType: TextInputType.text,
+                                                    textInputAction: TextInputAction.done,
+                                                    inputFormatters: <TextInputFormatter>[
+                                                      FormValidation.ignoreDots
+                                                    ],
+                                                    obscureText: _passwordObserver.value,
+                                                    obscuringCharacter: '*',
+                                                    decoration: InputDecoration(
+                                                        suffixIcon: InkWell(
+                                                            onTap: () => _passwordObserver.value = !_passwordObserver.value,
+                                                            child: Icon(
+                                                                _passwordObserver.value == false ?
+                                                                Icons.visibility : Icons.visibility_off,
+                                                                color: AppColors.eyeIconColor
+                                                            )
+                                                        ),
+                                                        hintText: 'Enter password',
+                                                        hintStyle: GoogleFonts.inter(
+                                                            color: AppColors.outlineBorderColor,
+                                                            fontWeight: FontWeight.w400,
+                                                            fontSize: 12.sp
+                                                        ),
+                                                        border: outlinedBorder,
+                                                        enabledBorder: outlinedBorder,
+                                                        focusedBorder: outlinedBorder
+                                                    ),
+                                                    onChanged: (String val){
 
-                                                _emailFocus.unfocus();
-                                                _passwordFocus.unfocus();
+                                                      if(val == ''){
+
+                                                        _employeeBloc.add(
+                                                            EmptyValidationClickedEvent(
+                                                                isEnabled: true
+                                                            )
+                                                        );
+
+                                                      }
+
+                                                    },
+                                                    onFieldSubmitted: (String val){
+
+                                                      _emailFocus.unfocus();
+                                                      _passwordFocus.unfocus();
+
+                                                    }
+                                                );
 
                                               }
-                                          );
-
-                                        }
-                                    )
+                                          )
+                                      ),
+                                      Text(
+                                          _employeeBloc.isEmptyValidation && _password.text != '' ? '' : 'enter password',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 10.sp,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.errorBgColor
+                                          )
+                                      )
+                                    ]
                                 )
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
                                 label: 'Confirm Password',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
-                                child: SizedBox(
-                                    height: MediaQuery.sizeOf(context).height * 0.066,
-                                    child: ValueListenableBuilder<bool>(
-                                        valueListenable: _confirmPasswordObserver,
-                                        builder: (BuildContext context, bool visibility, Widget? child){
+                                child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: ValueListenableBuilder<bool>(
+                                              valueListenable: _confirmPasswordObserver,
+                                              builder: (BuildContext context, bool visibility, Widget? child){
 
-                                          return TextFormField(
-                                              focusNode: _confirmPasswordFocus,
-                                              controller: _confirmPassword,
-                                              keyboardType: TextInputType.text,
+                                                return TextFormField(
+                                                    focusNode: _confirmPasswordFocus,
+                                                    controller: _confirmPassword,
+                                                    keyboardType: TextInputType.text,
+                                                    textInputAction: TextInputAction.done,
+                                                    inputFormatters: <TextInputFormatter>[
+                                                      FormValidation.ignoreDots
+                                                    ],
+                                                    obscureText: _confirmPasswordObserver.value,
+                                                    obscuringCharacter: '*',
+                                                    decoration: InputDecoration(
+                                                        suffixIcon: InkWell(
+                                                            onTap: () => _confirmPasswordObserver.value = !_confirmPasswordObserver.value,
+                                                            child: Icon(
+                                                                _confirmPasswordObserver.value == false ?
+                                                                Icons.visibility : Icons.visibility_off,
+                                                                color: AppColors.eyeIconColor
+                                                            )
+                                                        ),
+                                                        hintText: 'Enter confirm password',
+                                                        hintStyle: GoogleFonts.inter(
+                                                            color: AppColors.outlineBorderColor,
+                                                            fontWeight: FontWeight.w400,
+                                                            fontSize: 12.sp
+                                                        ),
+                                                        border: outlinedBorder,
+                                                        enabledBorder: outlinedBorder,
+                                                        focusedBorder: outlinedBorder
+                                                    ),
+                                                    onChanged: (String val){
+
+                                                      if(val == ''){
+
+                                                        _employeeBloc.add(
+                                                            EmptyValidationClickedEvent(
+                                                                isEnabled: true
+                                                            )
+                                                        );
+
+                                                      }
+
+                                                    },
+                                                    onFieldSubmitted: (String val){
+
+                                                      _nameFocus.unfocus();
+                                                      _emailFocus.unfocus();
+                                                      _passwordFocus.unfocus();
+                                                      _confirmPasswordFocus.unfocus();
+                                                      _mobileFocus.unfocus();
+                                                      _empIdFocus.unfocus();
+
+                                                    }
+                                                );
+
+                                              }
+                                          )
+                                      ),
+                                      Text(
+                                          _employeeBloc.isEmptyValidation && _confirmPassword.text != '' ? '' : 'enter confirm password',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 10.sp,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.errorBgColor
+                                          )
+                                      )
+                                    ]
+                                )
+                            ),
+                            AuthWidgets.fullWidthTextField(
+                                context: context,
+                                label: 'Address',
+                                height: MediaQuery.sizeOf(context).height * 0.13,
+                                child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.066,
+                                          child: TextFormField(
+                                              focusNode: _addressFocus,
+                                              keyboardType: TextInputType.multiline,
+                                              controller: _address,
                                               textInputAction: TextInputAction.done,
-                                              inputFormatters: <TextInputFormatter>[
-                                                FormValidation.ignoreDots
-                                              ],
-                                              obscureText: _confirmPasswordObserver.value,
-                                              obscuringCharacter: '*',
                                               decoration: InputDecoration(
-                                                  suffixIcon: InkWell(
-                                                      onTap: () => _confirmPasswordObserver.value = !_confirmPasswordObserver.value,
-                                                      child: Icon(
-                                                          _confirmPasswordObserver.value == false ?
-                                                          Icons.visibility : Icons.visibility_off,
-                                                          color: AppColors.eyeIconColor
-                                                      )
-                                                  ),
-                                                  hintText: 'Enter your password',
+                                                  hintText: 'Enter address',
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -496,21 +757,39 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                   enabledBorder: outlinedBorder,
                                                   focusedBorder: outlinedBorder
                                               ),
-                                              onChanged: (String val)=> _employeeBloc.add(
-                                                  EditEnableClickedEvent(
-                                                      isEnabled: true
-                                                  )
-                                              ),
+                                              onChanged: (String val){
+
+                                                if(val == ''){
+
+                                                  _employeeBloc.add(
+                                                      EmptyValidationClickedEvent(
+                                                          isEnabled: true
+                                                      )
+                                                  );
+
+                                                }
+
+                                              },
                                               onFieldSubmitted: (String val){
 
-                                                _emailFocus.unfocus();
-                                                _passwordFocus.unfocus();
+                                                Utils.fieldFocusChange(
+                                                    context: context,
+                                                    currentFocus: _emailFocus,
+                                                    nextFocus: _mobileFocus
+                                                );
 
                                               }
-                                          );
-
-                                        }
-                                    )
+                                          )
+                                      ),
+                                      Text(
+                                          _employeeBloc.isEmptyValidation && _address.text != '' ? '' : 'enter valid address',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 10.sp,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.errorBgColor
+                                          )
+                                      )
+                                    ]
                                 )
                             ),
                             SizedBox(
@@ -524,7 +803,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                 loading: state is UpdateEmployeeLoadingState ? true : false,
                                 onPressed: () async{
 
-                                  if(FormValidation.isEmpty(_name.text) || FormValidation.isEmpty(_email.text) || FormValidation.isEmpty(_password.text) || FormValidation.isEmpty(_confirmPassword.text)){
+                                  if(FormValidation.isEmpty(_name.text) || FormValidation.isEmpty(_email.text) || FormValidation.isEmpty(_password.text) || FormValidation.isEmpty(_confirmPassword.text) || FormValidation.isEmpty(_empId.text) || FormValidation.isEmpty(_mobile.text) || FormValidation.isEmpty(_address.text)){
 
                                     Utils.toastMessage(
                                         message: 'Please fill all fields',
@@ -535,6 +814,13 @@ class _EditEmployeeState extends State<EditEmployee> {
 
                                     Utils.toastMessage(
                                         message: "Passwords didn't match",
+                                        bgColor: AppColors.errorBgColor
+                                    );
+
+                                  }else if(FormValidation.isDuplicate(_mobile.text, 10)){
+
+                                    Utils.toastMessage(
+                                        message: 'Enter valid phone number',
                                         bgColor: AppColors.errorBgColor
                                     );
 

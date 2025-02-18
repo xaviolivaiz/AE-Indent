@@ -48,6 +48,9 @@ class Data {
   String? password;
   String? image;
   String? type;
+  String? empId;
+  String? mobile;
+  String? address;
   String? updated;
   String? created;
 
@@ -58,6 +61,9 @@ class Data {
         this.password,
         this.image,
         this.type,
+        this.empId,
+        this.mobile,
+        this.address,
         this.updated,
         this.created});
 
@@ -69,6 +75,9 @@ class Data {
     password = json['password'];
     image = json['image'];
     type = json['type'];
+    empId = json['emp_id'];
+    mobile = json['mobile'];
+    address = json['address'];
     updated = json['updated'];
     created = json['created'];
 
@@ -83,6 +92,9 @@ class Data {
     data['password'] = password;
     data['image'] = image;
     data['type'] = type;
+    data['emp_id'] = empId;
+    data['mobile'] = mobile;
+    data['address'] = address;
     data['updated'] = updated;
     data['created'] = created;
     return data;

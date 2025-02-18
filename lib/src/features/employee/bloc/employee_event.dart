@@ -46,3 +46,11 @@ class EditEnableClickedEvent extends EmployeeEvent{
   EditEnableClickedEvent({required this.isEnabled});
 
 }
+
+class EmptyValidationClickedEvent extends EmployeeEvent{
+
+  final bool isEnabled;
+
+  EmptyValidationClickedEvent({required this.isEnabled});
+
+}
