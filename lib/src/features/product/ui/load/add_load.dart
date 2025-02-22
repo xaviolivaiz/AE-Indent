@@ -27,8 +27,9 @@ class AddLoad extends StatefulWidget {
 
   final String date;
   final String shift;
+  final String empId;
 
-  const AddLoad({super.key, required this.date, required this.shift});
+  const AddLoad({super.key, required this.date, required this.shift, required this.empId});
 
   @override
   State<AddLoad> createState() => _AddLoadState();
@@ -92,7 +93,7 @@ class _AddLoadState extends State<AddLoad> {
     );
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: BlocConsumer<LoadBloc,LoadState>(
           bloc: _loadBloc,
           buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
@@ -122,7 +123,7 @@ class _AddLoadState extends State<AddLoad> {
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Load'
@@ -437,7 +438,8 @@ class _AddLoadState extends State<AddLoad> {
                                                                   productName: _loadBloc.selectedProducts[i].name,
                                                                   date: DateFormat.changeDateFormat(widget.date),
                                                                   quantity: _loadBloc.selectedProducts[i].quantity.toString(),
-                                                                maximumQuantity: _loadBloc.selectedProducts[i].quantity.toString()
+                                                                maximumQuantity: _loadBloc.selectedProducts[i].quantity.toString(),
+                                                                empId: widget.empId
                                                               ).toJson();
 
                                                               _loadBloc.add(

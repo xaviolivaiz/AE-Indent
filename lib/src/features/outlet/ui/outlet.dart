@@ -36,13 +36,11 @@ class _OutletState extends State<Outlet> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      // onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
-                // onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
             ),
             title: _appbarWidgets.appbarTitle(
                 title: 'Add Outlet'
@@ -162,7 +160,7 @@ class _OutletState extends State<Outlet> {
               elevation: 0,
               backgroundColor: Colors.transparent,
               shape: const CircleBorder(),
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.addOutletActivity),
+              onPressed: ()=> Navigator.pushNamed(context, RoutesName.addOutletActivity, arguments: RoutesName.outletActivity),
               child: SvgPicture.asset(
                   'assets/images/ic_add.svg'
               )

@@ -30,7 +30,7 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
 
     emit(RemainingProductsLoadingState());
 
-    final RemainingProductsDataModel items = await _productRepository.fetchProducts(event.date, event.shift);
+    final RemainingProductsDataModel items = await _productRepository.fetchProducts(event.date, event.shift, event.empId);
 
     emit(RemainingProductsSuccessState(items: items));
 

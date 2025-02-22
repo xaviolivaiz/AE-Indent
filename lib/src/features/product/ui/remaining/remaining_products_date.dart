@@ -11,7 +11,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class RemainingProductsDate extends StatelessWidget {
-  const RemainingProductsDate({super.key});
+
+  final String empId;
+
+  const RemainingProductsDate({super.key, required this.empId});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +23,7 @@ class RemainingProductsDate extends StatelessWidget {
     final RemainingProductsBloc remainingProductsBloc = RemainingProductsBloc();
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: BlocBuilder<RemainingProductsBloc,RemainingProductsState>(
           bloc: remainingProductsBloc,
           buildWhen: (RemainingProductsState previous, RemainingProductsState current) => current is !RemainingProductsActionState,
@@ -30,7 +33,7 @@ class RemainingProductsDate extends StatelessWidget {
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
                     leading: appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
                     ),
                     title: appbarWidgets.appbarTitle(
                         title: 'Remaining Product'
@@ -99,7 +102,7 @@ class RemainingProductsDate extends StatelessWidget {
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                     foregroundColor: Colors.transparent,
-                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.remainingProductShiftActivity, arguments: remainingProductsBloc.chosenDate.toString().split(' ').first),
+                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.remainingProductShiftActivity, arguments: <String>[remainingProductsBloc.chosenDate.toString().split(' ').first, empId]),
                     child: Container(
                         width: MediaQuery.sizeOf(context).width * 0.3,
                         height: MediaQuery.sizeOf(context).height * 0.05,

@@ -4,7 +4,6 @@ import 'package:ae_indent/src/features/employee/bloc/employee_state.dart';
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
-import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
@@ -191,7 +190,8 @@ class _EmployeesState extends State<Employees> {
                                   final Data items = successState.items.data![index];
 
                                   return InkWell(
-                                    onTap: ()=> Navigator.pushNamed(context, RoutesName.editEmployeeActivity, arguments: items),
+                                    onTap: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items.empId.toString()),
+                                    onLongPress: ()=> Navigator.pushNamed(context, RoutesName.editEmployeeActivity, arguments: items),
                                     child: Card(
                                         margin: EdgeInsets.symmetric(
                                             vertical: MediaQuery.sizeOf(context).height * 0.013
@@ -211,62 +211,6 @@ class _EmployeesState extends State<Employees> {
                                                     fontSize: 12.sp,
                                                     fontWeight: FontWeight.w400,
                                                     color: AppColors.blackColor
-                                                )
-                                            ),
-                                            trailing: InkWell(
-                                                onTap: (){
-
-                                                  showDialog(
-                                                      context: context,
-                                                      builder: (BuildContext context) {
-
-                                                        return StatefulBuilder(
-                                                            builder: (BuildContext context, StateSetter setState) {
-
-                                                              return AlertDialog(
-                                                                  title: Text(
-                                                                      'Are you sure you want to delete employee?',
-                                                                      textAlign: TextAlign.center,
-                                                                      style: GoogleFonts.inter(
-                                                                          fontWeight: FontWeight.w500,
-                                                                          fontSize: 12.sp
-                                                                      )
-                                                                  ),
-                                                                  content: Row(
-                                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                                      children: <Widget>[
-                                                                        LoadingButton(
-                                                                            title: 'Delete',
-                                                                            btnWidth: MediaQuery.sizeOf(context).width / 3.5,
-                                                                            btnHeight: MediaQuery.sizeOf(context).height * 0.045,
-                                                                            loading: state is DeleteEmployeeLoadingState ? true : false,
-                                                                            bgColor: AppColors.deleteBtnBgColor,
-                                                                            onPressed: ()=> _employeeBloc.add(
-                                                                                DeleteEmployeeEvent(
-                                                                                    id: items.id.toString()
-                                                                                )
-                                                                            )
-                                                                        ),
-                                                                        // Spacer(),
-                                                                        LoadingButton(
-                                                                            title: 'Close',
-                                                                            btnWidth: MediaQuery.sizeOf(context).width / 3.5,
-                                                                            btnHeight: MediaQuery.sizeOf(context).height * 0.045,
-                                                                            onPressed: ()=> Navigator.pop(context)
-                                                                        )
-                                                                      ]
-                                                                  )
-                                                              );
-
-                                                            }
-                                                        );
-
-                                                      }
-                                                  );
-
-                                                },
-                                                child: SvgPicture.asset(
-                                                    'assets/images/ic_delete.svg'
                                                 )
                                             )
                                         )

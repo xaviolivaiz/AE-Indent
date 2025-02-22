@@ -10,7 +10,7 @@ class RoutesName{
   static const String otpAuthActivity = 'otp_auth_activity';
   static const String verificationResultActivity = 'verification_result_activity';
   static const String forgetPasswordActivity = 'forget_password_activity';
-  static const String homeActivity = 'home_activity';
+  static const String adminDashboardActivity = 'admin_dashboard_activity';
   static const String productsActivity = 'products_activity';
   static const String addProductActivity = 'add_product_activity';
   static const String loadDateActivity = 'load_date_activity';
@@ -36,5 +36,6 @@ class RoutesName{
   static const String addEmployeeActivity = 'add_employee_activity';
   static const String employeesActivity = 'employees_activity';
   static const String editEmployeeActivity = 'edit_employee_activity';
+  static const String deleteEmployeeActivity = 'delete_employee_activity';
 
 }

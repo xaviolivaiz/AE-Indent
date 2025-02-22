@@ -7,13 +7,14 @@ class RemainingProductRepository{
 
   final BaseApiService _apiService = NetworkApiService();
 
-  Future<RemainingProductsDataModel> fetchProducts(String date, String shift) async {
+  Future<RemainingProductsDataModel> fetchProducts(String date, String shift, String empId) async {
 
     try{
 
       dynamic response = await _apiService.getQueryApiResponse(ApiUrls.remainingProductsEndPoint, <String, String>{
         'date' : date,
-        'shift' : shift
+        'shift' : shift,
+        'emp_id' : empId
       });
       return response = RemainingProductsDataModel.fromJson(response);
 

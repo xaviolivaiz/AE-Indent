@@ -20,7 +20,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 
 class AddProducts extends StatefulWidget {
-  const AddProducts({super.key});
+
+  final String backActivity;
+
+  const AddProducts({super.key, required this.backActivity});
 
   @override
   State<AddProducts> createState() => _AddProductsState();
@@ -97,7 +100,7 @@ class _AddProductsState extends State<AddProducts> {
     );
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.productsActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, widget.backActivity),
       child: BlocConsumer<ProductBloc,ProductState>(
           bloc: _productBloc,
           listenWhen: (ProductState previous, ProductState current) => current is ProductActionState,
@@ -127,7 +130,7 @@ class _AddProductsState extends State<AddProducts> {
             return Scaffold(
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.productsActivity)
+                        onPressed: ()=> Navigator.pushNamed(context, widget.backActivity)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Add Product'

@@ -6,10 +6,11 @@ import 'package:ae_indent/src/features/auth/ui/verification_result.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand_detail.dart';
 import 'package:ae_indent/src/features/employee/ui/add_employee.dart';
+import 'package:ae_indent/src/features/employee/ui/delete_employee.dart';
 import 'package:ae_indent/src/features/employee/ui/edit_employee.dart';
 import 'package:ae_indent/src/features/employee/ui/employees.dart';
+import 'package:ae_indent/src/features/inventory/ui/admin_dashboard.dart';
 import 'package:ae_indent/src/features/inventory/ui/admin_home.dart';
-import 'package:ae_indent/src/features/inventory/ui/home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
@@ -58,7 +59,9 @@ class Routes{
 
       case RoutesName.addOutletActivity:
         return MaterialPageRoute<AddOutlet>(
-            builder: (BuildContext context) => const AddOutlet()
+            builder: (BuildContext context) => AddOutlet(
+              backActivity: settings.arguments.toString()
+            )
         );
 
       case RoutesName.splashActivity:
@@ -90,9 +93,11 @@ class Routes{
             builder: (BuildContext context) => const ForgetPassword()
         );
 
-      case RoutesName.homeActivity:
-        return MaterialPageRoute<Home>(
-            builder: (BuildContext context) => const Home()
+      case RoutesName.adminDashboardActivity:
+        return MaterialPageRoute<AdminDashboard>(
+            builder: (BuildContext context) => AdminDashboard(
+              empId: settings.arguments.toString()
+            )
         );
 
       case RoutesName.productsActivity:
@@ -102,7 +107,9 @@ class Routes{
 
       case RoutesName.addProductActivity:
         return MaterialPageRoute<AddProducts>(
-            builder: (BuildContext context) => const AddProducts()
+            builder: (BuildContext context) => AddProducts(
+                backActivity: settings.arguments.toString()
+            )
         );
 
       case RoutesName.outletDetailActivity:
@@ -114,13 +121,17 @@ class Routes{
 
       case RoutesName.loadDateActivity:
         return MaterialPageRoute<LoadDate>(
-            builder: (BuildContext context) => const LoadDate()
+            builder: (BuildContext context) => LoadDate(
+              empId: settings.arguments.toString()
+            )
         );
 
       case RoutesName.loadShiftActivity:
+        final List<String> args = settings.arguments as List<String>;
         return MaterialPageRoute<LoadShift>(
             builder: (BuildContext context) => LoadShift(
-              date: settings.arguments.toString()
+              date: args.first,
+              empId: args.last
             )
         );
 
@@ -129,13 +140,16 @@ class Routes{
         return MaterialPageRoute<AddLoad>(
             builder: (BuildContext context) => AddLoad(
               date: args.first,
-              shift: args.last
+              shift: args[1],
+              empId: args.last
             )
         );
 
       case RoutesName.updateOutletProductActivity:
         return MaterialPageRoute<UpdateOutletProduct>(
-            builder: (BuildContext context) => const UpdateOutletProduct()
+            builder: (BuildContext context) => UpdateOutletProduct(
+              empId: settings.arguments.toString()
+            )
         );
 
       case RoutesName.updateProductResponseActivity:
@@ -145,13 +159,17 @@ class Routes{
 
       case RoutesName.remainingProductDateActivity:
         return MaterialPageRoute<RemainingProductsDate>(
-            builder: (BuildContext context) => const RemainingProductsDate()
+            builder: (BuildContext context) => RemainingProductsDate(
+              empId: settings.arguments.toString()
+            )
         );
 
       case RoutesName.remainingProductShiftActivity:
+        final List<String> args = settings.arguments as List<String>;
         return MaterialPageRoute<RemainingProductsShift>(
             builder: (BuildContext context) => RemainingProductsShift(
-              date: settings.arguments.toString()
+              date: args.first,
+              empId: args.last
             )
         );
 
@@ -160,19 +178,24 @@ class Routes{
         return MaterialPageRoute<RemainingProducts>(
             builder: (BuildContext context) => RemainingProducts(
               date: args.first,
-              shift: args.last
+              shift: args[1],
+              empId: args.last
             )
         );
 
       case RoutesName.saleDateActivity:
         return MaterialPageRoute<SalesDate>(
-            builder: (BuildContext context) => const SalesDate()
+            builder: (BuildContext context) => SalesDate(
+              empId: settings.arguments.toString()
+            )
         );
 
       case RoutesName.salesShiftActivity:
+        final List<String> args = settings.arguments as List<String>;
         return MaterialPageRoute<SalesShift>(
             builder: (BuildContext context) => SalesShift(
-              date: settings.arguments.toString()
+              date: args.first,
+              empId: args.last
             )
         );
 
@@ -181,7 +204,8 @@ class Routes{
         return MaterialPageRoute<SalesOutlet>(
             builder: (BuildContext context) => SalesOutlet(
                 date: args.first,
-                shift: args.last
+                shift: args[1],
+              empId: args.last
             )
         );
 
@@ -191,7 +215,8 @@ class Routes{
             builder: (BuildContext context) => SalesProduct(
               date: args[0],
               shift: args[1],
-              data: args[2]
+              data: args[2],
+              empId: args[3]
             )
         );
 
@@ -206,37 +231,48 @@ class Routes{
             builder: (BuildContext context) => SalesOutletDetail(
                 date: args[0],
                 shift: args[1],
-                outlet: args[2] as outlets_data.Data
+                outlet: args[2] as outlets_data.Data,
+              empId: args[3]
             )
         );
 
       case RoutesName.cashInHandActivity:
         return MaterialPageRoute<CashInHand>(
-            builder: (BuildContext context) => const CashInHand()
+            builder: (BuildContext context) => CashInHand(
+              empId: settings.arguments.toString()
+            )
         );
 
       case RoutesName.cashInHandDetailActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
         return MaterialPageRoute<CashInHandDetail>(
             builder: (BuildContext context) => CashInHandDetail(
-              data: settings.arguments as Data
+              data: args.first as Data,
+              empId: args.last
             )
         );
 
       case RoutesName.outstandingBalanceActivity:
         return MaterialPageRoute<OutstandingBalance>(
-            builder: (BuildContext context) => const OutstandingBalance()
+            builder: (BuildContext context) => OutstandingBalance(
+              empId: settings.arguments.toString()
+            )
         );
 
       case RoutesName.outstandingBalanceDetailActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
         return MaterialPageRoute<OutstandingBalanceDetail>(
             builder: (BuildContext context) => OutstandingBalanceDetail(
-                data: settings.arguments as Data
+                data: args.first as Data,
+              empId: args.last
             )
         );
 
       case RoutesName.loadActivity:
         return MaterialPageRoute<Products>(
-            builder: (BuildContext context) => const Load()
+            builder: (BuildContext context) => Load(
+              empId: settings.arguments.toString()
+            )
         );
 
       case RoutesName.adminHomeActivity:
@@ -259,6 +295,11 @@ class Routes{
             builder: (BuildContext context) => EditEmployee(
                 data: settings.arguments as employee_data.Data
             )
+        );
+
+      case RoutesName.deleteEmployeeActivity:
+        return MaterialPageRoute<DeleteEmployee>(
+            builder: (BuildContext context) => const DeleteEmployee()
         );
 
       default:

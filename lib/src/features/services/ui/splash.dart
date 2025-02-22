@@ -25,7 +25,7 @@ class _SplashState extends State<Splash> {
 
       }else{
 
-        Navigator.pushNamed(context, RoutesName.homeActivity);
+        Navigator.pushNamed(context, RoutesName.adminDashboardActivity);
 
       }
 

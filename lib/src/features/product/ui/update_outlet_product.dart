@@ -10,7 +10,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class UpdateOutletProduct extends StatefulWidget {
-  const UpdateOutletProduct({super.key});
+
+  final String empId;
+
+  const UpdateOutletProduct({super.key, required this.empId});
 
   @override
   State<UpdateOutletProduct> createState() => _UpdateOutletProductState();
@@ -37,12 +40,12 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
   Widget build(BuildContext context) {
 
     return PopScope(
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.loadShiftActivity),
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.loadDateActivity, arguments: widget.empId),
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity)
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadDateActivity, arguments: widget.empId)
             ),
             centerTitle: true,
             forceMaterialTransparency: true
@@ -108,7 +111,7 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
                         )
                     ),
                     ListTile(
-                        onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity),
+                        onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: widget.empId),
                         tileColor: AppColors.whiteColor,
                         title: Text(
                             'Add Products',

@@ -15,8 +15,9 @@ import 'package:google_fonts/google_fonts.dart';
 class OutstandingBalanceDetail extends StatefulWidget {
 
   final Data data;
+  final String empId;
 
-  const OutstandingBalanceDetail({super.key, required this.data});
+  const OutstandingBalanceDetail({super.key, required this.data, required this.empId});
 
   @override
   State<OutstandingBalanceDetail> createState() => _OutstandingBalanceDetailState();
@@ -32,7 +33,8 @@ class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
 
     super.initState();
     _salesBloc.add(SalesOutletDetailEvent(
-        outletName: widget.data.outletName.toString()
+        outletName: widget.data.outletName.toString(),
+      empId: widget.empId
     ));
 
   }
@@ -61,7 +63,7 @@ class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
                   backgroundColor: AppColors.whiteColor,
                   appBar: AppBar(
                       leading: _appbarWidgets.leadingBackButton(
-                          onPressed: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceActivity)
+                          onPressed: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceActivity, arguments: widget.empId)
                       ),
                       title: _appbarWidgets.appbarTitle(
                           title: 'Outstanding Balance'

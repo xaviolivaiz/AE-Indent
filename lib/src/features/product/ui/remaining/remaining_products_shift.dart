@@ -8,8 +8,9 @@ import 'package:google_fonts/google_fonts.dart';
 class RemainingProductsShift extends StatefulWidget {
 
   final String date;
+  final String empId;
 
-  const RemainingProductsShift({super.key, required this.date});
+  const RemainingProductsShift({super.key, required this.date, required this.empId});
 
   @override
   State<RemainingProductsShift> createState() => _RemainingProductsShiftState();
@@ -23,12 +24,12 @@ class _RemainingProductsShiftState extends State<RemainingProductsShift> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: Scaffold(
           backgroundColor: AppColors.whiteColor,
           appBar: AppBar(
               leading: _appbarWidgets.leadingBackButton(
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.remainingProductDateActivity)
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.remainingProductDateActivity, arguments: widget.empId)
               ),
               title: _appbarWidgets.appbarTitle(
                   title: 'Remaining Product'
@@ -43,7 +44,7 @@ class _RemainingProductsShiftState extends State<RemainingProductsShift> {
               ),
               children: <Widget>[
                 ListTile(
-                    onTap: ()=> Navigator.pushNamed(context, RoutesName.remainingProductActivity, arguments: <String>[widget.date, '1']),
+                    onTap: ()=> Navigator.pushNamed(context, RoutesName.remainingProductActivity, arguments: <String>[widget.date, '1', widget.empId]),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15)
                     ),
@@ -65,7 +66,7 @@ class _RemainingProductsShiftState extends State<RemainingProductsShift> {
                     height: MediaQuery.sizeOf(context).height * 0.03
                 ),
                 ListTile(
-                    onTap: ()=> Navigator.pushNamed(context, RoutesName.remainingProductActivity, arguments: <String>[widget.date, '2']),
+                    onTap: ()=> Navigator.pushNamed(context, RoutesName.remainingProductActivity, arguments: <String>[widget.date, '2', widget.empId]),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15)
                     ),

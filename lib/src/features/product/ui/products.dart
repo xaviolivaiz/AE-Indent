@@ -83,12 +83,10 @@ class _ProductsState extends State<Products> {
 
     return PopScope(
         onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
-      // onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
       child: Scaffold(
           appBar: AppBar(
               leading: _appbarWidgets.leadingBackButton(
                   onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
-                  // onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
               ),
               title: _appbarWidgets.appbarTitle(
                   title: 'Add Product'
@@ -405,7 +403,7 @@ class _ProductsState extends State<Products> {
               elevation: 0,
               backgroundColor: Colors.transparent,
               shape: const CircleBorder(),
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity),
+              onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity, arguments: RoutesName.productsActivity),
               child: SvgPicture.asset(
                   'assets/images/ic_add.svg'
               )

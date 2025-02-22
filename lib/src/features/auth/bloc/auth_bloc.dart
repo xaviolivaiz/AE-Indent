@@ -47,11 +47,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
 
       if(bool.parse(response.status.toString()) == true){
 
-        await _authRepository.saveUser(response.data!.toJson());
+        final Map<String, dynamic> data = response.data!.toJson();
+
+        await _authRepository.saveUser(data);
         await _authRepository.setUserLogged(true);
         emit(LoginSuccessState());
         emit(SavedUsersDataState());
-        emit(LoggedInNavigationState());
+        emit(LoggedInNavigationState(
+          isAdmin: response.data!.type.toString() == 'admin'
+        ));
 
       }else{
 

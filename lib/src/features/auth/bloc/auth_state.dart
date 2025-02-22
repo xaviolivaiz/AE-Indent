@@ -16,7 +16,13 @@ class LoginSuccessState extends AuthState{}
 
 class LoginErrorState extends AuthState{}
 
-class LoggedInNavigationState extends AuthActionState{}
+class LoggedInNavigationState extends AuthActionState{
+
+  final bool isAdmin;
+
+  LoggedInNavigationState({required this.isAdmin});
+
+}
 
 class LogInFailureToastState extends AuthActionState{}
 

@@ -49,91 +49,116 @@ class _AdminHomeState extends State<AdminHome> {
                 centerTitle: true,
                 forceMaterialTransparency: true
             ),
-          body: BlocConsumer<EmployeeBloc,EmployeeState>(
-              bloc: _employeeBloc,
-              listenWhen: (EmployeeState previous, EmployeeState current) => current is EmployeeActionState,
-              buildWhen: (EmployeeState previous, EmployeeState current) => current is !EmployeeActionState,
-              listener: (BuildContext context, EmployeeState state){
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              SizedBox(
+                  height: MediaQuery.sizeOf(context).height * 0.007
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: MediaQuery.sizeOf(context).width * 0.055
+                ),
+                child: Text(
+                    'Recently Added Employee Account',
+                    style: GoogleFonts.inter(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.blackColor.withOpacity(0.5)
+                    )
+                )
+              ),
+              SizedBox(
+                  height: MediaQuery.sizeOf(context).height * 0.03
+              ),
+              BlocConsumer<EmployeeBloc,EmployeeState>(
+                  bloc: _employeeBloc,
+                  listenWhen: (EmployeeState previous, EmployeeState current) => current is EmployeeActionState,
+                  buildWhen: (EmployeeState previous, EmployeeState current) => current is !EmployeeActionState,
+                  listener: (BuildContext context, EmployeeState state){
 
-                if(state is FailureToastState){
+                    if(state is FailureToastState){
 
-                  Utils.flushBarMessage(
-                      title: 'Error',
-                      message: state.message,
-                      context: context,
-                      bgColor: AppColors.errorBgColor
-                  );
+                      Utils.flushBarMessage(
+                          title: 'Error',
+                          message: state.message,
+                          context: context,
+                          bgColor: AppColors.errorBgColor
+                      );
 
-                }
+                    }
 
-              },
-              builder: (BuildContext context, EmployeeState state){
+                  },
+                  builder: (BuildContext context, EmployeeState state){
 
-                switch(state.runtimeType){
+                    switch(state.runtimeType){
 
-                  case EmployeeLoadingState:
-                    return const Center(
-                        child: CircularProgressIndicator()
-                    );
+                      case EmployeeLoadingState:
+                        return const Center(
+                            child: CircularProgressIndicator()
+                        );
 
-                  case EmployeeSuccessState:
+                      case EmployeeSuccessState:
 
-                    final EmployeeSuccessState successState = state as EmployeeSuccessState;
+                        final EmployeeSuccessState successState = state as EmployeeSuccessState;
 
-                    return ListView.builder(
-                        padding: EdgeInsets.symmetric(
-                            vertical: MediaQuery.sizeOf(context).height * 0.01,
-                            horizontal: MediaQuery.sizeOf(context).width * 0.05
-                        ),
-                        shrinkWrap: true,
-                        itemCount: successState.items.data!.length,
-                        itemBuilder: (BuildContext context, int index){
+                        return ListView.builder(
+                            padding: EdgeInsets.symmetric(
+                                vertical: MediaQuery.sizeOf(context).height * 0.01,
+                                horizontal: MediaQuery.sizeOf(context).width * 0.05
+                            ),
+                            shrinkWrap: true,
+                            itemCount: successState.items.data!.length,
+                            itemBuilder: (BuildContext context, int index){
 
-                          final Data items = successState.items.data![index];
+                              final Data items = successState.items.data![index];
 
-                          return InkWell(
-                              onTap: ()=> Navigator.pushNamed(context, RoutesName.editEmployeeActivity, arguments: items),
-                              child: Card(
-                                  margin: EdgeInsets.symmetric(
-                                      vertical: MediaQuery.sizeOf(context).height * 0.013
-                                  ),
-                                  color: AppColors.outletBgColor,
-                                  elevation: 0,
-                                  child: ListTile(
-                                      tileColor: AppColors.outletBgColor,
-                                      leading: CircleAvatar(
-                                          backgroundImage: CachedNetworkImageProvider(
-                                              '${ApiUrls.imageUrl}${items.image}'
-                                          )
+                              return InkWell(
+                                  onTap: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items.empId.toString()),
+                                  onLongPress: ()=> Navigator.pushNamed(context, RoutesName.editEmployeeActivity, arguments: items),
+                                  child: Card(
+                                      margin: EdgeInsets.symmetric(
+                                          vertical: MediaQuery.sizeOf(context).height * 0.013
                                       ),
-                                      title: Text(
-                                          items.name.toString(),
-                                          style: GoogleFonts.inter(
-                                              fontSize: 12.sp,
-                                              fontWeight: FontWeight.w400,
-                                              color: AppColors.blackColor
+                                      color: AppColors.outletBgColor,
+                                      elevation: 0,
+                                      child: ListTile(
+                                          tileColor: AppColors.outletBgColor,
+                                          leading: CircleAvatar(
+                                              backgroundImage: CachedNetworkImageProvider(
+                                                  '${ApiUrls.imageUrl}${items.image}'
+                                              )
+                                          ),
+                                          title: Text(
+                                              items.name.toString(),
+                                              style: GoogleFonts.inter(
+                                                  fontSize: 12.sp,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: AppColors.blackColor
+                                              )
                                           )
                                       )
                                   )
-                              )
-                          );
+                              );
 
-                        }
-                    );
+                            }
+                        );
 
-                  case EmployeeErrorState:
-                    return const Center(
-                        child: Text(
-                            'something went wrong'
-                        )
-                    );
+                      case EmployeeErrorState:
+                        return const Center(
+                            child: Text(
+                                'something went wrong'
+                            )
+                        );
 
-                  default:
-                    return Container();
+                      default:
+                        return Container();
 
-                }
+                    }
 
-              }
+                  }
+              )
+            ]
           ),
           bottomNavigationBar: BottomAppBar(
             color: Colors.transparent,
@@ -144,7 +169,7 @@ class _AdminHomeState extends State<AdminHome> {
                       title: 'Add Outlet',
                       btnWidth: double.infinity,
                       btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.addOutletActivity)
+                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.addOutletActivity, arguments: RoutesName.adminHomeActivity)
                   ),
                   SizedBox(
                       height: MediaQuery.sizeOf(context).height * 0.018
@@ -153,16 +178,16 @@ class _AdminHomeState extends State<AdminHome> {
                       title: 'Add Product',
                       btnWidth: double.infinity,
                       btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity)
+                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity, arguments: RoutesName.adminHomeActivity)
                   ),
                   SizedBox(
                       height: MediaQuery.sizeOf(context).height * 0.018
                   ),
                   LoadingButton(
-                      title: 'Add Employee',
+                      title: 'View Employees',
                       btnWidth: double.infinity,
                       btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.addEmployeeActivity)
+                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeesActivity)
                   ),
                   SizedBox(
                       height: MediaQuery.sizeOf(context).height * 0.018
@@ -172,7 +197,7 @@ class _AdminHomeState extends State<AdminHome> {
                       btnWidth: double.infinity,
                       bgColor: AppColors.deleteBtnBgColor,
                       btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeesActivity)
+                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.deleteEmployeeActivity)
                   )
                 ]
             )

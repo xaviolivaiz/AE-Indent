@@ -116,7 +116,7 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
     try{
 
-      final SalesOutletDetailModel response = await _salesRepository.salesOutletDetail(event.outletName);
+      final SalesOutletDetailModel response = await _salesRepository.salesOutletDetail(event.outletName, event.empId);
 
       for(int i=0; i<response.data!.length; i++){
 

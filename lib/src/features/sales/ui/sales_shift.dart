@@ -8,8 +8,9 @@ import 'package:google_fonts/google_fonts.dart';
 class SalesShift extends StatelessWidget {
 
   final String date;
+  final String empId;
 
-  const SalesShift({super.key, required this.date});
+  const SalesShift({super.key, required this.date, required this.empId});
 
   @override
   Widget build(BuildContext context) {
@@ -17,12 +18,12 @@ class SalesShift extends StatelessWidget {
     final AppbarWidgets appbarWidgets = AppbarWidgets();
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.saleDateActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.saleDateActivity, arguments: empId),
       child: Scaffold(
           backgroundColor: AppColors.whiteColor,
           appBar: AppBar(
               leading: appbarWidgets.leadingBackButton(
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.saleDateActivity)
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.saleDateActivity, arguments: empId)
               ),
               title: appbarWidgets.appbarTitle(
                   title: 'Sales'
@@ -38,7 +39,7 @@ class SalesShift extends StatelessWidget {
               ),
               children: <Widget>[
                 ListTile(
-                    onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[date, '1']),
+                    onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[date, '1', empId]),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15)
                     ),
@@ -60,7 +61,7 @@ class SalesShift extends StatelessWidget {
                     height: MediaQuery.sizeOf(context).height * 0.03
                 ),
                 ListTile(
-                    onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[date, '2']),
+                    onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[date, '2', empId]),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15)
                     ),

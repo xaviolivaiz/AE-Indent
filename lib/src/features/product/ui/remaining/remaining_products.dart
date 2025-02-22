@@ -17,8 +17,9 @@ class RemainingProducts extends StatefulWidget {
 
   final String date;
   final String shift;
+  final String empId;
 
-  const RemainingProducts({super.key, required this.date, required this.shift});
+  const RemainingProducts({super.key, required this.date, required this.shift, required this.empId});
 
   @override
   State<RemainingProducts> createState() => _RemainingProductsState();
@@ -36,7 +37,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
 
     _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
       date: DateFormat.changeDateFormat(widget.date),
-      shift: widget.shift
+      shift: widget.shift,
+      empId: widget.empId
     ));
 
   }
@@ -45,7 +47,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
           bloc: _remainingProductsBloc,
           listener: (BuildContext context, RemainingProductsState state){},
@@ -69,7 +71,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                     backgroundColor: AppColors.whiteColor,
                     appBar: AppBar(
                         leading: _appbarWidgets.leadingBackButton(
-                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
                         ),
                         title: _appbarWidgets.appbarTitle(
                             title: 'Remaining Product'

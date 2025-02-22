@@ -65,7 +65,15 @@ class _LoginState extends State<Login> {
 
               if(state is LoggedInNavigationState){
 
-                Navigator.pushNamed(context, RoutesName.homeActivity);
+                if(state.isAdmin){
+
+                  Navigator.pushNamed(context, RoutesName.adminHomeActivity);
+
+                }else{
+
+                  // Navigator.pushNamed(context, RoutesName.adminHomeActivity);
+
+                }
 
               }
 

@@ -14,8 +14,9 @@ class SalesOutlet extends StatefulWidget {
 
   final String date;
   final String shift;
+  final String empId;
 
-  const SalesOutlet({super.key, required this.date, required this.shift});
+  const SalesOutlet({super.key, required this.date, required this.shift, required this.empId});
 
   @override
   State<SalesOutlet> createState() => _SalesOutletState();
@@ -38,11 +39,11 @@ class _SalesOutletState extends State<SalesOutlet> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift]),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift, widget.empId]),
       child: Scaffold(
           appBar: AppBar(
               leading: _appbarWidgets.leadingBackButton(
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift])
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift, widget.empId])
               ),
               title: _appbarWidgets.appbarTitle(
                   title: 'Sales'
@@ -93,7 +94,7 @@ class _SalesOutletState extends State<SalesOutlet> {
                                             vertical: MediaQuery.sizeOf(context).height * 0.013
                                         ),
                                         child: ListTile(
-                                            onTap: ()=> Navigator.pushNamed(context, RoutesName.salesProductActivity, arguments: <dynamic>[widget.date, widget.shift, successState.items.data![index]]),
+                                            onTap: ()=> Navigator.pushNamed(context, RoutesName.salesProductActivity, arguments: <dynamic>[widget.date, widget.shift, successState.items.data![index], widget.empId]),
                                             tileColor: AppColors.outletBgColor,
                                             title: Row(
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

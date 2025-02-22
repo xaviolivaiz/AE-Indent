@@ -11,7 +11,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class SalesDate extends StatefulWidget {
-  const SalesDate({super.key});
+
+  final String empId;
+
+  const SalesDate({super.key, required this.empId});
 
   @override
   State<SalesDate> createState() => _SalesDateState();
@@ -26,7 +29,7 @@ class _SalesDateState extends State<SalesDate> {
   Widget build(BuildContext context) {
 
     return PopScope(
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: BlocBuilder<SalesBloc,SalesState>(
           bloc: _salesBloc,
           buildWhen: (SalesState previous, SalesState current) => current is !SalesActionState,
@@ -36,7 +39,7 @@ class _SalesDateState extends State<SalesDate> {
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Sales'
@@ -106,7 +109,7 @@ class _SalesDateState extends State<SalesDate> {
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                     foregroundColor: Colors.transparent,
-                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: _salesBloc.chosenDate.toString().split(' ').first),
+                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <Object>[1, widget.empId]),
                     child: Container(
                         width: MediaQuery.sizeOf(context).width * 0.3,
                         height: MediaQuery.sizeOf(context).height * 0.05,

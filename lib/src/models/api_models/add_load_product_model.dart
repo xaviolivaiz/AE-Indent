@@ -10,6 +10,7 @@ class AddLoadProductModel {
   String? date;
   String? quantity;
   String? maximumQuantity;
+  String? empId;
 
   AddLoadProductModel(
       {this.id,
@@ -21,8 +22,10 @@ class AddLoadProductModel {
         this.productCategory,
         this.date,
         this.quantity,
-        this.maximumQuantity
-      });
+        this.maximumQuantity,
+        this.empId
+      }
+  );
 
   AddLoadProductModel.fromJson(Map<String, dynamic> json) {
 
@@ -35,6 +38,7 @@ class AddLoadProductModel {
     productCategory = json['product_category'];
     date = json['date'];
     quantity = json['quantity'];
+    empId = json['emp_id'];
     maximumQuantity = json['max_quantity'];
 
   }
@@ -52,6 +56,7 @@ class AddLoadProductModel {
     data['date'] = date;
     data['quantity'] = quantity;
     data['max_quantity'] = maximumQuantity;
+    data['emp_id'] = empId;
     return data;
 
   }

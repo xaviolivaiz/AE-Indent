@@ -7,8 +7,9 @@ class RemainingProductsInitialFetchEvent extends RemainingProductsEvent{
 
   final String date;
   final String shift;
+  final String empId;
 
-  RemainingProductsInitialFetchEvent({required this.date, required this.shift});
+  RemainingProductsInitialFetchEvent({required this.date, required this.shift, required this.empId});
 
 }
 

@@ -31,8 +31,9 @@ class SalesFilteredProductEvent extends SalesEvent{
 class SalesOutletDetailEvent extends SalesEvent{
 
   final String outletName;
+  final String empId;
 
-  SalesOutletDetailEvent({required this.outletName});
+  SalesOutletDetailEvent({required this.outletName, required this.empId});
 
 }
 
@@ -41,7 +42,8 @@ class SalesOutletProductDetailEvent extends SalesEvent{
   final String outletName;
   final String date;
   final String shift;
+  final String empId;
 
-  SalesOutletProductDetailEvent({required this.outletName, required this.date, required this.shift});
+  SalesOutletProductDetailEvent({required this.outletName, required this.date, required this.shift, required this.empId});
 
 }

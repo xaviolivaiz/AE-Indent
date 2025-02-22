@@ -19,8 +19,9 @@ class SalesOutletDetail extends StatefulWidget {
   final String date;
   final String shift;
   final outlet_data.Data outlet;
+  final String empId;
 
-  const SalesOutletDetail({super.key, required this.date, required this.shift, required this.outlet});
+  const SalesOutletDetail({super.key, required this.date, required this.shift, required this.outlet, required this.empId});
 
   @override
   State<SalesOutletDetail> createState() => _SalesOutletDetailState();
@@ -39,7 +40,8 @@ class _SalesOutletDetailState extends State<SalesOutletDetail> {
     _salesBloc.add(SalesOutletProductDetailEvent(
         outletName: widget.outlet.name.toString(),
       shift: widget.shift.toString(),
-      date: DateFormat.changeDateFormat(widget.date.toString())
+      date: DateFormat.changeDateFormat(widget.date.toString()),
+      empId: widget.empId
     ));
 
   }
@@ -48,7 +50,7 @@ class _SalesOutletDetailState extends State<SalesOutletDetail> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: BlocConsumer<SalesBloc,SalesState>(
           bloc: _salesBloc,
           listener: (BuildContext context, SalesState state){},
@@ -70,7 +72,7 @@ class _SalesOutletDetailState extends State<SalesOutletDetail> {
                     backgroundColor: AppColors.whiteColor,
                     appBar: AppBar(
                         leading: _appbarWidgets.leadingBackButton(
-                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
                         ),
                         forceMaterialTransparency: true
                     ),

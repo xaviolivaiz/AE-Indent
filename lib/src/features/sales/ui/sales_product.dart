@@ -32,8 +32,9 @@ class SalesProduct extends StatefulWidget {
   final String date;
   final String shift;
   final outlet_data.Data data;
+  final String empId;
 
-  const SalesProduct({super.key, required this.date, required this.shift, required this.data});
+  const SalesProduct({super.key, required this.date, required this.shift, required this.data, required this.empId});
 
   @override
   State<SalesProduct> createState() => _SalesProductState();
@@ -56,7 +57,8 @@ class _SalesProductState extends State<SalesProduct> {
 
     _loadBloc.add(LoadProductsFetchEvent(
         category: 'All',
-      outlet: widget.data.name
+      outlet: widget.data.name,
+      empId: widget.empId
     ));
 
     _search.addListener(() {
@@ -65,14 +67,16 @@ class _SalesProductState extends State<SalesProduct> {
 
         _loadBloc.add(LoadProductsFetchEvent(
             category: 'All',
-            outlet: widget.data.name
+            outlet: widget.data.name,
+          empId: widget.empId
         ));
 
       }else{
 
         _loadBloc.add(LoadProductsFetchEvent(
             category: _search.text,
-            outlet: widget.data.name
+            outlet: widget.data.name,
+          empId: widget.empId
         ));
 
       }
@@ -104,7 +108,7 @@ class _SalesProductState extends State<SalesProduct> {
     );
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[widget.date, widget.shift]),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[widget.date, widget.shift, widget.empId]),
       child: BlocConsumer<LoadBloc,LoadState>(
           bloc: _loadBloc,
           listenWhen: (LoadState previous,LoadState current) => current is LoadActionState,
@@ -129,11 +133,11 @@ class _SalesProductState extends State<SalesProduct> {
                     backgroundColor: AppColors.whiteColor,
                     appBar: AppBar(
                         leading: _appbarWidgets.leadingBackButton(
-                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[widget.date, widget.shift])
+                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[widget.date, widget.shift, widget.empId])
                         ),
                         actions: <Widget>[
                           InkWell(
-                            onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletDetailActivity, arguments: <dynamic>[widget.date, widget.shift, widget.data]),
+                            onTap: ()=> Navigator.pushNamed(context, RoutesName.salesOutletDetailActivity, arguments: <dynamic>[widget.date, widget.shift, widget.data, widget.empId]),
                             child: const Icon(
                               Icons.list,
                               color: AppColors.primaryColor
@@ -487,7 +491,8 @@ class _SalesProductState extends State<SalesProduct> {
                                                 cash: _cash.text,
                                                 shift: widget.shift,
                                                 balance: ((_loadBloc.grandTotal + _loadBloc.pendingAmount) - int.parse(_cash.text)).toString(),
-                                                total: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString()
+                                                total: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
+                                              empId: widget.empId
                                             );
 
                                             _salesBloc.add(AddSalesEvent(

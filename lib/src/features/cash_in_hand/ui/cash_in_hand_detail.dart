@@ -15,8 +15,9 @@ import 'package:google_fonts/google_fonts.dart';
 class CashInHandDetail extends StatefulWidget {
 
   final Data data;
+  final String empId;
 
-  const CashInHandDetail({super.key, required this.data});
+  const CashInHandDetail({super.key, required this.data, required this.empId});
 
   @override
   State<CashInHandDetail> createState() => _CashInHandDetailState();
@@ -32,7 +33,8 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
 
     super.initState();
     _salesBloc.add(SalesOutletDetailEvent(
-      outletName: widget.data.outletName.toString()
+      outletName: widget.data.outletName.toString(),
+      empId: widget.empId
     ));
 
   }
@@ -61,7 +63,7 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                   backgroundColor: AppColors.whiteColor,
                   appBar: AppBar(
                       leading: _appbarWidgets.leadingBackButton(
-                          onPressed: ()=> Navigator.pushNamed(context, RoutesName.cashInHandActivity)
+                          onPressed: ()=> Navigator.pushNamed(context, RoutesName.cashInHandActivity, arguments: widget.empId)
                       ),
                       title: _appbarWidgets.appbarTitle(
                           title: 'Cash In Hand'

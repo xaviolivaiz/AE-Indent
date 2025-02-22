@@ -14,7 +14,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CashInHand extends StatefulWidget {
-  const CashInHand({super.key});
+
+  final String empId;
+
+  const CashInHand({super.key, required this.empId});
 
   @override
   State<CashInHand> createState() => _CashInHandState();
@@ -34,7 +37,8 @@ class _CashInHandState extends State<CashInHand> {
     _salesBloc.add(SalesFilteredProductEvent(
         data: <String, String>{
           'date' : DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
-          'shift' : '1'
+          'shift' : '1',
+          'emp_id' : widget.empId
         }
     ));
 
@@ -44,7 +48,7 @@ class _CashInHandState extends State<CashInHand> {
   Widget build(BuildContext context) {
 
     return PopScope(
-        onPopInvoked: (bool val)=>Navigator.pushNamed(context, RoutesName.homeActivity),
+        onPopInvoked: (bool val)=>Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: BlocConsumer<SalesBloc,SalesState>(
           bloc: _salesBloc,
           listener: (BuildContext context, SalesState state){},
@@ -67,7 +71,7 @@ class _CashInHandState extends State<CashInHand> {
                     backgroundColor: AppColors.whiteColor,
                     appBar: AppBar(
                         leading: _appbarWidgets.leadingBackButton(
-                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
                         ),
                         title: _appbarWidgets.appbarTitle(
                             title: 'Cash In Hand'
@@ -144,7 +148,8 @@ class _CashInHandState extends State<CashInHand> {
                                                           _salesBloc.add(SalesFilteredProductEvent(
                                                               data: <String, String>{
                                                                 'date' : DateFormat.changeDateFormat(pickedDate.toString().split(' ').first),
-                                                                'shift' : _firstSwitchValue.toString()
+                                                                'shift' : _firstSwitchValue.toString(),
+                                                                'emp_id' : widget.empId
                                                               }
                                                           ));
 
@@ -228,7 +233,8 @@ class _CashInHandState extends State<CashInHand> {
                                               _salesBloc.add(SalesFilteredProductEvent(
                                                   data: <String, String>{
                                                     'date' : DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
-                                                    'shift' : val.toString()
+                                                    'shift' : val.toString(),
+                                                    'emp_id' : widget.empId
                                                   }
                                               ));
                                             }
@@ -258,7 +264,7 @@ class _CashInHandState extends State<CashInHand> {
                                                 vertical: MediaQuery.sizeOf(context).height * 0.013
                                             ),
                                             child: ListTile(
-                                                onTap: ()=> Navigator.pushNamed(context, RoutesName.cashInHandDetailActivity, arguments: successState.items.data![index]),
+                                                onTap: ()=> Navigator.pushNamed(context, RoutesName.cashInHandDetailActivity, arguments: <Object>[successState.items.data![index], widget.empId]),
                                                 tileColor: AppColors.outletBgColor,
                                                 title: Row(
                                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

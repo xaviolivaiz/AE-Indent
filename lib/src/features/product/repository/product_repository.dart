@@ -92,11 +92,11 @@ class ProductRepository{
 
   }
 
-  Future<LoadProductsDataModel> fetchLoadProductsByCategory(String category) async {
+  Future<LoadProductsDataModel> fetchLoadProductsByCategory(String category, String empId) async {
 
     try{
 
-      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.loadProductsByCategoryEndPoint, <String, String>{'category' : category});
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.loadProductsByCategoryEndPoint, <String, String>{'category' : category, 'emp_id': empId});
       return response = LoadProductsDataModel.fromJson(response);
 
     }catch (e){
@@ -107,11 +107,11 @@ class ProductRepository{
 
   }
 
-  Future<LoadProductsDataModel> fetchLoadProducts() async {
+  Future<LoadProductsDataModel> fetchLoadProducts(String empId) async {
 
     try{
 
-      dynamic response = await _apiService.getApiResponse(ApiUrls.loadProductsEndPoint);
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.loadProductsEndPoint, <String, String>{'emp_id': empId});
       return response = LoadProductsDataModel.fromJson(response);
 
     }catch (e){

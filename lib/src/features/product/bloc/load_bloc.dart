@@ -120,7 +120,8 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
       if(event.outlet != null ){
 
         final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
-          'outlet' : event.outlet.toString()
+          'outlet' : event.outlet.toString(),
+          'emp_id' : event.empId
         });
 
         _pendingAmount = int.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
@@ -129,7 +130,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       if(event.category == 'All'){
 
-        final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProducts();
+        final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProducts(event.empId);
 
         emit(LoadProductsSuccessState(
             items: items
@@ -137,7 +138,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       }else{
 
-        final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProductsByCategory(event.category);
+        final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadProductsByCategory(event.category, event.empId);
 
         emit(LoadProductsSuccessState(
             items: items

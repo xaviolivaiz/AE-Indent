@@ -8,8 +8,9 @@ import 'package:google_fonts/google_fonts.dart';
 class LoadShift extends StatelessWidget {
 
   final String date;
+  final String empId;
 
-  const LoadShift({super.key, required this.date});
+  const LoadShift({super.key, required this.date, required this.empId});
 
   @override
   Widget build(BuildContext context) {
@@ -17,12 +18,12 @@ class LoadShift extends StatelessWidget {
     final AppbarWidgets appbarWidgets = AppbarWidgets();
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,
         appBar: AppBar(
             leading: appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadDateActivity)
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadDateActivity, arguments: empId)
             ),
             title: appbarWidgets.appbarTitle(
                 title: 'Load'
@@ -37,7 +38,7 @@ class LoadShift extends StatelessWidget {
           ),
           children: <Widget>[
             ListTile(
-              onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '1']),
+              onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '1', empId]),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(15)
               ),
@@ -59,7 +60,7 @@ class LoadShift extends StatelessWidget {
               height: MediaQuery.sizeOf(context).height * 0.03
             ),
             ListTile(
-                onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '2']),
+                onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '2', empId]),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15)
                 ),

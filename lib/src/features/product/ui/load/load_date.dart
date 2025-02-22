@@ -11,7 +11,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class LoadDate extends StatefulWidget {
-  const LoadDate({super.key});
+
+  final String empId;
+
+  const LoadDate({super.key, required this.empId});
 
   @override
   State<LoadDate> createState() => _LoadDateState();
@@ -26,7 +29,7 @@ class _LoadDateState extends State<LoadDate> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: BlocBuilder<LoadBloc,LoadState>(
           bloc: _loadBloc,
           buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
@@ -36,7 +39,7 @@ class _LoadDateState extends State<LoadDate> {
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: widget.empId)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Load'

@@ -40,12 +40,12 @@ class SalesRepository{
 
   }
 
-  Future<SalesOutletDetailModel> salesOutletDetail(String outletName) async {
+  Future<SalesOutletDetailModel> salesOutletDetail(String outletName, String empId) async {
 
     try{
 
       dynamic response = await _apiService.getQueryApiResponse(
-        ApiUrls.salesOutletsDetailEndPoint, <String, String>{'outlet' : outletName}
+        ApiUrls.salesOutletsDetailEndPoint, <String, String>{'outlet' : outletName, 'emp_id': empId}
       );
       return response = SalesOutletDetailModel.fromJson(response);
 

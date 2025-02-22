@@ -49,8 +49,9 @@ class LoadProductsFetchEvent extends LoadEvent{
 
   final String category;
   final String? outlet;
+  final String empId;
 
-  LoadProductsFetchEvent({required this.category, this.outlet});
+  LoadProductsFetchEvent({required this.category, this.outlet, required this.empId});
 
 }
 

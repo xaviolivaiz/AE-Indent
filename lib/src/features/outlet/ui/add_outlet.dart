@@ -15,7 +15,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AddOutlet extends StatefulWidget {
-  const AddOutlet({super.key});
+
+  final String backActivity;
+
+  const AddOutlet({super.key, required this.backActivity});
 
   @override
   State<AddOutlet> createState() => _AddOutletState();
@@ -63,11 +66,11 @@ class _AddOutletState extends State<AddOutlet> {
     );
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.outletActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, widget.backActivity),
       child: Scaffold(
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
+                onPressed: ()=> Navigator.pushNamed(context, widget.backActivity)
             ),
             title: _appbarWidgets.appbarTitle(
                 title: 'Add Outlet'

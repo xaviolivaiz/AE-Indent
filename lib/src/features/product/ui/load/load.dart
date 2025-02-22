@@ -21,7 +21,9 @@ import 'package:google_fonts/google_fonts.dart';
 
 class Load extends StatefulWidget {
 
-  const Load({super.key});
+  final String empId;
+
+  const Load({super.key, required this.empId});
 
   @override
   State<Load> createState() => _LoadState();
@@ -40,7 +42,8 @@ class _LoadState extends State<Load> {
 
     _categoryBloc.add(CategoryInitialFetchEvent());
     _loadBloc.add(LoadProductsFetchEvent(
-        category: 'All'
+        category: 'All',
+      empId: widget.empId
     ));
 
   }
@@ -49,7 +52,7 @@ class _LoadState extends State<Load> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: BlocConsumer<LoadBloc,LoadState>(
           bloc: _loadBloc,
           buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
@@ -57,7 +60,7 @@ class _LoadState extends State<Load> {
 
             if(state is LoadSuccessNavigationState){
 
-              Navigator.pushNamed(context, RoutesName.loadActivity);
+              Navigator.pushNamed(context, RoutesName.loadActivity, arguments: widget.empId.toString());
 
             }
 
@@ -79,7 +82,7 @@ class _LoadState extends State<Load> {
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Load'
@@ -159,7 +162,8 @@ class _LoadState extends State<Load> {
 
                                                 }).toList(),
                                                 onChanged: (String? val)=> _loadBloc.add(LoadProductsFetchEvent(
-                                                    category: val.toString()
+                                                    category: val.toString(),
+                                                  empId: widget.empId
                                                 ))
                                             )
                                         );
