@@ -63,7 +63,7 @@ class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
                   backgroundColor: AppColors.whiteColor,
                   appBar: AppBar(
                       leading: _appbarWidgets.leadingBackButton(
-                          onPressed: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceActivity, arguments: widget.empId)
+                          onPressed: ()=> Navigator.pop(context)
                       ),
                       title: _appbarWidgets.appbarTitle(
                           title: 'Outstanding Balance'

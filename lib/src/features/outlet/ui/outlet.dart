@@ -1,6 +1,7 @@
 import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
+import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as emp_data;
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
@@ -13,7 +14,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class Outlet extends StatefulWidget {
-  const Outlet({super.key});
+
+  final emp_data.Data data;
+
+  const Outlet({super.key, required this.data});
 
   @override
   State<Outlet> createState() => _OutletState();
@@ -36,11 +40,11 @@ class _OutletState extends State<Outlet> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: widget.data),
       child: Scaffold(
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity, arguments: widget.data)
             ),
             title: _appbarWidgets.appbarTitle(
                 title: 'Add Outlet'
@@ -56,7 +60,7 @@ class _OutletState extends State<Outlet> {
 
               if(state is SuccessNavigationState){
 
-                Navigator.pushNamed(context, RoutesName.outletActivity);
+                Navigator.pushNamed(context, RoutesName.outletActivity, arguments: widget.data);
 
               }
 

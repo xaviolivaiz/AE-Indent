@@ -50,7 +50,7 @@ class _SalesOutletDetailState extends State<SalesOutletDetail> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: BlocConsumer<SalesBloc,SalesState>(
           bloc: _salesBloc,
           listener: (BuildContext context, SalesState state){},
@@ -72,7 +72,7 @@ class _SalesOutletDetailState extends State<SalesOutletDetail> {
                     backgroundColor: AppColors.whiteColor,
                     appBar: AppBar(
                         leading: _appbarWidgets.leadingBackButton(
-                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
+                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
                         ),
                         forceMaterialTransparency: true
                     ),

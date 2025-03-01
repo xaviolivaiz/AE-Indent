@@ -142,19 +142,15 @@ class _EditEmployeeState extends State<EditEmployee> {
         bloc: _employeeBloc,
         listenWhen: (EmployeeState previous, EmployeeState current) => current is EmployeeActionState,
         buildWhen: (EmployeeState previous, EmployeeState current) => current is !EmployeeActionState,
-        listener: (BuildContext context , EmployeeState state){
+        listener: (BuildContext context, EmployeeState state){
 
           if(state is SuccessNavigationState){
 
             Navigator.pushNamed(context, RoutesName.employeesActivity);
 
-          }
-
-          if(state is DeleteEmployeeErrorState){
-
             Utils.flushBarMessage(
-                title: 'Error',
-                message: 'employee not deleted',
+                title: 'Success',
+                message: 'Employee data modified',
                 context: context,
                 bgColor: AppColors.errorBgColor
             );
@@ -178,7 +174,7 @@ class _EditEmployeeState extends State<EditEmployee> {
           return Scaffold(
               appBar: AppBar(
                   leading: _appbarWidgets.leadingBackButton(
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeesActivity)
+                      onPressed: ()=> Navigator.pop(context)
                   ),
                   title: _appbarWidgets.appbarTitle(
                       title: 'Update Employee'
@@ -247,7 +243,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _name.text != '' ? '' : 'enter valid name',
+                                          _employeeBloc.isEmptyValidation && _name.text == '' ? 'enter valid name' : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -308,7 +304,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _empId.text != '' ? '' : 'enter valid employee id',
+                                          _employeeBloc.isEmptyValidation && _empId.text == '' ? 'enter valid employee id' : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -368,7 +364,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _email.text != '' ? '' : 'enter valid email',
+                                          _employeeBloc.isEmptyValidation && _email.text == '' ? 'enter valid email' : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -424,7 +420,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _mobile.text != '' ? '' : 'enter valid phone number',
+                                          _employeeBloc.isEmptyValidation && _mobile.text == '' ? 'enter valid phone number' : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -641,7 +637,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _password.text != '' ? '' : 'enter password',
+                                          _employeeBloc.isEmptyValidation && _password.text != '' ? 'enter password' : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -722,7 +718,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _confirmPassword.text != '' ? '' : 'enter confirm password',
+                                          _employeeBloc.isEmptyValidation && _confirmPassword.text != '' ? 'enter confirm password' : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -782,7 +778,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _address.text != '' ? '' : 'enter valid address',
+                                          _employeeBloc.isEmptyValidation && _address.text == '' ? 'enter valid address' : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,

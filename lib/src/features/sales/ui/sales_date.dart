@@ -29,7 +29,7 @@ class _SalesDateState extends State<SalesDate> {
   Widget build(BuildContext context) {
 
     return PopScope(
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+        onPopInvoked: (bool val)=> Navigator.pop(context),
       child: BlocBuilder<SalesBloc,SalesState>(
           bloc: _salesBloc,
           buildWhen: (SalesState previous, SalesState current) => current is !SalesActionState,
@@ -39,7 +39,7 @@ class _SalesDateState extends State<SalesDate> {
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
+                        onPressed: ()=> Navigator.pop(context)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Sales'

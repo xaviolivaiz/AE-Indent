@@ -5,7 +5,6 @@ import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/extensions.dart';
-import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -63,7 +62,7 @@ class _CashInHandDetailState extends State<CashInHandDetail> {
                   backgroundColor: AppColors.whiteColor,
                   appBar: AppBar(
                       leading: _appbarWidgets.leadingBackButton(
-                          onPressed: ()=> Navigator.pushNamed(context, RoutesName.cashInHandActivity, arguments: widget.empId)
+                          onPressed: ()=> Navigator.pop(context)
                       ),
                       title: _appbarWidgets.appbarTitle(
                           title: 'Cash In Hand'

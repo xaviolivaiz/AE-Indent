@@ -52,7 +52,7 @@ class _LoadState extends State<Load> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+      onPopInvoked: (bool val)=> Navigator.pop(context),
       child: BlocConsumer<LoadBloc,LoadState>(
           bloc: _loadBloc,
           buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
@@ -82,7 +82,7 @@ class _LoadState extends State<Load> {
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
+                        onPressed: ()=> Navigator.pop(context)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Load'

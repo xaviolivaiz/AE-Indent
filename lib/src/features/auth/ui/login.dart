@@ -71,7 +71,7 @@ class _LoginState extends State<Login> {
 
                 }else{
 
-                  // Navigator.pushNamed(context, RoutesName.adminHomeActivity);
+                  Navigator.pushNamed(context, RoutesName.employeeHomeActivity);
 
                 }
 

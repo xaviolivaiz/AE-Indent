@@ -4,7 +4,11 @@ class UserDataModel {
   String? name;
   String? email;
   String? password;
+  String? image;
   String? type;
+  String? empId;
+  String? mobile;
+  String? address;
   String? updated;
   String? created;
 
@@ -13,7 +17,11 @@ class UserDataModel {
         this.name,
         this.email,
         this.password,
+        this.image,
         this.type,
+        this.empId,
+        this.mobile,
+        this.address,
         this.updated,
         this.created});
 
@@ -23,7 +31,11 @@ class UserDataModel {
     name = json['name'];
     email = json['email'];
     password = json['password'];
+    image = json['image'];
     type = json['type'];
+    empId = json['emp_id'];
+    mobile = json['mobile'];
+    address = json['address'];
     updated = json['updated'];
     created = json['created'];
 
@@ -36,8 +48,12 @@ class UserDataModel {
     data['name'] = name;
     data['email'] = email;
     data['password'] = password;
-    data['updated'] = updated;
+    data['image'] = image;
     data['type'] = type;
+    data['emp_id'] = empId;
+    data['mobile'] = mobile;
+    data['address'] = address;
+    data['updated'] = updated;
     data['created'] = created;
     return data;
 

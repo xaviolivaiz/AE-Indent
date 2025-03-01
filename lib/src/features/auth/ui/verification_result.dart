@@ -1,7 +1,6 @@
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/custom_fonts.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';

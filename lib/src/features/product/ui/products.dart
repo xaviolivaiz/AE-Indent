@@ -1,6 +1,7 @@
 import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
+import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as emp_data;
 import 'package:ae_indent/src/models/api_models/products_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
@@ -19,7 +20,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class Products extends StatefulWidget {
-  const Products({super.key});
+
+  final emp_data.Data data;
+
+  const Products({super.key, required this.data});
 
   @override
   State<Products> createState() => _ProductsState();
@@ -82,11 +86,11 @@ class _ProductsState extends State<Products> {
     );
 
     return PopScope(
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
       child: Scaffold(
           appBar: AppBar(
               leading: _appbarWidgets.leadingBackButton(
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
               ),
               title: _appbarWidgets.appbarTitle(
                   title: 'Add Product'
@@ -102,7 +106,7 @@ class _ProductsState extends State<Products> {
 
                 if(state is SuccessNavigationState){
 
-                  Navigator.pushNamed(context, RoutesName.productsActivity);
+                  _productBloc.add(ProductsInitialFetchEvent());
 
                 }
 

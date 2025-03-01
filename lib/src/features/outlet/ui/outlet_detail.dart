@@ -26,13 +26,11 @@ class OutletDetail extends StatelessWidget {
     final OutletBloc outletBloc = OutletBloc();
 
     return PopScope(
-      // onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.homeActivity),
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+        onPopInvoked: (bool val)=> Navigator.pop(context),
       child: Scaffold(
         appBar: AppBar(
             leading: appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
-                // onPressed: ()=> Navigator.pushNamed(context, RoutesName.homeActivity)
+                onPressed: ()=> Navigator.pop(context)
             ),
             centerTitle: true,
             forceMaterialTransparency: true
@@ -152,7 +150,7 @@ class OutletDetail extends StatelessWidget {
 
                 if(state is SuccessNavigationState){
 
-                  Navigator.pushNamed(context, RoutesName.outletActivity);
+                  Navigator.pushNamed(context, RoutesName.outletActivity, arguments: data);
 
                 }
 
@@ -160,7 +158,7 @@ class OutletDetail extends StatelessWidget {
 
                   Utils.flushBarMessage(
                       title: 'Error',
-                      message: 'Outlet not deletede',
+                      message: 'Outlet not deleted',
                       context: context,
                       bgColor: AppColors.errorBgColor
                   );

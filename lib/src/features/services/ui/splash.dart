@@ -1,6 +1,6 @@
 import 'package:ae_indent/src/features/auth/reposiory/auth_repository.dart';
+import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -25,7 +25,19 @@ class _SplashState extends State<Splash> {
 
       }else{
 
-        Navigator.pushNamed(context, RoutesName.adminDashboardActivity);
+        _authRepository.fetchSavedUser().then((UserDataModel val){
+
+          if(val.type == 'employee'){
+
+            Navigator.pushNamed(context, RoutesName.employeeHomeActivity);
+
+          }else{
+
+            Navigator.pushNamed(context, RoutesName.adminHomeActivity);
+
+          }
+
+        });
 
       }
 

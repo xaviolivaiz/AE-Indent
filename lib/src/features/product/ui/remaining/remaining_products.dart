@@ -47,7 +47,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
           bloc: _remainingProductsBloc,
           listener: (BuildContext context, RemainingProductsState state){},
@@ -71,7 +71,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                     backgroundColor: AppColors.whiteColor,
                     appBar: AppBar(
                         leading: _appbarWidgets.leadingBackButton(
-                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
+                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
                         ),
                         title: _appbarWidgets.appbarTitle(
                             title: 'Remaining Product'

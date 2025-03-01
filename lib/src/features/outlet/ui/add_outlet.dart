@@ -66,11 +66,11 @@ class _AddOutletState extends State<AddOutlet> {
     );
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, widget.backActivity),
+      onPopInvoked: (bool val)=> Navigator.pop(context),
       child: Scaffold(
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, widget.backActivity)
+                onPressed: ()=> Navigator.pop(context)
             ),
             title: _appbarWidgets.appbarTitle(
                 title: 'Add Outlet'
@@ -240,7 +240,15 @@ class _AddOutletState extends State<AddOutlet> {
 
                 if(state is SuccessNavigationState){
 
-                  Navigator.pushNamed(context, RoutesName.outletActivity);
+                  if(widget.backActivity == RoutesName.outletActivity){
+
+                    Navigator.pop(context);
+
+                  }else{
+
+                    Navigator.pushNamed(context, widget.backActivity);
+
+                  }
 
                 }
 

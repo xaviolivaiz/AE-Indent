@@ -54,7 +54,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
         emit(LoginSuccessState());
         emit(SavedUsersDataState());
         emit(LoggedInNavigationState(
-          isAdmin: response.data!.type.toString() == 'admin'
+          isAdmin: response.data!.type.toString() == 'owner'
         ));
 
       }else{

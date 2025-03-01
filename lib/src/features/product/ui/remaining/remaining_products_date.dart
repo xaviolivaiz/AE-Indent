@@ -23,7 +23,7 @@ class RemainingProductsDate extends StatelessWidget {
     final RemainingProductsBloc remainingProductsBloc = RemainingProductsBloc();
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+      onPopInvoked: (bool val)=> Navigator.pop(context),
       child: BlocBuilder<RemainingProductsBloc,RemainingProductsState>(
           bloc: remainingProductsBloc,
           buildWhen: (RemainingProductsState previous, RemainingProductsState current) => current is !RemainingProductsActionState,
@@ -33,7 +33,7 @@ class RemainingProductsDate extends StatelessWidget {
                 backgroundColor: AppColors.whiteColor,
                 appBar: AppBar(
                     leading: appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
+                        onPressed: ()=> Navigator.pop(context)
                     ),
                     title: appbarWidgets.appbarTitle(
                         title: 'Remaining Product'

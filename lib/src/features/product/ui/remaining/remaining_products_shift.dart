@@ -24,7 +24,7 @@ class _RemainingProductsShiftState extends State<RemainingProductsShift> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.remainingProductDateActivity, arguments: widget.empId),
       child: Scaffold(
           backgroundColor: AppColors.whiteColor,
           appBar: AppBar(

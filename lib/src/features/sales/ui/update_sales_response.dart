@@ -18,7 +18,7 @@ class _UpdateSalesResponseState extends State<UpdateSalesResponse> {
   void initState() {
 
     super.initState();
-    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity));
+    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity));
 
   }
 
@@ -26,7 +26,7 @@ class _UpdateSalesResponseState extends State<UpdateSalesResponse> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
           backgroundColor: AppColors.primaryColor,
           body: Column(

@@ -5,15 +5,18 @@ import 'package:ae_indent/src/features/auth/ui/register.dart';
 import 'package:ae_indent/src/features/auth/ui/verification_result.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand_detail.dart';
+import 'package:ae_indent/src/features/cash_in_hand/ui/employee_cash_in_hand.dart';
 import 'package:ae_indent/src/features/employee/ui/add_employee.dart';
 import 'package:ae_indent/src/features/employee/ui/delete_employee.dart';
 import 'package:ae_indent/src/features/employee/ui/edit_employee.dart';
 import 'package:ae_indent/src/features/employee/ui/employees.dart';
 import 'package:ae_indent/src/features/inventory/ui/admin_dashboard.dart';
 import 'package:ae_indent/src/features/inventory/ui/admin_home.dart';
+import 'package:ae_indent/src/features/inventory/ui/employee_home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
+import 'package:ae_indent/src/features/outstanding_balance/ui/employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance_detail.dart';
 import 'package:ae_indent/src/features/product/ui/add_products.dart';
@@ -22,11 +25,16 @@ import 'package:ae_indent/src/features/product/ui/load/load.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
+import 'package:ae_indent/src/features/product/ui/remaining/employee_remaining_products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_date.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_shift.dart';
 import 'package:ae_indent/src/features/product/ui/update_outlet_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_product_response.dart';
+import 'package:ae_indent/src/features/sales/ui/billing_outlets.dart';
+import 'package:ae_indent/src/features/sales/ui/billing_overview.dart';
+import 'package:ae_indent/src/features/sales/ui/billing_products.dart';
+import 'package:ae_indent/src/features/sales/ui/billing_selection.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_date.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_outlet.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_outlet_detail.dart';
@@ -34,7 +42,9 @@ import 'package:ae_indent/src/features/sales/ui/sales_product.dart';
 import 'package:ae_indent/src/features/sales/ui/sales_shift.dart';
 import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
+import 'package:ae_indent/src/models/api_models/add_sale_model.dart' as add_sale_data;
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as employee_data;
+import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_data;
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlets_data;
 import 'package:ae_indent/src/models/api_models/registration_data_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
@@ -54,7 +64,9 @@ class Routes{
 
       case RoutesName.outletActivity:
         return MaterialPageRoute<Outlet>(
-            builder: (BuildContext context) => const Outlet()
+            builder: (BuildContext context) => Outlet(
+                data: settings.arguments as employee_data.Data
+            )
         );
 
       case RoutesName.addOutletActivity:
@@ -96,13 +108,15 @@ class Routes{
       case RoutesName.adminDashboardActivity:
         return MaterialPageRoute<AdminDashboard>(
             builder: (BuildContext context) => AdminDashboard(
-              empId: settings.arguments.toString()
+              data: settings.arguments as employee_data.Data
             )
         );
 
       case RoutesName.productsActivity:
         return MaterialPageRoute<Products>(
-            builder: (BuildContext context) => const Products()
+            builder: (BuildContext context) => Products(
+                data: settings.arguments as employee_data.Data
+            )
         );
 
       case RoutesName.addProductActivity:
@@ -239,7 +253,7 @@ class Routes{
       case RoutesName.cashInHandActivity:
         return MaterialPageRoute<CashInHand>(
             builder: (BuildContext context) => CashInHand(
-              empId: settings.arguments.toString()
+              empData: settings.arguments as employee_data.Data
             )
         );
 
@@ -255,7 +269,7 @@ class Routes{
       case RoutesName.outstandingBalanceActivity:
         return MaterialPageRoute<OutstandingBalance>(
             builder: (BuildContext context) => OutstandingBalance(
-              empId: settings.arguments.toString()
+                empData: settings.arguments as employee_data.Data
             )
         );
 
@@ -300,6 +314,67 @@ class Routes{
       case RoutesName.deleteEmployeeActivity:
         return MaterialPageRoute<DeleteEmployee>(
             builder: (BuildContext context) => const DeleteEmployee()
+        );
+
+      case RoutesName.employeeHomeActivity:
+        return MaterialPageRoute<EmployeeHome>(
+            builder: (BuildContext context) => const EmployeeHome()
+        );
+
+      case RoutesName.employeeRemainingProductsActivity:
+        return MaterialPageRoute<EmployeeRemainingProducts>(
+            builder: (BuildContext context) => EmployeeRemainingProducts(
+              empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.billingSelectionActivity:
+        return MaterialPageRoute<BillingSelection>(
+            builder: (BuildContext context) => const BillingSelection()
+        );
+
+      case RoutesName.billingOutletsActivity:
+        final List<String> args = settings.arguments as List<String>;
+        return MaterialPageRoute<BillingOutlets>(
+            builder: (BuildContext context) => BillingOutlets(
+              date: args.first,
+              shift: args.last
+            )
+        );
+
+      case RoutesName.billingProductsActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
+        return MaterialPageRoute<BillingProducts>(
+            builder: (BuildContext context) => BillingProducts(
+                date: args[0],
+                shift: args[1],
+                data: args[2] as outlets_data.Data
+            )
+        );
+
+      case RoutesName.billingOverviewActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
+        return MaterialPageRoute<BillingOverview>(
+            builder: (BuildContext context) => BillingOverview(
+                data: args.first as add_sale_data.AddSaleModel,
+              productData: args[1] as List<load_data.Data>,
+              grandTotal: args[2],
+              pendingTotal: args[3]
+            )
+        );
+
+      case RoutesName.employeeCashInHandActivity:
+        return MaterialPageRoute<CashInHand>(
+            builder: (BuildContext context) => EmployeeCashInHand(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.employeeOutstandingBalanceActivity:
+        return MaterialPageRoute<CashInHand>(
+            builder: (BuildContext context) => EmployeeOutstandingBalance(
+                empId: settings.arguments.toString()
+            )
         );
 
       default:

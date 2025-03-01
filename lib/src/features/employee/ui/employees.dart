@@ -89,96 +89,96 @@ class _EmployeesState extends State<Employees> {
             centerTitle: true,
             forceMaterialTransparency: true
         ),
-        body: BlocConsumer<EmployeeBloc,EmployeeState>(
-            bloc: _employeeBloc,
-            listenWhen: (EmployeeState previous, EmployeeState current) => current is EmployeeActionState,
-            buildWhen: (EmployeeState previous, EmployeeState current) => current is !EmployeeActionState,
-            listener: (BuildContext context, EmployeeState state){
+        body: Padding(
+            padding: EdgeInsets.symmetric(
+                vertical: MediaQuery.sizeOf(context).height * 0.01,
+                horizontal: MediaQuery.sizeOf(context).width * 0.05
+            ),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SizedBox(
+                      height: MediaQuery.sizeOf(context).height * 0.03
+                  ),
+                  SizedBox(
+                      height: MediaQuery.sizeOf(context).height * 0.066,
+                      child: TextFormField(
+                          focusNode: _searchFocus,
+                          keyboardType: TextInputType.text,
+                          controller: _search,
+                          textInputAction: TextInputAction.done,
+                          decoration: InputDecoration(
+                              prefixIcon: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: MediaQuery.sizeOf(context).height * 0.013
+                                  ),
+                                  child: SvgPicture.asset(
+                                      'assets/images/ic_search.svg'
+                                  )
+                              ),
+                              hintText: 'Search',
+                              hintStyle: GoogleFonts.inter(
+                                  color: AppColors.outlineBorderColor,
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12.sp
+                              ),
+                              border: outlinedBorder,
+                              enabledBorder: outlinedBorder,
+                              focusedBorder: outlinedBorder
+                          ),
+                          onFieldSubmitted: (String val){}
+                      )
+                  ),
+                  SizedBox(
+                      height: MediaQuery.sizeOf(context).height * 0.03
+                  ),
+                  BlocConsumer<EmployeeBloc,EmployeeState>(
+                      bloc: _employeeBloc,
+                      listenWhen: (EmployeeState previous, EmployeeState current) => current is EmployeeActionState,
+                      buildWhen: (EmployeeState previous, EmployeeState current) => current is !EmployeeActionState,
+                      listener: (BuildContext context, EmployeeState state){
 
-              if(state is SuccessNavigationState){
+                        if(state is SuccessNavigationState){
 
-                Navigator.pushNamed(context, RoutesName.employeesActivity);
+                          Navigator.pushNamed(context, RoutesName.employeesActivity);
 
-              }
+                        }
 
-              if(state is FailureToastState){
+                        if(state is FailureToastState){
 
-                Utils.flushBarMessage(
-                    title: 'Error',
-                    message: state.message,
-                    context: context,
-                    bgColor: AppColors.errorBgColor
-                );
+                          Utils.flushBarMessage(
+                              title: 'Error',
+                              message: state.message,
+                              context: context,
+                              bgColor: AppColors.errorBgColor
+                          );
 
-              }
+                        }
 
-              if(state is DeleteEmployeeErrorState){
+                        if(state is DeleteEmployeeErrorState){
 
-                Utils.flushBarMessage(
-                    title: 'Error',
-                    message: 'employee not deleted',
-                    context: context,
-                    bgColor: AppColors.errorBgColor
-                );
+                          Utils.flushBarMessage(
+                              title: 'Error',
+                              message: 'employee not deleted',
+                              context: context,
+                              bgColor: AppColors.errorBgColor
+                          );
 
-              }
+                        }
 
-            },
-            builder: (BuildContext context, EmployeeState state){
+                      },
+                      builder: (BuildContext context, EmployeeState state){
 
-              switch(state.runtimeType){
+                        switch(state.runtimeType){
 
-                case EmployeeLoadingState:
-                  return const Center(
-                      child: CircularProgressIndicator()
-                  );
+                          case EmployeeLoadingState:
+                            return const Center(
+                                child: CircularProgressIndicator()
+                            );
 
-                case EmployeeSuccessState:
-                  final EmployeeSuccessState successState = state as EmployeeSuccessState;
-                  return Padding(
-                      padding: EdgeInsets.symmetric(
-                          vertical: MediaQuery.sizeOf(context).height * 0.01,
-                          horizontal: MediaQuery.sizeOf(context).width * 0.05
-                      ),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).height * 0.03
-                            ),
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).height * 0.066,
-                                child: TextFormField(
-                                    focusNode: _searchFocus,
-                                    keyboardType: TextInputType.text,
-                                    controller: _search,
-                                    textInputAction: TextInputAction.done,
-                                    decoration: InputDecoration(
-                                        prefixIcon: Padding(
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: MediaQuery.sizeOf(context).height * 0.013
-                                            ),
-                                            child: SvgPicture.asset(
-                                                'assets/images/ic_search.svg'
-                                            )
-                                        ),
-                                        hintText: 'Search',
-                                        hintStyle: GoogleFonts.inter(
-                                            color: AppColors.outlineBorderColor,
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 12.sp
-                                        ),
-                                        border: outlinedBorder,
-                                        enabledBorder: outlinedBorder,
-                                        focusedBorder: outlinedBorder
-                                    ),
-                                    onFieldSubmitted: (String val){}
-                                )
-                            ),
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).height * 0.03
-                            ),
-                            ListView.builder(
+                          case EmployeeSuccessState:
+                            final EmployeeSuccessState successState = state as EmployeeSuccessState;
+                            return ListView.builder(
                                 padding: EdgeInsets.only(
                                     bottom: MediaQuery.sizeOf(context).height * 0.13
                                 ),
@@ -190,52 +190,51 @@ class _EmployeesState extends State<Employees> {
                                   final Data items = successState.items.data![index];
 
                                   return InkWell(
-                                    onTap: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items.empId.toString()),
-                                    onLongPress: ()=> Navigator.pushNamed(context, RoutesName.editEmployeeActivity, arguments: items),
-                                    child: Card(
-                                        margin: EdgeInsets.symmetric(
-                                            vertical: MediaQuery.sizeOf(context).height * 0.013
-                                        ),
-                                        color: AppColors.outletBgColor,
-                                        elevation: 0,
-                                        child: ListTile(
-                                            tileColor: AppColors.outletBgColor,
-                                            leading: CircleAvatar(
-                                                backgroundImage: CachedNetworkImageProvider(
-                                                    '${ApiUrls.imageUrl}${items.image}'
-                                                )
-                                            ),
-                                            title: Text(
-                                                items.name.toString(),
-                                                style: GoogleFonts.inter(
-                                                    fontSize: 12.sp,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppColors.blackColor
-                                                )
-                                            )
-                                        )
-                                    )
+                                      onTap: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items),
+                                      child: Card(
+                                          margin: EdgeInsets.symmetric(
+                                              vertical: MediaQuery.sizeOf(context).height * 0.013
+                                          ),
+                                          color: AppColors.outletBgColor,
+                                          elevation: 0,
+                                          child: ListTile(
+                                              tileColor: AppColors.outletBgColor,
+                                              leading: CircleAvatar(
+                                                  backgroundImage: CachedNetworkImageProvider(
+                                                      '${ApiUrls.imageUrl}${items.image}'
+                                                  )
+                                              ),
+                                              title: Text(
+                                                  items.name.toString(),
+                                                  style: GoogleFonts.inter(
+                                                      fontSize: 12.sp,
+                                                      fontWeight: FontWeight.w400,
+                                                      color: AppColors.blackColor
+                                                  )
+                                              )
+                                          )
+                                      )
                                   );
 
                                 }
-                            )
-                          ]
-                      )
-                  );
+                            );
 
-                case EmployeeErrorState:
-                  return const Center(
-                      child: Text(
-                          'something went wrong'
-                      )
-                  );
+                          case EmployeeErrorState:
+                            return const Center(
+                                child: Text(
+                                    'something went wrong'
+                                )
+                            );
 
-                default:
-                  return Container();
+                          default:
+                            return Container();
 
-              }
+                        }
 
-            }
+                      }
+                  )
+                ]
+            )
         ),
         floatingActionButton: FloatingActionButton(
           splashColor: AppColors.whiteColor,

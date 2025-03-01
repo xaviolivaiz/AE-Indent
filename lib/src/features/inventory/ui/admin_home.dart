@@ -1,3 +1,6 @@
+import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
+import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
+import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_bloc.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_event.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_state.dart';
@@ -26,6 +29,7 @@ class _AdminHomeState extends State<AdminHome> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   final EmployeeBloc _employeeBloc = EmployeeBloc();
+  final AuthBloc _authBloc = AuthBloc();
 
   @override
   void initState() {
@@ -41,167 +45,197 @@ class _AdminHomeState extends State<AdminHome> {
 
     return PopScope(
         onPopInvoked: (bool val)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
-        child: Scaffold(
-            appBar: AppBar(
-                title: _appbarWidgets.appbarTitle(
-                    title: 'Home'
-                ),
-                centerTitle: true,
-                forceMaterialTransparency: true
-            ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SizedBox(
-                  height: MediaQuery.sizeOf(context).height * 0.007
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: MediaQuery.sizeOf(context).width * 0.055
-                ),
-                child: Text(
-                    'Recently Added Employee Account',
-                    style: GoogleFonts.inter(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.blackColor.withOpacity(0.5)
-                    )
-                )
-              ),
-              SizedBox(
-                  height: MediaQuery.sizeOf(context).height * 0.03
-              ),
-              BlocConsumer<EmployeeBloc,EmployeeState>(
-                  bloc: _employeeBloc,
-                  listenWhen: (EmployeeState previous, EmployeeState current) => current is EmployeeActionState,
-                  buildWhen: (EmployeeState previous, EmployeeState current) => current is !EmployeeActionState,
-                  listener: (BuildContext context, EmployeeState state){
+        child: BlocConsumer<AuthBloc,AuthState>(
+            bloc: _authBloc,
+            listenWhen: (AuthState previous, AuthState current) => current is AuthActionState,
+            buildWhen: (AuthState previous, AuthState current) => current is !AuthActionState,
+            listener: (BuildContext context, AuthState state){
 
-                    if(state is FailureToastState){
+              if(state is LogoutSuccessNavigationState){
 
-                      Utils.flushBarMessage(
-                          title: 'Error',
-                          message: state.message,
-                          context: context,
-                          bgColor: AppColors.errorBgColor
-                      );
+                Navigator.pushNamed(context, RoutesName.loginActivity);
 
-                    }
+              }
 
-                  },
-                  builder: (BuildContext context, EmployeeState state){
+            },
+            builder: (BuildContext context, AuthState state){
 
-                    switch(state.runtimeType){
-
-                      case EmployeeLoadingState:
-                        return const Center(
-                            child: CircularProgressIndicator()
-                        );
-
-                      case EmployeeSuccessState:
-
-                        final EmployeeSuccessState successState = state as EmployeeSuccessState;
-
-                        return ListView.builder(
+              return Scaffold(
+                  appBar: AppBar(
+                      title: _appbarWidgets.appbarTitle(
+                          title: 'Home'
+                      ),
+                      actions: <Widget>[
+                        InkWell(
+                            onTap: ()=> _authBloc.add(LogoutEvent()),
+                            child: const Icon(
+                                Icons.exit_to_app_outlined,
+                                color: AppColors.errorBgColor
+                            )
+                        ),
+                        SizedBox(
+                            width: MediaQuery.sizeOf(context).width * 0.03
+                        )
+                      ],
+                      centerTitle: true,
+                      forceMaterialTransparency: true,
+                    automaticallyImplyLeading: false
+                  ),
+                  body: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        SizedBox(
+                            height: MediaQuery.sizeOf(context).height * 0.007
+                        ),
+                        Padding(
                             padding: EdgeInsets.symmetric(
-                                vertical: MediaQuery.sizeOf(context).height * 0.01,
-                                horizontal: MediaQuery.sizeOf(context).width * 0.05
+                                horizontal: MediaQuery.sizeOf(context).width * 0.055
                             ),
-                            shrinkWrap: true,
-                            itemCount: successState.items.data!.length,
-                            itemBuilder: (BuildContext context, int index){
+                            child: Text(
+                                'Recently Added Employee Account',
+                                style: GoogleFonts.inter(
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.blackColor.withOpacity(0.5)
+                                )
+                            )
+                        ),
+                        SizedBox(
+                            height: MediaQuery.sizeOf(context).height * 0.03
+                        ),
+                        BlocConsumer<EmployeeBloc,EmployeeState>(
+                            bloc: _employeeBloc,
+                            listenWhen: (EmployeeState previous, EmployeeState current) => current is EmployeeActionState,
+                            buildWhen: (EmployeeState previous, EmployeeState current) => current is !EmployeeActionState,
+                            listener: (BuildContext context, EmployeeState state){
 
-                              final Data items = successState.items.data![index];
+                              if(state is FailureToastState){
 
-                              return InkWell(
-                                  onTap: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items.empId.toString()),
-                                  onLongPress: ()=> Navigator.pushNamed(context, RoutesName.editEmployeeActivity, arguments: items),
-                                  child: Card(
-                                      margin: EdgeInsets.symmetric(
-                                          vertical: MediaQuery.sizeOf(context).height * 0.013
+                                Utils.flushBarMessage(
+                                    title: 'Error',
+                                    message: state.message,
+                                    context: context,
+                                    bgColor: AppColors.errorBgColor
+                                );
+
+                              }
+
+                            },
+                            builder: (BuildContext context, EmployeeState state){
+
+                              switch(state.runtimeType){
+
+                                case EmployeeLoadingState:
+                                  return const Center(
+                                      child: CircularProgressIndicator()
+                                  );
+
+                                case EmployeeSuccessState:
+
+                                  final EmployeeSuccessState successState = state as EmployeeSuccessState;
+
+                                  return ListView.builder(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: MediaQuery.sizeOf(context).height * 0.01,
+                                          horizontal: MediaQuery.sizeOf(context).width * 0.05
                                       ),
-                                      color: AppColors.outletBgColor,
-                                      elevation: 0,
-                                      child: ListTile(
-                                          tileColor: AppColors.outletBgColor,
-                                          leading: CircleAvatar(
-                                              backgroundImage: CachedNetworkImageProvider(
-                                                  '${ApiUrls.imageUrl}${items.image}'
-                                              )
-                                          ),
-                                          title: Text(
-                                              items.name.toString(),
-                                              style: GoogleFonts.inter(
-                                                  fontSize: 12.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: AppColors.blackColor
-                                              )
-                                          )
+                                      shrinkWrap: true,
+                                      itemCount: successState.items.data!.length,
+                                      itemBuilder: (BuildContext context, int index){
+
+                                        final Data items = successState.items.data![index];
+
+                                        return GestureDetector(
+                                            onTap: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items),
+                                            child: Card(
+                                                margin: EdgeInsets.symmetric(
+                                                    vertical: MediaQuery.sizeOf(context).height * 0.013
+                                                ),
+                                                color: AppColors.outletBgColor,
+                                                elevation: 0,
+                                                child: ListTile(
+                                                    tileColor: AppColors.outletBgColor,
+                                                    leading: CircleAvatar(
+                                                        backgroundImage: CachedNetworkImageProvider(
+                                                            '${ApiUrls.imageUrl}${items.image}'
+                                                        )
+                                                    ),
+                                                    title: Text(
+                                                        items.name.toString(),
+                                                        style: GoogleFonts.inter(
+                                                            fontSize: 12.sp,
+                                                            fontWeight: FontWeight.w400,
+                                                            color: AppColors.blackColor
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        );
+
+                                      }
+                                  );
+
+                                case EmployeeErrorState:
+                                  return const Center(
+                                      child: Text(
+                                          'something went wrong'
                                       )
-                                  )
-                              );
+                                  );
+
+                                default:
+                                  return Container();
+
+                              }
 
                             }
-                        );
-
-                      case EmployeeErrorState:
-                        return const Center(
-                            child: Text(
-                                'something went wrong'
+                        )
+                      ]
+                  ),
+                  bottomNavigationBar: BottomAppBar(
+                      color: Colors.transparent,
+                      height: MediaQuery.sizeOf(context).height / 2.8,
+                      child: Column(
+                          children: <Widget>[
+                            LoadingButton(
+                                title: 'Add Outlet',
+                                btnWidth: double.infinity,
+                                btnHeight: MediaQuery.sizeOf(context).height * 0.055,
+                                onPressed: ()=> Navigator.pushNamed(context, RoutesName.addOutletActivity, arguments: RoutesName.adminHomeActivity)
+                            ),
+                            SizedBox(
+                                height: MediaQuery.sizeOf(context).height * 0.018
+                            ),
+                            LoadingButton(
+                                title: 'Add Product',
+                                btnWidth: double.infinity,
+                                btnHeight: MediaQuery.sizeOf(context).height * 0.055,
+                                onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity, arguments: RoutesName.adminHomeActivity)
+                            ),
+                            SizedBox(
+                                height: MediaQuery.sizeOf(context).height * 0.018
+                            ),
+                            LoadingButton(
+                                title: 'View Employees',
+                                btnWidth: double.infinity,
+                                btnHeight: MediaQuery.sizeOf(context).height * 0.055,
+                                onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeesActivity)
+                            ),
+                            SizedBox(
+                                height: MediaQuery.sizeOf(context).height * 0.018
+                            ),
+                            LoadingButton(
+                                title: 'Delete Employee',
+                                btnWidth: double.infinity,
+                                bgColor: AppColors.deleteBtnBgColor,
+                                btnHeight: MediaQuery.sizeOf(context).height * 0.055,
+                                onPressed: ()=> Navigator.pushNamed(context, RoutesName.deleteEmployeeActivity)
                             )
-                        );
-
-                      default:
-                        return Container();
-
-                    }
-
-                  }
-              )
-            ]
-          ),
-          bottomNavigationBar: BottomAppBar(
-            color: Colors.transparent,
-            height: MediaQuery.sizeOf(context).height / 2.8,
-            child: Column(
-                children: <Widget>[
-                  LoadingButton(
-                      title: 'Add Outlet',
-                      btnWidth: double.infinity,
-                      btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.addOutletActivity, arguments: RoutesName.adminHomeActivity)
-                  ),
-                  SizedBox(
-                      height: MediaQuery.sizeOf(context).height * 0.018
-                  ),
-                  LoadingButton(
-                      title: 'Add Product',
-                      btnWidth: double.infinity,
-                      btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity, arguments: RoutesName.adminHomeActivity)
-                  ),
-                  SizedBox(
-                      height: MediaQuery.sizeOf(context).height * 0.018
-                  ),
-                  LoadingButton(
-                      title: 'View Employees',
-                      btnWidth: double.infinity,
-                      btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeesActivity)
-                  ),
-                  SizedBox(
-                      height: MediaQuery.sizeOf(context).height * 0.018
-                  ),
-                  LoadingButton(
-                      title: 'Delete Employee',
-                      btnWidth: double.infinity,
-                      bgColor: AppColors.deleteBtnBgColor,
-                      btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.deleteEmployeeActivity)
+                          ]
+                      )
                   )
-                ]
-            )
-          )
+              );
+
+            }
         )
     );
 

@@ -18,7 +18,7 @@ class LoadShift extends StatelessWidget {
     final AppbarWidgets appbarWidgets = AppbarWidgets();
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+      onPopInvoked: (bool val)=> Navigator.pop(context),
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,
         appBar: AppBar(
