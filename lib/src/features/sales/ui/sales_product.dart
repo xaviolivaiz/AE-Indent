@@ -108,6 +108,7 @@ class _SalesProductState extends State<SalesProduct> {
     );
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.salesOutletActivity, arguments: <String>[widget.date, widget.shift, widget.empId]),
       child: BlocConsumer<LoadBloc,LoadState>(
           bloc: _loadBloc,

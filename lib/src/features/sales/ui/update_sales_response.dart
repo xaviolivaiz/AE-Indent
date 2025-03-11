@@ -26,6 +26,7 @@ class _UpdateSalesResponseState extends State<UpdateSalesResponse> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
           backgroundColor: AppColors.primaryColor,

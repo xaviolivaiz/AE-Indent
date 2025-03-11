@@ -26,6 +26,7 @@ class _VerificationResultState extends State<VerificationResult> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
         onPopInvoked: (bool val)=>Navigator.pushNamed(context, RoutesName.loginActivity),
       child: Scaffold(
         backgroundColor: AppColors.primaryColor,

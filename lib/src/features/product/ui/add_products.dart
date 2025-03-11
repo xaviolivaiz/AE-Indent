@@ -21,9 +21,7 @@ import 'package:image_picker/image_picker.dart';
 
 class AddProducts extends StatefulWidget {
 
-  final String backActivity;
-
-  const AddProducts({super.key, required this.backActivity});
+  const AddProducts({super.key});
 
   @override
   State<AddProducts> createState() => _AddProductsState();
@@ -100,7 +98,8 @@ class _AddProductsState extends State<AddProducts> {
     );
 
     return PopScope(
-        onPopInvoked: (bool val)=> Navigator.pop(context),
+        canPop: false,
+        onPopInvoked: (bool val)=> Navigator.pop(context, RoutesName.productsActivity),
       child: BlocConsumer<ProductBloc,ProductState>(
           bloc: _productBloc,
           listenWhen: (ProductState previous, ProductState current) => current is ProductActionState,
@@ -109,15 +108,7 @@ class _AddProductsState extends State<AddProducts> {
 
             if(state is SuccessNavigationState){
 
-              if(widget.backActivity == RoutesName.productsActivity){
-
-                Navigator.pop(context);
-
-              }else{
-
-                Navigator.pushNamed(context, widget.backActivity);
-
-              }
+              Navigator.pushNamed(context, RoutesName.productsActivity);
 
             }
 
@@ -138,7 +129,7 @@ class _AddProductsState extends State<AddProducts> {
             return Scaffold(
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pop(context)
+                        onPressed: ()=> Navigator.pop(context, RoutesName.productsActivity)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Add Product'

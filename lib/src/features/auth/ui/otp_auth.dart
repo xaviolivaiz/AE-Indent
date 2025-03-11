@@ -32,6 +32,7 @@ class OtpAuth extends StatelessWidget {
     final AuthBloc authBloc = AuthBloc();
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=>Navigator.pushNamed(context, RoutesName.loginActivity),
       child: Scaffold(
           backgroundColor: AppColors.whiteColor,

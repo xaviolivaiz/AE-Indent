@@ -64,16 +64,12 @@ class Routes{
 
       case RoutesName.outletActivity:
         return MaterialPageRoute<Outlet>(
-            builder: (BuildContext context) => Outlet(
-                data: settings.arguments as employee_data.Data
-            )
+            builder: (BuildContext context) => const Outlet()
         );
 
       case RoutesName.addOutletActivity:
         return MaterialPageRoute<AddOutlet>(
-            builder: (BuildContext context) => AddOutlet(
-              backActivity: settings.arguments.toString()
-            )
+            builder: (BuildContext context) => const AddOutlet()
         );
 
       case RoutesName.splashActivity:
@@ -114,16 +110,12 @@ class Routes{
 
       case RoutesName.productsActivity:
         return MaterialPageRoute<Products>(
-            builder: (BuildContext context) => Products(
-                data: settings.arguments as employee_data.Data
-            )
+            builder: (BuildContext context) => const Products()
         );
 
       case RoutesName.addProductActivity:
         return MaterialPageRoute<AddProducts>(
-            builder: (BuildContext context) => AddProducts(
-                backActivity: settings.arguments.toString()
-            )
+            builder: (BuildContext context) => const AddProducts()
         );
 
       case RoutesName.outletDetailActivity:

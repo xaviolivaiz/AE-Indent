@@ -50,6 +50,7 @@ class _SalesOutletDetailState extends State<SalesOutletDetail> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: BlocConsumer<SalesBloc,SalesState>(
           bloc: _salesBloc,

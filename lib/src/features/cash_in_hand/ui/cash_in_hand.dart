@@ -82,6 +82,7 @@ class _CashInHandState extends State<CashInHand> {
               final FetchedSavedUsersState authSuccessData = state as FetchedSavedUsersState;
 
               return PopScope(
+                  canPop: false,
                 onPopInvoked: (bool val){
 
                   if(authSuccessData.items.type.toString().toLowerCase() == 'employee'){

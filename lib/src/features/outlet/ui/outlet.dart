@@ -1,7 +1,6 @@
 import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
-import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as emp_data;
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
@@ -15,9 +14,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class Outlet extends StatefulWidget {
 
-  final emp_data.Data data;
-
-  const Outlet({super.key, required this.data});
+  const Outlet({super.key});
 
   @override
   State<Outlet> createState() => _OutletState();
@@ -40,14 +37,15 @@ class _OutletState extends State<Outlet> {
   Widget build(BuildContext context) {
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: widget.data),
+      canPop: false,
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity, arguments: widget.data)
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
             ),
             title: _appbarWidgets.appbarTitle(
-                title: 'Add Outlet'
+                title: 'Outlets'
             ),
             centerTitle: true,
             forceMaterialTransparency: true
@@ -60,7 +58,7 @@ class _OutletState extends State<Outlet> {
 
               if(state is SuccessNavigationState){
 
-                Navigator.pushNamed(context, RoutesName.outletActivity, arguments: widget.data);
+                Navigator.pushNamed(context, RoutesName.outletActivity);
 
               }
 
@@ -164,7 +162,7 @@ class _OutletState extends State<Outlet> {
               elevation: 0,
               backgroundColor: Colors.transparent,
               shape: const CircleBorder(),
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.addOutletActivity, arguments: RoutesName.outletActivity),
+              onPressed: ()=> Navigator.pushNamed(context, RoutesName.addOutletActivity),
               child: SvgPicture.asset(
                   'assets/images/ic_add.svg'
               )

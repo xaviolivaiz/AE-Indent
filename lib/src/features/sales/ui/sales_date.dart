@@ -29,6 +29,7 @@ class _SalesDateState extends State<SalesDate> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
         onPopInvoked: (bool val)=> Navigator.pop(context),
       child: BlocBuilder<SalesBloc,SalesState>(
           bloc: _salesBloc,

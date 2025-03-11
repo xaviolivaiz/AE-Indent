@@ -39,6 +39,7 @@ class _SalesOutletState extends State<SalesOutlet> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.salesShiftActivity, arguments: <String>[widget.date, widget.shift, widget.empId]),
       child: Scaffold(
           appBar: AppBar(

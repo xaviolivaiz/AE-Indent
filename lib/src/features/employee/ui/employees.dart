@@ -76,6 +76,7 @@ class _EmployeesState extends State<Employees> {
     );
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,
@@ -84,7 +85,7 @@ class _EmployeesState extends State<Employees> {
                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
             ),
             title: _appbarWidgets.appbarTitle(
-                title: 'Employees'
+                title: 'Search Employees'
             ),
             centerTitle: true,
             forceMaterialTransparency: true
@@ -235,14 +236,6 @@ class _EmployeesState extends State<Employees> {
                   )
                 ]
             )
-        ),
-        floatingActionButton: FloatingActionButton(
-          splashColor: AppColors.whiteColor,
-            backgroundColor: AppColors.whiteColor,
-            onPressed: ()=> Navigator.pushNamed(context, RoutesName.addEmployeeActivity),
-          child: SvgPicture.asset(
-            'assets/images/add_circle.svg'
-          )
         )
       )
     );

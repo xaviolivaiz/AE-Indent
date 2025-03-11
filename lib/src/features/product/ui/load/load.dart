@@ -52,6 +52,7 @@ class _LoadState extends State<Load> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pop(context),
       child: BlocConsumer<LoadBloc,LoadState>(
           bloc: _loadBloc,

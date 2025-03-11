@@ -576,6 +576,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                 label: 'Password',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
                                       SizedBox(
                                           height: MediaQuery.sizeOf(context).height * 0.066,
@@ -791,7 +792,6 @@ class _EditEmployeeState extends State<EditEmployee> {
                             SizedBox(
                                 height: MediaQuery.sizeOf(context).height * 0.03
                             ),
-                            _employeeBloc.isEditEnabled == true ?
                             LoadingButton(
                                 title: 'Update',
                                 btnWidth: MediaQuery.sizeOf(context).width / 1.1,
@@ -840,8 +840,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                   }
 
                                 }
-                            ) :
-                            const SizedBox(),
+                            ),
                             SizedBox(
                                 height: MediaQuery.sizeOf(context).height * 0.03
                             )

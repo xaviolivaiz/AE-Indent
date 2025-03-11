@@ -18,6 +18,7 @@ class SalesShift extends StatelessWidget {
     final AppbarWidgets appbarWidgets = AppbarWidgets();
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.saleDateActivity, arguments: empId),
       child: Scaffold(
           backgroundColor: AppColors.whiteColor,

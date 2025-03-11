@@ -47,6 +47,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
           bloc: _remainingProductsBloc,

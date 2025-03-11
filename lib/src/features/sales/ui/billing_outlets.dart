@@ -61,6 +61,7 @@ class _BillingOutletsState extends State<BillingOutlets> {
     );
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
       child: Scaffold(
           backgroundColor: AppColors.whiteColor,

@@ -26,6 +26,7 @@ class OutletDetail extends StatelessWidget {
     final OutletBloc outletBloc = OutletBloc();
 
     return PopScope(
+        canPop: false,
         onPopInvoked: (bool val)=> Navigator.pop(context),
       child: Scaffold(
         appBar: AppBar(
@@ -150,7 +151,7 @@ class OutletDetail extends StatelessWidget {
 
                 if(state is SuccessNavigationState){
 
-                  Navigator.pushNamed(context, RoutesName.outletActivity, arguments: data);
+                  Navigator.pushNamed(context, RoutesName.outletActivity);
 
                 }
 

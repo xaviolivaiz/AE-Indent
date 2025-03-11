@@ -40,6 +40,7 @@ class _UpdateOutletProductState extends State<UpdateOutletProduct> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
         onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.loadDateActivity, arguments: widget.empId),
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,

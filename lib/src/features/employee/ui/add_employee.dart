@@ -207,7 +207,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   ),
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'Name',
+                                      label: 'Name *',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,7 +267,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   ),
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'Employee Id',
+                                      label: 'Employee Id *',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -327,7 +327,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   ),
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'E-mail',
+                                      label: 'E-mail *',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -387,7 +387,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   ),
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'Phone Number',
+                                      label: 'Phone Number *',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -444,7 +444,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   _employeeBloc.selectedImage == '' ?
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'Profile Picture',
+                                      label: 'Profile Picture *',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: SizedBox(
                                           height: MediaQuery.sizeOf(context).height * 0.066,
@@ -566,9 +566,10 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   ),
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'Password',
+                                      label: 'Password *',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
                                         children: <Widget>[
                                           SizedBox(
                                               height: MediaQuery.sizeOf(context).height * 0.066,
@@ -642,7 +643,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   ),
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'Confirm Password',
+                                      label: 'Confirm Password *',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -723,7 +724,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                   ),
                                   AuthWidgets.fullWidthTextField(
                                       context: context,
-                                      label: 'Address',
+                                      label: 'Address *',
                                       height: MediaQuery.sizeOf(context).height * 0.13,
                                       child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,

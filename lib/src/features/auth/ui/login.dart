@@ -54,6 +54,7 @@ class _LoginState extends State<Login> {
     );
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,

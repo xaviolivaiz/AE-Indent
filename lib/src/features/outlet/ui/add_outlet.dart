@@ -16,9 +16,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AddOutlet extends StatefulWidget {
 
-  final String backActivity;
-
-  const AddOutlet({super.key, required this.backActivity});
+  const AddOutlet({super.key});
 
   @override
   State<AddOutlet> createState() => _AddOutletState();
@@ -66,11 +64,12 @@ class _AddOutletState extends State<AddOutlet> {
     );
 
     return PopScope(
-      onPopInvoked: (bool val)=> Navigator.pop(context),
+        canPop: false,
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.outletActivity),
       child: Scaffold(
         appBar: AppBar(
             leading: _appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pop(context)
+                onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
             ),
             title: _appbarWidgets.appbarTitle(
                 title: 'Add Outlet'
@@ -240,15 +239,7 @@ class _AddOutletState extends State<AddOutlet> {
 
                 if(state is SuccessNavigationState){
 
-                  if(widget.backActivity == RoutesName.outletActivity){
-
-                    Navigator.pop(context);
-
-                  }else{
-
-                    Navigator.pushNamed(context, widget.backActivity);
-
-                  }
+                  Navigator.pushNamed(context, RoutesName.outletActivity);
 
                 }
 

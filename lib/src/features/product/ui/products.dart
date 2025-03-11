@@ -1,7 +1,6 @@
 import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
-import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as emp_data;
 import 'package:ae_indent/src/models/api_models/products_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
@@ -21,9 +20,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class Products extends StatefulWidget {
 
-  final emp_data.Data data;
-
-  const Products({super.key, required this.data});
+  const Products({super.key});
 
   @override
   State<Products> createState() => _ProductsState();
@@ -75,7 +72,7 @@ class _ProductsState extends State<Products> {
   @override
   Widget build(BuildContext context) {
 
-    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
         ),
@@ -86,14 +83,15 @@ class _ProductsState extends State<Products> {
     );
 
     return PopScope(
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity),
+        canPop: false,
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
           appBar: AppBar(
               leading: _appbarWidgets.leadingBackButton(
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity)
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
               ),
               title: _appbarWidgets.appbarTitle(
-                  title: 'Add Product'
+                  title: 'Products'
               ),
               centerTitle: true,
               forceMaterialTransparency: true
@@ -407,7 +405,7 @@ class _ProductsState extends State<Products> {
               elevation: 0,
               backgroundColor: Colors.transparent,
               shape: const CircleBorder(),
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity, arguments: RoutesName.productsActivity),
+              onPressed: ()=> Navigator.pushNamed(context, RoutesName.addProductActivity),
               child: SvgPicture.asset(
                   'assets/images/ic_add.svg'
               )

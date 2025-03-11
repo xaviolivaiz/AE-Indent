@@ -59,6 +59,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
   Widget build(BuildContext context) {
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
       child: BlocConsumer<AuthBloc,AuthState>(
           bloc: _authBloc,

@@ -93,6 +93,7 @@ class _AddLoadState extends State<AddLoad> {
     );
 
     return PopScope(
+        canPop: false,
       onPopInvoked: (bool val)=> Navigator.pop(context),
       child: BlocConsumer<LoadBloc,LoadState>(
           bloc: _loadBloc,
