@@ -14,13 +14,16 @@ import 'package:ae_indent/src/features/inventory/ui/admin_dashboard.dart';
 import 'package:ae_indent/src/features/inventory/ui/admin_home.dart';
 import 'package:ae_indent/src/features/inventory/ui/employee_home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
+import 'package:ae_indent/src/features/outlet/ui/add_outlet_response.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance_detail.dart';
+import 'package:ae_indent/src/features/product/ui/add_product_response.dart';
 import 'package:ae_indent/src/features/product/ui/add_products.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load.dart';
+import 'package:ae_indent/src/features/product/ui/load/add_load_response.dart';
 import 'package:ae_indent/src/features/product/ui/load/load.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
@@ -245,7 +248,7 @@ class Routes{
       case RoutesName.cashInHandActivity:
         return MaterialPageRoute<CashInHand>(
             builder: (BuildContext context) => CashInHand(
-              empData: settings.arguments as employee_data.Data
+              empId: settings.arguments.toString()
             )
         );
 
@@ -261,7 +264,7 @@ class Routes{
       case RoutesName.outstandingBalanceActivity:
         return MaterialPageRoute<OutstandingBalance>(
             builder: (BuildContext context) => OutstandingBalance(
-                empData: settings.arguments as employee_data.Data
+                empId: settings.arguments.toString()
             )
         );
 
@@ -356,17 +359,32 @@ class Routes{
         );
 
       case RoutesName.employeeCashInHandActivity:
-        return MaterialPageRoute<CashInHand>(
+        return MaterialPageRoute<EmployeeCashInHand>(
             builder: (BuildContext context) => EmployeeCashInHand(
                 empId: settings.arguments.toString()
             )
         );
 
       case RoutesName.employeeOutstandingBalanceActivity:
-        return MaterialPageRoute<CashInHand>(
+        return MaterialPageRoute<EmployeeOutstandingBalance>(
             builder: (BuildContext context) => EmployeeOutstandingBalance(
                 empId: settings.arguments.toString()
             )
+        );
+
+      case RoutesName.addProductResponseActivity:
+        return MaterialPageRoute<AddProductResponse>(
+            builder: (BuildContext context) => const AddProductResponse()
+        );
+
+      case RoutesName.addOutletResponseActivity:
+        return MaterialPageRoute<AddOutletResponse>(
+            builder: (BuildContext context) => const AddOutletResponse()
+        );
+
+      case RoutesName.addLoadResponseActivity:
+        return MaterialPageRoute<AddLoadResponse>(
+            builder: (BuildContext context) => const AddLoadResponse()
         );
 
       default:

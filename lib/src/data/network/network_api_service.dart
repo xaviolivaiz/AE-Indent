@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:ae_indent/src/data/network/base_api_service.dart';
@@ -23,8 +22,6 @@ class NetworkApiService extends BaseApiService{
           },
           body: jsonEncode(data)
       ).timeout(const Duration(seconds: 10));
-
-      log(jsonEncode(data));
 
       responseJSON = _returnResponse(response);
 
@@ -169,7 +166,6 @@ class NetworkApiService extends BaseApiService{
         throw UnauthorisedException(response.body.toString());
 
       default:
-        log(response.body);
         throw FetchDataException('Error occurs while communicating with the sever with response code : ${response.statusCode}');
 
     }

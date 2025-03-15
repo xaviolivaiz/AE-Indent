@@ -95,7 +95,7 @@ class _SalesOutletState extends State<SalesOutlet> {
                                             vertical: MediaQuery.sizeOf(context).height * 0.013
                                         ),
                                         child: ListTile(
-                                            onTap: ()=> Navigator.pushNamed(context, RoutesName.salesProductActivity, arguments: <dynamic>[widget.date, widget.shift, successState.items.data![index], widget.empId]),
+                                            // onTap: ()=> Navigator.pushNamed(context, RoutesName.salesProductActivity, arguments: <dynamic>[widget.date, widget.shift, successState.items.data![index], widget.empId]),
                                             tileColor: AppColors.outletBgColor,
                                             title: Row(
                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

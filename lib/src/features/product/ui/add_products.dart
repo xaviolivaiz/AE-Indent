@@ -99,7 +99,7 @@ class _AddProductsState extends State<AddProducts> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pop(context, RoutesName.productsActivity),
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.productsActivity),
       child: BlocConsumer<ProductBloc,ProductState>(
           bloc: _productBloc,
           listenWhen: (ProductState previous, ProductState current) => current is ProductActionState,
@@ -108,7 +108,7 @@ class _AddProductsState extends State<AddProducts> {
 
             if(state is SuccessNavigationState){
 
-              Navigator.pushNamed(context, RoutesName.productsActivity);
+              Navigator.pushNamed(context, RoutesName.addProductResponseActivity);
 
             }
 
@@ -129,7 +129,7 @@ class _AddProductsState extends State<AddProducts> {
             return Scaffold(
                 appBar: AppBar(
                     leading: _appbarWidgets.leadingBackButton(
-                        onPressed: ()=> Navigator.pop(context, RoutesName.productsActivity)
+                        onPressed: ()=> Navigator.pushNamed(context, RoutesName.productsActivity)
                     ),
                     title: _appbarWidgets.appbarTitle(
                         title: 'Add Product'

@@ -54,6 +54,7 @@ class Data {
   int? maxQuantity;
   String? date;
   String? totalProductPrice;
+  String? empId;
   String? updated;
   String? created;
 
@@ -70,6 +71,7 @@ class Data {
         this.maxQuantity,
         this.date,
         this.totalProductPrice,
+        this.empId,
         this.updated,
         this.created});
 
@@ -87,6 +89,7 @@ class Data {
     maxQuantity = int.parse(json['max_quantity']);
     date = json['date'];
     totalProductPrice = json['total_product_price'];
+    empId = json['emp_id'];
     updated = json['updated'];
     created = json['created'];
 
@@ -107,6 +110,7 @@ class Data {
     data['max_quantity'] = maxQuantity;
     data['date'] = date;
     data['total_product_price'] = totalProductPrice;
+    data['emp_id'] = empId;
     data['updated'] = updated;
     data['created'] = created;
     return data;

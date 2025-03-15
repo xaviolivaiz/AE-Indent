@@ -84,8 +84,6 @@ class ProductRepository{
 
     }catch(e){
 
-      log(e.toString());
-
       rethrow;
 
     }

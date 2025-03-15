@@ -16,7 +16,6 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
-import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/text_range_validation.dart';
 import 'package:ae_indent/src/utils/utils.dart';
@@ -381,6 +380,9 @@ class _BillingProductsState extends State<BillingProducts> {
 
                                                   if(_loadBloc.selectedSaleIds.contains(successState.items.data![i].id!.toInt())){
 
+                                                    // productData.add(Data(
+                                                    //
+                                                    // ))
                                                     productData.add(successState.items.data![i]);
 
                                                   }
@@ -391,7 +393,7 @@ class _BillingProductsState extends State<BillingProducts> {
 
                                                   final AddSaleModel data = AddSaleModel(
                                                       productDetails: jsonEncode(productData),
-                                                      date: DateFormat.changeDateFormat(widget.date),
+                                                      date: widget.date,
                                                       outletName: widget.data.name,
                                                       outletNumber: widget.data.number,
                                                       outletLocation: widget.data.location,
@@ -403,7 +405,7 @@ class _BillingProductsState extends State<BillingProducts> {
                                                       empId: val.empId
                                                   );
 
-                                                  Navigator.pushNamed(context, RoutesName.billingOverviewActivity, arguments: <dynamic>[data, productData, _loadBloc.grandTotal, _loadBloc.pendingAmount]);
+                                                  Navigator.pushNamed(context, RoutesName.billingOverviewActivity, arguments: <dynamic>[data, productData, _loadBloc.grandTotal.toString(), _loadBloc.pendingAmount.toString()]);
 
                                                 });
 

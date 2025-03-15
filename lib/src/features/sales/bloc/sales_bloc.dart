@@ -48,7 +48,8 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     await _outletPendingRepository.updateOutletPending(
         data: <String, dynamic>{
           'outlet' : event.data.outletName,
-          'pending' : event.data.balance
+          'pending' : event.data.balance,
+          'emp_id' : event.data.empId
         }
     );
 

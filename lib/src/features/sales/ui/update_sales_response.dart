@@ -18,7 +18,7 @@ class _UpdateSalesResponseState extends State<UpdateSalesResponse> {
   void initState() {
 
     super.initState();
-    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity));
+    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity));
 
   }
 
@@ -27,7 +27,7 @@ class _UpdateSalesResponseState extends State<UpdateSalesResponse> {
 
     return PopScope(
         canPop: false,
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
       child: Scaffold(
           backgroundColor: AppColors.primaryColor,
           body: Column(

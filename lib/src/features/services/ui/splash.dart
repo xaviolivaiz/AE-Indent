@@ -27,7 +27,7 @@ class _SplashState extends State<Splash> {
 
         _authRepository.fetchSavedUser().then((UserDataModel val){
 
-          if(val.type == 'employee'){
+          if(val.type!.toLowerCase() == 'employee'){
 
             Navigator.pushNamed(context, RoutesName.employeeHomeActivity);
 

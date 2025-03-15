@@ -244,7 +244,7 @@ class _AdminHomeState extends State<AdminHome> {
                       child: Column(
                           children: <Widget>[
                             LoadingButton(
-                                title: 'Add Outlet',
+                                title: 'Outlet Details',
                                 btnWidth: double.infinity,
                                 btnHeight: MediaQuery.sizeOf(context).height * 0.055,
                                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
@@ -253,7 +253,7 @@ class _AdminHomeState extends State<AdminHome> {
                                 height: MediaQuery.sizeOf(context).height * 0.018
                             ),
                             LoadingButton(
-                                title: 'Add Product',
+                                title: 'Product Details',
                                 btnWidth: double.infinity,
                                 btnHeight: MediaQuery.sizeOf(context).height * 0.055,
                                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.productsActivity)

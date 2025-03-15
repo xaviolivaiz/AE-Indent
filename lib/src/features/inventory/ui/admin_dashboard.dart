@@ -121,7 +121,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
                       });
 
-                      Navigator.pushNamed(context, _widgetData[index]['navigation'].toString(), arguments: widget.data);
+                      Navigator.pushNamed(context, _widgetData[index]['navigation'].toString(), arguments: widget.data.empId.toString());
 
                     },
                     child: Container(

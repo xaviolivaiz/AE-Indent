@@ -375,7 +375,7 @@ class _SalesProductState extends State<SalesProduct> {
 
                           if(salesState is SalesSuccessNavigationState){
 
-                            Navigator.pushNamed(context, RoutesName.updateSalesResponseActivity);
+                            // Navigator.pushNamed(context, RoutesName.updateSalesResponseActivity);
 
                           }
 

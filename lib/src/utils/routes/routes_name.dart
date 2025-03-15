@@ -45,5 +45,8 @@ class RoutesName{
   static const String billingOverviewActivity = 'billing_overview_activity';
   static const String employeeCashInHandActivity = 'employee_cash_in_hand_activity';
   static const String employeeOutstandingBalanceActivity = 'employee_outstanding_balance_activity';
+  static const String addProductResponseActivity = 'add_product_response_activity';
+  static const String addOutletResponseActivity = 'add_outlet_response_activity';
+  static const String addLoadResponseActivity = 'add_load_response_activity';
 
 }

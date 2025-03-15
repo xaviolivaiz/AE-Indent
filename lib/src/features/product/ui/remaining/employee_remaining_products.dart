@@ -47,199 +47,191 @@ class _EmployeeRemainingProductsState extends State<EmployeeRemainingProducts> {
             ),
             centerTitle: true,
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-              padding: EdgeInsets.symmetric(
-                  horizontal: MediaQuery.sizeOf(context).width * 0.05,
-                  vertical: MediaQuery.sizeOf(context).height * 0.033
-              ),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Container(
-                        decoration: BoxDecoration(
-                            color: AppColors.whiteColor,
-                            borderRadius: BorderRadius.circular(10),
-                            boxShadow: <BoxShadow>[
-                              BoxShadow(
-                                  color: AppColors.calenderShadowColor.withOpacity(0.2),
-                                  offset: const Offset(0, 3),
-                                  blurRadius: 23
-                              )
-                            ]
-                        ),
-                        child: TableCalendar<dynamic>(
-                            calendarFormat: CalendarFormat.twoWeeks,
-                            daysOfWeekVisible: false,
-                            onDaySelected: (DateTime date, DateTime events){
+        body: Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                vertical: MediaQuery.sizeOf(context).height * 0.033
+            ),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Container(
+                      decoration: BoxDecoration(
+                          color: AppColors.whiteColor,
+                          borderRadius: BorderRadius.circular(10),
+                          boxShadow: <BoxShadow>[
+                            BoxShadow(
+                                color: AppColors.calenderShadowColor.withOpacity(0.2),
+                                offset: const Offset(0, 3),
+                                blurRadius: 23
+                            )
+                          ]
+                      ),
+                      child: TableCalendar<dynamic>(
+                          calendarFormat: CalendarFormat.twoWeeks,
+                          daysOfWeekVisible: false,
+                          onDaySelected: (DateTime date, DateTime events){
 
-                              _remainingProductsBloc.add(DatePickedEvent(
-                                  dateTime: date
-                              ));
+                            _remainingProductsBloc.add(DatePickedEvent(
+                                dateTime: date
+                            ));
 
-                              _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
-                                  date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString()),
-                                  shift: _firstSwitchValue.toString(),
-                                  empId: widget.empId
-                              ));
+                            _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
+                                date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString()),
+                                shift: _firstSwitchValue.toString(),
+                                empId: widget.empId
+                            ));
 
-                            },
-                            currentDay: _remainingProductsBloc.chosenDate,
-                            focusedDay: DateTime.now(),
-                            firstDay: DateTime(2023),
-                            lastDay: DateTime(2222)
-                        )
-                    ),
-                    SizedBox(
-                        height: MediaQuery.sizeOf(context).height * 0.022
-                    ),
-                    AnimatedToggleSwitch<int>.size(
-                        borderWidth: 1,
-                        indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
-                        height: MediaQuery.sizeOf(context).height * 0.033,
-                        current: _firstSwitchValue,
-                        style: ToggleStyle(
-                            borderColor: AppColors.blackColor.withOpacity(0.2),
-                            indicatorColor: AppColors.primaryColor,
-                            backgroundColor: AppColors.whiteColor
-                        ),
-                        customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
+                          },
+                          currentDay: _remainingProductsBloc.chosenDate,
+                          focusedDay: DateTime.now(),
+                          firstDay: DateTime(2023),
+                          lastDay: DateTime(2222)
+                      )
+                  ),
+                  SizedBox(
+                      height: MediaQuery.sizeOf(context).height * 0.022
+                  ),
+                  AnimatedToggleSwitch<int>.size(
+                      borderWidth: 1,
+                      indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
+                      height: MediaQuery.sizeOf(context).height * 0.033,
+                      current: _firstSwitchValue,
+                      style: ToggleStyle(
+                          borderColor: AppColors.blackColor.withOpacity(0.2),
+                          indicatorColor: AppColors.primaryColor,
+                          backgroundColor: AppColors.whiteColor
+                      ),
+                      customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
 
-                          return Container(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: MediaQuery.sizeOf(context).width * 0.01
-                              ),
-                              child: Text(
-                                  'Shift ${local.index + 1}',
-                                  style: GoogleFonts.inter(
-                                      fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
-                                      fontWeight: FontWeight.w400,
-                                      color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
-                                  )
-                              )
-                          );
+                        return Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: MediaQuery.sizeOf(context).width * 0.01
+                            ),
+                            child: Text(
+                                'Shift ${local.index + 1}',
+                                style: GoogleFonts.inter(
+                                    fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
+                                    fontWeight: FontWeight.w400,
+                                    color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
+                                )
+                            )
+                        );
 
-                        },
-                        values: const <int>[1,2],
-                        onChanged: (int val){
+                      },
+                      values: const <int>[1,2],
+                      onChanged: (int val){
 
-                          setState(() {
+                        setState(() {
 
-                            _firstSwitchValue = val;
+                          _firstSwitchValue = val;
 
-                          });
+                        });
 
-                          _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
-                              date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString()),
-                              shift: _firstSwitchValue.toString(),
-                              empId: widget.empId
-                          ));
+                        _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
+                            date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString()),
+                            shift: _firstSwitchValue.toString(),
+                            empId: widget.empId
+                        ));
+
+                      }
+                  ),
+                  SizedBox(
+                      height: MediaQuery.sizeOf(context).height * 0.022
+                  ),
+                  BlocBuilder<RemainingProductsBloc,RemainingProductsState>(
+                      bloc: _remainingProductsBloc,
+                      buildWhen: (RemainingProductsState previous, RemainingProductsState current) => current is !RemainingProductsActionState,
+                      builder: (BuildContext context, RemainingProductsState state){
+
+                        switch(state.runtimeType){
+
+                          case RemainingProductsLoadingState:
+                            return const Center(
+                                child: CircularProgressIndicator(
+                                    color: AppColors.primaryColor
+                                )
+                            );
+
+                          case RemainingProductsSuccessState:
+                            final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
+                            return ListView.builder(
+                                shrinkWrap: true,
+                                itemCount: successState.items.data!.length,
+                                padding: EdgeInsets.symmetric(
+                                    vertical: MediaQuery.sizeOf(context).height * 0.013
+                                ),
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemBuilder: (BuildContext context, int index){
+
+                                  final Data listValue = successState.items.data![index];
+
+                                  return Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: MediaQuery.sizeOf(context).height * 0.018
+                                      ),
+                                      child: ListTile(
+                                          tileColor: AppColors.productTileColor,
+                                          leading: Container(
+                                              width: MediaQuery.sizeOf(context).width * 0.13,
+                                              height: double.infinity,
+                                              decoration: BoxDecoration(
+                                                  borderRadius: BorderRadius.circular(18),
+                                                  color: AppColors.productImageBgColor,
+                                                  image: DecorationImage(
+                                                      image: CachedNetworkImageProvider(
+                                                          '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                      )
+                                                  )
+                                              )
+                                          ),
+                                          title: Text(
+                                              listValue.productName.toString(),
+                                              style: GoogleFonts.inter(
+                                                  fontSize: 12.sp,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: AppColors.blackColor
+                                              )
+                                          ),
+                                          trailing: Container(
+                                              alignment: Alignment.center,
+                                              decoration: BoxDecoration(
+                                                  color: AppColors.primaryColor,
+                                                  borderRadius: BorderRadius.circular(8)
+                                              ),
+                                              width: MediaQuery.sizeOf(context).width * 0.25,
+                                              height: MediaQuery.sizeOf(context).height * 0.04,
+                                              child: Text(
+                                                  listValue.quantity.toString(),
+                                                  style: GoogleFonts.inter(
+                                                      fontSize: 11.sp,
+                                                      fontWeight: FontWeight.w500,
+                                                      color: AppColors.whiteColor
+                                                  )
+                                              )
+                                          )
+                                      )
+                                  );
+
+                                }
+                            );
+
+                          case RemainingProductsErrorState:
+                            return const Center(
+                                child: Text(
+                                    'something went wrong'
+                                )
+                            );
+
+                          default:
+                            return Container();
 
                         }
-                    ),
-                    SizedBox(
-                        height: MediaQuery.sizeOf(context).height * 0.022
-                    ),
-                    BlocBuilder<RemainingProductsBloc,RemainingProductsState>(
-                        bloc: _remainingProductsBloc,
-                        buildWhen: (RemainingProductsState previous, RemainingProductsState current) => current is !RemainingProductsActionState,
-                        builder: (BuildContext context, RemainingProductsState state){
 
-                          switch(state.runtimeType){
-
-                            case RemainingProductsLoadingState:
-                              return const Scaffold(
-                                  backgroundColor: AppColors.whiteColor,
-                                  body: Center(
-                                      child: CircularProgressIndicator(
-                                          color: AppColors.primaryColor
-                                      )
-                                  )
-                              );
-
-                            case RemainingProductsSuccessState:
-                              final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
-                              return ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: 8,
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: MediaQuery.sizeOf(context).height * 0.013
-                                  ),
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemBuilder: (BuildContext context, int index){
-
-                                    final Data listValue = successState.items.data![index];
-
-                                    return Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: MediaQuery.sizeOf(context).height * 0.018
-                                        ),
-                                        child: ListTile(
-                                            tileColor: AppColors.productTileColor,
-                                            leading: Container(
-                                                width: MediaQuery.sizeOf(context).width * 0.13,
-                                                height: double.infinity,
-                                                decoration: BoxDecoration(
-                                                    borderRadius: BorderRadius.circular(18),
-                                                    color: AppColors.productImageBgColor,
-                                                    image: DecorationImage(
-                                                        image: CachedNetworkImageProvider(
-                                                            '${ApiUrls.imageUrl}${listValue.imageUrl}'
-                                                        )
-                                                    )
-                                                )
-                                            ),
-                                            title: Text(
-                                                listValue.productName.toString(),
-                                                style: GoogleFonts.inter(
-                                                    fontSize: 12.sp,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppColors.blackColor
-                                                )
-                                            ),
-                                            trailing: Container(
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                    color: AppColors.primaryColor,
-                                                    borderRadius: BorderRadius.circular(8)
-                                                ),
-                                                width: MediaQuery.sizeOf(context).width * 0.25,
-                                                height: MediaQuery.sizeOf(context).height * 0.04,
-                                                child: Text(
-                                                    listValue.quantity.toString(),
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 11.sp,
-                                                        fontWeight: FontWeight.w500,
-                                                        color: AppColors.whiteColor
-                                                    )
-                                                )
-                                            )
-                                        )
-                                    );
-
-                                  }
-                              );
-
-                            case RemainingProductsErrorState:
-                              return const Scaffold(
-                                  backgroundColor: AppColors.whiteColor,
-                                  body: Center(
-                                      child: Text(
-                                          'something went wrong'
-                                      )
-                                  )
-                              );
-
-                            default:
-                              return Container();
-
-                          }
-
-                        }
-                    )
-                  ]
-              )
-          )
+                      }
+                  )
+                ]
+            )
         )
     );
 

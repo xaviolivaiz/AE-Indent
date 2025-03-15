@@ -53,7 +53,7 @@ class _AddOutletState extends State<AddOutlet> {
   @override
   Widget build(BuildContext context) {
 
-    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
         ),
@@ -239,7 +239,7 @@ class _AddOutletState extends State<AddOutlet> {
 
                 if(state is SuccessNavigationState){
 
-                  Navigator.pushNamed(context, RoutesName.outletActivity);
+                  Navigator.pushNamed(context, RoutesName.addOutletResponseActivity);
 
                 }
 

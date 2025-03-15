@@ -104,7 +104,7 @@ class _ProductsState extends State<Products> {
 
                 if(state is SuccessNavigationState){
 
-                  _productBloc.add(ProductsInitialFetchEvent());
+                  Navigator.pushNamed(context, RoutesName.productsActivity);
 
                 }
 

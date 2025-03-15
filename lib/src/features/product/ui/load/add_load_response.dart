@@ -1,0 +1,58 @@
+import 'package:ae_indent/src/res/colors/app_colors.dart';
+import 'package:ae_indent/src/res/custom_fonts.dart';
+import 'package:ae_indent/src/utils/routes/routes_name.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+
+class AddLoadResponse extends StatefulWidget {
+  const AddLoadResponse({super.key});
+
+  @override
+  State<AddLoadResponse> createState() => _AddLoadResponseState();
+}
+
+class _AddLoadResponseState extends State<AddLoadResponse> {
+
+  @override
+  void initState() {
+
+    super.initState();
+    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity));
+
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    return PopScope(
+        canPop: false,
+        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+        child: Scaffold(
+            backgroundColor: AppColors.primaryColor,
+            body: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  SvgPicture.asset(
+                      'assets/images/verified.svg'
+                  ),
+                  Center(
+                      child: Text(
+                          'New Product\nAdded',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 17.sp,
+                              fontFamily: CustomFonts.creatoDisplay,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.whiteColor
+                          )
+                      )
+                  )
+                ]
+            )
+        )
+    );
+
+  }
+
+}

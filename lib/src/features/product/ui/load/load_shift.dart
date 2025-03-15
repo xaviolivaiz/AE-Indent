@@ -17,35 +17,54 @@ class LoadShift extends StatelessWidget {
 
     final AppbarWidgets appbarWidgets = AppbarWidgets();
 
-    return PopScope(
-        canPop: false,
-      onPopInvoked: (bool val)=> Navigator.pop(context),
-      child: Scaffold(
-        backgroundColor: AppColors.whiteColor,
-        appBar: AppBar(
-            leading: appbarWidgets.leadingBackButton(
-                onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadDateActivity, arguments: empId)
-            ),
-            title: appbarWidgets.appbarTitle(
-                title: 'Load'
-            ),
-            centerTitle: true,
-            forceMaterialTransparency: true
-        ),
-        body: ListView(
-          padding: EdgeInsets.symmetric(
-              vertical: MediaQuery.sizeOf(context).height * 0.045,
-            horizontal: MediaQuery.sizeOf(context).width * 0.05
+    return Scaffold(
+      backgroundColor: AppColors.whiteColor,
+      appBar: AppBar(
+          leading: appbarWidgets.leadingBackButton(
+              onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadDateActivity, arguments: empId)
           ),
-          children: <Widget>[
-            ListTile(
-              onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '1', empId]),
+          title: appbarWidgets.appbarTitle(
+              title: 'Load'
+          ),
+          centerTitle: true,
+          forceMaterialTransparency: true
+      ),
+      body: ListView(
+        padding: EdgeInsets.symmetric(
+            vertical: MediaQuery.sizeOf(context).height * 0.045,
+          horizontal: MediaQuery.sizeOf(context).width * 0.05
+        ),
+        children: <Widget>[
+          ListTile(
+            onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '1', empId]),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15)
+            ),
+            tileColor: AppColors.primaryColor,
+            title: Text(
+                'Shift 1',
+                style: GoogleFonts.inter(
+                    color: AppColors.whiteColor,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 13.sp
+                )
+            ),
+            trailing: const Icon(
+                Icons.arrow_forward_ios,
+                color: AppColors.whiteColor
+            )
+          ),
+          SizedBox(
+            height: MediaQuery.sizeOf(context).height * 0.03
+          ),
+          ListTile(
+              onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '2', empId]),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15)
+                  borderRadius: BorderRadius.circular(15)
               ),
               tileColor: AppColors.primaryColor,
               title: Text(
-                  'Shift 1',
+                  'Shift 2',
                   style: GoogleFonts.inter(
                       color: AppColors.whiteColor,
                       fontWeight: FontWeight.w400,
@@ -56,31 +75,8 @@ class LoadShift extends StatelessWidget {
                   Icons.arrow_forward_ios,
                   color: AppColors.whiteColor
               )
-            ),
-            SizedBox(
-              height: MediaQuery.sizeOf(context).height * 0.03
-            ),
-            ListTile(
-                onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '2', empId]),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15)
-                ),
-                tileColor: AppColors.primaryColor,
-                title: Text(
-                    'Shift 2',
-                    style: GoogleFonts.inter(
-                        color: AppColors.whiteColor,
-                        fontWeight: FontWeight.w400,
-                        fontSize: 13.sp
-                    )
-                ),
-                trailing: const Icon(
-                    Icons.arrow_forward_ios,
-                    color: AppColors.whiteColor
-                )
-            )
-          ]
-        )
+          )
+        ]
       )
     );
 
