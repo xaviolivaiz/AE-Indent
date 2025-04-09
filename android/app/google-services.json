@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "467453917246",
-    "project_id": "aeindent",
-    "storage_bucket": "aeindent.appspot.com"
+    "project_number": "968316560511",
+    "project_id": "dairy-distributor-monito-aa2c8",
+    "storage_bucket": "dairy-distributor-monito-aa2c8.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:467453917246:android:f10f5f900109565d93396f",
+        "mobilesdk_app_id": "1:968316560511:android:affdc297fe187f53880b4a",
         "android_client_info": {
-          "package_name": "com.creature.ae_indent"
+          "package_name": "com.creature.ddm"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDN8CqH8SFfVjPSuslZu3RTYWEikisOUo4"
+          "current_key": "AIzaSyDv0eTItVP1pajTa_X1jk157GtqVdD8UNU"
         }
       ],
       "services": {

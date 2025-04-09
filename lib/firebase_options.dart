@@ -41,48 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAuFUeoUndgZ6qlwPohxA8OsqY__EB7lGU',
-    appId: '1:467453917246:web:3b4004ea479c41d393396f',
-    messagingSenderId: '467453917246',
-    projectId: 'aeindent',
-    authDomain: 'aeindent.firebaseapp.com',
-    storageBucket: 'aeindent.appspot.com',
-    measurementId: 'G-RVN00WZMKQ',
+    apiKey: 'AIzaSyA8-E2D_4elRTClgHPSF29P3EoIMR4GJzc',
+    appId: '1:968316560511:web:1f0341aadd7837e7880b4a',
+    messagingSenderId: '968316560511',
+    projectId: 'dairy-distributor-monito-aa2c8',
+    authDomain: 'dairy-distributor-monito-aa2c8.firebaseapp.com',
+    storageBucket: 'dairy-distributor-monito-aa2c8.firebasestorage.app',
+    measurementId: 'G-BZDQGKTMDJ',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDN8CqH8SFfVjPSuslZu3RTYWEikisOUo4',
-    appId: '1:467453917246:android:f10f5f900109565d93396f',
-    messagingSenderId: '467453917246',
-    projectId: 'aeindent',
-    storageBucket: 'aeindent.appspot.com',
+    apiKey: 'AIzaSyDv0eTItVP1pajTa_X1jk157GtqVdD8UNU',
+    appId: '1:968316560511:android:affdc297fe187f53880b4a',
+    messagingSenderId: '968316560511',
+    projectId: 'dairy-distributor-monito-aa2c8',
+    storageBucket: 'dairy-distributor-monito-aa2c8.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCCW1m4cUcQMvbfUelF-3j0U3O7gfbRLug',
-    appId: '1:467453917246:ios:0de72c2bb696a01093396f',
-    messagingSenderId: '467453917246',
-    projectId: 'aeindent',
-    storageBucket: 'aeindent.appspot.com',
-    iosBundleId: 'com.jokerz.aeIndent',
+    apiKey: 'AIzaSyCRQtkqTzDE3GI78ma_3PpFdsZQ_GKyT60',
+    appId: '1:968316560511:ios:605484686e5ed8e1880b4a',
+    messagingSenderId: '968316560511',
+    projectId: 'dairy-distributor-monito-aa2c8',
+    storageBucket: 'dairy-distributor-monito-aa2c8.firebasestorage.app',
+    iosBundleId: 'com.creature.ddm',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCCW1m4cUcQMvbfUelF-3j0U3O7gfbRLug',
-    appId: '1:467453917246:ios:0de72c2bb696a01093396f',
-    messagingSenderId: '467453917246',
-    projectId: 'aeindent',
-    storageBucket: 'aeindent.appspot.com',
-    iosBundleId: 'com.jokerz.aeIndent',
+    apiKey: 'AIzaSyCRQtkqTzDE3GI78ma_3PpFdsZQ_GKyT60',
+    appId: '1:968316560511:ios:605484686e5ed8e1880b4a',
+    messagingSenderId: '968316560511',
+    projectId: 'dairy-distributor-monito-aa2c8',
+    storageBucket: 'dairy-distributor-monito-aa2c8.firebasestorage.app',
+    iosBundleId: 'com.creature.ddm',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAuFUeoUndgZ6qlwPohxA8OsqY__EB7lGU',
-    appId: '1:467453917246:web:59f6cc7b05c7d60b93396f',
-    messagingSenderId: '467453917246',
-    projectId: 'aeindent',
-    authDomain: 'aeindent.firebaseapp.com',
-    storageBucket: 'aeindent.appspot.com',
-    measurementId: 'G-DN9R9BW1DF',
+    apiKey: 'AIzaSyA8-E2D_4elRTClgHPSF29P3EoIMR4GJzc',
+    appId: '1:968316560511:web:7561df1088bb8359880b4a',
+    messagingSenderId: '968316560511',
+    projectId: 'dairy-distributor-monito-aa2c8',
+    authDomain: 'dairy-distributor-monito-aa2c8.firebaseapp.com',
+    storageBucket: 'dairy-distributor-monito-aa2c8.firebasestorage.app',
+    measurementId: 'G-7GKRC2YDPF',
   );
+
 }
