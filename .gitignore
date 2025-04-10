@@ -47,3 +47,4 @@ app.*.map.json
 /android/app/upload-keystore.jks
 /lib/firebase_options.dart
 /firebase.json
+/lib/src/res/data_urls/api_urls.dart
