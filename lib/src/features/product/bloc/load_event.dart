@@ -80,3 +80,26 @@ class SaleProductsInitialFetchEvent extends LoadEvent{
   SaleProductsInitialFetchEvent({required this.outlet});
 
 }
+
+class LoadBillingProductsFetchEvent extends LoadEvent{
+
+  final String shift;
+  final String? outlet;
+  final String empId;
+  final String date;
+
+  LoadBillingProductsFetchEvent({required this.date,required this.shift, this.outlet, required this.empId});
+
+}
+
+class SearchBillingProductsEvent extends LoadEvent{
+
+  final String shift;
+  final String? outlet;
+  final String empId;
+  final String date;
+  final String keyword;
+
+  SearchBillingProductsEvent({required this.date,required this.shift, this.outlet, required this.empId, required this.keyword});
+
+}

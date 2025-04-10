@@ -25,6 +25,8 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
     on<LoadProductsFetchEvent>(_loadProductFetchEvent);
     on<DeleteLoadProductEvent>(_deleteLoadProductEvent);
     on<UpdateSalesLoadProductsValue>(_updateLoadProductsValue);
+    on<LoadBillingProductsFetchEvent>(_loadBillingProductsFetchEvent);
+    on<SearchBillingProductsEvent>(_searchLoadBillingProductsFetchEvent);
   }
 
   DateTime _chosenDate = DateTime.now();
@@ -214,6 +216,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
               quantity: event.newQuantity,
               maxQuantity: item.maxQuantity,
               date: item.date,
+              empId: item.empId,
               totalProductPrice: event.totalProductPrice.toString(),
               updated: item.updated,
               created: item.created
@@ -237,6 +240,93 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
           items: load_product_model.LoadProductsDataModel(
               data: updatedItems
           )
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _loadBillingProductsFetchEvent(LoadBillingProductsFetchEvent event, Emitter<LoadState> emit) async {
+
+    try{
+
+      emit(LoadProductsLoadingState());
+
+      if(event.outlet != null ){
+
+        final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
+          'outlet' : event.outlet.toString(),
+          'emp_id' : event.empId
+        });
+
+        _pendingAmount = int.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+
+      }
+
+      final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift);
+
+      emit(LoadProductsSuccessState(
+          items: items
+      ));
+
+    }catch(e){
+
+      emit(LoadProductErrorState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _searchLoadBillingProductsFetchEvent(SearchBillingProductsEvent event, Emitter<LoadState> emit) async {
+
+    try{
+
+      emit(LoadProductsLoadingState());
+
+      if(event.outlet != null ){
+
+        final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
+          'outlet' : event.outlet.toString(),
+          'emp_id' : event.empId
+        });
+
+        _pendingAmount = int.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+
+      }
+
+      final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift);
+
+      items.data!.retainWhere((load_product_model.Data data){
+
+        final String name = data.productName!.toLowerCase();
+        final bool nameMatches = name.contains(event.keyword);
+
+        if (nameMatches == true) {
+
+          return true;
+
+        }
+
+        if (event.keyword.isEmpty) {
+
+          return false;
+
+        }
+
+        return false;
+
+      });
+
+      emit(LoadProductsSuccessState(
+          items: items
+      ));
+
+    }catch(e){
+
+      emit(LoadProductErrorState(
+          message: e.toString()
       ));
 
     }

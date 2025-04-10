@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/add_load_product_response_model.dart';
@@ -128,6 +126,21 @@ class ProductRepository{
       return response = DeleteLoadProductResponseModel.fromJson(response);
 
     }catch(e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<LoadProductsDataModel> fetchLoadBillingProducts(String date, String shift) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.loadBillingProductsEndPoint, <String, String>{'date': date, 'shift' : shift});
+      return response = LoadProductsDataModel.fromJson(response);
+
+    }catch (e){
 
       rethrow;
 

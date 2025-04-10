@@ -147,7 +147,9 @@ class _BillingOverviewState extends State<BillingOverview> {
 
                             final Data listValue = widget.productData[index];
 
-                            return Padding(
+                            return listValue.quantity!.toInt() == 0 ?
+                            const SizedBox() :
+                              Padding(
                                 padding: EdgeInsets.symmetric(
                                     vertical: MediaQuery.sizeOf(context).height * 0.013
                                 ),
@@ -224,7 +226,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                                 left: MediaQuery.sizeOf(context).width * 0.018
                                             ),
                                             child: Text(
-                                                '₹${int.parse(listValue.productPrice.toString()) * int.parse(listValue.quantity.toString())}',
+                                                '₹${widget.grandTotal}',
                                                 style: GoogleFonts.inter(
                                                     fontSize: 16.sp,
                                                     fontWeight: FontWeight.w700,
@@ -241,36 +243,6 @@ class _BillingOverviewState extends State<BillingOverview> {
                       ),
                       SizedBox(
                           height: MediaQuery.sizeOf(context).height * 0.05
-                      ),
-                      Text(
-                          'Today’s Total =   ₹${widget.grandTotal}',
-                          style: GoogleFonts.inter(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.blackColor
-                          )
-                      ),
-                      SizedBox(
-                        height: MediaQuery.sizeOf(context).height * 0.01
-                      ),
-                      Text(
-                          'Outstanding =   ₹${widget.pendingTotal}',
-                          style: GoogleFonts.inter(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.blackColor
-                          )
-                      ),
-                      SizedBox(
-                          height: MediaQuery.sizeOf(context).height * 0.01
-                      ),
-                      Text(
-                          'TOTAL BILL =   ₹${int.parse(widget.grandTotal) + int.parse(widget.pendingTotal)}',
-                          style: GoogleFonts.inter(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.blackColor
-                          )
                       )
                     ]
                 )
@@ -303,13 +275,51 @@ class _BillingOverviewState extends State<BillingOverview> {
             builder: (BuildContext context, SalesState salesState){
 
               return BottomAppBar(
-                  height: MediaQuery.sizeOf(context).height * 0.18,
+                  height: MediaQuery.sizeOf(context).height / 3,
                   color: AppColors.whiteColor,
                   shadowColor: AppColors.whiteColor,
                   elevation: 0,
                   child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: <Widget>[
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: <Widget>[
+                              Text(
+                                  'Today’s Total =   ₹${widget.grandTotal}',
+                                  style: GoogleFonts.inter(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.blackColor
+                                  )
+                              ),
+                              SizedBox(
+                                  height: MediaQuery.sizeOf(context).height * 0.01
+                              ),
+                              Text(
+                                  'Outstanding =   ₹${widget.pendingTotal}',
+                                  style: GoogleFonts.inter(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.blackColor
+                                  )
+                              ),
+                              SizedBox(
+                                  height: MediaQuery.sizeOf(context).height * 0.01
+                              ),
+                              Text(
+                                  'TOTAL BILL =   ₹${int.parse(widget.grandTotal) + int.parse(widget.pendingTotal)}',
+                                  style: GoogleFonts.inter(
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.blackColor
+                                  )
+                              )
+                            ]
+                          )
+                        ),
                         Container(
                             alignment: Alignment.center,
                             height: MediaQuery.sizeOf(context).height * 0.05,
@@ -349,7 +359,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                     bgColor: AppColors.errorBgColor
                                 );
 
-                              }else if(int.parse(_cash.text) > int.parse(widget.grandTotal)){
+                              }else if(int.parse(_cash.text) > (int.parse(widget.grandTotal) + int.parse(widget.pendingTotal))){
 
                                 Utils.toastMessage(
                                     message: 'Received cash cannot be higher than total amount',

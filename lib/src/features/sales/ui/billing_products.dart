@@ -55,8 +55,9 @@ class _BillingProductsState extends State<BillingProducts> {
     
     _authRepository.fetchSavedUser().then((UserDataModel value) {
 
-      _loadBloc.add(LoadProductsFetchEvent(
-          category: 'All',
+      _loadBloc.add(LoadBillingProductsFetchEvent(
+        date: widget.date,
+          shift: widget.shift,
           outlet: widget.data.name,
           empId: value.empId.toString()
       ));
@@ -65,16 +66,19 @@ class _BillingProductsState extends State<BillingProducts> {
 
         if(_search.text == ''){
 
-          _loadBloc.add(LoadProductsFetchEvent(
-              category: 'All',
+          _loadBloc.add(SearchBillingProductsEvent(
+            keyword: _search.text,
+              date: widget.date,
+              shift: widget.shift,
               outlet: widget.data.name,
               empId: value.empId.toString()
           ));
 
         }else{
 
-          _loadBloc.add(LoadProductsFetchEvent(
-              category: _search.text,
+          _loadBloc.add(LoadBillingProductsFetchEvent(
+              date: widget.date,
+              shift: widget.shift,
               outlet: widget.data.name,
               empId: value.empId.toString()
           ));
@@ -239,7 +243,9 @@ class _BillingProductsState extends State<BillingProducts> {
 
                                           final Data listValue = successState.items.data![index];
 
-                                          return Padding(
+                                          return listValue.maxQuantity!.toInt() <= 0 ?
+                                          const SizedBox() :
+                                            Padding(
                                               padding: EdgeInsets.symmetric(
                                                   vertical: MediaQuery.sizeOf(context).height * 0.013
                                               ),
@@ -380,9 +386,6 @@ class _BillingProductsState extends State<BillingProducts> {
 
                                                   if(_loadBloc.selectedSaleIds.contains(successState.items.data![i].id!.toInt())){
 
-                                                    // productData.add(Data(
-                                                    //
-                                                    // ))
                                                     productData.add(successState.items.data![i]);
 
                                                   }
