@@ -43,9 +43,7 @@ app.*.map.json
 /android/app/release
 
 
-google-services.json
-android/app/upload-keystore.jks
-lib/firebase_options.dart
-firebase.json
-
-*.json
+/android/app/google-services.json
+/android/app/upload-keystore.jks
+/lib/firebase_options.dart
+/firebase.json
