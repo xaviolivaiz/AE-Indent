@@ -1,6 +1,9 @@
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
+import 'package:ae_indent/src/features/inventory/bloc/inventory_bloc.dart';
+import 'package:ae_indent/src/features/inventory/bloc/inventory_event.dart';
+import 'package:ae_indent/src/features/inventory/bloc/inventory_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/custom_fonts.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
@@ -21,7 +24,6 @@ class EmployeeHome extends StatefulWidget {
 
 class _EmployeeHomeState extends State<EmployeeHome> {
 
-  int _selectedIndex = -1;
   final List<Map<String,String>> _widgetData = <Map<String, String>>[
     <String, String>{
       'image' : 'outstanding_balance.png',
@@ -45,6 +47,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
     }
   ];
   final AuthBloc _authBloc = AuthBloc();
+  final InventoryBloc _inventoryBloc = InventoryBloc();
 
   @override
   void initState() {
@@ -136,75 +139,85 @@ class _EmployeeHomeState extends State<EmployeeHome> {
                             )
                         )
                     ),
-                    body: ListView.builder(
-                        padding: EdgeInsets.symmetric(
-                            vertical: MediaQuery.sizeOf(context).height * 0.03,
-                            horizontal: MediaQuery.sizeOf(context).width * 0.03
-                        ),
-                        itemCount: _widgetData.length,
-                        itemBuilder: (BuildContext context, int index){
+                    body: BlocConsumer<InventoryBloc,InventoryState>(
+                        bloc: _inventoryBloc,
+                        listenWhen: (InventoryState previous, InventoryState current) => current is InventoryActionState,
+                        buildWhen: (InventoryState previous, InventoryState current) => current is !InventoryActionState,
+                        listener: (BuildContext context, InventoryState state){
 
-                          return GestureDetector(
-                              onTap: (){
+                          if(state is SelectedEmployeeDashboardIndexState){
 
-                                setState(() {
+                            Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
 
-                                  _selectedIndex = index;
+                          }
 
-                                });
+                        },
+                        builder: (BuildContext context, InventoryState state){
 
-                                Navigator.pushNamed(context, _widgetData[index]['navigation'].toString(), arguments: successData.items.empId.toString());
+                          return ListView.builder(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: MediaQuery.sizeOf(context).height * 0.03,
+                                  horizontal: MediaQuery.sizeOf(context).width * 0.03
+                              ),
+                              itemCount: _widgetData.length,
+                              itemBuilder: (BuildContext context, int index){
 
-                              },
-                              child: Container(
-                                  margin: EdgeInsets.symmetric(
-                                      horizontal: MediaQuery.sizeOf(context).width / 4.5,
-                                      vertical: MediaQuery.sizeOf(context).height * 0.013
-                                  ),
-                                  height: MediaQuery.sizeOf(context).height * 0.16,
-                                  decoration: _selectedIndex == index ?
-                                  BoxDecoration(
-                                      color: AppColors.primaryColor,
-                                      borderRadius: BorderRadius.circular(8)
-                                  ) :
-                                  BoxDecoration(
-                                      color: AppColors.whiteColor,
-                                      boxShadow: <BoxShadow>[
-                                        BoxShadow(
-                                            color: AppColors.blackColor.withOpacity(0.2),
-                                            offset: const Offset(0, 1),
-                                            blurRadius: 5
-                                        )
-                                      ],
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(
-                                          color: AppColors.blackColor.withOpacity(0.1)
-                                      )
-                                  ),
-                                  child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                      children: <Widget>[
-                                        Image.asset(
-                                            'assets/images/${_widgetData[index]['image']}',
-                                            height: MediaQuery.sizeOf(context).height * 0.088
+                                return GestureDetector(
+                                    onTap: ()=> _inventoryBloc.add(SelectedEmployeeDashboardIndexEvent(
+                                        index: index
+                                    )),
+                                    child: Container(
+                                        margin: EdgeInsets.symmetric(
+                                            horizontal: MediaQuery.sizeOf(context).width / 4.5,
+                                            vertical: MediaQuery.sizeOf(context).height * 0.013
                                         ),
-                                        Text(
-                                            _widgetData[index]['name'].toString(),
-                                            style: _selectedIndex == index ?
-                                            GoogleFonts.inter(
-                                                fontSize: 13.sp,
-                                                fontWeight: FontWeight.w800,
-                                                color: AppColors.whiteColor
-                                            ) :
-                                            GoogleFonts.inter(
-                                                fontSize: 13.sp,
-                                                fontWeight: FontWeight.w400,
-                                                color: AppColors.blackColor
+                                        height: MediaQuery.sizeOf(context).height * 0.16,
+                                        decoration: _inventoryBloc.selectedEmployeeDashboardIndex == index ?
+                                        BoxDecoration(
+                                            color: AppColors.primaryColor,
+                                            borderRadius: BorderRadius.circular(8)
+                                        ) :
+                                        BoxDecoration(
+                                            color: AppColors.whiteColor,
+                                            boxShadow: <BoxShadow>[
+                                              BoxShadow(
+                                                  color: AppColors.blackColor.withOpacity(0.2),
+                                                  offset: const Offset(0, 1),
+                                                  blurRadius: 5
+                                              )
+                                            ],
+                                            borderRadius: BorderRadius.circular(8),
+                                            border: Border.all(
+                                                color: AppColors.blackColor.withOpacity(0.1)
                                             )
+                                        ),
+                                        child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                            children: <Widget>[
+                                              Image.asset(
+                                                  'assets/images/${_widgetData[index]['image']}',
+                                                  height: MediaQuery.sizeOf(context).height * 0.088
+                                              ),
+                                              Text(
+                                                  _widgetData[index]['name'].toString(),
+                                                  style: _inventoryBloc.selectedEmployeeDashboardIndex == index ?
+                                                  GoogleFonts.inter(
+                                                      fontSize: 13.sp,
+                                                      fontWeight: FontWeight.w800,
+                                                      color: AppColors.whiteColor
+                                                  ) :
+                                                  GoogleFonts.inter(
+                                                      fontSize: 13.sp,
+                                                      fontWeight: FontWeight.w400,
+                                                      color: AppColors.blackColor
+                                                  )
+                                              )
+                                            ]
                                         )
-                                      ]
-                                  )
-                              )
+                                    )
+                                );
+
+                              }
                           );
 
                         }

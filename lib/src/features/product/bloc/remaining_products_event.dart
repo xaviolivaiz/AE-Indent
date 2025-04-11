@@ -13,10 +13,12 @@ class RemainingProductsInitialFetchEvent extends RemainingProductsEvent{
 
 }
 
-class DatePickedEvent extends RemainingProductsEvent{
+class FetchRemainingProductEvent extends RemainingProductsEvent{
 
-  final DateTime dateTime;
+  final DateTime date;
+  final int shift;
+  final String empId;
 
-  DatePickedEvent({required this.dateTime});
+  FetchRemainingProductEvent({required this.date, required this.shift,required this.empId});
 
 }

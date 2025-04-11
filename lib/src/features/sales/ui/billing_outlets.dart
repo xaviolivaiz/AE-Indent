@@ -36,6 +36,22 @@ class _BillingOutletsState extends State<BillingOutlets> {
     super.initState();
     _outletBloc.add(OutletInitialFetchEvent());
 
+    _search.addListener(() {
+
+      if(_search.text != ''){
+
+        _outletBloc.add(SearchOutletEvent(
+            keyword: _search.text
+        ));
+
+      }else{
+
+        _outletBloc.add(OutletInitialFetchEvent());
+
+      }
+
+    });
+
   }
 
   @override
@@ -80,138 +96,145 @@ class _BillingOutletsState extends State<BillingOutlets> {
                 horizontal: MediaQuery.sizeOf(context).width * 0.05,
                 vertical: MediaQuery.sizeOf(context).height * 0.013
             ),
-            child: BlocConsumer<OutletBloc,OutletState>(
-                bloc: _outletBloc,
-                listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
-                buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
-                listener: (BuildContext context, OutletState state){
-
-                  if(state is FailureToastState){
-
-                    Utils.flushBarMessage(
-                        title: 'Error',
-                        message: state.message,
-                        context: context,
-                        bgColor: AppColors.errorBgColor
-                    );
-
-                  }
-
-                },
-                builder: (BuildContext context, OutletState state){
-
-                  switch(state.runtimeType){
-
-                    case OutletLoadingState:
-                      return const Center(
-                          child: CircularProgressIndicator()
-                      );
-
-                    case OutletSuccessState:
-                      final OutletSuccessState successState = state as OutletSuccessState;
-                      return Column(
-                        children: <Widget>[
-                          TextFormField(
-                              focusNode: _searchFocus,
-                              keyboardType: TextInputType.text,
-                              controller: _search,
-                              textInputAction: TextInputAction.done,
-                              decoration: InputDecoration(
-                                  prefixIcon: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: MediaQuery.sizeOf(context).height * 0.013
-                                      ),
-                                      child: SvgPicture.asset(
-                                          'assets/images/ic_search.svg'
-                                      )
-                                  ),
-                                  hintText: 'Search Product Name',
-                                  hintStyle: GoogleFonts.inter(
-                                      color: AppColors.outlineBorderColor,
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 12.sp
-                                  ),
-                                  border: outlinedBorder,
-                                  enabledBorder: outlinedBorder,
-                                  focusedBorder: outlinedBorder
+            child: Column(
+                children: <Widget>[
+                  TextFormField(
+                      focusNode: _searchFocus,
+                      keyboardType: TextInputType.text,
+                      controller: _search,
+                      textInputAction: TextInputAction.done,
+                      decoration: InputDecoration(
+                          prefixIcon: Padding(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: MediaQuery.sizeOf(context).height * 0.013
                               ),
-                              onFieldSubmitted: (String val){}
+                              child: SvgPicture.asset(
+                                  'assets/images/ic_search.svg'
+                              )
                           ),
-                          Expanded(
-                            child: ListView.builder(
+                          hintText: 'Search Product Name',
+                          hintStyle: GoogleFonts.inter(
+                              color: AppColors.outlineBorderColor,
+                              fontWeight: FontWeight.w400,
+                              fontSize: 12.sp
+                          ),
+                          border: outlinedBorder,
+                          enabledBorder: outlinedBorder,
+                          focusedBorder: outlinedBorder
+                      ),
+                      onFieldSubmitted: (String val){}
+                  ),
+                  BlocConsumer<OutletBloc,OutletState>(
+                      bloc: _outletBloc,
+                      listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
+                      buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
+                      listener: (BuildContext context, OutletState state){
+
+                        if(state is FailureToastState){
+
+                          Utils.flushBarMessage(
+                              title: 'Error',
+                              message: state.message,
+                              context: context,
+                              bgColor: AppColors.errorBgColor
+                          );
+
+                        }
+
+                      },
+                      builder: (BuildContext context, OutletState state){
+
+                        switch(state.runtimeType){
+
+                          case OutletLoadingState:
+                            return Padding(
                                 padding: EdgeInsets.symmetric(
-                                    vertical: MediaQuery.sizeOf(context).height * 0.013
+                                    vertical: MediaQuery.sizeOf(context).height * 0.2
                                 ),
-                                itemCount: successState.items.data!.length,
-                                itemBuilder: (BuildContext context, int index){
+                              child: const Center(
+                                  child: CircularProgressIndicator(
+                                    color: AppColors.primaryColor,
+                                  )
+                              )
+                            );
 
-                                  final Data listValue = successState.items.data![index];
+                          case OutletSuccessState:
+                            final OutletSuccessState successState = state as OutletSuccessState;
+                            return Expanded(
+                                child: ListView.builder(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: MediaQuery.sizeOf(context).height * 0.013
+                                    ),
+                                    itemCount: successState.items.data!.length,
+                                    itemBuilder: (BuildContext context, int index){
 
-                                  return Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: MediaQuery.sizeOf(context).height * 0.013
-                                      ),
-                                      child: ListTile(
-                                          onTap: ()=> Navigator.pushNamed(context, RoutesName.billingProductsActivity, arguments: <dynamic>[widget.date, widget.shift, listValue]),
-                                          tileColor: AppColors.outletBgColor,
-                                          title: Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: <Widget>[
-                                                Text(
-                                                    listValue.name.toString(),
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 12.sp,
-                                                        fontWeight: FontWeight.w400,
-                                                        color: AppColors.blackColor
-                                                    )
-                                                ),
-                                                Text(
-                                                    listValue.storeId.toString(),
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 12.sp,
-                                                        fontWeight: FontWeight.w400,
-                                                        color: AppColors.blackColor.withOpacity(0.6)
-                                                    )
-                                                )
-                                              ]
+                                      final Data listValue = successState.items.data![index];
+
+                                      return Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: MediaQuery.sizeOf(context).height * 0.013
                                           ),
-                                          subtitle: Row(
-                                              children: <Widget>[
-                                                SvgPicture.asset(
-                                                    'assets/images/location_navigator.svg'
-                                                ),
-                                                Text(
-                                                    listValue.location.toString(),
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 11.sp,
-                                                        fontWeight: FontWeight.w400,
-                                                        color: AppColors.primaryColor
+                                          child: ListTile(
+                                              onTap: ()=> Navigator.pushNamed(context, RoutesName.billingProductsActivity, arguments: <dynamic>[widget.date, widget.shift, listValue]),
+                                              tileColor: AppColors.outletBgColor,
+                                              title: Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: <Widget>[
+                                                    Text(
+                                                        listValue.name.toString(),
+                                                        style: GoogleFonts.inter(
+                                                            fontSize: 12.sp,
+                                                            fontWeight: FontWeight.w400,
+                                                            color: AppColors.blackColor
+                                                        )
+                                                    ),
+                                                    Text(
+                                                        listValue.storeId.toString(),
+                                                        style: GoogleFonts.inter(
+                                                            fontSize: 12.sp,
+                                                            fontWeight: FontWeight.w400,
+                                                            color: AppColors.blackColor.withOpacity(0.6)
+                                                        )
                                                     )
-                                                )
-                                              ]
+                                                  ]
+                                              ),
+                                              subtitle: Row(
+                                                  children: <Widget>[
+                                                    SvgPicture.asset(
+                                                        'assets/images/location_navigator.svg'
+                                                    ),
+                                                    Text(
+                                                        listValue.location.toString(),
+                                                        style: GoogleFonts.inter(
+                                                            fontSize: 11.sp,
+                                                            fontWeight: FontWeight.w400,
+                                                            color: AppColors.primaryColor
+                                                        )
+                                                    )
+                                                  ]
+                                              )
                                           )
-                                      )
-                                  );
+                                      );
 
-                                }
-                            )
-                          )
-                        ]
-                      );
+                                    }
+                                )
+                            );
 
-                    case OutletErrorState:
-                      return const Center(
-                          child: Text(
-                              'something went wrong'
-                          )
-                      );
+                          case OutletErrorState:
+                            return const Center(
+                                child: Text(
+                                    'something went wrong'
+                                )
+                            );
 
-                    default:
-                      return Container();
+                          default:
+                            return Container();
 
-                  }
+                        }
 
-                }
+                      }
+                  )
+                ]
             )
           )
       )

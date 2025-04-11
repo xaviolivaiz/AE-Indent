@@ -1,8 +1,12 @@
+import 'package:ae_indent/src/features/inventory/bloc/inventory_bloc.dart';
+import 'package:ae_indent/src/features/inventory/bloc/inventory_event.dart';
+import 'package:ae_indent/src/features/inventory/bloc/inventory_state.dart';
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/custom_fonts.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -18,28 +22,12 @@ class AdminDashboard extends StatefulWidget {
 
 class _AdminDashboardState extends State<AdminDashboard> {
 
-  int _selectedIndex = -1;
   final List<Map<String,String>> _widgetData = <Map<String, String>>[
     <String, String>{
       'image' : 'cash_in_hand.png',
       'name' : 'Cash in hand',
       'navigation' : RoutesName.cashInHandActivity
     },
-    // <String, String>{
-    //   'image' : 'add_outlet.png',
-    //   'name' : 'Add Outlet',
-    //   'navigation' : RoutesName.outletActivity
-    // },
-    // <String, String>{
-    //   'image' : 'sales.png',
-    //   'name' : 'Sales',
-    //   'navigation' : RoutesName.saleDateActivity
-    // },
-    // <String, String>{
-    //   'image' : 'add_product.png',
-    //   'name' : 'Add Products',
-    //   'navigation' : RoutesName.productsActivity
-    // },
     <String, String>{
       'image' : 'outstanding_balance.png',
       'name' : 'OutStanding balance',
@@ -53,9 +41,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
     <String, String>{
       'image' : 'remaining_product.png',
       'name' : 'Remaining Products',
-      'navigation' : RoutesName.remainingProductDateActivity
+      'navigation' : RoutesName.remainingProductActivity
     }
   ];
+  final InventoryBloc _inventoryBloc = InventoryBloc();
 
   @override
   Widget build(BuildContext context) {
@@ -100,79 +89,90 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   )
               )
           ),
-          body: GridView.builder(
-              padding: EdgeInsets.symmetric(
-                  vertical: MediaQuery.sizeOf(context).height * 0.03,
-                  horizontal: MediaQuery.sizeOf(context).width * 0.03
-              ),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 1.03
-              ),
-              itemCount: _widgetData.length,
-              itemBuilder: (BuildContext context, int index){
+          body: BlocConsumer<InventoryBloc,InventoryState>(
+              bloc: _inventoryBloc,
+              listenWhen: (InventoryState previous, InventoryState current) => current is InventoryActionState,
+              buildWhen: (InventoryState previous, InventoryState current) => current is !InventoryActionState,
+              listener: (BuildContext context, InventoryState state){
 
-                return GestureDetector(
-                    onTap: (){
+                if(state is SelectedAdminDashboardIndexState){
 
-                      setState(() {
+                  Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
 
-                        _selectedIndex = index;
+                }
 
-                      });
+              },
+              builder: (BuildContext context, InventoryState state){
 
-                      Navigator.pushNamed(context, _widgetData[index]['navigation'].toString(), arguments: widget.data.empId.toString());
+                return ListView.builder(
+                    padding: EdgeInsets.symmetric(
+                        vertical: MediaQuery.sizeOf(context).height * 0.03,
+                        horizontal: MediaQuery.sizeOf(context).width * 0.03
+                    ),
+                    // gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    //     crossAxisCount: 2,
+                    //     childAspectRatio: 1.03
+                    // ),
+                    itemCount: _widgetData.length,
+                    itemBuilder: (BuildContext context, int index){
 
-                    },
-                    child: Container(
-                        margin: EdgeInsets.symmetric(
-                            horizontal: MediaQuery.sizeOf(context).width * 0.018,
-                            vertical: MediaQuery.sizeOf(context).height * 0.013
-                        ),
-                        height: MediaQuery.sizeOf(context).height * 0.16,
-                        decoration: _selectedIndex == index ?
-                        BoxDecoration(
-                            color: AppColors.primaryColor,
-                            borderRadius: BorderRadius.circular(8)
-                        ) :
-                        BoxDecoration(
-                            color: AppColors.whiteColor,
-                            boxShadow: <BoxShadow>[
-                              BoxShadow(
-                                  color: AppColors.blackColor.withOpacity(0.2),
-                                  offset: const Offset(0, 1),
-                                  blurRadius: 5
-                              )
-                            ],
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                                color: AppColors.blackColor.withOpacity(0.1)
-                            )
-                        ),
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: <Widget>[
-                              Image.asset(
-                                  'assets/images/${_widgetData[index]['image']}',
-                                  height: MediaQuery.sizeOf(context).height * 0.088
+                      return GestureDetector(
+                          onTap: ()=> _inventoryBloc.add(SelectedAdminDashboardIndexEvent(
+                              index: index
+                          )),
+                          child: Container(
+                              margin: EdgeInsets.symmetric(
+                                  horizontal: MediaQuery.sizeOf(context).width / 4.5,
+                                  // horizontal: MediaQuery.sizeOf(context).width * 0.018,
+                                  vertical: MediaQuery.sizeOf(context).height * 0.013
                               ),
-                              Text(
-                                  _widgetData[index]['name'].toString(),
-                                  style: _selectedIndex == index ?
-                                  GoogleFonts.inter(
-                                      fontSize: 13.sp,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.whiteColor
-                                  ) :
-                                  GoogleFonts.inter(
-                                      fontSize: 13.sp,
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.blackColor
+                              height: MediaQuery.sizeOf(context).height * 0.16,
+                              decoration: _inventoryBloc.selectedAdminDashboardIndex == index ?
+                              BoxDecoration(
+                                  color: AppColors.primaryColor,
+                                  borderRadius: BorderRadius.circular(8)
+                              ) :
+                              BoxDecoration(
+                                  color: AppColors.whiteColor,
+                                  boxShadow: <BoxShadow>[
+                                    BoxShadow(
+                                        color: AppColors.blackColor.withOpacity(0.2),
+                                        offset: const Offset(0, 1),
+                                        blurRadius: 5
+                                    )
+                                  ],
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                      color: AppColors.blackColor.withOpacity(0.1)
                                   )
+                              ),
+                              child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                  children: <Widget>[
+                                    Image.asset(
+                                        'assets/images/${_widgetData[index]['image']}',
+                                        height: MediaQuery.sizeOf(context).height * 0.088
+                                    ),
+                                    Text(
+                                        _widgetData[index]['name'].toString(),
+                                        style: _inventoryBloc.selectedAdminDashboardIndex == index ?
+                                        GoogleFonts.inter(
+                                            fontSize: 13.sp,
+                                            fontWeight: FontWeight.w800,
+                                            color: AppColors.whiteColor
+                                        ) :
+                                        GoogleFonts.inter(
+                                            fontSize: 13.sp,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.blackColor
+                                        )
+                                    )
+                                  ]
                               )
-                            ]
-                        )
-                    )
+                          )
+                      );
+
+                    }
                 );
 
               }

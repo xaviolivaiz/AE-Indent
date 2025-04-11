@@ -28,8 +28,20 @@ class EmployeeRemainingProducts extends StatefulWidget {
 class _EmployeeRemainingProductsState extends State<EmployeeRemainingProducts> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
-  int _firstSwitchValue = 1;
   final RemainingProductsBloc _remainingProductsBloc = RemainingProductsBloc();
+
+  @override
+  void initState() {
+
+    super.initState();
+
+    _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
+        date: DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
+        shift: '1',
+        empId: widget.empId
+    ));
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,121 +59,110 @@ class _EmployeeRemainingProductsState extends State<EmployeeRemainingProducts> {
             ),
             centerTitle: true,
         ),
-        body: Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: MediaQuery.sizeOf(context).width * 0.05,
-                vertical: MediaQuery.sizeOf(context).height * 0.033
-            ),
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Container(
-                      decoration: BoxDecoration(
-                          color: AppColors.whiteColor,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: <BoxShadow>[
-                            BoxShadow(
-                                color: AppColors.calenderShadowColor.withOpacity(0.2),
-                                offset: const Offset(0, 3),
-                                blurRadius: 23
-                            )
-                          ]
-                      ),
-                      child: TableCalendar<dynamic>(
-                          calendarFormat: CalendarFormat.twoWeeks,
-                          daysOfWeekVisible: false,
-                          onDaySelected: (DateTime date, DateTime events){
+        body: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
+            bloc: _remainingProductsBloc,
+            listener: (BuildContext context, RemainingProductsState state){},
+            builder: (BuildContext context, RemainingProductsState state){
 
-                            _remainingProductsBloc.add(DatePickedEvent(
-                                dateTime: date
-                            ));
+              switch(state.runtimeType){
 
-                            _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
-                                date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString()),
-                                shift: _firstSwitchValue.toString(),
-                                empId: widget.empId
-                            ));
-
-                          },
-                          currentDay: _remainingProductsBloc.chosenDate,
-                          focusedDay: DateTime.now(),
-                          firstDay: DateTime(2023),
-                          lastDay: DateTime(2222)
+                case RemainingProductsLoadingState:
+                  return const Center(
+                      child: CircularProgressIndicator(
+                          color: AppColors.primaryColor
                       )
-                  ),
-                  SizedBox(
-                      height: MediaQuery.sizeOf(context).height * 0.022
-                  ),
-                  AnimatedToggleSwitch<int>.size(
-                      borderWidth: 1,
-                      indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
-                      height: MediaQuery.sizeOf(context).height * 0.033,
-                      current: _firstSwitchValue,
-                      style: ToggleStyle(
-                          borderColor: AppColors.blackColor.withOpacity(0.2),
-                          indicatorColor: AppColors.primaryColor,
-                          backgroundColor: AppColors.whiteColor
+                  );
+
+                case RemainingProductsSuccessState:
+                  final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
+                  return Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                          vertical: MediaQuery.sizeOf(context).height * 0.033
                       ),
-                      customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Container(
+                                decoration: BoxDecoration(
+                                    color: AppColors.whiteColor,
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: <BoxShadow>[
+                                      BoxShadow(
+                                          color: AppColors.calenderShadowColor.withOpacity(0.2),
+                                          offset: const Offset(0, 3),
+                                          blurRadius: 23
+                                      )
+                                    ]
+                                ),
+                                child: TableCalendar<dynamic>(
+                                    calendarFormat: CalendarFormat.twoWeeks,
+                                    daysOfWeekVisible: false,
+                                    onDaySelected: (DateTime date, DateTime events){
 
-                        return Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: MediaQuery.sizeOf(context).width * 0.01
+                                      _remainingProductsBloc.add(FetchRemainingProductEvent(
+                                          date: date,
+                                          shift: _remainingProductsBloc.shift,
+                                          empId: widget.empId
+                                      ));
+
+                                    },
+                                    currentDay: _remainingProductsBloc.chosenDate,
+                                    focusedDay: DateTime.now(),
+                                    firstDay: DateTime(2023),
+                                    lastDay: DateTime(2222)
+                                )
                             ),
-                            child: Text(
-                                'Shift ${local.index + 1}',
-                                style: GoogleFonts.inter(
-                                    fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
-                                    fontWeight: FontWeight.w400,
-                                    color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
-                                )
-                            )
-                        );
+                            SizedBox(
+                                height: MediaQuery.sizeOf(context).height * 0.022
+                            ),
+                            AnimatedToggleSwitch<int>.size(
+                                borderWidth: 1,
+                                indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
+                                height: MediaQuery.sizeOf(context).height * 0.033,
+                                current: _remainingProductsBloc.shift,
+                                style: ToggleStyle(
+                                    borderColor: AppColors.blackColor.withOpacity(0.2),
+                                    indicatorColor: AppColors.primaryColor,
+                                    backgroundColor: AppColors.whiteColor
+                                ),
+                                customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
 
-                      },
-                      values: const <int>[1,2],
-                      onChanged: (int val){
+                                  return Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: MediaQuery.sizeOf(context).width * 0.01
+                                      ),
+                                      child: Text(
+                                          'Shift ${local.index + 1}',
+                                          style: GoogleFonts.inter(
+                                              fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
+                                              fontWeight: FontWeight.w400,
+                                              color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
+                                          )
+                                      )
+                                  );
 
-                        setState(() {
+                                },
+                                values: const <int>[1,2],
+                                onChanged: (int val){
 
-                          _firstSwitchValue = val;
+                                  _remainingProductsBloc.add(FetchRemainingProductEvent(
+                                      date: _remainingProductsBloc.chosenDate,
+                                      shift: val,
+                                      empId: widget.empId
+                                  ));
 
-                        });
-
-                        _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
-                            date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString()),
-                            shift: _firstSwitchValue.toString(),
-                            empId: widget.empId
-                        ));
-
-                      }
-                  ),
-                  SizedBox(
-                      height: MediaQuery.sizeOf(context).height * 0.022
-                  ),
-                  BlocBuilder<RemainingProductsBloc,RemainingProductsState>(
-                      bloc: _remainingProductsBloc,
-                      buildWhen: (RemainingProductsState previous, RemainingProductsState current) => current is !RemainingProductsActionState,
-                      builder: (BuildContext context, RemainingProductsState state){
-
-                        switch(state.runtimeType){
-
-                          case RemainingProductsLoadingState:
-                            return const Center(
-                                child: CircularProgressIndicator(
-                                    color: AppColors.primaryColor
-                                )
-                            );
-
-                          case RemainingProductsSuccessState:
-                            final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
-                            return ListView.builder(
+                                }
+                            ),
+                            SizedBox(
+                                height: MediaQuery.sizeOf(context).height * 0.022
+                            ),
+                            ListView.builder(
                                 shrinkWrap: true,
                                 itemCount: successState.items.data!.length,
                                 padding: EdgeInsets.symmetric(
                                     vertical: MediaQuery.sizeOf(context).height * 0.013
                                 ),
-                                physics: const NeverScrollableScrollPhysics(),
                                 itemBuilder: (BuildContext context, int index){
 
                                   final Data listValue = successState.items.data![index];
@@ -175,6 +176,9 @@ class _EmployeeRemainingProductsState extends State<EmployeeRemainingProducts> {
                                           leading: Container(
                                               width: MediaQuery.sizeOf(context).width * 0.13,
                                               height: double.infinity,
+                                              padding: EdgeInsets.symmetric(
+                                                  vertical: MediaQuery.sizeOf(context).height * 0.01
+                                              ),
                                               decoration: BoxDecoration(
                                                   borderRadius: BorderRadius.circular(18),
                                                   color: AppColors.productImageBgColor,
@@ -193,6 +197,14 @@ class _EmployeeRemainingProductsState extends State<EmployeeRemainingProducts> {
                                                   color: AppColors.blackColor
                                               )
                                           ),
+                                          subtitle: Text(
+                                              listValue.productDetails.toString(),
+                                              style: GoogleFonts.inter(
+                                                  fontSize: 14.sp,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: AppColors.primaryColor
+                                              )
+                                          ),
                                           trailing: Container(
                                               alignment: Alignment.center,
                                               decoration: BoxDecoration(
@@ -202,7 +214,7 @@ class _EmployeeRemainingProductsState extends State<EmployeeRemainingProducts> {
                                               width: MediaQuery.sizeOf(context).width * 0.25,
                                               height: MediaQuery.sizeOf(context).height * 0.04,
                                               child: Text(
-                                                  listValue.quantity.toString(),
+                                                  'Remaining ${listValue.quantity}',
                                                   style: GoogleFonts.inter(
                                                       fontSize: 11.sp,
                                                       fontWeight: FontWeight.w500,
@@ -214,24 +226,24 @@ class _EmployeeRemainingProductsState extends State<EmployeeRemainingProducts> {
                                   );
 
                                 }
-                            );
+                            )
+                          ]
+                      )
+                  );
 
-                          case RemainingProductsErrorState:
-                            return const Center(
-                                child: Text(
-                                    'something went wrong'
-                                )
-                            );
+                case RemainingProductsErrorState:
+                  return const Center(
+                      child: Text(
+                          'something went wrong'
+                      )
+                  );
 
-                          default:
-                            return Container();
+                default:
+                  return Container();
 
-                        }
+              }
 
-                      }
-                  )
-                ]
-            )
+            }
         )
     );
 

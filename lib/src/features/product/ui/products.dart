@@ -7,7 +7,6 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
-import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -350,7 +349,7 @@ class _ProductsState extends State<Products> {
                                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                         children: <Text>[
                                                           Text(
-                                                              int.parse(listValue.price.toString()).inRupeesFormat(),
+                                                              '₹ ${listValue.price}',
                                                               style: GoogleFonts.inter(
                                                                   fontSize: 16.sp,
                                                                   fontWeight: FontWeight.w700,

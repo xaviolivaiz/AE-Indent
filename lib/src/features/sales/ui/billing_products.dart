@@ -64,7 +64,7 @@ class _BillingProductsState extends State<BillingProducts> {
 
       _search.addListener(() {
 
-        if(_search.text == ''){
+        if(_search.text != ''){
 
           _loadBloc.add(SearchBillingProductsEvent(
             keyword: _search.text,
@@ -107,132 +107,130 @@ class _BillingProductsState extends State<BillingProducts> {
     return PopScope(
         canPop: false,
         onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.billingOutletsActivity, arguments: <String>[widget.date, widget.shift]),
-        child: BlocConsumer<LoadBloc,LoadState>(
-            bloc: _loadBloc,
-            listenWhen: (LoadState previous,LoadState current) => current is LoadActionState,
-            buildWhen: (LoadState previous,LoadState current) => current is !LoadActionState,
-            listener: (BuildContext context, LoadState state){},
-            builder: (BuildContext context, LoadState state){
-
-              switch(state.runtimeType){
-
-                case ProductLoadingState:
-                  return const Scaffold(
-                      body: Center(
-                          child: CircularProgressIndicator()
-                      )
-                  );
-
-                case LoadProductsSuccessState:
-
-                  final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
-
-                  return Scaffold(
-                      backgroundColor: AppColors.whiteColor,
-                      appBar: AppBar(
-                          leading: _appbarWidgets.leadingBackButton(
-                              onPressed: ()=> Navigator.pushNamed(context, RoutesName.billingOutletsActivity, arguments: <String>[widget.date, widget.shift])
+        child: Scaffold(
+            backgroundColor: AppColors.whiteColor,
+            appBar: AppBar(
+                leading: _appbarWidgets.leadingBackButton(
+                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.billingOutletsActivity, arguments: <String>[widget.date, widget.shift])
+                ),
+                centerTitle: true,
+                forceMaterialTransparency: true
+            ),
+            body: SingleChildScrollView(
+                child: Padding(
+                    padding: EdgeInsets.symmetric(
+                        vertical: MediaQuery.sizeOf(context).height * 0.01,
+                        horizontal: MediaQuery.sizeOf(context).width * 0.05
+                    ),
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          SizedBox(
+                              height: MediaQuery.sizeOf(context).height * 0.03
                           ),
-                          centerTitle: true,
-                          forceMaterialTransparency: true
-                      ),
-                      body: SingleChildScrollView(
-                          child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: MediaQuery.sizeOf(context).height * 0.01,
-                                  horizontal: MediaQuery.sizeOf(context).width * 0.05
-                              ),
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                          SizedBox(
+                              height: MediaQuery.sizeOf(context).height * 0.066,
+                              child: TextFormField(
+                                  focusNode: _searchFocus,
+                                  keyboardType: TextInputType.text,
+                                  controller: _search,
+                                  textInputAction: TextInputAction.done,
+                                  decoration: InputDecoration(
+                                      prefixIcon: Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: MediaQuery.sizeOf(context).height * 0.013
+                                          ),
+                                          child: SvgPicture.asset(
+                                              'assets/images/ic_search.svg'
+                                          )
+                                      ),
+                                      hintText: 'Search',
+                                      hintStyle: GoogleFonts.inter(
+                                          color: AppColors.outlineBorderColor,
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 12.sp
+                                      ),
+                                      border: outlinedBorder,
+                                      enabledBorder: outlinedBorder,
+                                      focusedBorder: outlinedBorder
+                                  ),
+                                  onFieldSubmitted: (String val){}
+                              )
+                          ),
+                          ListTile(
+                              tileColor: AppColors.whiteColor,
+                              title: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: <Widget>[
-                                    SizedBox(
-                                        height: MediaQuery.sizeOf(context).height * 0.03
-                                    ),
-                                    SizedBox(
-                                        height: MediaQuery.sizeOf(context).height * 0.066,
-                                        child: TextFormField(
-                                            focusNode: _searchFocus,
-                                            keyboardType: TextInputType.text,
-                                            controller: _search,
-                                            textInputAction: TextInputAction.done,
-                                            decoration: InputDecoration(
-                                                prefixIcon: Padding(
-                                                    padding: EdgeInsets.symmetric(
-                                                        vertical: MediaQuery.sizeOf(context).height * 0.013
-                                                    ),
-                                                    child: SvgPicture.asset(
-                                                        'assets/images/ic_search.svg'
-                                                    )
-                                                ),
-                                                hintText: 'Search',
-                                                hintStyle: GoogleFonts.inter(
-                                                    color: AppColors.outlineBorderColor,
-                                                    fontWeight: FontWeight.w400,
-                                                    fontSize: 12.sp
-                                                ),
-                                                border: outlinedBorder,
-                                                enabledBorder: outlinedBorder,
-                                                focusedBorder: outlinedBorder
-                                            ),
-                                            onFieldSubmitted: (String val){}
-                                        )
-                                    ),
-                                    ListTile(
-                                        tileColor: AppColors.whiteColor,
-                                        title: Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            children: <Widget>[
-                                              Text(
-                                                  widget.data.name.toString(),
-                                                  style: GoogleFonts.inter(
-                                                      fontSize: 12.sp,
-                                                      fontWeight: FontWeight.w400,
-                                                      color: AppColors.blackColor
-                                                  )
-                                              ),
-                                              Text(
-                                                  widget.data.storeId.toString(),
-                                                  style: GoogleFonts.inter(
-                                                      fontSize: 12.sp,
-                                                      fontWeight: FontWeight.w400,
-                                                      color: AppColors.blackColor.withOpacity(0.6)
-                                                  )
-                                              )
-                                            ]
-                                        ),
-                                        subtitle: Row(
-                                            children: <Widget>[
-                                              SvgPicture.asset(
-                                                  'assets/images/location_navigator.svg'
-                                              ),
-                                              Text(
-                                                  widget.data.location.toString(),
-                                                  style: GoogleFonts.inter(
-                                                      fontSize: 11.sp,
-                                                      fontWeight: FontWeight.w400,
-                                                      color: AppColors.primaryColor
-                                                  )
-                                              )
-                                            ]
-                                        )
-                                    ),
-                                    Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: MediaQuery.sizeOf(context).height * 0.015
-                                        ),
-                                        child: Divider(
-                                            color: AppColors.blackColor.withOpacity(0.2)
-                                        )
-                                    ),
                                     Text(
-                                        'Products List',
+                                        widget.data.name.toString(),
                                         style: GoogleFonts.inter(
                                             fontSize: 12.sp,
-                                            fontWeight: FontWeight.w500,
+                                            fontWeight: FontWeight.w400,
                                             color: AppColors.blackColor
                                         )
                                     ),
-                                    ListView.builder(
+                                    Text(
+                                        widget.data.storeId.toString(),
+                                        style: GoogleFonts.inter(
+                                            fontSize: 12.sp,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.blackColor.withOpacity(0.6)
+                                        )
+                                    )
+                                  ]
+                              ),
+                              subtitle: Row(
+                                  children: <Widget>[
+                                    SvgPicture.asset(
+                                        'assets/images/location_navigator.svg'
+                                    ),
+                                    Text(
+                                        widget.data.location.toString(),
+                                        style: GoogleFonts.inter(
+                                            fontSize: 11.sp,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.primaryColor
+                                        )
+                                    )
+                                  ]
+                              )
+                          ),
+                          Padding(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: MediaQuery.sizeOf(context).height * 0.015
+                              ),
+                              child: Divider(
+                                  color: AppColors.blackColor.withOpacity(0.2)
+                              )
+                          ),
+                          Text(
+                              'Products List',
+                              style: GoogleFonts.inter(
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.blackColor
+                              )
+                          ),
+                          BlocConsumer<LoadBloc,LoadState>(
+                              bloc: _loadBloc,
+                              listenWhen: (LoadState previous,LoadState current) => current is LoadActionState,
+                              buildWhen: (LoadState previous,LoadState current) => current is !LoadActionState,
+                              listener: (BuildContext context, LoadState state){},
+                              builder: (BuildContext context, LoadState state){
+
+                                switch(state.runtimeType){
+
+                                  case ProductLoadingState:
+                                    return const Center(
+                                        child: CircularProgressIndicator()
+                                    );
+
+                                  case LoadProductsSuccessState:
+
+                                    final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
+
+                                    return ListView.builder(
                                         padding: EdgeInsets.only(
                                             bottom: MediaQuery.sizeOf(context).height * 0.013
                                         ),
@@ -245,7 +243,7 @@ class _BillingProductsState extends State<BillingProducts> {
 
                                           return listValue.maxQuantity!.toInt() <= 0 ?
                                           const SizedBox() :
-                                            Padding(
+                                          Padding(
                                               padding: EdgeInsets.symmetric(
                                                   vertical: MediaQuery.sizeOf(context).height * 0.013
                                               ),
@@ -349,32 +347,65 @@ class _BillingProductsState extends State<BillingProducts> {
                                           );
 
                                         }
-                                    ),
-                                    BlocConsumer<SalesBloc,SalesState>(
-                                        bloc: _salesBloc,
-                                        listenWhen: (SalesState salesPrevious, SalesState salesCurrent) => salesCurrent is SalesActionState,
-                                        buildWhen: (SalesState salesPrevious, SalesState salesCurrent) => salesCurrent is !SalesActionState,
-                                        listener: (BuildContext context , SalesState salesState){
+                                    );
 
-                                          if(salesState is SalesSuccessNavigationState){
+                                  case ProductErrorState:
+                                    return const Center(
+                                        child: Text(
+                                            'something went wrong'
+                                        )
+                                    );
 
-                                            Navigator.pushNamed(context, RoutesName.updateSalesResponseActivity);
+                                  default:
+                                    return Container();
 
-                                          }
+                                }
 
-                                          if(salesState is SalesFailureToastState){
+                              }
+                          ),
+                          BlocConsumer<SalesBloc,SalesState>(
+                              bloc: _salesBloc,
+                              listenWhen: (SalesState salesPrevious, SalesState salesCurrent) => salesCurrent is SalesActionState,
+                              buildWhen: (SalesState salesPrevious, SalesState salesCurrent) => salesCurrent is !SalesActionState,
+                              listener: (BuildContext context , SalesState salesState){
 
-                                            Utils.flushBarMessage(
-                                                title: 'Error',
-                                                message: salesState.message,
-                                                context: context,
-                                                bgColor: AppColors.errorBgColor
-                                            );
+                                if(salesState is SalesSuccessNavigationState){
 
-                                          }
+                                  Navigator.pushNamed(context, RoutesName.updateSalesResponseActivity);
 
-                                        },
-                                        builder: (BuildContext context, SalesState salesState){
+                                }
+
+                                if(salesState is SalesFailureToastState){
+
+                                  Utils.flushBarMessage(
+                                      title: 'Error',
+                                      message: salesState.message,
+                                      context: context,
+                                      bgColor: AppColors.errorBgColor
+                                  );
+
+                                }
+
+                              },
+                              builder: (BuildContext context, SalesState salesState){
+
+                                return BlocConsumer<LoadBloc,LoadState>(
+                                    bloc: _loadBloc,
+                                    listenWhen: (LoadState previous,LoadState current) => current is LoadActionState,
+                                    buildWhen: (LoadState previous,LoadState current) => current is !LoadActionState,
+                                    listener: (BuildContext context, LoadState state){},
+                                    builder: (BuildContext context, LoadState state){
+
+                                      switch(state.runtimeType){
+
+                                        case ProductLoadingState:
+                                          return const Center(
+                                              child: CircularProgressIndicator()
+                                          );
+
+                                        case LoadProductsSuccessState:
+
+                                          final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
 
                                           return LoadingButton(
                                               title: 'Next',
@@ -417,27 +448,27 @@ class _BillingProductsState extends State<BillingProducts> {
                                               btnHeight: MediaQuery.sizeOf(context).height * 0.066
                                           );
 
-                                        }
-                                    )
-                                  ]
-                              )
+                                        case ProductErrorState:
+                                          return const Center(
+                                              child: Text(
+                                                  'something went wrong'
+                                              )
+                                          );
+
+                                        default:
+                                          return Container();
+
+                                      }
+
+                                    }
+                                );
+
+                              }
                           )
-                      )
-                  );
-
-                case ProductErrorState:
-                  return const Center(
-                      child: Text(
-                          'something went wrong'
-                      )
-                  );
-
-                default:
-                  return Container();
-
-              }
-
-            }
+                        ]
+                    )
+                )
+            )
         )
     );
 

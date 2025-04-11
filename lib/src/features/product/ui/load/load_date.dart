@@ -42,18 +42,18 @@ class _LoadDateState extends State<LoadDate> {
                   title: _appbarWidgets.appbarTitle(
                       title: 'Load'
                   ),
-                  actions: <Widget>[
-                    InkWell(
-                      onTap: ()=> Navigator.pushNamed(context, RoutesName.loadActivity),
-                      child: const Icon(
-                          Icons.list,
-                          color: AppColors.primaryColor
-                      )
-                    ),
-                    SizedBox(
-                        width: MediaQuery.sizeOf(context).width * 0.05
-                    )
-                  ],
+                  // actions: <Widget>[
+                  //   InkWell(
+                  //     onTap: ()=> Navigator.pushNamed(context, RoutesName.loadActivity),
+                  //     child: const Icon(
+                  //         Icons.list,
+                  //         color: AppColors.primaryColor
+                  //     )
+                  //   ),
+                  //   SizedBox(
+                  //       width: MediaQuery.sizeOf(context).width * 0.05
+                  //   )
+                  // ],
                   centerTitle: true,
                   forceMaterialTransparency: true
               ),

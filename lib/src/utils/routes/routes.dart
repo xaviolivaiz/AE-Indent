@@ -30,8 +30,6 @@ import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/employee_remaining_products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products.dart';
-import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_date.dart';
-import 'package:ae_indent/src/features/product/ui/remaining/remaining_products_shift.dart';
 import 'package:ae_indent/src/features/product/ui/update_outlet_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_product_response.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_outlets.dart';
@@ -166,29 +164,10 @@ class Routes{
             builder: (BuildContext context) => const UpdateProductResponse()
         );
 
-      case RoutesName.remainingProductDateActivity:
-        return MaterialPageRoute<RemainingProductsDate>(
-            builder: (BuildContext context) => RemainingProductsDate(
-              empId: settings.arguments.toString()
-            )
-        );
-
-      case RoutesName.remainingProductShiftActivity:
-        final List<String> args = settings.arguments as List<String>;
-        return MaterialPageRoute<RemainingProductsShift>(
-            builder: (BuildContext context) => RemainingProductsShift(
-              date: args.first,
-              empId: args.last
-            )
-        );
-
       case RoutesName.remainingProductActivity:
-        final List<String> args = settings.arguments as List<String>;
         return MaterialPageRoute<RemainingProducts>(
             builder: (BuildContext context) => RemainingProducts(
-              date: args.first,
-              shift: args[1],
-              empId: args.last
+              empId: settings.arguments.toString()
             )
         );
 

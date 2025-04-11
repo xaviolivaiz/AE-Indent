@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/features/product/bloc/remaining_products_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_event.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_state.dart';
@@ -9,19 +7,19 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
+import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 class RemainingProducts extends StatefulWidget {
 
-  final String date;
-  final String shift;
   final String empId;
 
-  const RemainingProducts({super.key, required this.date, required this.shift, required this.empId});
+  const RemainingProducts({super.key, required this.empId});
 
   @override
   State<RemainingProducts> createState() => _RemainingProductsState();
@@ -38,8 +36,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
     super.initState();
 
     _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
-      date: DateFormat.changeDateFormat(widget.date),
-      shift: widget.shift,
+      date: DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
+      shift: '1',
       empId: widget.empId
     ));
 
@@ -51,125 +49,206 @@ class _RemainingProductsState extends State<RemainingProducts> {
     return PopScope(
         canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
-      child: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
-          bloc: _remainingProductsBloc,
-          listener: (BuildContext context, RemainingProductsState state){},
-          builder: (BuildContext context, RemainingProductsState state){
+      child: Scaffold(
+          backgroundColor: AppColors.whiteColor,
+          appBar: AppBar(
+              surfaceTintColor: AppColors.whiteColor,
+              backgroundColor: AppColors.whiteColor,
+              leading: _appbarWidgets.leadingBackButton(
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
+              ),
+              title: _appbarWidgets.appbarTitle(
+                  title: 'Remaining Product'
+              ),
+              centerTitle: true,
+              forceMaterialTransparency: true
+          ),
+          body: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
+              bloc: _remainingProductsBloc,
+              listener: (BuildContext context, RemainingProductsState state){},
+              builder: (BuildContext context, RemainingProductsState state){
 
-            switch(state.runtimeType){
+                switch(state.runtimeType){
 
-              case RemainingProductsLoadingState:
-                return const Scaffold(
-                  backgroundColor: AppColors.whiteColor,
-                  body: Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primaryColor
-                      )
-                  )
-                );
+                  case RemainingProductsLoadingState:
+                    return const Center(
+                        child: CircularProgressIndicator(
+                            color: AppColors.primaryColor
+                        )
+                    );
 
-              case RemainingProductsSuccessState:
-                final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
-                return Scaffold(
-                    backgroundColor: AppColors.whiteColor,
-                    appBar: AppBar(
-                        leading: _appbarWidgets.leadingBackButton(
-                            onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
-                        ),
-                        title: _appbarWidgets.appbarTitle(
-                            title: 'Remaining Product'
-                        ),
-                        centerTitle: true,
-                        forceMaterialTransparency: true
-                    ),
-                    body: ListView.builder(
-                        itemCount: successState.items.data!.length,
+                  case RemainingProductsSuccessState:
+                    final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
+                    return Padding(
                         padding: EdgeInsets.symmetric(
-                            vertical: MediaQuery.sizeOf(context).height * 0.013,
-                            horizontal: MediaQuery.sizeOf(context).width * 0.05
+                            horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                            vertical: MediaQuery.sizeOf(context).height * 0.033
                         ),
-                        itemBuilder: (BuildContext context, int index){
-
-                          final Data listValue = successState.items.data![index];
-
-                          return Padding(
-                            padding: EdgeInsets.symmetric(
-                                vertical: MediaQuery.sizeOf(context).height * 0.018
-                            ),
-                            child: ListTile(
-                                tileColor: AppColors.productTileColor,
-                                leading: Container(
-                                    width: MediaQuery.sizeOf(context).width * 0.13,
-                                    height: double.infinity,
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: MediaQuery.sizeOf(context).height * 0.01
-                                    ),
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(18),
-                                        color: AppColors.productImageBgColor,
-                                      image: DecorationImage(
-                                          image: CachedNetworkImageProvider(
-                                              '${ApiUrls.imageUrl}${listValue.imageUrl}'
-                                          )
-                                      )
-                                    )
-                                ),
-                                title: Text(
-                                    listValue.productName.toString(),
-                                    style: GoogleFonts.inter(
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.w400,
-                                        color: AppColors.blackColor
-                                    )
-                                ),
-                                subtitle: Text(
-                                    listValue.productDetails.toString(),
-                                    style: GoogleFonts.inter(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primaryColor
-                                    )
-                                ),
-                                trailing: Container(
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                        color: AppColors.primaryColor,
-                                        borderRadius: BorderRadius.circular(8)
-                                    ),
-                                    width: MediaQuery.sizeOf(context).width * 0.25,
-                                    height: MediaQuery.sizeOf(context).height * 0.04,
-                                    child: Text(
-                                        'Remaining ${listValue.quantity}',
-                                        style: GoogleFonts.inter(
-                                            fontSize: 11.sp,
-                                            fontWeight: FontWeight.w500,
-                                            color: AppColors.whiteColor
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Container(
+                                  decoration: BoxDecoration(
+                                      color: AppColors.whiteColor,
+                                      borderRadius: BorderRadius.circular(10),
+                                      boxShadow: <BoxShadow>[
+                                        BoxShadow(
+                                            color: AppColors.calenderShadowColor.withOpacity(0.2),
+                                            offset: const Offset(0, 3),
+                                            blurRadius: 23
                                         )
-                                    )
-                                )
-                            )
-                          );
+                                      ]
+                                  ),
+                                  child: TableCalendar<dynamic>(
+                                      calendarFormat: CalendarFormat.twoWeeks,
+                                      daysOfWeekVisible: false,
+                                      onDaySelected: (DateTime date, DateTime events){
 
-                        }
-                    )
-                );
+                                        _remainingProductsBloc.add(FetchRemainingProductEvent(
+                                            date: date,
+                                            shift: _remainingProductsBloc.shift,
+                                            empId: widget.empId
+                                        ));
 
-              case RemainingProductsErrorState:
-                return const Scaffold(
-                    backgroundColor: AppColors.whiteColor,
-                  body: Center(
-                      child: Text(
-                          'something went wrong'
-                      )
-                  )
-                );
+                                      },
+                                      currentDay: _remainingProductsBloc.chosenDate,
+                                      focusedDay: DateTime.now(),
+                                      firstDay: DateTime(2023),
+                                      lastDay: DateTime(2222)
+                                  )
+                              ),
+                              SizedBox(
+                                  height: MediaQuery.sizeOf(context).height * 0.022
+                              ),
+                              AnimatedToggleSwitch<int>.size(
+                                  borderWidth: 1,
+                                  indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
+                                  height: MediaQuery.sizeOf(context).height * 0.033,
+                                  current: _remainingProductsBloc.shift,
+                                  style: ToggleStyle(
+                                      borderColor: AppColors.blackColor.withOpacity(0.2),
+                                      indicatorColor: AppColors.primaryColor,
+                                      backgroundColor: AppColors.whiteColor
+                                  ),
+                                  customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
 
-              default:
-                return Container();
+                                    return Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: MediaQuery.sizeOf(context).width * 0.01
+                                        ),
+                                        child: Text(
+                                            'Shift ${local.index + 1}',
+                                            style: GoogleFonts.inter(
+                                                fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
+                                                fontWeight: FontWeight.w400,
+                                                color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
+                                            )
+                                        )
+                                    );
 
-            }
+                                  },
+                                  values: const <int>[1,2],
+                                  onChanged: (int val){
 
-          }
+                                    _remainingProductsBloc.add(FetchRemainingProductEvent(
+                                        date: _remainingProductsBloc.chosenDate,
+                                        shift: val,
+                                        empId: widget.empId
+                                    ));
+
+                                  }
+                              ),
+                              SizedBox(
+                                  height: MediaQuery.sizeOf(context).height * 0.022
+                              ),
+                              ListView.builder(
+                                shrinkWrap: true,
+                                  itemCount: successState.items.data!.length,
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: MediaQuery.sizeOf(context).height * 0.013
+                                  ),
+                                  itemBuilder: (BuildContext context, int index){
+
+                                    final Data listValue = successState.items.data![index];
+
+                                    return Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: MediaQuery.sizeOf(context).height * 0.018
+                                        ),
+                                        child: ListTile(
+                                            tileColor: AppColors.productTileColor,
+                                            leading: Container(
+                                                width: MediaQuery.sizeOf(context).width * 0.13,
+                                                height: double.infinity,
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: MediaQuery.sizeOf(context).height * 0.01
+                                                ),
+                                                decoration: BoxDecoration(
+                                                    borderRadius: BorderRadius.circular(18),
+                                                    color: AppColors.productImageBgColor,
+                                                    image: DecorationImage(
+                                                        image: CachedNetworkImageProvider(
+                                                            '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                        )
+                                                    )
+                                                )
+                                            ),
+                                            title: Text(
+                                                listValue.productName.toString(),
+                                                style: GoogleFonts.inter(
+                                                    fontSize: 12.sp,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppColors.blackColor
+                                                )
+                                            ),
+                                            subtitle: Text(
+                                                listValue.productDetails.toString(),
+                                                style: GoogleFonts.inter(
+                                                    fontSize: 14.sp,
+                                                    fontWeight: FontWeight.w700,
+                                                    color: AppColors.primaryColor
+                                                )
+                                            ),
+                                            trailing: Container(
+                                                alignment: Alignment.center,
+                                                decoration: BoxDecoration(
+                                                    color: AppColors.primaryColor,
+                                                    borderRadius: BorderRadius.circular(8)
+                                                ),
+                                                width: MediaQuery.sizeOf(context).width * 0.25,
+                                                height: MediaQuery.sizeOf(context).height * 0.04,
+                                                child: Text(
+                                                    'Remaining ${listValue.quantity}',
+                                                    style: GoogleFonts.inter(
+                                                        fontSize: 11.sp,
+                                                        fontWeight: FontWeight.w500,
+                                                        color: AppColors.whiteColor
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    );
+
+                                  }
+                              )
+                            ]
+                        )
+                    );
+
+                  case RemainingProductsErrorState:
+                    return const Center(
+                        child: Text(
+                            'something went wrong'
+                        )
+                    );
+
+                  default:
+                    return Container();
+
+                }
+
+              }
+          )
       )
     );
 

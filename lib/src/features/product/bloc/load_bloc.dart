@@ -300,8 +300,8 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       items.data!.retainWhere((load_product_model.Data data){
 
-        final String name = data.productName!.toLowerCase();
-        final bool nameMatches = name.contains(event.keyword);
+        final String name = data.productName!.toString().toLowerCase();
+        final bool nameMatches = name.contains(event.keyword.toLowerCase());
 
         if (nameMatches == true) {
 

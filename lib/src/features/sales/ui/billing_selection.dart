@@ -5,7 +5,6 @@ import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -91,29 +90,14 @@ class _BillingSelectionState extends State<BillingSelection> {
                                 onDaySelected: (DateTime date, DateTime events)=> _salesBloc.add(DatePickedEvent(
                                     dateTime: date
                                 )),
-                                currentDay: _salesBloc.chosenDate,
+                                currentDay: DateTime.now(),
                                 focusedDay: DateTime.now(),
                                 firstDay: DateTime(2023),
                                 lastDay: DateTime(2222)
                             )
                         ),
                         ListTile(
-                            onTap: (){
-
-                              if(DateFormat.changeDateFormat(_salesBloc.chosenDate.toString().split(' ').first) == ''){
-
-                                Utils.toastMessage(
-                                    message: 'Pick date first',
-                                    bgColor: AppColors.errorBgColor
-                                );
-
-                              }else{
-
-                                Navigator.pushNamed(context, RoutesName.billingOutletsActivity, arguments: <String>[DateFormat.changeDateFormat(_salesBloc.chosenDate.toString().split(' ').first), '1']);
-
-                              }
-
-                            },
+                            onTap: ()=> Navigator.pushNamed(context, RoutesName.billingOutletsActivity, arguments: <String>[DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first), '1']),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(15)
                             ),
@@ -135,22 +119,7 @@ class _BillingSelectionState extends State<BillingSelection> {
                             height: MediaQuery.sizeOf(context).height * 0.03
                         ),
                         ListTile(
-                            onTap: (){
-
-                              if(DateFormat.changeDateFormat(_salesBloc.chosenDate.toString().split(' ').first) == ''){
-
-                                Utils.toastMessage(
-                                    message: 'Pick date first',
-                                    bgColor: AppColors.errorBgColor
-                                );
-
-                              }else{
-
-                                Navigator.pushNamed(context, RoutesName.billingOutletsActivity, arguments: <String>[DateFormat.changeDateFormat(_salesBloc.chosenDate.toString().split(' ').first), '2']);
-
-                              }
-
-                            },
+                            onTap: ()=> Navigator.pushNamed(context, RoutesName.billingOutletsActivity, arguments: <String>[DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first), '2']),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(15)
                             ),

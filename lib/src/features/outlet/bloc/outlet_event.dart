@@ -20,3 +20,11 @@ class DeleteOutletEvent extends OutletEvent{
   DeleteOutletEvent({required this.id});
 
 }
+
+class SearchOutletEvent extends OutletEvent{
+
+  final String keyword;
+
+  SearchOutletEvent({required this.keyword});
+
+}

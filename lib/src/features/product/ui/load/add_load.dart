@@ -12,7 +12,6 @@ import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
-import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -246,8 +245,8 @@ class _AddLoadState extends State<AddLoad> {
                                                           color: AppColors.blackColor
                                                       )
                                                   ),
-                                                  subtitle:Text(
-                                                      int.parse(listValue.price.toString()).inRupeesFormat(),
+                                                  subtitle: Text(
+                                                      '₹ ${listValue.price}',
                                                       style: GoogleFonts.inter(
                                                           fontSize: 16.sp,
                                                           fontWeight: FontWeight.w700,

@@ -18,8 +18,6 @@ class RoutesName{
   static const String addLoadActivity = 'add_load_activity';
   static const String updateOutletProductActivity = 'update_outlet_product_activity';
   static const String updateProductResponseActivity = 'update_product_response_activity';
-  static const String remainingProductDateActivity = 'remaining_product_date_activity';
-  static const String remainingProductShiftActivity = 'remaining_product_shift_activity';
   static const String remainingProductActivity = 'remaining_product_activity';
   static const String saleDateActivity = 'sales_date_activity';
   static const String salesShiftActivity = 'sales_shift_activity';
