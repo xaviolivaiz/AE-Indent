@@ -5,8 +5,9 @@ class AddProductModel {
   String? details;
   dynamic image;
   String? category;
+  String? quantity;
 
-  AddProductModel({this.name, this.price, this.details, this.image, this.category});
+  AddProductModel({this.name, this.price, this.details, this.image, this.category, this.quantity});
 
   AddProductModel.fromJson(Map<String, dynamic> json) {
 
@@ -15,6 +16,7 @@ class AddProductModel {
     details = json['details'];
     image = json['image'];
     category = json['category'];
+    quantity = json['quantity'];
 
   }
 
@@ -26,6 +28,7 @@ class AddProductModel {
     data['details'] = details;
     data['image'] = image;
     data['category'] = category;
+    data['quantity'] = quantity;
     return data;
 
   }

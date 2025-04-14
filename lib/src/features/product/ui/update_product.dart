@@ -1,23 +1,27 @@
+import 'dart:io';
+
 import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
-import 'package:ae_indent/src/models/api_models/add_product_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/update_product_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
+import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 
 class UpdateProduct extends StatefulWidget {
 
@@ -34,11 +38,58 @@ class _UpdateProductState extends State<UpdateProduct> {
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   final TextEditingController _productName = TextEditingController();
   final TextEditingController _price = TextEditingController();
+  final TextEditingController _category = TextEditingController();
   final FocusNode _productNameFocus = FocusNode();
   final FocusNode _priceFocus = FocusNode();
   final ProductBloc _productBloc = ProductBloc();
-  final TextEditingController _category = TextEditingController();
   final FocusNode _categoryFocus = FocusNode();
+  final ImagePicker _imagePicker = ImagePicker();
+
+  @override
+  void initState() {
+
+    super.initState();
+
+    _productName.text = widget.data.name.toString();
+    _category.text = widget.data.category.toString();
+    _price.text = widget.data.price.toString();
+    _productBloc.add(SwitchedEvent(
+        value: widget.data.details.toString().split(' ').last
+    ));
+
+  }
+
+  Future<void> _selectImages() async{
+
+    final XFile? selectedImage = await _imagePicker.pickImage(
+        source: ImageSource.gallery
+    );
+
+    if(selectedImage != null){
+
+      _productBloc.add(PickImageEvent(
+          image: selectedImage.path
+      ));
+
+    }
+
+  }
+
+  Future<void> _pickImageFromCamera() async{
+
+    final XFile? image = await _imagePicker.pickImage(
+        source: ImageSource.camera
+    );
+
+    if(image != null){
+
+      _productBloc.add(PickImageEvent(
+          image: image.path
+      ));
+
+    }
+
+  }
   
   @override
   void dispose() {
@@ -73,11 +124,11 @@ class _UpdateProductState extends State<UpdateProduct> {
             bloc: _productBloc,
             listenWhen: (ProductState previous, ProductState current) => current is ProductActionState,
             buildWhen: (ProductState previous, ProductState current) => current is !ProductActionState,
-            listener: (BuildContext context , ProductState state){
+            listener: (BuildContext context, ProductState state){
 
               if(state is SuccessNavigationState){
 
-                Navigator.pushNamed(context, RoutesName.addProductResponseActivity);
+                Navigator.pushNamed(context, RoutesName.updateProductResponseActivity);
 
               }
 
@@ -142,7 +193,6 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                 enabledBorder: outlinedBorder,
                                                 focusedBorder: outlinedBorder
                                             ),
-                                            // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                             onFieldSubmitted: (String val){
 
                                               Utils.fieldFocusChange(
@@ -179,7 +229,6 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                 enabledBorder: outlinedBorder,
                                                 focusedBorder: outlinedBorder
                                             ),
-                                            // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                             onFieldSubmitted: (String val){
 
                                               Utils.fieldFocusChange(
@@ -234,7 +283,6 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                         enabledBorder: outlinedBorder,
                                                         focusedBorder: outlinedBorder
                                                     ),
-                                                    // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                                     onFieldSubmitted: (String val){
 
                                                       Utils.fieldFocusChange(
@@ -326,6 +374,115 @@ class _UpdateProductState extends State<UpdateProduct> {
                                 SizedBox(
                                     height: MediaQuery.sizeOf(context).height * 0.033
                                 ),
+                                _productBloc.selectedImage == '' ?
+                                SizedBox(
+                                  width: double.infinity,
+                                    height: MediaQuery.sizeOf(context).height * 0.18,
+                                    child: Row(
+                                      children: <Widget>[
+                                        SizedBox(
+                                            width: MediaQuery.sizeOf(context).width / 2,
+                                            height: MediaQuery.sizeOf(context).height * 0.18,
+                                          child: CachedNetworkImage(
+                                            imageUrl: '${ApiUrls.imageUrl}${widget.data.image}'
+                                          )
+                                        ),
+                                        Container(
+                                          alignment: Alignment.center,
+                                            width: MediaQuery.sizeOf(context).width / 3,
+                                            height: MediaQuery.sizeOf(context).height * 0.18,
+                                            child: ListTile(
+                                              onTap: (){
+
+                                                showDialog(
+                                                    context: context,
+                                                    builder: (BuildContext context){
+
+                                                      return Dialog(
+                                                          insetPadding: const EdgeInsets.all(20),
+                                                          child: SizedBox(
+                                                              height: MediaQuery.sizeOf(context).height / 4,
+                                                              child: Column(
+                                                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                                                  children: <Widget>[
+                                                                    Text(
+                                                                        'Select Image From',
+                                                                        style: TextStyle(
+                                                                            fontWeight: FontWeight.w700,
+                                                                            fontSize: 16.00.sp,
+                                                                            color: AppColors.primaryColor
+                                                                        )
+                                                                    ),
+                                                                    Row(
+                                                                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                                                        children: <Widget>[
+                                                                          InkWell(
+                                                                              onTap: (){
+
+                                                                                _selectImages();
+
+                                                                                Navigator.pop(context);
+
+                                                                              },
+                                                                              child: Card(
+                                                                                  elevation: 5,
+                                                                                  child: Padding(
+                                                                                      padding: const EdgeInsets.all(8),
+                                                                                      child: Image.asset(
+                                                                                          'assets/images/gallery.png',
+                                                                                          height: MediaQuery.sizeOf(context).height * 0.1
+                                                                                      )
+                                                                                  )
+                                                                              )
+                                                                          ),
+                                                                          InkWell(
+                                                                              onTap: (){
+
+                                                                                _pickImageFromCamera();
+
+                                                                                Navigator.pop(context);
+
+                                                                              },
+                                                                              child: Card(
+                                                                                  elevation: 5,
+                                                                                  child: Padding(
+                                                                                      padding: const EdgeInsets.all(8),
+                                                                                      child: Image.asset(
+                                                                                          'assets/images/camera.png',
+                                                                                          height: MediaQuery.sizeOf(context).height * 0.1
+                                                                                      )
+                                                                                  )
+                                                                              )
+                                                                          )
+                                                                        ]
+                                                                    )
+                                                                  ]
+                                                              )
+                                                          )
+                                                      );
+
+                                                    }
+                                                );
+
+                                              },
+                                              contentPadding: EdgeInsets.zero,
+                                              leading: const Icon(
+                                                Icons.swap_horiz_outlined,
+                                                  color: AppColors.primaryColor
+                                              ),
+                                              title: Text(
+                                                'Change',
+                                                  style: GoogleFonts.inter(
+                                                      fontWeight: FontWeight.bold,
+                                                      fontSize: 12.00.sp,
+                                                      color: AppColors.primaryColor
+                                                  )
+                                              )
+                                            )
+                                        )
+                                      ]
+                                    )
+                                ) :
                                 InkWell(
                                     onTap: (){
 
@@ -354,7 +511,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                                 InkWell(
                                                                     onTap: (){
 
-                                                                      // _selectImages();
+                                                                      _selectImages();
 
                                                                       Navigator.pop(context);
 
@@ -373,7 +530,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                                 InkWell(
                                                                     onTap: (){
 
-                                                                      // _pickImageFromCamera();
+                                                                      _pickImageFromCamera();
 
                                                                       Navigator.pop(context);
 
@@ -410,10 +567,6 @@ class _UpdateProductState extends State<UpdateProduct> {
                                         ),
                                         child: Row(
                                             children: <Widget>[
-                                              _productBloc.selectedImage == '' ?
-                                              SvgPicture.asset(
-                                                  'assets/images/upload.svg'
-                                              ) :
                                               const Icon(
                                                   Icons.done,
                                                   color: AppColors.greenColor
@@ -422,10 +575,9 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                   width: MediaQuery.sizeOf(context).width * 0.03
                                               ),
                                               Text(
-                                                  _productBloc.selectedImage != '' ?
-                                                  'Image Selected' : 'Upload Product Picture',
+                                                  'Image Selected',
                                                   style: GoogleFonts.inter(
-                                                      color: _productBloc.selectedImage == '' ? AppColors.blackColor : AppColors.greenColor,
+                                                      color: AppColors.greenColor,
                                                       fontWeight: FontWeight.w500,
                                                       fontSize: 13.sp
                                                   )
@@ -441,13 +593,13 @@ class _UpdateProductState extends State<UpdateProduct> {
                   bottomNavigationBar: BottomAppBar(
                       color: Colors.transparent,
                       child: LoadingButton(
-                          title: 'Add Product',
+                          title: 'Update Product',
                           btnWidth: MediaQuery.sizeOf(context).width / 1.1,
                           btnHeight: MediaQuery.sizeOf(context).height * 0.066,
-                          loading: state is AddProductLoadingState ? true : false,
+                          loading: state is UpdateProductLoadingState ? true : false,
                           onPressed: () async{
 
-                            if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_productBloc.selectedImage) || FormValidation.isEmpty(_category.text)){
+                            if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_category.text)){
 
                               Utils.toastMessage(
                                   message: 'Please fill all fields',
@@ -456,16 +608,22 @@ class _UpdateProductState extends State<UpdateProduct> {
 
                             }else{
 
-                              final Map<String,dynamic> data = AddProductModel(
+                              final File file = await Utils.fileFromImageUrl('${ApiUrls.imageUrl}${widget.data.image}');
+
+                              final Map<String,dynamic> data = UpdateProductModel(
+                                id: widget.data.id!.toInt(),
                                   name: _productName.text,
                                   price: _price.text,
                                   details: '1 ${_productBloc.switchValue}',
-                                  image: await MultipartFile.fromFile(_productBloc.selectedImage),
-                                  category: _category.text
+                                  image: await MultipartFile.fromFile(
+                                      _productBloc.selectedImage == '' ? file.path : _productBloc.selectedImage
+                                  ),
+                                  category: _category.text,
+                                quantity: widget.data.quantity.toString()
                               ).toJson();
 
                               _productBloc.add(
-                                  AddProductEvent(
+                                  UpdateProductEvent(
                                       data: data
                                   )
                               );

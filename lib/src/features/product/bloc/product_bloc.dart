@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
@@ -42,9 +43,13 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
       final product_model.ProductsDataModel items = await _productRepository.fetchProducts();
 
-      emit(ProductSuccessState(items: items));
+      emit(ProductSuccessState(
+          items: items
+      ));
 
     }catch(e){
+
+      log(e.toString());
 
       emit(ProductErrorState(
           message: e.toString()
@@ -84,6 +89,8 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
       emit(ProductSuccessState(items: value));
 
     }).onError((Object? error, StackTrace stackTrace){
+
+      log(error.toString());
 
       emit(ProductErrorState(
         message: error.toString()
@@ -201,18 +208,18 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
   FutureOr<void> _updateProductEvent(UpdateProductEvent event, Emitter<ProductState> emit) async {
 
-    emit(AddProductLoadingState());
+    emit(UpdateProductLoadingState());
 
     final UpdateProductResponseModel response = await _productRepository.updateProduct(event.data);
 
     if(bool.parse(response.status.toString()) == true){
 
-      emit(AddProductSuccessState());
+      emit(UpdateProductSuccessState());
       emit(SuccessNavigationState());
 
     }else{
 
-      emit(AddProductErrorState());
+      emit(UpdateProductErrorState());
       emit(FailureToastState(
           message: response.message.toString()
       ));

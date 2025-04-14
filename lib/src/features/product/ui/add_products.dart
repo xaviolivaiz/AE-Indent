@@ -210,7 +210,6 @@ class _AddProductsState extends State<AddProducts> {
                                               enabledBorder: outlinedBorder,
                                               focusedBorder: outlinedBorder
                                           ),
-                                          // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                           onFieldSubmitted: (String val){
 
                                             Utils.fieldFocusChange(
@@ -265,7 +264,6 @@ class _AddProductsState extends State<AddProducts> {
                                                       enabledBorder: outlinedBorder,
                                                       focusedBorder: outlinedBorder
                                                   ),
-                                                  // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                                   onFieldSubmitted: (String val){
 
                                                     Utils.fieldFocusChange(
@@ -492,7 +490,8 @@ class _AddProductsState extends State<AddProducts> {
                               price: _price.text,
                               details: '1 ${_productBloc.switchValue}',
                               image: await MultipartFile.fromFile(_productBloc.selectedImage),
-                              category: _category.text
+                              category: _category.text,
+                            quantity: '1'
                           ).toJson();
 
                           _productBloc.add(

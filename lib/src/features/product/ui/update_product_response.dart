@@ -18,7 +18,7 @@ class _UpdateProductResponseState extends State<UpdateProductResponse> {
   void initState() {
 
     super.initState();
-    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity));
+    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.productsActivity));
 
   }
 
