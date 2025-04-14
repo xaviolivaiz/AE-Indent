@@ -57,3 +57,9 @@ class PickedImageState extends ProductState{}
 class SwitchedState extends ProductState{}
 
 class ChangedQuantityState extends ProductState{}
+
+class UpdateProductLoadingState extends ProductState{}
+
+class UpdateProductSuccessState extends ProductState{}
+
+class UpdateProductErrorState extends ProductState{}

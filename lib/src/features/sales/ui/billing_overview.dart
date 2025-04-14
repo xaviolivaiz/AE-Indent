@@ -172,7 +172,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                         )
                                     ),
                                     title: Text(
-                                        listValue.productDetails.toString(),
+                                        listValue.productName.toString(),
                                         style: GoogleFonts.inter(
                                             fontSize: 12.sp,
                                             fontWeight: FontWeight.w400,
@@ -226,7 +226,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                                 left: MediaQuery.sizeOf(context).width * 0.018
                                             ),
                                             child: Text(
-                                                '₹${widget.grandTotal}',
+                                                '₹${listValue.quantity!.toInt() * double.parse(listValue.productPrice.toString())}',
                                                 style: GoogleFonts.inter(
                                                     fontSize: 16.sp,
                                                     fontWeight: FontWeight.w700,
@@ -310,7 +310,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                   height: MediaQuery.sizeOf(context).height * 0.01
                               ),
                               Text(
-                                  'TOTAL BILL =   ₹${int.parse(widget.grandTotal) + int.parse(widget.pendingTotal)}',
+                                  'TOTAL BILL =   ₹${double.parse(widget.grandTotal) + double.parse(widget.pendingTotal)}',
                                   style: GoogleFonts.inter(
                                       fontSize: 16.sp,
                                       fontWeight: FontWeight.w600,
@@ -359,7 +359,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                     bgColor: AppColors.errorBgColor
                                 );
 
-                              }else if(int.parse(_cash.text) > (int.parse(widget.grandTotal) + int.parse(widget.pendingTotal))){
+                              }else if(int.parse(_cash.text) > (double.parse(widget.grandTotal) + double.parse(widget.pendingTotal))){
 
                                 Utils.toastMessage(
                                     message: 'Received cash cannot be higher than total amount',
@@ -377,7 +377,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                     outletStoreId: widget.data.outletStoreId,
                                     cash: _cash.text,
                                     shift: widget.data.shift,
-                                    balance: (int.parse(widget.data.balance.toString()) - int.parse(_cash.text)).toString(),
+                                    balance: (double.parse(widget.data.balance.toString()) - int.parse(_cash.text)).toString(),
                                     total: widget.data.total,
                                     empId: widget.data.empId
                                 );

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:ae_indent/src/features/auth/reposiory/auth_repository.dart';
+import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -221,7 +221,7 @@ class _BillingProductsState extends State<BillingProducts> {
 
                                 switch(state.runtimeType){
 
-                                  case ProductLoadingState:
+                                  case LoadProductsLoadingState:
                                     return const Center(
                                         child: CircularProgressIndicator()
                                     );
@@ -267,19 +267,19 @@ class _BillingProductsState extends State<BillingProducts> {
                                                   ),
                                                   title: Text(
                                                       listValue.productName.toString(),
-                                                      style: GoogleFonts.inter(
-                                                          fontSize: 12.sp,
-                                                          fontWeight: FontWeight.w400,
-                                                          color: AppColors.blackColor
-                                                      )
+                                                    style: GoogleFonts.inter(
+                                                        fontSize: 16.sp,
+                                                        fontWeight: FontWeight.w700,
+                                                        color: AppColors.primaryColor
+                                                    )
                                                   ),
                                                   subtitle: RichText(
                                                       text: TextSpan(
                                                           text: listValue.productDetails,
                                                           style: GoogleFonts.inter(
-                                                              fontSize: 16.sp,
-                                                              fontWeight: FontWeight.w700,
-                                                              color: AppColors.primaryColor
+                                                              fontSize: 12.sp,
+                                                              fontWeight: FontWeight.w400,
+                                                              color: AppColors.blackColor
                                                           ),
                                                           children: <InlineSpan>[
                                                             TextSpan(
@@ -287,7 +287,7 @@ class _BillingProductsState extends State<BillingProducts> {
                                                                 style: GoogleFonts.inter(
                                                                     fontSize: 12.sp,
                                                                     fontWeight: FontWeight.w400,
-                                                                    color: AppColors.primaryColor
+                                                                    color: AppColors.blackColor
                                                                 )
                                                             )
                                                           ]
@@ -324,7 +324,7 @@ class _BillingProductsState extends State<BillingProducts> {
                                                                     UpdateSalesLoadProductsValue(
                                                                         itemId: listValue.id!.toInt(),
                                                                         newQuantity: val == '' || val == '0' ? 0 : int.parse(val),
-                                                                        totalProductPrice: int.parse(val == '' || val == '0' ? '0' : val) * int.parse(listValue.productPrice.toString())
+                                                                        totalProductPrice: double.parse(val == '' || val == '0' ? '0' : val) * double.parse(listValue.productPrice.toString())
                                                                     )
                                                                 );
 
@@ -349,7 +349,7 @@ class _BillingProductsState extends State<BillingProducts> {
                                         }
                                     );
 
-                                  case ProductErrorState:
+                                  case LoadProductErrorState:
                                     return const Center(
                                         child: Text(
                                             'something went wrong'
@@ -363,112 +363,116 @@ class _BillingProductsState extends State<BillingProducts> {
 
                               }
                           ),
-                          BlocConsumer<SalesBloc,SalesState>(
-                              bloc: _salesBloc,
-                              listenWhen: (SalesState salesPrevious, SalesState salesCurrent) => salesCurrent is SalesActionState,
-                              buildWhen: (SalesState salesPrevious, SalesState salesCurrent) => salesCurrent is !SalesActionState,
-                              listener: (BuildContext context , SalesState salesState){
-
-                                if(salesState is SalesSuccessNavigationState){
-
-                                  Navigator.pushNamed(context, RoutesName.updateSalesResponseActivity);
-
-                                }
-
-                                if(salesState is SalesFailureToastState){
-
-                                  Utils.flushBarMessage(
-                                      title: 'Error',
-                                      message: salesState.message,
-                                      context: context,
-                                      bgColor: AppColors.errorBgColor
-                                  );
-
-                                }
-
-                              },
-                              builder: (BuildContext context, SalesState salesState){
-
-                                return BlocConsumer<LoadBloc,LoadState>(
-                                    bloc: _loadBloc,
-                                    listenWhen: (LoadState previous,LoadState current) => current is LoadActionState,
-                                    buildWhen: (LoadState previous,LoadState current) => current is !LoadActionState,
-                                    listener: (BuildContext context, LoadState state){},
-                                    builder: (BuildContext context, LoadState state){
-
-                                      switch(state.runtimeType){
-
-                                        case ProductLoadingState:
-                                          return const Center(
-                                              child: CircularProgressIndicator()
-                                          );
-
-                                        case LoadProductsSuccessState:
-
-                                          final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
-
-                                          return LoadingButton(
-                                              title: 'Next',
-                                              onPressed: (){
-
-                                                final List<Data> productData = <Data>[];
-
-                                                for(int i=0; i<successState.items.data!.length; i++){
-
-                                                  if(_loadBloc.selectedSaleIds.contains(successState.items.data![i].id!.toInt())){
-
-                                                    productData.add(successState.items.data![i]);
-
-                                                  }
-
-                                                }
-
-                                                _authRepository.fetchSavedUser().then((UserDataModel val){
-
-                                                  final AddSaleModel data = AddSaleModel(
-                                                      productDetails: jsonEncode(productData),
-                                                      date: widget.date,
-                                                      outletName: widget.data.name,
-                                                      outletNumber: widget.data.number,
-                                                      outletLocation: widget.data.location,
-                                                      outletStoreId: widget.data.storeId,
-                                                      cash: '',
-                                                      shift: widget.shift,
-                                                      balance: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
-                                                      total: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
-                                                      empId: val.empId
-                                                  );
-
-                                                  Navigator.pushNamed(context, RoutesName.billingOverviewActivity, arguments: <dynamic>[data, productData, _loadBloc.grandTotal.toString(), _loadBloc.pendingAmount.toString()]);
-
-                                                });
-
-                                              },
-                                              btnWidth: double.infinity,
-                                              btnHeight: MediaQuery.sizeOf(context).height * 0.066
-                                          );
-
-                                        case ProductErrorState:
-                                          return const Center(
-                                              child: Text(
-                                                  'something went wrong'
-                                              )
-                                          );
-
-                                        default:
-                                          return Container();
-
-                                      }
-
-                                    }
-                                );
-
-                              }
+                          SizedBox(
+                              height: MediaQuery.sizeOf(context).height * 0.05
                           )
                         ]
                     )
                 )
-            )
+            ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+          floatingActionButton: BlocConsumer<SalesBloc,SalesState>(
+              bloc: _salesBloc,
+              listenWhen: (SalesState salesPrevious, SalesState salesCurrent) => salesCurrent is SalesActionState,
+              buildWhen: (SalesState salesPrevious, SalesState salesCurrent) => salesCurrent is !SalesActionState,
+              listener: (BuildContext context , SalesState salesState){
+
+                if(salesState is SalesSuccessNavigationState){
+
+                  Navigator.pushNamed(context, RoutesName.updateSalesResponseActivity);
+
+                }
+
+                if(salesState is SalesFailureToastState){
+
+                  Utils.flushBarMessage(
+                      title: 'Error',
+                      message: salesState.message,
+                      context: context,
+                      bgColor: AppColors.errorBgColor
+                  );
+
+                }
+
+              },
+              builder: (BuildContext context, SalesState salesState){
+
+                return BlocConsumer<LoadBloc,LoadState>(
+                    bloc: _loadBloc,
+                    listenWhen: (LoadState previous,LoadState current) => current is LoadActionState,
+                    buildWhen: (LoadState previous,LoadState current) => current is !LoadActionState,
+                    listener: (BuildContext context, LoadState state){},
+                    builder: (BuildContext context, LoadState state){
+
+                      switch(state.runtimeType){
+
+                        case ProductLoadingState:
+                          return const Center(
+                              child: CircularProgressIndicator()
+                          );
+
+                        case LoadProductsSuccessState:
+
+                          final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
+
+                          return LoadingButton(
+                              title: 'Next',
+                              btnWidth: MediaQuery.sizeOf(context).width / 1.1,
+                              btnHeight: MediaQuery.sizeOf(context).height * 0.066,
+                              onPressed: (){
+
+                                final List<Data> productData = <Data>[];
+
+                                for(int i=0; i<successState.items.data!.length; i++){
+
+                                  if(_loadBloc.selectedSaleIds.contains(successState.items.data![i].id!.toInt())){
+
+                                    productData.add(successState.items.data![i]);
+
+                                  }
+
+                                }
+
+                                _authRepository.fetchSavedUser().then((UserDataModel val){
+
+                                  final AddSaleModel data = AddSaleModel(
+                                      productDetails: jsonEncode(productData),
+                                      date: widget.date,
+                                      outletName: widget.data.name,
+                                      outletNumber: widget.data.number,
+                                      outletLocation: widget.data.location,
+                                      outletStoreId: widget.data.storeId,
+                                      cash: '',
+                                      shift: widget.shift,
+                                      balance: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
+                                      total: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
+                                      empId: val.empId
+                                  );
+
+                                  Navigator.pushNamed(context, RoutesName.billingOverviewActivity, arguments: <dynamic>[data, productData, _loadBloc.grandTotal.toString(), _loadBloc.pendingAmount.toString()]);
+
+                                });
+
+                              }
+                          );
+
+                        case ProductErrorState:
+                          return const Center(
+                              child: Text(
+                                  'something went wrong'
+                              )
+                          );
+
+                        default:
+                          return Container();
+
+                      }
+
+                    }
+                );
+
+              }
+          )
         )
     );
 

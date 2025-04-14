@@ -186,7 +186,7 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                                               height: MediaQuery.sizeOf(context).height * 0.007
                                           ),
                                           Text(
-                                              _salesBloc.cashTotal.inRupeesFormat(),
+                                              '₹ ${_salesBloc.cashTotal}',
                                               style: GoogleFonts.inter(
                                                   fontSize: 36.sp,
                                                   fontWeight: FontWeight.w700,
@@ -321,16 +321,6 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                       body: Center(
                           child: Text(
                               'something went wrong'
-                          )
-                      )
-                  );
-
-                case SalesFilteredProductFetchState:
-                  return const Scaffold(
-                      backgroundColor: AppColors.whiteColor,
-                      body: Center(
-                          child: CircularProgressIndicator(
-                              color: AppColors.primaryColor
                           )
                       )
                   );

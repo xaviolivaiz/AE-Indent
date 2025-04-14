@@ -30,7 +30,7 @@ import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/employee_remaining_products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products.dart';
-import 'package:ae_indent/src/features/product/ui/update_outlet_product.dart';
+import 'package:ae_indent/src/features/product/ui/update_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_product_response.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_outlets.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_overview.dart';
@@ -47,6 +47,7 @@ import 'package:ae_indent/src/models/api_models/add_sale_model.dart' as add_sale
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as employee_data;
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_data;
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlets_data;
+import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_data;
 import 'package:ae_indent/src/models/api_models/registration_data_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -152,10 +153,10 @@ class Routes{
             )
         );
 
-      case RoutesName.updateOutletProductActivity:
-        return MaterialPageRoute<UpdateOutletProduct>(
-            builder: (BuildContext context) => UpdateOutletProduct(
-              empId: settings.arguments.toString()
+      case RoutesName.updateProductActivity:
+        return MaterialPageRoute<UpdateProduct>(
+            builder: (BuildContext context) => UpdateProduct(
+              data: settings.arguments as product_data.Data
             )
         );
 

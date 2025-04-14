@@ -248,7 +248,7 @@ class _SalesOutletDetailState extends State<SalesOutletDetail> {
                                       )
                                   ),
                                   Text(
-                                      _salesBloc.totalDetailValue.inRupeesFormat(),
+                                      '₹ ${_salesBloc.totalDetailValue}',
                                       style: GoogleFonts.inter(
                                           fontSize: 16.sp,
                                           fontWeight: FontWeight.w600,

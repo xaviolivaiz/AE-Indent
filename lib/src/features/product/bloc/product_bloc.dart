@@ -6,6 +6,7 @@ import 'package:ae_indent/src/features/product/repository/product_repository.dar
 import 'package:ae_indent/src/models/api_models/add_product_response.dart';
 import 'package:ae_indent/src/models/api_models/delete_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_model;
+import 'package:ae_indent/src/models/api_models/update_product_response_model.dart';
 import 'package:bloc/bloc.dart';
 
 class ProductBloc extends Bloc<ProductEvent,ProductState>{
@@ -20,23 +21,36 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
     on<PickImageEvent>(_pickImageEvent);
     on<SwitchedEvent>(_switchedEvent);
     on<UpdateLoadProductsValue>(_updateLoadProductsValue);
+    on<UpdateProductEvent>(_updateProductEvent);
   }
 
   String _selectedImage = '';
   String _switchValue = 'Gram';
   final List<String> _ddList = <String>['Gram','Litre', 'Piece', 'Box'];
+  final List<int> _selectedProductIds = <int>[];
 
   String get selectedImage => _selectedImage;
   String get switchValue => _switchValue;
   List<String> get ddList => _ddList;
+  List<int> get selectedProductIds => _selectedProductIds;
 
   FutureOr<void> _productInitialFetchEvent(ProductsInitialFetchEvent event, Emitter<ProductState> emit) async {
 
     emit(ProductLoadingState());
 
-    final product_model.ProductsDataModel items = await _productRepository.fetchProducts();
+    try{
 
-    emit(ProductSuccessState(items: items));
+      final product_model.ProductsDataModel items = await _productRepository.fetchProducts();
+
+      emit(ProductSuccessState(items: items));
+
+    }catch(e){
+
+      emit(ProductErrorState(
+          message: e.toString()
+      ));
+
+    }
 
   }
 
@@ -151,6 +165,12 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
         if (item.id == event.itemId) {
 
+          if(!_selectedProductIds.contains(event.itemId)){
+
+            _selectedProductIds.add(item.id!.toInt());
+
+          }
+
           return product_model.Data(
               id: item.id,
               name: item.name,
@@ -173,6 +193,28 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
           items: product_model.ProductsDataModel(
             data: updatedItems
           )
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _updateProductEvent(UpdateProductEvent event, Emitter<ProductState> emit) async {
+
+    emit(AddProductLoadingState());
+
+    final UpdateProductResponseModel response = await _productRepository.updateProduct(event.data);
+
+    if(bool.parse(response.status.toString()) == true){
+
+      emit(AddProductSuccessState());
+      emit(SuccessNavigationState());
+
+    }else{
+
+      emit(AddProductErrorState());
+      emit(FailureToastState(
+          message: response.message.toString()
       ));
 
     }

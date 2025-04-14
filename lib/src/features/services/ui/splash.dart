@@ -1,4 +1,4 @@
-import 'package:ae_indent/src/features/auth/reposiory/auth_repository.dart';
+import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';

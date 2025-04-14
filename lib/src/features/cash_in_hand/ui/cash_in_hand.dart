@@ -186,7 +186,7 @@ class _CashInHandState extends State<CashInHand> {
                                               height: MediaQuery.sizeOf(context).height * 0.007
                                           ),
                                           Text(
-                                              _salesBloc.cashTotal.inRupeesFormat(),
+                                              '₹ ${_salesBloc.cashTotal}',
                                               style: GoogleFonts.inter(
                                                   fontSize: 36.sp,
                                                   fontWeight: FontWeight.w700,

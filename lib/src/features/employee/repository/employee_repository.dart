@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/delete_employee_response_model.dart';
@@ -64,8 +62,6 @@ class EmployeeRepository{
       return response = UpdatedEmployeeResponseModel.fromJson(response);
 
     }catch(e){
-
-      log(e.toString());
 
       rethrow;
 

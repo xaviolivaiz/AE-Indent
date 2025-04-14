@@ -24,14 +24,14 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
   }
 
   DateTime _chosenDate = DateTime.now();
-  int _cashTotal = 0;
-  int _balance = 0;
-  int _totalDetailValue = 0;
+  double _cashTotal = 0;
+  double _balance = 0;
+  double _totalDetailValue = 0;
 
   DateTime get chosenDate => _chosenDate;
-  int get cashTotal => _cashTotal;
-  int get balance => _balance;
-  int get totalDetailValue => _totalDetailValue;
+  double get cashTotal => _cashTotal;
+  double get balance => _balance;
+  double get totalDetailValue => _totalDetailValue;
 
   FutureOr<void> _datePickedEvent(DatePickedEvent event, Emitter<SalesState> emit) async {
 
@@ -75,7 +75,7 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
   FutureOr<void> _salesFilteredProductEvent(SalesFilteredProductEvent event, Emitter<SalesState> emit) async {
 
-    emit(SalesFilteredProductFetchState());
+    emit(SalesFilteredProductLoadingState());
 
     _cashTotal = 0;
     _balance = 0;
@@ -86,8 +86,8 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
       for(int i=0; i<response.data!.length; i++){
 
-        _cashTotal += int.parse(response.data![i].cash.toString());
-        _balance += int.parse(response.data![i].balance.toString());
+        _cashTotal += double.parse(response.data![i].cash.toString());
+        _balance += double.parse(response.data![i].balance.toString());
 
       }
 
@@ -98,9 +98,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     }catch(e){
 
       emit(SalesFilteredProductErrorState(
-          message: e.toString()
-      ));
-      emit(SalesFailureToastState(
           message: e.toString()
       ));
 
@@ -121,8 +118,8 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
       for(int i=0; i<response.data!.length; i++){
 
-        _cashTotal += int.parse(response.data![i].cash.toString());
-        _balance += int.parse(response.data![i].balance.toString());
+        _cashTotal += double.parse(response.data![i].cash.toString());
+        _balance += double.parse(response.data![i].balance.toString());
 
       }
 
@@ -133,9 +130,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     }catch(e){
 
       emit(SalesOutletDetailErrorState(
-          message: e.toString()
-      ));
-      emit(SalesFailureToastState(
           message: e.toString()
       ));
 
@@ -161,7 +155,7 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
       for(int i=0; i<response.data!.length; i++){
 
-        _totalDetailValue += int.parse(response.data![i].quantity.toString()) * int.parse(response.data![i].productPrice.toString());
+        _totalDetailValue += int.parse(response.data![i].quantity.toString()) * double.parse(response.data![i].productPrice.toString());
 
       }
 

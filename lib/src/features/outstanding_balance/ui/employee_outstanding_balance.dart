@@ -186,7 +186,7 @@ class _EmployeeOutstandingBalanceState extends State<EmployeeOutstandingBalance>
                                               height: MediaQuery.sizeOf(context).height * 0.007
                                           ),
                                           Text(
-                                              _salesBloc.balance.inRupeesFormat(),
+                                              '₹ ${_salesBloc.balance}',
                                               style: GoogleFonts.inter(
                                                   fontSize: 36.sp,
                                                   fontWeight: FontWeight.w700,

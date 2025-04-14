@@ -60,8 +60,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
               title: _appbarWidgets.appbarTitle(
                   title: 'Remaining Product'
               ),
-              centerTitle: true,
-              forceMaterialTransparency: true
+              centerTitle: true
           ),
           body: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
               bloc: _remainingProductsBloc,
@@ -161,75 +160,77 @@ class _RemainingProductsState extends State<RemainingProducts> {
                               SizedBox(
                                   height: MediaQuery.sizeOf(context).height * 0.022
                               ),
-                              ListView.builder(
-                                shrinkWrap: true,
-                                  itemCount: successState.items.data!.length,
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: MediaQuery.sizeOf(context).height * 0.013
-                                  ),
-                                  itemBuilder: (BuildContext context, int index){
+                              Expanded(
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                    itemCount: successState.items.data!.length,
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: MediaQuery.sizeOf(context).height * 0.013
+                                    ),
+                                    itemBuilder: (BuildContext context, int index){
 
-                                    final Data listValue = successState.items.data![index];
+                                      final Data listValue = successState.items.data![index];
 
-                                    return Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: MediaQuery.sizeOf(context).height * 0.018
-                                        ),
-                                        child: ListTile(
-                                            tileColor: AppColors.productTileColor,
-                                            leading: Container(
-                                                width: MediaQuery.sizeOf(context).width * 0.13,
-                                                height: double.infinity,
-                                                padding: EdgeInsets.symmetric(
-                                                    vertical: MediaQuery.sizeOf(context).height * 0.01
-                                                ),
-                                                decoration: BoxDecoration(
-                                                    borderRadius: BorderRadius.circular(18),
-                                                    color: AppColors.productImageBgColor,
-                                                    image: DecorationImage(
-                                                        image: CachedNetworkImageProvider(
-                                                            '${ApiUrls.imageUrl}${listValue.imageUrl}'
-                                                        )
-                                                    )
-                                                )
-                                            ),
-                                            title: Text(
-                                                listValue.productName.toString(),
-                                                style: GoogleFonts.inter(
-                                                    fontSize: 12.sp,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppColors.blackColor
-                                                )
-                                            ),
-                                            subtitle: Text(
-                                                listValue.productDetails.toString(),
-                                                style: GoogleFonts.inter(
-                                                    fontSize: 14.sp,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: AppColors.primaryColor
-                                                )
-                                            ),
-                                            trailing: Container(
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                    color: AppColors.primaryColor,
-                                                    borderRadius: BorderRadius.circular(8)
-                                                ),
-                                                width: MediaQuery.sizeOf(context).width * 0.25,
-                                                height: MediaQuery.sizeOf(context).height * 0.04,
-                                                child: Text(
-                                                    'Remaining ${listValue.quantity}',
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 11.sp,
-                                                        fontWeight: FontWeight.w500,
-                                                        color: AppColors.whiteColor
-                                                    )
-                                                )
-                                            )
-                                        )
-                                    );
+                                      return Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: MediaQuery.sizeOf(context).height * 0.018
+                                          ),
+                                          child: ListTile(
+                                              tileColor: AppColors.productTileColor,
+                                              leading: Container(
+                                                  width: MediaQuery.sizeOf(context).width * 0.13,
+                                                  height: double.infinity,
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: MediaQuery.sizeOf(context).height * 0.01
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                      borderRadius: BorderRadius.circular(18),
+                                                      color: AppColors.productImageBgColor,
+                                                      image: DecorationImage(
+                                                          image: CachedNetworkImageProvider(
+                                                              '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                          )
+                                                      )
+                                                  )
+                                              ),
+                                              title: Text(
+                                                  listValue.productName.toString(),
+                                                  style: GoogleFonts.inter(
+                                                      fontSize: 12.sp,
+                                                      fontWeight: FontWeight.w400,
+                                                      color: AppColors.blackColor
+                                                  )
+                                              ),
+                                              subtitle: Text(
+                                                  listValue.productDetails.toString(),
+                                                  style: GoogleFonts.inter(
+                                                      fontSize: 14.sp,
+                                                      fontWeight: FontWeight.w700,
+                                                      color: AppColors.primaryColor
+                                                  )
+                                              ),
+                                              trailing: Container(
+                                                  alignment: Alignment.center,
+                                                  decoration: BoxDecoration(
+                                                      color: AppColors.primaryColor,
+                                                      borderRadius: BorderRadius.circular(8)
+                                                  ),
+                                                  width: MediaQuery.sizeOf(context).width * 0.25,
+                                                  height: MediaQuery.sizeOf(context).height * 0.04,
+                                                  child: Text(
+                                                      'Remaining ${listValue.quantity}',
+                                                      style: GoogleFonts.inter(
+                                                          fontSize: 11.sp,
+                                                          fontWeight: FontWeight.w500,
+                                                          color: AppColors.whiteColor
+                                                      )
+                                                  )
+                                              )
+                                          )
+                                      );
 
-                                  }
+                                    }
+                                )
                               )
                             ]
                         )

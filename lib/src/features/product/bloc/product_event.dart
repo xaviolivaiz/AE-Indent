@@ -62,3 +62,11 @@ class UpdateLoadProductsValue extends ProductEvent {
   UpdateLoadProductsValue({required this.itemId, required this.newQuantity});
 
 }
+
+class UpdateProductEvent extends ProductEvent{
+
+  final Map<String,dynamic> data;
+
+  UpdateProductEvent({required this.data});
+
+}

@@ -4,7 +4,6 @@ import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
-import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
@@ -186,7 +185,7 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                               height: MediaQuery.sizeOf(context).height * 0.007
                                           ),
                                           Text(
-                                              _salesBloc.balance.inRupeesFormat(),
+                                              '₹ ${_salesBloc.balance}',
                                               style: GoogleFonts.inter(
                                                   fontSize: 36.sp,
                                                   fontWeight: FontWeight.w700,

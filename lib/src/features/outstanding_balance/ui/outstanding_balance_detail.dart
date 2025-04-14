@@ -4,8 +4,6 @@ import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
-import 'package:ae_indent/src/utils/extensions.dart';
-import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -208,7 +206,7 @@ class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
                                                     )
                                                 ),
                                                 trailing: Text(
-                                                    int.parse(successState.items.data![index].balance.toString()).inRupeesFormat(),
+                                                    '₹ ${successState.items.data![index].balance}',
                                                     style: GoogleFonts.inter(
                                                         fontSize: 12.sp,
                                                         fontWeight: FontWeight.w700,
@@ -251,7 +249,7 @@ class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
                                 )
                             ),
                             Text(
-                                int.parse(_salesBloc.balance.toString()).inRupeesFormat(),
+                                '₹ ${_salesBloc.balance}',
                                 style: GoogleFonts.inter(
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.w500,

@@ -1,4 +1,3 @@
-import 'package:ae_indent/src/models/api_models/products_data_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -25,15 +24,6 @@ class AddLoadSelectedCategoryEvent extends LoadEvent{
   final String category;
 
   AddLoadSelectedCategoryEvent({required this.category});
-
-}
-
-class AddLoadSelectedProductEvent extends LoadEvent{
-
-  final int index;
-  final Data products;
-
-  AddLoadSelectedProductEvent({required this.index, required this.products});
 
 }
 
@@ -67,7 +57,7 @@ class UpdateSalesLoadProductsValue extends LoadEvent {
 
   final int itemId;
   final int newQuantity;
-  final int totalProductPrice;
+  final double totalProductPrice;
 
   UpdateSalesLoadProductsValue({required this.itemId, required this.newQuantity, required this.totalProductPrice});
 

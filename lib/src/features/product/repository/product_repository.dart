@@ -7,6 +7,7 @@ import 'package:ae_indent/src/models/api_models/delete_load_product_response_mod
 import 'package:ae_indent/src/models/api_models/delete_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/update_product_response_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 
 class ProductRepository{
@@ -139,6 +140,21 @@ class ProductRepository{
 
       dynamic response = await _apiService.getQueryApiResponse(ApiUrls.loadBillingProductsEndPoint, <String, String>{'date': date, 'shift' : shift});
       return response = LoadProductsDataModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<UpdateProductResponseModel> updateProduct(Map<String,dynamic> data) async {
+
+    try{
+
+      dynamic response = await _apiService.getPutFormApiResponse('${ApiUrls.productsActionEndPoint}/${data["id"]}/', data);
+      return response = UpdateProductResponseModel.fromJson(response);
 
     }catch (e){
 

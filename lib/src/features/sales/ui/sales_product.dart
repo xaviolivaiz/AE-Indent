@@ -339,7 +339,7 @@ class _SalesProductState extends State<SalesProduct> {
                                                                   UpdateSalesLoadProductsValue(
                                                                       itemId: listValue.id!.toInt(),
                                                                       newQuantity: val == '' || val == '0' ? 0 : int.parse(val),
-                                                                      totalProductPrice: int.parse(val == '' || val == '0' ? '0' : val) * int.parse(listValue.productPrice.toString())
+                                                                      totalProductPrice: double.parse(val == '' || val == '0' ? '0' : val) * double.parse(listValue.productPrice.toString())
                                                                   )
                                                               );
 

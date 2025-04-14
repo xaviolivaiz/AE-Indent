@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
-import 'package:ae_indent/src/features/auth/reposiory/auth_repository.dart';
+import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/models/api_models/login_response_model.dart';
 import 'package:ae_indent/src/models/api_models/registration_response_model.dart';
 import 'package:ae_indent/src/models/api_models/send_otp_response_model.dart';

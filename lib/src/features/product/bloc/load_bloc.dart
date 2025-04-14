@@ -8,7 +8,6 @@ import 'package:ae_indent/src/models/api_models/add_load_product_response_model.
 import 'package:ae_indent/src/models/api_models/delete_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_product_model;
 import 'package:ae_indent/src/models/api_models/outlet_pending_data_model.dart';
-import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product;
 import 'package:bloc/bloc.dart';
 
 class LoadBloc extends Bloc<LoadEvent,LoadState>{
@@ -20,7 +19,6 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
     on<AddLoadDatePickedEvent>(_addLoadDatePickedEvent);
     on<AddLoadSelectedFormatEvent>(_addLoadSelectedFormatEvent);
     on<AddLoadSelectedCategoryEvent>(_addLoadSelectedCategoryEvent);
-    on<AddLoadSelectedProductEvent>(_addLoadSelectedProductEvent);
     on<AddLoadProductEvent>(_addLoadProductEvent);
     on<LoadProductsFetchEvent>(_loadProductFetchEvent);
     on<DeleteLoadProductEvent>(_deleteLoadProductEvent);
@@ -32,20 +30,16 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
   DateTime _chosenDate = DateTime.now();
   String _selectedFormat = 'L';
   String _selectedCategory = '';
-  final List<int> _selectedIndexes = <int>[];
-  final List<product.Data> _selectedProducts = <product.Data>[];
-  int _grandTotal = 0;
+  double _grandTotal = 0;
   final List<int> _selectedSaleIds = <int>[];
-  int _pendingAmount = 0;
+  double _pendingAmount = 0;
 
   DateTime get chosenDate => _chosenDate;
   String get selectedFormat => _selectedFormat;
   String get selectedCategory => _selectedCategory;
-  List<int> get selectedIndexes => _selectedIndexes;
-  List<product.Data> get selectedProducts => _selectedProducts;
-  int get grandTotal => _grandTotal;
+  double get grandTotal => _grandTotal;
   List<int> get selectedSaleIds => _selectedSaleIds;
-  int get pendingAmount => _pendingAmount;
+  double get pendingAmount => _pendingAmount;
 
   FutureOr<void> _addLoadDatePickedEvent(AddLoadDatePickedEvent event, Emitter<LoadState> emit) async {
 
@@ -68,24 +62,6 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
     _selectedCategory = event.category;
 
     emit(AddLoadSelectedCategoryState());
-
-  }
-
-  FutureOr<void> _addLoadSelectedProductEvent(AddLoadSelectedProductEvent event, Emitter<LoadState> emit) async {
-
-   if(_selectedIndexes.contains(event.index)){
-
-     _selectedProducts.remove(event.products);
-     _selectedIndexes.remove(event.index);
-
-   }else{
-
-     _selectedProducts.add(event.products);
-     _selectedIndexes.add(event.index);
-
-   }
-
-    emit(AddLoadSelectedProductState());
 
   }
 
@@ -126,7 +102,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
           'emp_id' : event.empId
         });
 
-        _pendingAmount = int.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+        _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
 
       }
 
@@ -226,7 +202,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
           if(_selectedSaleIds.contains(item.id)){
 
-            _grandTotal += int.parse(item.totalProductPrice.toString());
+            _grandTotal += double.parse(item.totalProductPrice.toString());
 
           }
 
@@ -259,7 +235,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
           'emp_id' : event.empId
         });
 
-        _pendingAmount = int.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+        _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
 
       }
 
@@ -292,7 +268,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
           'emp_id' : event.empId
         });
 
-        _pendingAmount = int.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+        _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
 
       }
 
