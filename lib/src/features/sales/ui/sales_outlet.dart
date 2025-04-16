@@ -31,7 +31,9 @@ class _SalesOutletState extends State<SalesOutlet> {
   void initState() {
 
     super.initState();
-    _outletBloc.add(OutletInitialFetchEvent());
+    _outletBloc.add(OutletInitialFetchEvent(
+        isAdmin: false
+    ));
 
   }
 

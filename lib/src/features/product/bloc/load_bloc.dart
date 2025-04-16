@@ -239,7 +239,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       }
 
-      final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift);
+      final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift, event.empId);
 
       emit(LoadProductsSuccessState(
           items: items
@@ -272,7 +272,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       }
 
-      final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift);
+      final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift, event.empId);
 
       items.data!.retainWhere((load_product_model.Data data){
 

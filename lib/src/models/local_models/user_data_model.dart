@@ -9,6 +9,7 @@ class UserDataModel {
   String? empId;
   String? mobile;
   String? address;
+  String? ownerId;
   String? updated;
   String? created;
 
@@ -22,6 +23,7 @@ class UserDataModel {
         this.empId,
         this.mobile,
         this.address,
+        this.ownerId,
         this.updated,
         this.created});
 
@@ -36,6 +38,7 @@ class UserDataModel {
     empId = json['emp_id'];
     mobile = json['mobile'];
     address = json['address'];
+    ownerId = json['owner_id'];
     updated = json['updated'];
     created = json['created'];
 
@@ -53,6 +56,7 @@ class UserDataModel {
     data['emp_id'] = empId;
     data['mobile'] = mobile;
     data['address'] = address;
+    data['owner_id'] = ownerId;
     data['updated'] = updated;
     data['created'] = created;
     return data;

@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:developer';
 
+import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
 import 'package:ae_indent/src/features/product/repository/product_repository.dart';
@@ -8,11 +8,13 @@ import 'package:ae_indent/src/models/api_models/add_product_response.dart';
 import 'package:ae_indent/src/models/api_models/delete_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_model;
 import 'package:ae_indent/src/models/api_models/update_product_response_model.dart';
+import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:bloc/bloc.dart';
 
 class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
   final ProductRepository _productRepository = ProductRepository();
+  final AuthRepository _authRepository = AuthRepository();
 
   ProductBloc() : super(ProductInitialState()){
     on<ProductsInitialFetchEvent>(_productInitialFetchEvent);
@@ -29,6 +31,7 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
   String _switchValue = 'Gram';
   final List<String> _ddList = <String>['Gram','Litre', 'Piece', 'Box'];
   final List<int> _selectedProductIds = <int>[];
+  String _ownerId = '';
 
   String get selectedImage => _selectedImage;
   String get switchValue => _switchValue;
@@ -41,15 +44,25 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
     try{
 
-      final product_model.ProductsDataModel items = await _productRepository.fetchProducts();
+      await _authRepository.fetchSavedUser().then((UserDataModel value) async{
 
-      emit(ProductSuccessState(
-          items: items
-      ));
+        _ownerId = value.empId.toString();
+
+        final product_model.ProductsDataModel items = await _productRepository.fetchProducts(value.empId.toString());
+
+        emit(ProductSuccessState(
+            items: items
+        ));
+
+      }).onError((Object? err, StackTrace trace){
+
+        emit(ProductErrorState(
+            message: err.toString()
+        ));
+
+      });
 
     }catch(e){
-
-      log(e.toString());
 
       emit(ProductErrorState(
           message: e.toString()
@@ -63,7 +76,7 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
     emit(ProductLoadingState());
 
-    await _productRepository.fetchProducts().then((product_model.ProductsDataModel value){
+    await _productRepository.fetchProducts(_ownerId).then((product_model.ProductsDataModel value){
 
       value.data!.retainWhere((product_model.Data data){
 
@@ -89,8 +102,6 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
       emit(ProductSuccessState(items: value));
 
     }).onError((Object? error, StackTrace stackTrace){
-
-      log(error.toString());
 
       emit(ProductErrorState(
         message: error.toString()

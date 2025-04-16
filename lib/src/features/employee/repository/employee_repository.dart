@@ -9,11 +9,11 @@ class EmployeeRepository{
 
   final BaseApiService _apiService = NetworkApiService();
 
-  Future<EmployeeDataModel> fetchEmployees() async {
+  Future<EmployeeDataModel> fetchEmployees(String ownerId) async {
 
     try{
 
-      dynamic response = await _apiService.getApiResponse(ApiUrls.employeesEndPoint);
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.ownerEmployeesEndPoint, <String, String>{'owner_id' : ownerId});
       return response = EmployeeDataModel.fromJson(response);
 
     }catch (e){
@@ -24,11 +24,11 @@ class EmployeeRepository{
 
   }
 
-  Future<EmployeeDataModel> fetchRecentEmployees() async {
+  Future<EmployeeDataModel> fetchRecentEmployees(String ownerId) async {
 
     try{
 
-      dynamic response = await _apiService.getApiResponse(ApiUrls.recentEmployeesEndPoint);
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.recentEmployeesEndPoint, <String, String>{'owner_id' : ownerId});
       return response = EmployeeDataModel.fromJson(response);
 
     }catch (e){

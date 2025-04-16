@@ -14,11 +14,11 @@ class ProductRepository{
 
   final BaseApiService _apiService = NetworkApiService();
 
-  Future<ProductsDataModel> fetchProducts() async {
+  Future<ProductsDataModel> fetchProducts(String ownerId) async {
 
     try{
 
-      dynamic response = await _apiService.getApiResponse(ApiUrls.productsEndPoint);
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.ownerProductEndPoint, <String, String>{'owner_id' : ownerId});
       return response = ProductsDataModel.fromJson(response);
 
     }catch (e){
@@ -134,11 +134,11 @@ class ProductRepository{
 
   }
 
-  Future<LoadProductsDataModel> fetchLoadBillingProducts(String date, String shift) async {
+  Future<LoadProductsDataModel> fetchLoadBillingProducts(String date, String shift, String empId) async {
 
     try{
 
-      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.loadBillingProductsEndPoint, <String, String>{'date': date, 'shift' : shift});
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.ownerLoadBillingProductsEndPoint, <String, String>{'date': date, 'shift' : shift, 'emp_id' : empId});
       return response = LoadProductsDataModel.fromJson(response);
 
     }catch (e){

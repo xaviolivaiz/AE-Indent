@@ -29,7 +29,9 @@ class _OutletState extends State<Outlet> {
   void initState() {
 
     super.initState();
-    _outletBloc.add(OutletInitialFetchEvent());
+    _outletBloc.add(OutletInitialFetchEvent(
+      isAdmin: true
+    ));
 
   }
 

@@ -9,11 +9,11 @@ class OutletRepository{
 
   final BaseApiService _apiService = NetworkApiService();
 
-  Future<OutletsDataModel> fetchOutlets() async {
+  Future<OutletsDataModel> fetchOutlets(String ownerId) async {
 
     try{
 
-      dynamic response = await _apiService.getApiResponse(ApiUrls.outletsEndPoint);
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.ownerOutletsEndPoint, <String, String>{'owner_id' : ownerId});
       return response = OutletsDataModel.fromJson(response);
 
     }catch (e){

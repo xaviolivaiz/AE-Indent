@@ -49,6 +49,7 @@ class Data {
   String? storeId;
   String? updated;
   String? created;
+  String? ownerId;
 
   Data(
       {this.id,
@@ -57,7 +58,9 @@ class Data {
         this.number,
         this.storeId,
         this.updated,
-        this.created});
+        this.created,
+        this.ownerId
+      });
 
   Data.fromJson(Map<String, dynamic> json) {
 
@@ -66,6 +69,7 @@ class Data {
     location = json['location'];
     number = json['number'];
     storeId = json['storeId'];
+    ownerId = json['owner_id'];
     updated = json['updated'];
     created = json['created'];
 
@@ -79,6 +83,7 @@ class Data {
     data['location'] = location;
     data['number'] = number;
     data['storeId'] = storeId;
+    data['owner_id'] = ownerId;
     data['updated'] = updated;
     data['created'] = created;
     return data;

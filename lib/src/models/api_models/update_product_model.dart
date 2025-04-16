@@ -7,8 +7,9 @@ class UpdateProductModel {
   dynamic image;
   String? category;
   String? quantity;
+  String? ownerId;
 
-  UpdateProductModel({this.id, this.name, this.price, this.details, this.image, this.category, this.quantity});
+  UpdateProductModel({this.id, this.name, this.price, this.details, this.image, this.category, this.quantity, this.ownerId});
 
   UpdateProductModel.fromJson(Map<String, dynamic> json) {
 
@@ -19,6 +20,7 @@ class UpdateProductModel {
     image = json['image'];
     category = json['category'];
     quantity = json['quantity'];
+    ownerId = json['owner_id'];
 
   }
 
@@ -32,6 +34,7 @@ class UpdateProductModel {
     data['image'] = image;
     data['category'] = category;
     data['quantity'] = quantity;
+    data['owner_id'] = ownerId;
     return data;
 
   }

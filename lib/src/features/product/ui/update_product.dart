@@ -619,7 +619,8 @@ class _UpdateProductState extends State<UpdateProduct> {
                                       _productBloc.selectedImage == '' ? file.path : _productBloc.selectedImage
                                   ),
                                   category: _category.text,
-                                quantity: widget.data.quantity.toString()
+                                quantity: widget.data.quantity.toString(),
+                                ownerId: widget.data.ownerId
                               ).toJson();
 
                               _productBloc.add(

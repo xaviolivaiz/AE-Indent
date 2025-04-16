@@ -1,16 +1,19 @@
 import 'dart:async';
 
+import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_event.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_state.dart';
 import 'package:ae_indent/src/features/employee/repository/employee_repository.dart';
 import 'package:ae_indent/src/models/api_models/delete_employee_response_model.dart';
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/models/api_models/updated_employee_response_model.dart' as updated_data;
+import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:bloc/bloc.dart';
 
 class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
 
   final EmployeeRepository _employeeRepository = EmployeeRepository();
+  final AuthRepository _authRepository = AuthRepository();
 
   EmployeeBloc() : super(EmployeeInitialState()){
     on<PickImageEvent>(_pickImageEvent);
@@ -26,6 +29,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
   String _selectedImage = '';
   bool _isEditEnabled = false;
   bool _isEmptyValidation = false;
+  String _ownerId = '';
 
   String get selectedImage => _selectedImage;
   bool get isEditEnabled => _isEditEnabled;
@@ -45,19 +49,27 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
 
     try{
 
-      final EmployeeDataModel items = await _employeeRepository.fetchEmployees();
+      await _authRepository.fetchSavedUser().then((UserDataModel value) async{
 
-      emit(EmployeeSuccessState(
-          items: items
-      ));
+        _ownerId = value.empId.toString();
+
+        final EmployeeDataModel items = await _employeeRepository.fetchEmployees(value.empId.toString());
+
+        emit(EmployeeSuccessState(
+            items: items
+        ));
+
+      }).onError((Object? err, StackTrace trace){
+
+        emit(EmployeeErrorState(
+            message: err.toString()
+        ));
+
+      });
 
     }catch(e){
 
       emit(EmployeeErrorState(
-          message: e.toString()
-      ));
-
-      emit(FailureToastState(
           message: e.toString()
       ));
 
@@ -69,7 +81,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
 
     emit(EmployeeLoadingState());
 
-    await _employeeRepository.fetchEmployees().then((EmployeeDataModel value){
+    await _employeeRepository.fetchEmployees(_ownerId).then((EmployeeDataModel value){
 
       value.data!.retainWhere((Data items){
 
@@ -115,19 +127,27 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
 
     try{
 
-      final EmployeeDataModel items = await _employeeRepository.fetchRecentEmployees();
+      await _authRepository.fetchSavedUser().then((UserDataModel value) async{
 
-      emit(EmployeeSuccessState(
-          items: items
-      ));
+        _ownerId = value.empId.toString();
+
+        final EmployeeDataModel items = await _employeeRepository.fetchRecentEmployees(value.empId.toString());
+
+        emit(EmployeeSuccessState(
+            items: items
+        ));
+
+      }).onError((Object? err, StackTrace trace){
+
+        emit(EmployeeErrorState(
+            message: err.toString()
+        ));
+
+      });
 
     }catch(e){
 
       emit(EmployeeErrorState(
-          message: e.toString()
-      ));
-
-      emit(FailureToastState(
           message: e.toString()
       ));
 

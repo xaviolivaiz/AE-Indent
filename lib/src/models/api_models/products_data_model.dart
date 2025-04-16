@@ -47,6 +47,7 @@ class Data {
   int? quantity;
   String? updated;
   String? created;
+  String? ownerId;
 
   Data(
       {this.id,
@@ -57,7 +58,9 @@ class Data {
         this.image,
         this.quantity,
         this.updated,
-        this.created});
+        this.created,
+        this.ownerId
+      });
 
   Data.fromJson(Map<String, dynamic> json) {
 
@@ -70,6 +73,7 @@ class Data {
     quantity = int.parse(json['quantity'].toString());
     updated = json['updated'];
     created = json['created'];
+    ownerId = json['owner_id'];
 
   }
 
@@ -85,6 +89,7 @@ class Data {
     data['quantity'] = quantity;
     data['updated'] = updated;
     data['created'] = created;
+    data['owner_id'] = ownerId;
     return data;
 
   }

@@ -34,19 +34,24 @@ class _BillingOutletsState extends State<BillingOutlets> {
   void initState() {
 
     super.initState();
-    _outletBloc.add(OutletInitialFetchEvent());
+    _outletBloc.add(OutletInitialFetchEvent(
+      isAdmin: false
+    ));
 
     _search.addListener(() {
 
       if(_search.text != ''){
 
         _outletBloc.add(SearchOutletEvent(
-            keyword: _search.text
+            keyword: _search.text,
+            isAdmin: false
         ));
 
       }else{
 
-        _outletBloc.add(OutletInitialFetchEvent());
+        _outletBloc.add(OutletInitialFetchEvent(
+            isAdmin: false
+        ));
 
       }
 

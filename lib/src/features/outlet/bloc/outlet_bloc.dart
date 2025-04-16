@@ -1,16 +1,19 @@
 import 'dart:async';
 
+import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
 import 'package:ae_indent/src/features/outlet/repository/outlet_repository.dart';
 import 'package:ae_indent/src/models/api_models/create_outlet_response_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_outlet_response_model.dart';
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlet_model;
+import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:bloc/bloc.dart';
 
 class OutletBloc extends Bloc<OutletEvent,OutletState>{
 
   final OutletRepository _outletRepository = OutletRepository();
+  final AuthRepository _authRepository = AuthRepository();
 
   OutletBloc() : super(OutletInitialState()){
     on<OutletInitialFetchEvent>(_outletInitialFetchEvent);
@@ -19,13 +22,53 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
     on<SearchOutletEvent>(_searchOutletEvent);
   }
 
+  String _ownerId = '';
+
   FutureOr<void> _outletInitialFetchEvent(OutletInitialFetchEvent event, Emitter<OutletState> emit) async {
 
     emit(OutletLoadingState());
 
-    final outlet_model.OutletsDataModel items = await _outletRepository.fetchOutlets();
+    try{
 
-    emit(OutletSuccessState(items: items));
+      await _authRepository.fetchSavedUser().then((UserDataModel value) async{
+
+        if(event.isAdmin){
+
+          _ownerId = value.empId.toString();
+
+          final outlet_model.OutletsDataModel items = await _outletRepository.fetchOutlets(value.empId.toString());
+
+          emit(OutletSuccessState(
+              items: items
+          ));
+
+        }else{
+
+          _ownerId = value.ownerId.toString();
+
+          final outlet_model.OutletsDataModel items = await _outletRepository.fetchOutlets(value.ownerId.toString());
+
+          emit(OutletSuccessState(
+              items: items
+          ));
+
+        }
+
+      }).onError((Object? err, StackTrace trace){
+
+        emit(OutletErrorState(
+            message: err.toString()
+        ));
+
+      });
+
+    }catch(e){
+
+      emit(OutletErrorState(
+          message: e.toString()
+      ));
+
+    }
 
   }
 
@@ -83,7 +126,7 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
 
     try{
 
-      final outlet_model.OutletsDataModel items = await _outletRepository.fetchOutlets().then((outlet_model.OutletsDataModel value){
+      final outlet_model.OutletsDataModel items = await _outletRepository.fetchOutlets(_ownerId).then((outlet_model.OutletsDataModel value){
 
         value.data!.retainWhere((outlet_model.Data data){
 

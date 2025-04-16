@@ -53,6 +53,7 @@ class Data {
   String? address;
   String? updated;
   String? created;
+  String? ownerId;
 
   Data(
       {this.id,
@@ -64,6 +65,7 @@ class Data {
         this.empId,
         this.mobile,
         this.address,
+        this.ownerId,
         this.updated,
         this.created});
 
@@ -78,6 +80,7 @@ class Data {
     empId = json['emp_id'];
     mobile = json['mobile'];
     address = json['address'];
+    ownerId = json['owner_id'];
     updated = json['updated'];
     created = json['created'];
 
@@ -95,6 +98,7 @@ class Data {
     data['emp_id'] = empId;
     data['mobile'] = mobile;
     data['address'] = address;
+    data['owner_id'] = ownerId;
     data['updated'] = updated;
     data['created'] = created;
     return data;

@@ -830,7 +830,11 @@ class _EditEmployeeState extends State<EditEmployee> {
                                         email: _email.text,
                                         password: _password.text,
                                         type: 'employee',
-                                        image: await MultipartFile.fromFile(_employeeBloc.selectedImage == '' ? file.path : _employeeBloc.selectedImage)
+                                        image: await MultipartFile.fromFile(_employeeBloc.selectedImage == '' ? file.path : _employeeBloc.selectedImage),
+                                      empId: widget.data.empId.toString(),
+                                      mobile: widget.data.mobile,
+                                      address: widget.data.address,
+                                      ownerId: widget.data.ownerId
                                     );
 
                                     _employeeBloc.add(UpdateEmployeeEvent(

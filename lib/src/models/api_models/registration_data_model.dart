@@ -7,9 +7,10 @@ class RegistrationDataModel {
   dynamic image;
   String? empId;
   String? mobile;
+  String? ownerId;
   String? address;
 
-  RegistrationDataModel({this.name, this.email, this.password, this.type, this.image, this.empId, this.mobile, this.address});
+  RegistrationDataModel({this.name, this.email, this.password, this.type, this.image, this.empId, this.mobile, this.address, this.ownerId});
 
   RegistrationDataModel.fromJson(Map<String, dynamic> json) {
 
@@ -21,6 +22,7 @@ class RegistrationDataModel {
     empId = json['emp_id'];
     mobile = json['mobile'];
     address = json['address'];
+    ownerId = json['owner_id'];
 
   }
 
@@ -35,6 +37,7 @@ class RegistrationDataModel {
     data['emp_id'] = empId;
     data['mobile'] = mobile;
     data['address'] = address;
+    data['owner_id'] = ownerId;
     return data;
 
   }

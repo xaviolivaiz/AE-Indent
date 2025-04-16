@@ -3,7 +3,13 @@ import 'package:meta/meta.dart';
 @immutable
 abstract class OutletEvent{}
 
-class OutletInitialFetchEvent extends OutletEvent{}
+class OutletInitialFetchEvent extends OutletEvent{
+
+  final bool isAdmin;
+
+  OutletInitialFetchEvent({required this.isAdmin});
+
+}
 
 class AddOutletEvent extends OutletEvent{
 
@@ -24,7 +30,8 @@ class DeleteOutletEvent extends OutletEvent{
 class SearchOutletEvent extends OutletEvent{
 
   final String keyword;
+  final bool isAdmin;
 
-  SearchOutletEvent({required this.keyword});
+  SearchOutletEvent({required this.isAdmin, required this.keyword});
 
 }

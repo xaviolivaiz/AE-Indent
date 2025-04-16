@@ -6,8 +6,12 @@ class UpdateEmployeeModel {
   String? password;
   dynamic image;
   String? type;
+  String? empId;
+  String? mobile;
+  String? ownerId;
+  String? address;
 
-  UpdateEmployeeModel({this.id, this.name, this.email, this.password, this.image, this.type});
+  UpdateEmployeeModel({this.id, this.name, this.email, this.password, this.image, this.type, this.empId, this.mobile, this.address, this.ownerId});
 
   UpdateEmployeeModel.fromJson(Map<String, dynamic> json) {
 
@@ -17,6 +21,10 @@ class UpdateEmployeeModel {
     password = json['password'];
     image = json['image'];
     type = json['type'];
+    empId = json['emp_id'];
+    mobile = json['mobile'];
+    address = json['address'];
+    ownerId = json['owner_id'];
 
   }
 
@@ -29,6 +37,10 @@ class UpdateEmployeeModel {
     data['password'] = password;
     data['image'] = image;
     data['type'] = type;
+    data['emp_id'] = empId;
+    data['mobile'] = mobile;
+    data['address'] = address;
+    data['owner_id'] = ownerId;
     return data;
 
   }
