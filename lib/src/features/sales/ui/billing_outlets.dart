@@ -34,6 +34,7 @@ class _BillingOutletsState extends State<BillingOutlets> {
   void initState() {
 
     super.initState();
+
     _outletBloc.add(OutletInitialFetchEvent(
       isAdmin: false
     ));

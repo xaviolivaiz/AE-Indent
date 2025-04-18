@@ -195,7 +195,7 @@ class _LoadState extends State<Load> {
 
                                   switch(state.runtimeType){
 
-                                    case ProductLoadingState:
+                                    case LoadProductsLoadingState:
                                       return const Center(
                                           child: CircularProgressIndicator()
                                       );
@@ -302,7 +302,7 @@ class _LoadState extends State<Load> {
                                           }
                                       );
 
-                                    case ProductErrorState:
+                                    case LoadProductErrorState:
                                       return const Center(
                                           child: Text(
                                               'something went wrong'

@@ -22,6 +22,7 @@ import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balanc
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance_detail.dart';
 import 'package:ae_indent/src/features/product/ui/add_product_response.dart';
 import 'package:ae_indent/src/features/product/ui/add_products.dart';
+import 'package:ae_indent/src/features/product/ui/adjust_price.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load_response.dart';
 import 'package:ae_indent/src/features/product/ui/load/load.dart';
@@ -36,11 +37,6 @@ import 'package:ae_indent/src/features/sales/ui/billing_outlets.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_overview.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_products.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_selection.dart';
-import 'package:ae_indent/src/features/sales/ui/sales_date.dart';
-import 'package:ae_indent/src/features/sales/ui/sales_outlet.dart';
-import 'package:ae_indent/src/features/sales/ui/sales_outlet_detail.dart';
-import 'package:ae_indent/src/features/sales/ui/sales_product.dart';
-import 'package:ae_indent/src/features/sales/ui/sales_shift.dart';
 import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_model.dart' as add_sale_data;
@@ -172,57 +168,9 @@ class Routes{
             )
         );
 
-      case RoutesName.saleDateActivity:
-        return MaterialPageRoute<SalesDate>(
-            builder: (BuildContext context) => SalesDate(
-              empId: settings.arguments.toString()
-            )
-        );
-
-      case RoutesName.salesShiftActivity:
-        final List<String> args = settings.arguments as List<String>;
-        return MaterialPageRoute<SalesShift>(
-            builder: (BuildContext context) => SalesShift(
-              date: args.first,
-              empId: args.last
-            )
-        );
-
-      case RoutesName.salesOutletActivity:
-        final List<String> args = settings.arguments as List<String>;
-        return MaterialPageRoute<SalesOutlet>(
-            builder: (BuildContext context) => SalesOutlet(
-                date: args.first,
-                shift: args[1],
-              empId: args.last
-            )
-        );
-
-      case RoutesName.salesProductActivity:
-        final List<dynamic> args = settings.arguments as List<dynamic>;
-        return MaterialPageRoute<SalesProduct>(
-            builder: (BuildContext context) => SalesProduct(
-              date: args[0],
-              shift: args[1],
-              data: args[2],
-              empId: args[3]
-            )
-        );
-
       case RoutesName.updateSalesResponseActivity:
         return MaterialPageRoute<UpdateSalesResponse>(
             builder: (BuildContext context) => const UpdateSalesResponse()
-        );
-
-      case RoutesName.salesOutletDetailActivity:
-        final List<dynamic> args = settings.arguments as List<dynamic>;
-        return MaterialPageRoute<SalesOutletDetail>(
-            builder: (BuildContext context) => SalesOutletDetail(
-                date: args[0],
-                shift: args[1],
-                outlet: args[2] as outlets_data.Data,
-              empId: args[3]
-            )
         );
 
       case RoutesName.cashInHandActivity:
@@ -365,6 +313,13 @@ class Routes{
       case RoutesName.addLoadResponseActivity:
         return MaterialPageRoute<AddLoadResponse>(
             builder: (BuildContext context) => const AddLoadResponse()
+        );
+
+      case RoutesName.adjustPriceActivity:
+        return MaterialPageRoute<AdjustPrice>(
+            builder: (BuildContext context) => AdjustPrice(
+              outletName: settings.arguments.toString()
+            )
         );
 
       default:

@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
+import 'package:ae_indent/src/features/product/repository/adjust_price_repository.dart';
 import 'package:ae_indent/src/features/product/repository/outlet_pending_repository.dart';
 import 'package:ae_indent/src/features/product/repository/product_repository.dart';
 import 'package:ae_indent/src/models/api_models/add_load_product_response_model.dart';
+import 'package:ae_indent/src/models/api_models/adjusted_products_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_product_model;
 import 'package:ae_indent/src/models/api_models/outlet_pending_data_model.dart';
@@ -14,6 +16,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
   final ProductRepository _productRepository = ProductRepository();
   final OutletPendingRepository _outletPendingRepository = OutletPendingRepository();
+  final AdjustPriceRepository _adjustPriceRepository = AdjustPriceRepository();
 
   LoadBloc() : super(LoadInitialState()){
     on<AddLoadDatePickedEvent>(_addLoadDatePickedEvent);
@@ -228,21 +231,55 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       emit(LoadProductsLoadingState());
 
-      if(event.outlet != null ){
+      final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
+        'outlet' : event.outlet,
+        'emp_id' : event.empId
+      });
 
-        final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
-          'outlet' : event.outlet.toString(),
-          'emp_id' : event.empId
-        });
+      _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
 
-        _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+      final AdjustedProductsModel items = await _adjustPriceRepository.fetchAdjustProducts(
+          ownerId: event.ownerId,
+          outlet: event.outlet
+      );
 
-      }
+      final load_product_model.LoadProductsDataModel productItems = await _productRepository.fetchLoadBillingProducts(event.date, event.shift, event.empId);
 
-      final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift, event.empId);
+      final List<load_product_model.Data> updatedItems = productItems.data!.map((load_product_model.Data item) {
+
+        for(int i=0; i<items.data!.length; i++){
+
+          if(items.data![i].name.toString() == item.productName.toString()){
+
+            return load_product_model.Data(
+                id: item.id,
+                productId: item.productId,
+                productName: item.productName,
+                productDetails: item.productDetails,
+                productPrice: items.data![i].price,
+                productCategory: item.productCategory,
+                imageUrl: item.imageUrl,
+                quantity: item.quantity,
+                maxQuantity: item.maxQuantity,
+                date: item.date,
+                totalProductPrice: item.totalProductPrice,
+                empId: item.empId,
+                updated: item.updated,
+                created: item.created
+            );
+
+          }
+
+        }
+
+        return item;
+
+      }).toList();
 
       emit(LoadProductsSuccessState(
-          items: items
+          items: load_product_model.LoadProductsDataModel(
+            data: updatedItems
+          )
       ));
 
     }catch(e){

@@ -58,8 +58,9 @@ class _BillingProductsState extends State<BillingProducts> {
       _loadBloc.add(LoadBillingProductsFetchEvent(
         date: widget.date,
           shift: widget.shift,
-          outlet: widget.data.name,
-          empId: value.empId.toString()
+          outlet: widget.data.name.toString(),
+          empId: value.empId.toString(),
+        ownerId: value.ownerId.toString()
       ));
 
       _search.addListener(() {
@@ -70,8 +71,9 @@ class _BillingProductsState extends State<BillingProducts> {
             keyword: _search.text,
               date: widget.date,
               shift: widget.shift,
-              outlet: widget.data.name,
-              empId: value.empId.toString()
+              outlet: widget.data.name.toString(),
+              empId: value.empId.toString(),
+              ownerId: value.ownerId.toString()
           ));
 
         }else{
@@ -79,8 +81,9 @@ class _BillingProductsState extends State<BillingProducts> {
           _loadBloc.add(LoadBillingProductsFetchEvent(
               date: widget.date,
               shift: widget.shift,
-              outlet: widget.data.name,
-              empId: value.empId.toString()
+              outlet: widget.data.name.toString(),
+              empId: value.empId.toString(),
+              ownerId: value.ownerId.toString()
           ));
 
         }

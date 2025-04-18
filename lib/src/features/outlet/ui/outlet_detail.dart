@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class OutletDetail extends StatelessWidget {
@@ -33,6 +34,18 @@ class OutletDetail extends StatelessWidget {
             leading: appbarWidgets.leadingBackButton(
                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
             ),
+            actions: <Widget>[
+              InkWell(
+                onTap: ()=> Navigator.pushNamed(context, RoutesName.adjustPriceActivity, arguments: data.name),
+                child: const FaIcon(
+                  FontAwesomeIcons.sliders,
+                  color: AppColors.primaryColor
+                )
+              ),
+              SizedBox(
+                width: MediaQuery.sizeOf(context).width * 0.05
+              )
+            ],
             centerTitle: true,
             forceMaterialTransparency: true
         ),
@@ -102,7 +115,7 @@ class OutletDetail extends StatelessWidget {
                       children: <Widget>[
                         SvgPicture.asset(
                             'assets/images/location_navigator.svg',
-                          colorFilter: const ColorFilter.mode(AppColors.blackColor, BlendMode.srcIn),
+                          colorFilter: const ColorFilter.mode(AppColors.blackColor, BlendMode.srcIn)
                         ),
                         Text(
                             data.location.toString(),

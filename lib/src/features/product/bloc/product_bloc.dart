@@ -25,18 +25,21 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
     on<SwitchedEvent>(_switchedEvent);
     on<UpdateLoadProductsValue>(_updateLoadProductsValue);
     on<UpdateProductEvent>(_updateProductEvent);
+    on<UpdateProductsPrice>(_updateProductsPrice);
   }
 
   String _selectedImage = '';
   String _switchValue = 'Gram';
   final List<String> _ddList = <String>['Gram','Litre', 'Piece', 'Box'];
   final List<int> _selectedProductIds = <int>[];
+  final List<int> _changedProductPriceIds = <int>[];
   String _ownerId = '';
 
   String get selectedImage => _selectedImage;
   String get switchValue => _switchValue;
   List<String> get ddList => _ddList;
   List<int> get selectedProductIds => _selectedProductIds;
+  List<int> get changedProductPriceIds => _changedProductPriceIds;
 
   FutureOr<void> _productInitialFetchEvent(ProductsInitialFetchEvent event, Emitter<ProductState> emit) async {
 
@@ -233,6 +236,50 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
       emit(UpdateProductErrorState());
       emit(FailureToastState(
           message: response.message.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _updateProductsPrice(UpdateProductsPrice event, Emitter<ProductState> emit) async {
+
+    if (state is ProductSuccessState) {
+
+      final ProductSuccessState currentState = state as ProductSuccessState;
+      final List<product_model.Data> updatedItems = currentState.items.data!.map((product_model.Data item) {
+
+        if (item.id == event.itemId) {
+
+          if(!_changedProductPriceIds.contains(event.itemId)){
+
+            _changedProductPriceIds.add(item.id!.toInt());
+
+          }
+
+          return product_model.Data(
+              id: item.id,
+              name: item.name,
+              details: item.details,
+              price: event.newPrice,
+              category: item.category,
+              image: item.image,
+              quantity: item.quantity,
+              ownerId: item.ownerId,
+              updated: item.updated,
+              created: item.created
+          );
+
+        }
+
+        return item;
+
+      }).toList();
+
+      emit(ProductSuccessState(
+          items: product_model.ProductsDataModel(
+              data: updatedItems
+          )
       ));
 
     }
