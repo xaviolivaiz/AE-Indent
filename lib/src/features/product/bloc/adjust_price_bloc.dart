@@ -20,7 +20,12 @@ class AdjustPriceBloc extends Bloc<AdjustPriceEvent,AdjustPriceState>{
   AdjustPriceBloc() : super(AdjustPriceInitialState()){
     on<UpdateProductPriceEvent>(_updatePriceEvent);
     on<AdjustedProductsInitialFetchEvent>(_adjustedProductsInitialFetchEvent);
+    on<UpdateProductsPrice>(_updateProductsPrice);
   }
+
+  final List<int> _changedProductPriceIds = <int>[];
+
+  List<int> get changedProductPriceIds => _changedProductPriceIds;
 
   FutureOr<void> _updatePriceEvent(UpdateProductPriceEvent event, Emitter<AdjustPriceState> emit) async {
 
@@ -122,6 +127,50 @@ class AdjustPriceBloc extends Bloc<AdjustPriceEvent,AdjustPriceState>{
 
       emit(AdjustProductsErrorState(
           message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _updateProductsPrice(UpdateProductsPrice event, Emitter<AdjustPriceState> emit) async {
+
+    if (state is AdjustProductsSuccessState) {
+
+      final AdjustProductsSuccessState currentState = state as AdjustProductsSuccessState;
+      final List<product_model.Data> updatedItems = currentState.items.data!.map((product_model.Data item) {
+
+        if (item.id == event.itemId) {
+
+          if(!_changedProductPriceIds.contains(event.itemId)){
+
+            _changedProductPriceIds.add(event.itemId);
+
+          }
+
+          return product_model.Data(
+              id: item.id,
+              name: item.name,
+              details: item.details,
+              price: event.newPrice,
+              category: item.category,
+              image: item.image,
+              quantity: item.quantity,
+              ownerId: item.ownerId,
+              updated: item.updated,
+              created: item.created
+          );
+
+        }
+
+        return item;
+
+      }).toList();
+
+      emit(AdjustProductsSuccessState(
+          items: product_model.ProductsDataModel(
+              data: updatedItems
+          )
       ));
 
     }

@@ -70,12 +70,3 @@ class UpdateProductEvent extends ProductEvent{
   UpdateProductEvent({required this.data});
 
 }
-
-class UpdateProductsPrice extends ProductEvent {
-
-  final int itemId;
-  final String newPrice;
-
-  UpdateProductsPrice({required this.itemId, required this.newPrice});
-
-}

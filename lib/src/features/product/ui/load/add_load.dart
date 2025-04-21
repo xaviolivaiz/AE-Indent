@@ -417,8 +417,9 @@ class _AddLoadState extends State<AddLoad> {
                                                       ),
                                                       LoadingButton(
                                                           title: 'Update',
-                                                          loading: state is AddProductLoadingState ? true : false,
-                                                          onPressed: (){
+                                                          loading: state is AddLoadProductLoadingState ? true : false,
+                                                          onPressed: state is AddLoadProductLoadingState ? (){} :
+                                                              (){
 
                                                             if(_password.text == 'ae123'){
 

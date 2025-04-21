@@ -19,3 +19,12 @@ class AdjustedProductsInitialFetchEvent extends AdjustPriceEvent{
   AdjustedProductsInitialFetchEvent({required this.isAdmin, required this.outletName});
 
 }
+
+class UpdateProductsPrice extends AdjustPriceEvent {
+
+  final int itemId;
+  final String newPrice;
+
+  UpdateProductsPrice({required this.itemId, required this.newPrice});
+
+}

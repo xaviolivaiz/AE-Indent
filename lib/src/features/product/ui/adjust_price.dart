@@ -1,8 +1,6 @@
 import 'package:ae_indent/src/features/product/bloc/adjust_price_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/adjust_price_event.dart';
 import 'package:ae_indent/src/features/product/bloc/adjust_price_state.dart';
-import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
-import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/models/api_models/adjust_price_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
@@ -31,7 +29,6 @@ class AdjustPrice extends StatefulWidget {
 class _AdjustPriceState extends State<AdjustPrice> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
-  final ProductBloc _productBloc = ProductBloc();
   final AdjustPriceBloc _adjustPriceBloc = AdjustPriceBloc();
 
   @override
@@ -60,7 +57,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
 
               if(state is SuccessNavigationState){
 
-                Navigator.pushNamed(context, RoutesName.productsActivity);
+                Navigator.pushNamed(context, RoutesName.outletActivity);
 
               }
 
@@ -207,7 +204,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
                                                         textAlign: TextAlign.center,
                                                         onChanged: (String val){
 
-                                                          _productBloc.add(
+                                                          _adjustPriceBloc.add(
                                                               UpdateProductsPrice(
                                                                   itemId: listValue.id!.toInt(),
                                                                   newPrice: val == '' ? '0' : val
@@ -241,7 +238,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
                         backgroundColor: AppColors.primaryColor,
                           onPressed: (){
 
-                            if(_productBloc.changedProductPriceIds.isEmpty){
+                            if(_adjustPriceBloc.changedProductPriceIds.isEmpty){
 
                               Utils.toastMessage(
                                   message: 'Pick atleast one product',
@@ -252,7 +249,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
 
                               for(int i=0; i<successState.items.data!.length; i++){
 
-                                if(_productBloc.changedProductPriceIds.contains(successState.items.data![i].id!.toInt())){
+                                if(_adjustPriceBloc.changedProductPriceIds.contains(successState.items.data![i].id!.toInt())){
 
                                   final Map<String,dynamic> data = AdjustPriceModel(
                                       outletName: widget.outletName,

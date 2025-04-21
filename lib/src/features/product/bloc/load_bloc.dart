@@ -298,16 +298,13 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       emit(LoadProductsLoadingState());
 
-      if(event.outlet != null ){
+      final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
+        'outlet' : event.outlet.toString(),
+        'emp_id' : event.empId
+      });
 
-        final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
-          'outlet' : event.outlet.toString(),
-          'emp_id' : event.empId
-        });
+      _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
 
-        _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
-
-      }
 
       final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift, event.empId);
 

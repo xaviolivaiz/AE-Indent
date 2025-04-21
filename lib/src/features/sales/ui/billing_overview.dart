@@ -69,183 +69,183 @@ class _BillingOverviewState extends State<BillingOverview> {
             centerTitle: true,
             forceMaterialTransparency: true
         ),
-        body: SingleChildScrollView(
-            child: Padding(
-                padding: EdgeInsets.symmetric(
-                    vertical: MediaQuery.sizeOf(context).height * 0.01,
-                    horizontal: MediaQuery.sizeOf(context).width * 0.05
-                ),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: <Widget>[
-                      ListTile(
-                          tileColor: AppColors.whiteColor,
-                          title: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: <Widget>[
-                                Text(
-                                    widget.data.outletName.toString(),
-                                    style: GoogleFonts.inter(
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.w400,
-                                        color: AppColors.blackColor
-                                    )
-                                ),
-                                Text(
-                                    widget.data.outletStoreId.toString(),
-                                    style: GoogleFonts.inter(
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.w400,
-                                        color: AppColors.blackColor.withOpacity(0.6)
-                                    )
+        body: Padding(
+            padding: EdgeInsets.symmetric(
+                vertical: MediaQuery.sizeOf(context).height * 0.01,
+                horizontal: MediaQuery.sizeOf(context).width * 0.05
+            ),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: <Widget>[
+                  ListTile(
+                      tileColor: AppColors.whiteColor,
+                      title: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: <Widget>[
+                            Text(
+                                widget.data.outletName.toString(),
+                                style: GoogleFonts.inter(
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.blackColor
                                 )
-                              ]
-                          ),
-                          subtitle: Row(
-                              children: <Widget>[
-                                SvgPicture.asset(
-                                    'assets/images/location_navigator.svg'
-                                ),
-                                Text(
-                                    widget.data.outletLocation.toString(),
-                                    style: GoogleFonts.inter(
-                                        fontSize: 11.sp,
-                                        fontWeight: FontWeight.w400,
-                                        color: AppColors.primaryColor
-                                    )
+                            ),
+                            Text(
+                                widget.data.outletStoreId.toString(),
+                                style: GoogleFonts.inter(
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.blackColor.withOpacity(0.6)
                                 )
-                              ]
-                          )
-                      ),
-                      Padding(
-                          padding: EdgeInsets.symmetric(
-                              vertical: MediaQuery.sizeOf(context).height * 0.015
-                          ),
-                          child: Divider(
-                              color: AppColors.blackColor.withOpacity(0.2)
-                          )
-                      ),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                            'Add Products',
-                            style: GoogleFonts.inter(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.blackColor
                             )
-                        )
+                          ]
                       ),
-                      ListView.builder(
-                          padding: EdgeInsets.only(
-                              bottom: MediaQuery.sizeOf(context).height * 0.013
-                          ),
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: widget.productData.length,
-                          itemBuilder: (BuildContext context, int index){
-
-                            final Data listValue = widget.productData[index];
-
-                            return listValue.quantity!.toInt() == 0 ?
-                            const SizedBox() :
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: MediaQuery.sizeOf(context).height * 0.013
-                                ),
-                                child: ListTile(
-                                    leading: Container(
-                                        width: MediaQuery.sizeOf(context).width * 0.13,
-                                        height: double.infinity,
-                                        padding: EdgeInsets.symmetric(
-                                            vertical: MediaQuery.sizeOf(context).height * 0.01
-                                        ),
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(8),
-                                            color: AppColors.productImageBgColor,
-                                            image: DecorationImage(
-                                                fit: BoxFit.cover,
-                                                image: CachedNetworkImageProvider(
-                                                    '${ApiUrls.imageUrl}${listValue.imageUrl}'
-                                                )
-                                            )
-                                        )
-                                    ),
-                                    title: Text(
-                                        listValue.productName.toString(),
-                                        style: GoogleFonts.inter(
-                                            fontSize: 12.sp,
-                                            fontWeight: FontWeight.w400,
-                                            color: AppColors.blackColor
-                                        )
-                                    ),
-                                    trailing: Wrap(
-                                      crossAxisAlignment: WrapCrossAlignment.center,
-                                      children: <Widget>[
-                                        Container(
-                                          padding: EdgeInsets.symmetric(
-                                              vertical: MediaQuery.sizeOf(context).height * 0.01,
-                                              horizontal: MediaQuery.sizeOf(context).width * 0.03
-                                          ),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(8),
-                                            color: AppColors.greenColor
-                                          ),
-                                          child: Text(
-                                              listValue.quantity.toString(),
-                                              style: GoogleFonts.inter(
-                                                  fontSize: 12.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: AppColors.whiteColor
+                      subtitle: Row(
+                          children: <Widget>[
+                            SvgPicture.asset(
+                                'assets/images/location_navigator.svg'
+                            ),
+                            Text(
+                                widget.data.outletLocation.toString(),
+                                style: GoogleFonts.inter(
+                                    fontSize: 11.sp,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.primaryColor
+                                )
+                            )
+                          ]
+                      )
+                  ),
+                  Padding(
+                      padding: EdgeInsets.symmetric(
+                          vertical: MediaQuery.sizeOf(context).height * 0.015
+                      ),
+                      child: Divider(
+                          color: AppColors.blackColor.withOpacity(0.2)
+                      )
+                  ),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                        'Add Products',
+                        style: GoogleFonts.inter(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.blackColor
+                        )
+                    )
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                        padding: EdgeInsets.only(
+                            bottom: MediaQuery.sizeOf(context).height * 0.013
+                        ),
+                        shrinkWrap: true,
+                        // physics: const NeverScrollableScrollPhysics(),
+                        itemCount: widget.productData.length,
+                        itemBuilder: (BuildContext context, int index){
+                    
+                          final Data listValue = widget.productData[index];
+                    
+                          return listValue.quantity!.toInt() == 0 ?
+                          const SizedBox() :
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: MediaQuery.sizeOf(context).height * 0.013
+                              ),
+                              child: ListTile(
+                                  leading: Container(
+                                      width: MediaQuery.sizeOf(context).width * 0.13,
+                                      height: double.infinity,
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: MediaQuery.sizeOf(context).height * 0.01
+                                      ),
+                                      decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(8),
+                                          color: AppColors.productImageBgColor,
+                                          image: DecorationImage(
+                                              fit: BoxFit.cover,
+                                              image: CachedNetworkImageProvider(
+                                                  '${ApiUrls.imageUrl}${listValue.imageUrl}'
                                               )
                                           )
+                                      )
+                                  ),
+                                  title: Text(
+                                      listValue.productName.toString(),
+                                      style: GoogleFonts.inter(
+                                          fontSize: 12.sp,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.blackColor
+                                      )
+                                  ),
+                                  trailing: Wrap(
+                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                    children: <Widget>[
+                                      Container(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: MediaQuery.sizeOf(context).height * 0.01,
+                                            horizontal: MediaQuery.sizeOf(context).width * 0.03
                                         ),
-                                        Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: MediaQuery.sizeOf(context).width * 0.022
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(8),
+                                          color: AppColors.greenColor
+                                        ),
+                                        child: Text(
+                                            listValue.quantity.toString(),
+                                            style: GoogleFonts.inter(
+                                                fontSize: 12.sp,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppColors.whiteColor
+                                            )
+                                        )
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: MediaQuery.sizeOf(context).width * 0.022
+                                        ),
+                                        child: Text(
+                                            '*',
+                                            style: GoogleFonts.inter(
+                                                fontSize: 13.sp,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppColors.blackColor
+                                            )
+                                        )
+                                      ),
+                                      Text(
+                                          '₹${listValue.productPrice} =',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w300,
+                                              color: AppColors.blackColor
+                                          )
+                                      ),
+                                      Padding(
+                                          padding: EdgeInsets.only(
+                                              left: MediaQuery.sizeOf(context).width * 0.018
                                           ),
                                           child: Text(
-                                              '*',
+                                              '₹${listValue.quantity!.toInt() * double.parse(listValue.productPrice.toString())}',
                                               style: GoogleFonts.inter(
-                                                  fontSize: 13.sp,
-                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 16.sp,
+                                                  fontWeight: FontWeight.w700,
                                                   color: AppColors.blackColor
                                               )
                                           )
-                                        ),
-                                        Text(
-                                            '₹${listValue.productPrice} =',
-                                            style: GoogleFonts.inter(
-                                                fontSize: 12.sp,
-                                                fontWeight: FontWeight.w300,
-                                                color: AppColors.blackColor
-                                            )
-                                        ),
-                                        Padding(
-                                            padding: EdgeInsets.only(
-                                                left: MediaQuery.sizeOf(context).width * 0.018
-                                            ),
-                                            child: Text(
-                                                '₹${listValue.quantity!.toInt() * double.parse(listValue.productPrice.toString())}',
-                                                style: GoogleFonts.inter(
-                                                    fontSize: 16.sp,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: AppColors.blackColor
-                                                )
-                                            )
-                                        )
-                                      ]
-                                    )
-                                )
-                            );
-
-                          }
-                      ),
-                      SizedBox(
-                          height: MediaQuery.sizeOf(context).height * 0.05
-                      )
-                    ]
-                )
+                                      )
+                                    ]
+                                  )
+                              )
+                          );
+                    
+                        }
+                    ),
+                  ),
+                  SizedBox(
+                      height: MediaQuery.sizeOf(context).height / 2.8
+                  )
+                ]
             )
         ),
         bottomSheet: BlocConsumer<SalesBloc,SalesState>(
