@@ -11,7 +11,7 @@ class RemainingProductRepository{
 
     try{
 
-      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.remainingProductsEndPoint, <String, String>{
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.ownerLoadBillingProductsEndPoint, <String, String>{
         'date' : date,
         'shift' : shift,
         'emp_id' : empId

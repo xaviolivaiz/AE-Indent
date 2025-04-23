@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -11,6 +12,7 @@ import 'package:ae_indent/src/models/api_models/delete_load_product_response_mod
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_product_model;
 import 'package:ae_indent/src/models/api_models/outlet_pending_data_model.dart';
 import 'package:bloc/bloc.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
@@ -77,6 +79,10 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
     );
 
     if(bool.parse(response.status.toString()) == true){
+
+      await FirebaseAnalytics.instance.logEvent(
+          name: 'load = ${event.data}'
+      );
 
       emit(AddLoadProductSuccessState());
       emit(LoadSuccessNavigationState());
@@ -296,8 +302,6 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
     try{
 
-      emit(LoadProductsLoadingState());
-
       final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
         'outlet' : event.outlet.toString(),
         'emp_id' : event.empId
@@ -305,10 +309,11 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
 
+      final LoadProductsSuccessState currentState = state as LoadProductsSuccessState;
 
-      final load_product_model.LoadProductsDataModel items = await _productRepository.fetchLoadBillingProducts(event.date, event.shift, event.empId);
+      final List<load_product_model.Data> items = currentState.items.data as List<load_product_model.Data>;
 
-      items.data!.retainWhere((load_product_model.Data data){
+      items.retainWhere((load_product_model.Data data){
 
         final String name = data.productName!.toString().toLowerCase();
         final bool nameMatches = name.contains(event.keyword.toLowerCase());
@@ -330,10 +335,14 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
       });
 
       emit(LoadProductsSuccessState(
-          items: items
+          items: load_product_model.LoadProductsDataModel(
+              data: items
+          )
       ));
 
     }catch(e){
+
+      log(e.toString());
 
       emit(LoadProductErrorState(
           message: e.toString()

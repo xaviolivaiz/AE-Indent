@@ -141,7 +141,6 @@ class _BillingOverviewState extends State<BillingOverview> {
                             bottom: MediaQuery.sizeOf(context).height * 0.013
                         ),
                         shrinkWrap: true,
-                        // physics: const NeverScrollableScrollPhysics(),
                         itemCount: widget.productData.length,
                         itemBuilder: (BuildContext context, int index){
                     

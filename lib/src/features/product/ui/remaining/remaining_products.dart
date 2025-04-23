@@ -12,6 +12,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -29,6 +30,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   final RemainingProductsBloc _remainingProductsBloc = RemainingProductsBloc();
+  final TextEditingController _search = TextEditingController();
+  final FocusNode _searchFocus = FocusNode();
 
   @override
   void initState() {
@@ -40,6 +43,39 @@ class _RemainingProductsState extends State<RemainingProducts> {
       shift: '1',
       empId: widget.empId
     ));
+
+    _search.addListener(() {
+
+      if(_search.text == ''){
+
+        _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
+            date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString().split(' ').first),
+            shift: _remainingProductsBloc.shift.toString(),
+            empId: widget.empId
+        ));
+
+      }else{
+
+        _remainingProductsBloc.add(SearchRemainingProductEvent(
+            date: _remainingProductsBloc.chosenDate,
+            shift: _remainingProductsBloc.shift,
+            empId: widget.empId,
+            keyword: _search.text
+        ));
+
+      }
+
+    });
+
+  }
+
+  @override
+  void dispose() {
+
+    super.dispose();
+
+    _search.dispose();
+    _searchFocus.dispose();
 
   }
 
@@ -62,193 +98,258 @@ class _RemainingProductsState extends State<RemainingProducts> {
               ),
               centerTitle: true
           ),
-          body: BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
-              bloc: _remainingProductsBloc,
-              listener: (BuildContext context, RemainingProductsState state){},
-              builder: (BuildContext context, RemainingProductsState state){
+          body: Padding(
+              padding: EdgeInsets.symmetric(
+                  horizontal: MediaQuery.sizeOf(context).width * 0.05,
+                  vertical: MediaQuery.sizeOf(context).height * 0.033
+              ),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
+                        bloc: _remainingProductsBloc,
+                        listener: (BuildContext context, RemainingProductsState state){},
+                        builder: (BuildContext context, RemainingProductsState state){
 
-                switch(state.runtimeType){
-
-                  case RemainingProductsLoadingState:
-                    return const Center(
-                        child: CircularProgressIndicator(
-                            color: AppColors.primaryColor
-                        )
-                    );
-
-                  case RemainingProductsSuccessState:
-                    final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
-                    return Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: MediaQuery.sizeOf(context).width * 0.05,
-                            vertical: MediaQuery.sizeOf(context).height * 0.033
-                        ),
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Container(
-                                  decoration: BoxDecoration(
-                                      color: AppColors.whiteColor,
-                                      borderRadius: BorderRadius.circular(10),
-                                      boxShadow: <BoxShadow>[
-                                        BoxShadow(
-                                            color: AppColors.calenderShadowColor.withOpacity(0.2),
-                                            offset: const Offset(0, 3),
-                                            blurRadius: 23
-                                        )
-                                      ]
-                                  ),
-                                  child: TableCalendar<dynamic>(
-                                      calendarFormat: CalendarFormat.twoWeeks,
-                                      daysOfWeekVisible: false,
-                                      onDaySelected: (DateTime date, DateTime events){
-
-                                        _remainingProductsBloc.add(FetchRemainingProductEvent(
-                                            date: date,
-                                            shift: _remainingProductsBloc.shift,
-                                            empId: widget.empId
-                                        ));
-
-                                      },
-                                      currentDay: _remainingProductsBloc.chosenDate,
-                                      focusedDay: DateTime.now(),
-                                      firstDay: DateTime(2023),
-                                      lastDay: DateTime(2222)
-                                  )
-                              ),
-                              SizedBox(
-                                  height: MediaQuery.sizeOf(context).height * 0.022
-                              ),
-                              AnimatedToggleSwitch<int>.size(
-                                  borderWidth: 1,
-                                  indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
-                                  height: MediaQuery.sizeOf(context).height * 0.033,
-                                  current: _remainingProductsBloc.shift,
-                                  style: ToggleStyle(
-                                      borderColor: AppColors.blackColor.withOpacity(0.2),
-                                      indicatorColor: AppColors.primaryColor,
-                                      backgroundColor: AppColors.whiteColor
-                                  ),
-                                  customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
-
-                                    return Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: MediaQuery.sizeOf(context).width * 0.01
-                                        ),
-                                        child: Text(
-                                            'Shift ${local.index + 1}',
-                                            style: GoogleFonts.inter(
-                                                fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
-                                                fontWeight: FontWeight.w400,
-                                                color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
-                                            )
-                                        )
-                                    );
-
-                                  },
-                                  values: const <int>[1,2],
-                                  onChanged: (int val){
-
-                                    _remainingProductsBloc.add(FetchRemainingProductEvent(
-                                        date: _remainingProductsBloc.chosenDate,
-                                        shift: val,
-                                        empId: widget.empId
-                                    ));
-
-                                  }
-                              ),
-                              SizedBox(
-                                  height: MediaQuery.sizeOf(context).height * 0.022
-                              ),
-                              Expanded(
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                    itemCount: successState.items.data!.length,
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: MediaQuery.sizeOf(context).height * 0.013
+                          return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Container(
+                                    decoration: BoxDecoration(
+                                        color: AppColors.whiteColor,
+                                        borderRadius: BorderRadius.circular(10),
+                                        boxShadow: <BoxShadow>[
+                                          BoxShadow(
+                                              color: AppColors.calenderShadowColor.withOpacity(0.2),
+                                              offset: const Offset(0, 3),
+                                              blurRadius: 23
+                                          )
+                                        ]
                                     ),
-                                    itemBuilder: (BuildContext context, int index){
+                                    child: TableCalendar<dynamic>(
+                                        calendarFormat: CalendarFormat.twoWeeks,
+                                        daysOfWeekVisible: false,
+                                        onDaySelected: (DateTime date, DateTime events){
 
-                                      final Data listValue = successState.items.data![index];
+                                          _remainingProductsBloc.add(FetchRemainingProductEvent(
+                                              date: date,
+                                              shift: _remainingProductsBloc.shift,
+                                              empId: widget.empId
+                                          ));
 
-                                      return Padding(
+                                        },
+                                        currentDay: _remainingProductsBloc.chosenDate,
+                                        focusedDay: DateTime.now(),
+                                        firstDay: DateTime(2023),
+                                        lastDay: DateTime(2222)
+                                    )
+                                ),
+                                SizedBox(
+                                    height: MediaQuery.sizeOf(context).height * 0.022
+                                ),
+                                AnimatedToggleSwitch<int>.size(
+                                    borderWidth: 1,
+                                    indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
+                                    height: MediaQuery.sizeOf(context).height * 0.033,
+                                    current: _remainingProductsBloc.shift,
+                                    style: ToggleStyle(
+                                        borderColor: AppColors.blackColor.withOpacity(0.2),
+                                        indicatorColor: AppColors.primaryColor,
+                                        backgroundColor: AppColors.whiteColor
+                                    ),
+                                    customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
+
+                                      return Container(
                                           padding: EdgeInsets.symmetric(
-                                              vertical: MediaQuery.sizeOf(context).height * 0.018
+                                              horizontal: MediaQuery.sizeOf(context).width * 0.01
                                           ),
-                                          child: ListTile(
-                                              tileColor: AppColors.productTileColor,
-                                              leading: Container(
-                                                  width: MediaQuery.sizeOf(context).width * 0.13,
-                                                  height: double.infinity,
-                                                  padding: EdgeInsets.symmetric(
-                                                      vertical: MediaQuery.sizeOf(context).height * 0.01
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius.circular(18),
-                                                      color: AppColors.productImageBgColor,
-                                                      image: DecorationImage(
-                                                          image: CachedNetworkImageProvider(
-                                                              '${ApiUrls.imageUrl}${listValue.imageUrl}'
-                                                          )
-                                                      )
-                                                  )
-                                              ),
-                                              title: Text(
-                                                  listValue.productName.toString(),
-                                                  style: GoogleFonts.inter(
-                                                      fontSize: 12.sp,
-                                                      fontWeight: FontWeight.w400,
-                                                      color: AppColors.blackColor
-                                                  )
-                                              ),
-                                              subtitle: Text(
-                                                  listValue.productDetails.toString(),
-                                                  style: GoogleFonts.inter(
-                                                      fontSize: 14.sp,
-                                                      fontWeight: FontWeight.w700,
-                                                      color: AppColors.primaryColor
-                                                  )
-                                              ),
-                                              trailing: Container(
-                                                  alignment: Alignment.center,
-                                                  decoration: BoxDecoration(
-                                                      color: AppColors.primaryColor,
-                                                      borderRadius: BorderRadius.circular(8)
-                                                  ),
-                                                  width: MediaQuery.sizeOf(context).width * 0.25,
-                                                  height: MediaQuery.sizeOf(context).height * 0.04,
-                                                  child: Text(
-                                                      'Remaining ${listValue.quantity}',
-                                                      style: GoogleFonts.inter(
-                                                          fontSize: 11.sp,
-                                                          fontWeight: FontWeight.w500,
-                                                          color: AppColors.whiteColor
-                                                      )
-                                                  )
+                                          child: Text(
+                                              'Shift ${local.index + 1}',
+                                              style: GoogleFonts.inter(
+                                                  fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
                                               )
                                           )
                                       );
 
+                                    },
+                                    values: const <int>[1,2],
+                                    onChanged: (int val){
+
+                                      _remainingProductsBloc.add(FetchRemainingProductEvent(
+                                          date: _remainingProductsBloc.chosenDate,
+                                          shift: val,
+                                          empId: widget.empId
+                                      ));
+
                                     }
                                 )
-                              )
-                            ]
+                              ]
+                          );
+
+                        }
+                    ),
+                    Container(
+                        margin: EdgeInsets.symmetric(
+                            vertical: MediaQuery.sizeOf(context).height * 0.022
+                        ),
+                        height: MediaQuery.sizeOf(context).height * 0.066,
+                        child: TextFormField(
+                            focusNode: _searchFocus,
+                            keyboardType: TextInputType.text,
+                            controller: _search,
+                            textInputAction: TextInputAction.done,
+                            decoration: InputDecoration(
+                                prefixIcon: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: MediaQuery.sizeOf(context).height * 0.013
+                                    ),
+                                    child: SvgPicture.asset(
+                                        'assets/images/ic_search.svg'
+                                    )
+                                ),
+                                hintText: 'Search',
+                                hintStyle: GoogleFonts.inter(
+                                    color: AppColors.outlineBorderColor,
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 12.sp
+                                ),
+                                border: const OutlineInputBorder(
+                                    borderRadius: BorderRadius.all(
+                                        Radius.circular(8)
+                                    ),
+                                    borderSide: BorderSide(
+                                        color: AppColors.outlineBorderColor,
+                                        width: 1.3
+                                    )
+                                ),
+                                enabledBorder: const OutlineInputBorder(
+                                    borderRadius: BorderRadius.all(
+                                        Radius.circular(8)
+                                    ),
+                                    borderSide: BorderSide(
+                                        color: AppColors.outlineBorderColor,
+                                        width: 1.3
+                                    )
+                                ),
+                                focusedBorder: const OutlineInputBorder(
+                                    borderRadius: BorderRadius.all(
+                                        Radius.circular(8)
+                                    ),
+                                    borderSide: BorderSide(
+                                        color: AppColors.outlineBorderColor,
+                                        width: 1.3
+                                    )
+                                )
+                            )
                         )
-                    );
+                    ),
+                    BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
+                        bloc: _remainingProductsBloc,
+                        listener: (BuildContext context, RemainingProductsState state){},
+                        builder: (BuildContext context, RemainingProductsState state){
 
-                  case RemainingProductsErrorState:
-                    return const Center(
-                        child: Text(
-                            'something went wrong'
-                        )
-                    );
+                          switch(state.runtimeType){
 
-                  default:
-                    return Container();
+                            case RemainingProductsLoadingState:
+                              return const Center(
+                                  child: CircularProgressIndicator(
+                                      color: AppColors.primaryColor
+                                  )
+                              );
 
-                }
+                            case RemainingProductsSuccessState:
+                              final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
+                              return Expanded(
+                                  child: ListView.builder(
+                                      shrinkWrap: true,
+                                      itemCount: successState.items.data!.length,
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: MediaQuery.sizeOf(context).height * 0.013
+                                      ),
+                                      itemBuilder: (BuildContext context, int index){
 
-              }
+                                        final Data listValue = successState.items.data![index];
+
+                                        return Padding(
+                                            padding: EdgeInsets.symmetric(
+                                                vertical: MediaQuery.sizeOf(context).height * 0.018
+                                            ),
+                                            child: ListTile(
+                                                tileColor: AppColors.productTileColor,
+                                                leading: Container(
+                                                    width: MediaQuery.sizeOf(context).width * 0.13,
+                                                    height: double.infinity,
+                                                    padding: EdgeInsets.symmetric(
+                                                        vertical: MediaQuery.sizeOf(context).height * 0.01
+                                                    ),
+                                                    decoration: BoxDecoration(
+                                                        borderRadius: BorderRadius.circular(18),
+                                                        color: AppColors.productImageBgColor,
+                                                        image: DecorationImage(
+                                                            image: CachedNetworkImageProvider(
+                                                                '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                            )
+                                                        )
+                                                    )
+                                                ),
+                                                title: Text(
+                                                    listValue.productName.toString(),
+                                                    style: GoogleFonts.inter(
+                                                        fontSize: 14.sp,
+                                                        fontWeight: FontWeight.w700,
+                                                        color: AppColors.primaryColor
+                                                    )
+                                                ),
+                                                subtitle: Text(
+                                                    listValue.productDetails.toString(),
+                                                    style: GoogleFonts.inter(
+                                                        fontSize: 12.sp,
+                                                        fontWeight: FontWeight.w400,
+                                                        color: AppColors.blackColor
+                                                    )
+                                                ),
+                                                trailing: Container(
+                                                    alignment: Alignment.center,
+                                                    decoration: BoxDecoration(
+                                                        color: AppColors.primaryColor,
+                                                        borderRadius: BorderRadius.circular(8)
+                                                    ),
+                                                    width: MediaQuery.sizeOf(context).width * 0.25,
+                                                    height: MediaQuery.sizeOf(context).height * 0.04,
+                                                    child: Text(
+                                                        'Remaining ${listValue.maxQuantity}',
+                                                        style: GoogleFonts.inter(
+                                                            fontSize: 11.sp,
+                                                            fontWeight: FontWeight.w500,
+                                                            color: AppColors.whiteColor
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        );
+
+                                      }
+                                  )
+                              );
+
+                            case RemainingProductsErrorState:
+                              return const Center(
+                                  child: Text(
+                                      'something went wrong'
+                                  )
+                              );
+
+                            default:
+                              return Container();
+
+                          }
+
+                        }
+                    )
+                  ]
+              )
           )
       )
     );

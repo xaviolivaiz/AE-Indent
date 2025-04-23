@@ -156,8 +156,7 @@ class _BillingProductsState extends State<BillingProducts> {
                                       border: outlinedBorder,
                                       enabledBorder: outlinedBorder,
                                       focusedBorder: outlinedBorder
-                                  ),
-                                  onFieldSubmitted: (String val){}
+                                  )
                               )
                           ),
                           ListTile(

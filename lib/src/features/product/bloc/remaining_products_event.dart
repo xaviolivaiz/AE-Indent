@@ -22,3 +22,14 @@ class FetchRemainingProductEvent extends RemainingProductsEvent{
   FetchRemainingProductEvent({required this.date, required this.shift,required this.empId});
 
 }
+
+class SearchRemainingProductEvent extends RemainingProductsEvent{
+
+  final DateTime date;
+  final int shift;
+  final String empId;
+  final String keyword;
+
+  SearchRemainingProductEvent({required this.date, required this.shift, required this.empId, required this.keyword});
+
+}

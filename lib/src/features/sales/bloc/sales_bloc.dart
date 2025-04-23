@@ -9,6 +9,7 @@ import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_product_detail_model.dart';
 import 'package:bloc/bloc.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 
 class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
@@ -58,6 +59,10 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     );
 
     if(bool.parse(response.status.toString()) == true){
+
+      await FirebaseAnalytics.instance.logEvent(
+          name: 'billed = ${event.data}'
+      );
 
       emit(AddSalesSuccessState());
       emit(SalesSuccessNavigationState());

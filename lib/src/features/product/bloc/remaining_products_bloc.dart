@@ -14,6 +14,7 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
   RemainingProductsBloc() : super(RemainingProductsInitialState()){
     on<RemainingProductsInitialFetchEvent>(_productInitialFetchEvent);
     on<FetchRemainingProductEvent>(_fetchRemainingProductEvent);
+    on<SearchRemainingProductEvent>(_searchRemainingProductEvent);
   }
 
   DateTime _chosenDate = DateTime.now();
@@ -42,6 +43,48 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
     final RemainingProductsDataModel items = await _productRepository.fetchProducts(event.date, event.shift, event.empId);
 
     emit(RemainingProductsSuccessState(items: items));
+
+  }
+
+  FutureOr<void> _searchRemainingProductEvent(SearchRemainingProductEvent event, Emitter<RemainingProductsState> emit) async {
+
+    emit(RemainingProductsLoadingState());
+
+    _chosenDate = event.date;
+    _shift = event.shift;
+
+    await _productRepository.fetchProducts(DateFormat.changeDateFormat(event.date.toString().split(' ').first), event.shift.toString(), event.empId).then((RemainingProductsDataModel value){
+
+      value.data!.retainWhere((Data data){
+
+        final String name = data.productName!.toLowerCase();
+        final bool nameMatches = name.contains(event.keyword);
+
+        if (nameMatches == true) {
+
+          return true;
+
+        }
+
+        if (event.keyword.isEmpty) {
+
+          return false;
+
+        }
+
+        return false;
+
+      });
+
+      emit(RemainingProductsSuccessState(items: value));
+
+    }).onError((Object? error, StackTrace stackTrace){
+
+      emit(RemainingProductsErrorState(
+          message: error.toString()
+      ));
+
+    });
 
   }
 
