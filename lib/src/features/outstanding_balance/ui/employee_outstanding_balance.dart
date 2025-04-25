@@ -3,14 +3,12 @@ import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
-import 'package:ae_indent/src/utils/date_format.dart';
-import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
-import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class EmployeeOutstandingBalance extends StatefulWidget {
@@ -26,234 +24,135 @@ class EmployeeOutstandingBalance extends StatefulWidget {
 class _EmployeeOutstandingBalanceState extends State<EmployeeOutstandingBalance> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
-  int _firstSwitchValue = 1;
   final SalesBloc _salesBloc = SalesBloc();
+  final TextEditingController _search = TextEditingController();
+  final FocusNode _searchFocus = FocusNode();
 
   @override
   void initState() {
 
     super.initState();
 
-    _salesBloc.add(SalesFilteredProductEvent(
-        data: <String, String>{
-          'date' : DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
-          'shift' : '1',
-          'emp_id' : widget.empId
-        }
+    _salesBloc.add(SalesProductEvent(
+        empId: widget.empId
     ));
+
+    _search.addListener(() {
+
+      if(_search.text != ''){
+
+        _salesBloc.add(SearchSalesProductEvent(
+            empId: widget.empId,
+            keyword: _search.text
+        ));
+
+      }else{
+
+        _salesBloc.add(SalesProductEvent(
+            empId: widget.empId
+        ));
+
+      }
+
+    });
 
   }
 
   @override
   Widget build(BuildContext context) {
 
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
+        borderRadius: BorderRadius.all(
+            Radius.circular(8)
+        ),
+        borderSide: BorderSide(
+            color: AppColors.outlineBorderColor,
+            width: 1.3
+        )
+    );
+
     return PopScope(
         canPop: false,
         onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
-        child: BlocConsumer<SalesBloc,SalesState>(
-            bloc: _salesBloc,
-            listener: (BuildContext context, SalesState state){},
-            builder: (BuildContext context, SalesState state){
-
-              switch(state.runtimeType){
-
-                case SalesFilteredProductLoadingState:
-                  return const Scaffold(
-                      backgroundColor: AppColors.whiteColor,
-                      body: Center(
-                          child: CircularProgressIndicator()
+        child: Scaffold(
+            backgroundColor: AppColors.whiteColor,
+            appBar: AppBar(
+                leading: _appbarWidgets.leadingBackButton(
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
+                ),
+                title: _appbarWidgets.appbarTitle(
+                    title: 'Outstanding Balance'
+                ),
+                actions: <Widget>[
+                  InkWell(
+                      onTap: ()=> Navigator.pushNamed(context, RoutesName.employeeFilterOutstandingBalanceActivity, arguments: widget.empId),
+                      child: const FaIcon(
+                          FontAwesomeIcons.sliders,
+                          color: AppColors.primaryColor
                       )
-                  );
-
-                case SalesFilteredProductSuccessState:
-
-                  final SalesFilteredProductSuccessState successState = state as SalesFilteredProductSuccessState;
-
-                  return Scaffold(
-                      backgroundColor: AppColors.whiteColor,
-                      appBar: AppBar(
-                          leading: _appbarWidgets.leadingBackButton(
-                              onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity)
-                          ),
-                          title: _appbarWidgets.appbarTitle(
-                              title: 'Outstanding Balance'
-                          ),
-                          centerTitle: true,
-                          forceMaterialTransparency: true
+                  ),
+                  SizedBox(
+                      width: MediaQuery.sizeOf(context).width * 0.05
+                  )
+                ],
+                centerTitle: true,
+                forceMaterialTransparency: true
+            ),
+            body: Padding(
+                padding: EdgeInsets.symmetric(
+                    vertical: MediaQuery.sizeOf(context).height * 0.01,
+                    horizontal: MediaQuery.sizeOf(context).width * 0.05
+                ),
+                child: Column(
+                    children: <Widget>[
+                      SizedBox(
+                          height: MediaQuery.sizeOf(context).height * 0.03
                       ),
-                      body: Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: MediaQuery.sizeOf(context).width * 0.05,
-                              vertical: MediaQuery.sizeOf(context).height * 0.033
-                          ),
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Container(
-                                    decoration: BoxDecoration(
-                                        color: AppColors.whiteColor,
-                                        borderRadius: BorderRadius.circular(16),
-                                        border: Border.all(
-                                            color: AppColors.blackColor.withOpacity(0.3)
-                                        ),
-                                        boxShadow: <BoxShadow>[
-                                          BoxShadow(
-                                              color: AppColors.blackColor.withOpacity(0.3),
-                                              offset: const Offset(0, 1),
-                                              blurRadius: 3
-                                          )
-                                        ]
-                                    ),
-                                    width: double.infinity,
-                                    margin: EdgeInsets.symmetric(
-                                        vertical: MediaQuery.sizeOf(context).height * 0.03
-                                    ),
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: MediaQuery.sizeOf(context).width * 0.03,
-                                        vertical: MediaQuery.sizeOf(context).height * 0.018
-                                    ),
-                                    child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: <Widget>[
-                                          Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: <Widget>[
-                                                Text(
-                                                    'Overall Outstanding',
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 14.sp,
-                                                        fontWeight: FontWeight.w500,
-                                                        color: AppColors.blackColor
-                                                    )
-                                                ),
-                                                Container(
-                                                    decoration: BoxDecoration(
-                                                        color: AppColors.primaryColor,
-                                                        borderRadius: BorderRadius.circular(18)
-                                                    ),
-                                                    padding: EdgeInsets.symmetric(
-                                                        horizontal: MediaQuery.sizeOf(context).width * 0.022,
-                                                        vertical: MediaQuery.sizeOf(context).height * 0.008
-                                                    ),
-                                                    child: InkWell(
-                                                        onTap: () async{
+                      SizedBox(
+                          height: MediaQuery.sizeOf(context).height * 0.066,
+                          child: TextFormField(
+                              focusNode: _searchFocus,
+                              keyboardType: TextInputType.text,
+                              controller: _search,
+                              textInputAction: TextInputAction.done,
+                              decoration: InputDecoration(
+                                  prefixIcon: Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: MediaQuery.sizeOf(context).height * 0.013
+                                      ),
+                                      child: SvgPicture.asset(
+                                          'assets/images/ic_search.svg'
+                                      )
+                                  ),
+                                  hintText: 'Search',
+                                  hintStyle: GoogleFonts.inter(
+                                      color: AppColors.outlineBorderColor,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 12.sp
+                                  ),
+                                  border: outlinedBorder,
+                                  enabledBorder: outlinedBorder,
+                                  focusedBorder: outlinedBorder
+                              )
+                          )
+                      ),
+                      BlocConsumer<SalesBloc,SalesState>(
+                          bloc: _salesBloc,
+                          listener: (BuildContext context, SalesState state){},
+                          builder: (BuildContext context, SalesState state){
 
-                                                          final DateTime? pickedDate = await showDatePicker(
-                                                              context: context,
-                                                              initialDate: DateTime.now(),
-                                                              firstDate: DateTime(2023),
-                                                              lastDate: DateTime(2222)
-                                                          );
+                            switch(state.runtimeType){
 
-                                                          if(pickedDate != null) {
+                              case SalesProductLoadingState:
+                                return const Center(
+                                    child: CircularProgressIndicator()
+                                );
 
-                                                            _salesBloc.add(SalesFilteredProductEvent(
-                                                                data: <String, String>{
-                                                                  'date' : DateFormat.changeDateFormat(pickedDate.toString().split(' ').first),
-                                                                  'shift' : _firstSwitchValue.toString(),
-                                                                  'emp_id' : widget.empId
-                                                                }
-                                                            ));
+                              case SalesProductSuccessState:
 
-                                                          }
+                                final SalesProductSuccessState successState = state as SalesProductSuccessState;
 
-                                                        },
-                                                        child: Row(
-                                                            children: <Widget>[
-                                                              Text(
-                                                                  'Select Date',
-                                                                  style: GoogleFonts.inter(
-                                                                      fontSize: 10.sp,
-                                                                      fontWeight: FontWeight.w500,
-                                                                      color: AppColors.whiteColor
-                                                                  )
-                                                              ),
-                                                              SizedBox(
-                                                                  width: MediaQuery.sizeOf(context).width * 0.01
-                                                              ),
-                                                              Icon(
-                                                                  Icons.calendar_month,
-                                                                  color: AppColors.whiteColor,
-                                                                  size: MediaQuery.sizeOf(context).height * 0.02
-                                                              )
-                                                            ]
-                                                        )
-                                                    )
-                                                )
-                                              ]
-                                          ),
-                                          SizedBox(
-                                              height: MediaQuery.sizeOf(context).height * 0.007
-                                          ),
-                                          Text(
-                                              '₹ ${_salesBloc.balance}',
-                                              style: GoogleFonts.inter(
-                                                  fontSize: 36.sp,
-                                                  fontWeight: FontWeight.w700,
-                                                  color: AppColors.primaryColor
-                                              )
-                                          ),
-                                          SizedBox(
-                                              height: MediaQuery.sizeOf(context).height * 0.007
-                                          ),
-                                          AnimatedToggleSwitch<int>.size(
-                                              borderWidth: 1,
-                                              indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
-                                              height: MediaQuery.sizeOf(context).height * 0.033,
-                                              current: _firstSwitchValue,
-                                              style: ToggleStyle(
-                                                  borderColor: AppColors.blackColor.withOpacity(0.2),
-                                                  indicatorColor: AppColors.primaryColor,
-                                                  backgroundColor: AppColors.whiteColor
-                                              ),
-                                              customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
-
-                                                return Container(
-                                                    padding: EdgeInsets.symmetric(
-                                                        horizontal: MediaQuery.sizeOf(context).width * 0.01
-                                                    ),
-                                                    child: Text(
-                                                        'Shift ${local.index + 1}',
-                                                        style: GoogleFonts.inter(
-                                                            fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
-                                                            fontWeight: FontWeight.w400,
-                                                            color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
-                                                        )
-                                                    )
-                                                );
-
-                                              },
-                                              values: const <int>[1,2],
-                                              onChanged: (int val){
-
-                                                setState(() {
-
-                                                  _firstSwitchValue = val;
-
-                                                });
-
-                                                _salesBloc.add(SalesFilteredProductEvent(
-                                                    data: <String, String>{
-                                                      'date' : DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
-                                                      'shift' : val.toString(),
-                                                      'emp_id' : widget.empId
-                                                    }
-                                                ));
-
-                                              }
-                                          )
-                                        ]
-                                    )
-                                ),
-                                Text(
-                                    'By Store',
-                                    style: GoogleFonts.inter(
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.w400,
-                                        color: AppColors.blackColor.withOpacity(0.5)
-                                    )
-                                ),
-                                Expanded(
+                                return Expanded(
                                     child: ListView.builder(
                                         shrinkWrap: true,
                                         padding: EdgeInsets.symmetric(
@@ -264,7 +163,7 @@ class _EmployeeOutstandingBalanceState extends State<EmployeeOutstandingBalance>
 
                                           return Padding(
                                               padding: EdgeInsets.symmetric(
-                                                  vertical: MediaQuery.sizeOf(context).height * 0.013
+                                                  vertical: MediaQuery.sizeOf(context).height * 0.01
                                               ),
                                               child: ListTile(
                                                   onTap: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceDetailActivity, arguments: <dynamic>[successState.items.data![index], widget.empId]),
@@ -281,7 +180,7 @@ class _EmployeeOutstandingBalanceState extends State<EmployeeOutstandingBalance>
                                                             )
                                                         ),
                                                         Text(
-                                                            successState.items.data![index].outletStoreId.toString(),
+                                                            successState.items.data![index].balance.toString(),
                                                             style: GoogleFonts.inter(
                                                                 fontSize: 12.sp,
                                                                 fontWeight: FontWeight.w400,
@@ -310,38 +209,25 @@ class _EmployeeOutstandingBalanceState extends State<EmployeeOutstandingBalance>
 
                                         }
                                     )
-                                )
-                              ]
-                          )
+                                );
+
+                              case SalesProductErrorState:
+                                return const Center(
+                                    child: Text(
+                                        'something went wrong'
+                                    )
+                                );
+
+                              default:
+                                return Container();
+
+                            }
+
+                          }
                       )
-                  );
-
-                case SalesFilteredProductErrorState:
-                  return const Scaffold(
-                      backgroundColor: AppColors.whiteColor,
-                      body: Center(
-                          child: Text(
-                              'something went wrong'
-                          )
-                      )
-                  );
-
-                case SalesFilteredProductFetchState:
-                  return const Scaffold(
-                      backgroundColor: AppColors.whiteColor,
-                      body: Center(
-                          child: CircularProgressIndicator(
-                              color: AppColors.primaryColor
-                          )
-                      )
-                  );
-
-                default:
-                  return Container();
-
-              }
-
-            }
+                    ]
+                )
+            )
         )
     );
 

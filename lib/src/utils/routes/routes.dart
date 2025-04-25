@@ -17,7 +17,9 @@ import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet_response.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
+import 'package:ae_indent/src/features/outstanding_balance/ui/employee_filter_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/employee_outstanding_balance.dart';
+import 'package:ae_indent/src/features/outstanding_balance/ui/filter_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance_detail.dart';
 import 'package:ae_indent/src/features/product/ui/add_product_response.dart';
@@ -189,9 +191,9 @@ class Routes{
             )
         );
 
-      case RoutesName.outstandingBalanceActivity:
-        return MaterialPageRoute<OutstandingBalance>(
-            builder: (BuildContext context) => OutstandingBalance(
+      case RoutesName.filterOutstandingBalanceActivity:
+        return MaterialPageRoute<FilterOutstandingBalance>(
+            builder: (BuildContext context) => FilterOutstandingBalance(
                 empId: settings.arguments.toString()
             )
         );
@@ -319,6 +321,20 @@ class Routes{
         return MaterialPageRoute<AdjustPrice>(
             builder: (BuildContext context) => AdjustPrice(
               outletName: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.outstandingBalanceActivity:
+        return MaterialPageRoute<OutstandingBalance>(
+            builder: (BuildContext context) => OutstandingBalance(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.employeeFilterOutstandingBalanceActivity:
+        return MaterialPageRoute<EmployeeFilterOutstandingBalance>(
+            builder: (BuildContext context) => EmployeeFilterOutstandingBalance(
+                empId: settings.arguments.toString()
             )
         );
 

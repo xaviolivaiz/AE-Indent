@@ -83,3 +83,21 @@ class SalesOutletProductDetailErrorState extends SalesState{
   SalesOutletProductDetailErrorState({required this.message});
 
 }
+
+class SalesProductLoadingState extends SalesState{}
+
+class SalesProductSuccessState extends SalesState{
+
+  final SalesFilterModel items;
+
+  SalesProductSuccessState({required this.items});
+
+}
+
+class SalesProductErrorState extends SalesState{
+
+  final String message;
+
+  SalesProductErrorState({required this.message});
+
+}

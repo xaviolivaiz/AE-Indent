@@ -348,14 +348,18 @@ class _ProductsState extends State<Products> {
                                                     ListTile(
                                                         title: Row(
                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                            children: <Text>[
-                                                              Text(
-                                                                  '₹ ${listValue.price}',
-                                                                  style: GoogleFonts.inter(
-                                                                      fontSize: 16.sp,
-                                                                      fontWeight: FontWeight.w700,
-                                                                      color: AppColors.primaryColor
-                                                                  )
+                                                            children: <Widget>[
+                                                              Flexible(
+                                                                child: Text(
+                                                                    listValue.name.toString(),
+                                                                    maxLines: 1,
+                                                                    overflow: TextOverflow.ellipsis,
+                                                                    style: GoogleFonts.inter(
+                                                                        fontSize: 16.sp,
+                                                                        fontWeight: FontWeight.w700,
+                                                                        color: AppColors.primaryColor
+                                                                    )
+                                                                )
                                                               ),
                                                               Text(
                                                                   listValue.details.toString(),
@@ -368,7 +372,7 @@ class _ProductsState extends State<Products> {
                                                             ]
                                                         ),
                                                         subtitle: Text(
-                                                            listValue.name.toString(),
+                                                            '₹ ${listValue.price}',
                                                             style: GoogleFonts.inter(
                                                                 fontSize: 12.sp,
                                                                 fontWeight: FontWeight.w400,

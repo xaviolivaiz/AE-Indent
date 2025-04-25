@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -341,8 +340,6 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
       ));
 
     }catch(e){
-
-      log(e.toString());
 
       emit(LoadProductErrorState(
           message: e.toString()

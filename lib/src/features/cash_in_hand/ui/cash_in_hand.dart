@@ -3,8 +3,6 @@ import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
-import 'package:ae_indent/src/utils/date_format.dart';
-import 'package:ae_indent/src/utils/extensions.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +24,6 @@ class CashInHand extends StatefulWidget {
 class _CashInHandState extends State<CashInHand> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
-  int _firstSwitchValue = 1;
   final SalesBloc _salesBloc = SalesBloc();
 
   @override
@@ -35,11 +32,9 @@ class _CashInHandState extends State<CashInHand> {
     super.initState();
 
     _salesBloc.add(SalesFilteredProductEvent(
-        data: <String, String>{
-          'date' : DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
-          'shift' : '1',
-          'emp_id' : widget.empId
-        }
+        date: DateTime.now(),
+        shift: 1,
+        empId: widget.empId
     ));
 
   }
@@ -140,7 +135,7 @@ class _CashInHandState extends State<CashInHand> {
 
                                                           final DateTime? pickedDate = await showDatePicker(
                                                               context: context,
-                                                              initialDate: DateTime.now(),
+                                                              initialDate: _salesBloc.chosenDate,
                                                               firstDate: DateTime(2023),
                                                               lastDate: DateTime(2222)
                                                           );
@@ -148,11 +143,9 @@ class _CashInHandState extends State<CashInHand> {
                                                           if(pickedDate != null) {
 
                                                             _salesBloc.add(SalesFilteredProductEvent(
-                                                                data: <String, String>{
-                                                                  'date' : DateFormat.changeDateFormat(pickedDate.toString().split(' ').first),
-                                                                  'shift' : _firstSwitchValue.toString(),
-                                                                  'emp_id' : widget.empId
-                                                                }
+                                                                date: pickedDate,
+                                                                shift: _salesBloc.salesFilterShift,
+                                                                empId: widget.empId
                                                             ));
 
                                                           }
@@ -200,7 +193,7 @@ class _CashInHandState extends State<CashInHand> {
                                               borderWidth: 1,
                                               indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
                                               height: MediaQuery.sizeOf(context).height * 0.033,
-                                              current: _firstSwitchValue,
+                                              current: _salesBloc.salesFilterShift,
                                               style: ToggleStyle(
                                                   borderColor: AppColors.blackColor.withOpacity(0.2),
                                                   indicatorColor: AppColors.primaryColor,
@@ -226,19 +219,12 @@ class _CashInHandState extends State<CashInHand> {
                                               values: const <int>[1,2],
                                               onChanged: (int val){
 
-                                                setState(() {
-
-                                                  _firstSwitchValue = val;
-
-                                                });
-
                                                 _salesBloc.add(SalesFilteredProductEvent(
-                                                    data: <String, String>{
-                                                      'date' : DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
-                                                      'shift' : val.toString(),
-                                                      'emp_id' : widget.empId
-                                                    }
+                                                    date: _salesBloc.salesFilterChosenDate,
+                                                    shift: val,
+                                                    empId: widget.empId
                                                 ));
+
                                               }
                                           )
                                         ]
@@ -280,7 +266,7 @@ class _CashInHandState extends State<CashInHand> {
                                                             )
                                                         ),
                                                         Text(
-                                                            int.parse(successState.items.data![index].cash.toString()).inRupeesFormat(),
+                                                            '₹${double.parse(successState.items.data![index].cash.toString())}',
                                                             style: GoogleFonts.inter(
                                                                 fontSize: 12.sp,
                                                                 fontWeight: FontWeight.w400,

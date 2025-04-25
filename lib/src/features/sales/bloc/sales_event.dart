@@ -22,9 +22,11 @@ class AddSalesEvent extends SalesEvent{
 
 class SalesFilteredProductEvent extends SalesEvent{
 
-  final Map<String,String> data;
+  final String empId;
+  final DateTime date;
+  final int shift;
 
-  SalesFilteredProductEvent({required this.data});
+  SalesFilteredProductEvent({required this.empId, required this.date, required this.shift});
 
 }
 
@@ -45,5 +47,22 @@ class SalesOutletProductDetailEvent extends SalesEvent{
   final String empId;
 
   SalesOutletProductDetailEvent({required this.outletName, required this.date, required this.shift, required this.empId});
+
+}
+
+class SalesProductEvent extends SalesEvent{
+
+  final String empId;
+
+  SalesProductEvent({required this.empId});
+
+}
+
+class SearchSalesProductEvent extends SalesEvent{
+
+  final String empId;
+  final String keyword;
+
+  SearchSalesProductEvent({required this.empId, required this.keyword});
 
 }

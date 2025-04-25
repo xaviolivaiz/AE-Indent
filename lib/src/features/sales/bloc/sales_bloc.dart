@@ -1,13 +1,17 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:ae_indent/src/features/product/repository/outlet_pending_repository.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/features/sales/repository/sales_repository.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_response_model.dart';
-import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
+import 'package:ae_indent/src/models/api_models/outlets_pending_model.dart' as outlet_pending;
+import 'package:ae_indent/src/models/api_models/sales_filter_model.dart' as sales_filter;
 import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_product_detail_model.dart';
+import 'package:ae_indent/src/utils/date_format.dart';
+import 'package:ae_indent/src/utils/utils.dart';
 import 'package:bloc/bloc.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
@@ -22,17 +26,25 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     on<SalesFilteredProductEvent>(_salesFilteredProductEvent);
     on<SalesOutletDetailEvent>(_salesOutletDetailEvent);
     on<SalesOutletProductDetailEvent>(_salesOutletProductDetailEvent);
+    on<SalesProductEvent>(_salesProductEvent);
+    on<SearchSalesProductEvent>(_searchSalesProductEvent);
   }
 
   DateTime _chosenDate = DateTime.now();
   double _cashTotal = 0;
   double _balance = 0;
   double _totalDetailValue = 0;
+  List<sales_filter.Data> _filteredData = <sales_filter.Data>[];
+  DateTime _salesFilterChosenDate = DateTime.now();
+  int _salesFilterShift = 1;
 
   DateTime get chosenDate => _chosenDate;
   double get cashTotal => _cashTotal;
   double get balance => _balance;
   double get totalDetailValue => _totalDetailValue;
+  List<sales_filter.Data> get filteredData => _filteredData;
+  DateTime get salesFilterChosenDate => _salesFilterChosenDate;
+  int get salesFilterShift => _salesFilterShift;
 
   FutureOr<void> _datePickedEvent(DatePickedEvent event, Emitter<SalesState> emit) async {
 
@@ -87,9 +99,35 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
     try{
 
-      final SalesFilterModel response = await _salesRepository.fetchSalesFilter(event.data);
+      _filteredData = <sales_filter.Data>[];
+      _salesFilterChosenDate = event.date;
+      _salesFilterShift = event.shift;
+
+      final sales_filter.SalesFilterModel response = await _salesRepository.fetchSalesFilter(
+          <String, String>{
+            'date' : DateFormat.changeDateFormat(event.date.toString().split(' ').first),
+            'shift' : event.shift.toString(),
+            'emp_id' : event.empId
+          }
+      );
+
+      final List<String> outlets = <String>[];
 
       for(int i=0; i<response.data!.length; i++){
+
+        if(outlets.contains(response.data![i].outletName.toString())){
+
+          final int index = Utils.getIndexOfFilteredData(response.data![i].outletName.toString(), _filteredData);
+
+          _filteredData[index].cash = (double.parse(_filteredData[index].cash.toString()) + double.parse(response.data![i].cash.toString())).toString();
+          _filteredData[index].balance = (double.parse(_filteredData[index].balance.toString()) + double.parse(response.data![i].balance.toString())).toString();
+
+        }else{
+
+          _filteredData.add(response.data![i]);
+          outlets.add(response.data![i].outletName.toString());
+
+        }
 
         _cashTotal += double.parse(response.data![i].cash.toString());
         _balance += double.parse(response.data![i].balance.toString());
@@ -174,6 +212,121 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
           message: e.toString()
       ));
       emit(SalesFailureToastState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _salesProductEvent(SalesProductEvent event, Emitter<SalesState> emit) async {
+
+    emit(SalesProductLoadingState());
+
+    try{
+
+      final List<sales_filter.Data> salesData = <sales_filter.Data>[];
+
+      final sales_filter.SalesFilterModel response = await _salesRepository.fetchSales(event.empId);
+
+      final outlet_pending.OutletsPendingModel items = await _outletPendingRepository.fetchAllOutletPending(<String, String>{
+        'emp_id' : event.empId
+      });
+
+      final List<String> outlets = <String>[];
+
+      for (final sales_filter.Data item in response.data!) {
+
+        for(int i=0; i<items.data!.length; i++){
+
+          if(!outlets.contains(item.outletName.toString())){
+
+            if(items.data![i].outlet.toString() == item.outletName.toString()){
+
+              outlets.add(item.outletName.toString());
+
+              salesData.add(
+                  sales_filter.Data(
+                      id: item.id,
+                      outletName: item.outletName,
+                      outletLocation: item.outletLocation,
+                      productDetails: item.productDetails,
+                      outletNumber: item.outletNumber,
+                      outletStoreId: item.outletStoreId,
+                      shift: item.shift,
+                      total: item.total,
+                      cash: item.cash,
+                      date: item.date,
+                      balance: items.data![i].pending,
+                      updated: item.updated,
+                      created: item.created
+                  )
+              );
+
+            }
+
+          }
+
+        }
+
+      }
+
+      emit(SalesProductSuccessState(
+          items: sales_filter.SalesFilterModel(
+            data: salesData
+          )
+      ));
+
+    }catch(e){
+
+      emit(SalesProductErrorState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _searchSalesProductEvent(SearchSalesProductEvent event, Emitter<SalesState> emit) async {
+
+    try{
+
+      final SalesProductSuccessState currentState = state as SalesProductSuccessState;
+
+      final List<sales_filter.Data> response = currentState.items.data as List<sales_filter.Data>;
+
+      response.retainWhere((sales_filter.Data data){
+
+        log(data.outletName!.toString().toLowerCase());
+
+        final String name = data.outletName!.toString().toLowerCase();
+        final bool nameMatches = name.contains(event.keyword.toLowerCase());
+
+        if (nameMatches == true) {
+
+          return true;
+
+        }
+
+        if (event.keyword.isEmpty) {
+
+          return false;
+
+        }
+
+        return false;
+
+      });
+
+      emit(SalesProductSuccessState(
+          items: sales_filter.SalesFilterModel(
+              data: response
+          )
+      ));
+
+    }catch(e){
+
+      emit(SalesProductErrorState(
           message: e.toString()
       ));
 

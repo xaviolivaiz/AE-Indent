@@ -74,4 +74,21 @@ class SalesRepository{
 
   }
 
+  Future<SalesFilterModel> fetchSales(String empId) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(
+          ApiUrls.salesEndPoint, <String, String>{'emp_id': empId}
+      );
+      return response = SalesFilterModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
 }
