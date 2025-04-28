@@ -52,6 +52,12 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
         final product_model.ProductsDataModel items = await _productRepository.fetchProducts(value.empId.toString());
 
+        if(items.data != null){
+
+          items.data!.sort((product_model.Data a,product_model.Data b) => a.name.toString().toLowerCase().compareTo(b.name.toString().toLowerCase()));
+
+        }
+
         emit(ProductSuccessState(
             items: items
         ));

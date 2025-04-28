@@ -290,7 +290,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                   'Today’s Total =   ₹${widget.grandTotal}',
                                   style: GoogleFonts.inter(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w600,
+                                      fontWeight: FontWeight.w400,
                                       color: AppColors.blackColor
                                   )
                               ),
@@ -301,7 +301,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                   'Outstanding =   ₹${widget.pendingTotal}',
                                   style: GoogleFonts.inter(
                                       fontSize: 14.sp,
-                                      fontWeight: FontWeight.w600,
+                                      fontWeight: FontWeight.w400,
                                       color: AppColors.blackColor
                                   )
                               ),

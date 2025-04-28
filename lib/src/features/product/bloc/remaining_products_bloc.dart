@@ -40,9 +40,27 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
 
     emit(RemainingProductsLoadingState());
 
-    final RemainingProductsDataModel items = await _productRepository.fetchProducts(event.date, event.shift, event.empId);
+    try{
 
-    emit(RemainingProductsSuccessState(items: items));
+      final RemainingProductsDataModel items = await _productRepository.fetchProducts(event.date, event.shift, event.empId);
+
+      emit(RemainingProductsSuccessState(
+          items: items
+      ));
+
+      if(items.data != null){
+
+        items.data!.sort((Data a, Data b) => a.productName.toString().toLowerCase().compareTo(b.productName.toString().toLowerCase()));
+
+      }
+
+    }catch(e){
+
+      emit(RemainingProductsErrorState(
+          message: e.toString()
+      ));
+
+    }
 
   }
 

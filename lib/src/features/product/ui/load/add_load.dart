@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -263,7 +265,7 @@ class _AddLoadState extends State<AddLoad> {
                                                         alignment: Alignment.center,
                                                         height: MediaQuery.sizeOf(context).height * 0.05,
                                                         child: TextFormField(
-                                                          maxLength: 3,
+                                                          maxLength: 4,
                                                             keyboardType: TextInputType.number,
                                                             textInputAction: TextInputAction.next,
                                                             inputFormatters: <TextInputFormatter>[
@@ -273,12 +275,20 @@ class _AddLoadState extends State<AddLoad> {
                                                             textAlign: TextAlign.center,
                                                             onChanged: (String val){
 
-                                                              _productBloc.add(
-                                                                UpdateLoadProductsValue(
-                                                                    itemId: listValue.id!.toInt(),
-                                                                    newQuantity: val == '' ? 1 : int.parse(val)
-                                                                )
-                                                              );
+                                                              if(val != ''){
+
+                                                                if(int.parse(val) != 0){
+
+                                                                  _productBloc.add(
+                                                                      UpdateLoadProductsValue(
+                                                                          itemId: listValue.id!.toInt(),
+                                                                          newQuantity: int.parse(val)
+                                                                      )
+                                                                  );
+
+                                                                }
+
+                                                              }
 
                                                             },
                                                             decoration: InputDecoration(
@@ -422,6 +432,8 @@ class _AddLoadState extends State<AddLoad> {
                                                               (){
 
                                                             if(_password.text == 'ae123'){
+
+                                                              log(_productBloc.selectedProductIds.length.toString());
 
                                                               if(_productBloc.selectedProductIds.isEmpty){
 
