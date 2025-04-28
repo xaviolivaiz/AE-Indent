@@ -51,3 +51,9 @@ class FailureToastState extends OutletActionState{
   FailureToastState({required this.message});
 
 }
+
+class UpdateOutletLoadingState extends OutletState{}
+
+class UpdateOutletSuccessState extends OutletState{}
+
+class UpdateOutletErrorState extends OutletState{}

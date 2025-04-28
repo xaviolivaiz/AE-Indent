@@ -3,6 +3,7 @@ import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/create_outlet_response_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_outlet_response_model.dart';
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
+import 'package:ae_indent/src/models/api_models/update_outlet_response_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 
 class OutletRepository{
@@ -47,6 +48,21 @@ class OutletRepository{
       return response = DeleteOutletResponseModel.fromJson(response);
 
     }catch(e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<UpdateOutletResponseModel> updateOutlet(Map<String,dynamic> data) async {
+
+    try{
+
+      dynamic response = await _apiService.getPutFormApiResponse('${ApiUrls.outletsActionEndPoint}/${data["id"]}/', data);
+      return response = UpdateOutletResponseModel.fromJson(response);
+
+    }catch (e){
 
       rethrow;
 

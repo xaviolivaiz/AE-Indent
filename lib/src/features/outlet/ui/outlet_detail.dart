@@ -60,13 +60,25 @@ class OutletDetail extends StatelessWidget {
               SizedBox(
                   height: MediaQuery.sizeOf(context).height * 0.03
               ),
-              Text(
-                  data.name.toString(),
-                  style: GoogleFonts.inter(
-                      fontSize: 26.sp,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primaryColor
-                  )
+              Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Text(
+                        data.name.toString(),
+                        style: GoogleFonts.inter(
+                            fontSize: 26.sp,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primaryColor
+                        )
+                    ),
+                    InkWell(
+                      onTap: ()=> Navigator.pushNamed(context, RoutesName.updateOutletActivity, arguments: data),
+                      child: const Icon(
+                        Icons.edit,
+                        color: AppColors.primaryColor
+                      )
+                    )
+                  ]
               ),
               Padding(
                 padding: EdgeInsets.symmetric(

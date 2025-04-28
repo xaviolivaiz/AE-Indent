@@ -17,6 +17,8 @@ import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet_response.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
+import 'package:ae_indent/src/features/outlet/ui/update_outlet.dart';
+import 'package:ae_indent/src/features/outlet/ui/update_outlet_response.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/employee_filter_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/filter_outstanding_balance.dart';
@@ -335,6 +337,18 @@ class Routes{
         return MaterialPageRoute<EmployeeFilterOutstandingBalance>(
             builder: (BuildContext context) => EmployeeFilterOutstandingBalance(
                 empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.updateOutletResponseActivity:
+        return MaterialPageRoute<UpdateOutletResponse>(
+            builder: (BuildContext context) => const UpdateOutletResponse()
+        );
+
+      case RoutesName.updateOutletActivity:
+        return MaterialPageRoute<UpdateOutlet>(
+            builder: (BuildContext context) => UpdateOutlet(
+                data: settings.arguments as outlets_data.Data
             )
         );
 

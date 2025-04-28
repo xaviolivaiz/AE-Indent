@@ -45,5 +45,7 @@ class RoutesName{
   static const String adjustPriceActivity = 'adjust_price_activity';
   static const String outstandingBalanceActivity = 'outstanding_balance_activity';
   static const String employeeFilterOutstandingBalanceActivity = 'employee_filter_outstanding_balance_activity';
+  static const String updateOutletResponseActivity = 'update_outlet_response_activity';
+  static const String updateOutletActivity = 'update_outlet_activity';
 
 }

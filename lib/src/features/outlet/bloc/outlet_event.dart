@@ -35,3 +35,11 @@ class SearchOutletEvent extends OutletEvent{
   SearchOutletEvent({required this.isAdmin, required this.keyword});
 
 }
+
+class UpdateOutletEvent extends OutletEvent{
+
+  final Map<String,dynamic> data;
+
+  UpdateOutletEvent({required this.data});
+
+}

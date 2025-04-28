@@ -79,19 +79,9 @@ class _AddOutletState extends State<AddOutlet> {
     return PopScope(
         canPop: false,
       onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.outletActivity),
-      child: BlocConsumer<AuthBloc,AuthState>(
+      child: BlocBuilder<AuthBloc,AuthState>(
           bloc: _authBloc,
-          listenWhen: (AuthState previous, AuthState current) => current is AuthActionState,
           buildWhen: (AuthState previous, AuthState current) => current is !AuthActionState,
-          listener: (BuildContext context, AuthState authState){
-
-            if(authState is LogoutSuccessNavigationState){
-
-              Navigator.pushNamed(context, RoutesName.loginActivity);
-
-            }
-
-          },
           builder: (BuildContext context, AuthState authState){
 
             switch(authState.runtimeType){

@@ -7,6 +7,7 @@ import 'package:ae_indent/src/features/outlet/repository/outlet_repository.dart'
 import 'package:ae_indent/src/models/api_models/create_outlet_response_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_outlet_response_model.dart';
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlet_model;
+import 'package:ae_indent/src/models/api_models/update_outlet_response_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:bloc/bloc.dart';
 
@@ -20,6 +21,7 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
     on<AddOutletEvent>(_addOutletEvent);
     on<DeleteOutletEvent>(_deleteOutletEvent);
     on<SearchOutletEvent>(_searchOutletEvent);
+    on<UpdateOutletEvent>(_updateOutletEvent);
   }
 
   String _ownerId = '';
@@ -161,6 +163,28 @@ class OutletBloc extends Bloc<OutletEvent,OutletState>{
 
       emit(OutletErrorState(
         message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _updateOutletEvent(UpdateOutletEvent event, Emitter<OutletState> emit) async {
+
+    emit(UpdateOutletLoadingState());
+
+    final UpdateOutletResponseModel response = await _outletRepository.updateOutlet(event.data);
+
+    if(bool.parse(response.status.toString()) == true){
+
+      emit(UpdateOutletSuccessState());
+      emit(SuccessNavigationState());
+
+    }else{
+
+      emit(UpdateOutletErrorState());
+      emit(FailureToastState(
+          message: response.message.toString()
       ));
 
     }
