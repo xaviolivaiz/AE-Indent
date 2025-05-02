@@ -277,7 +277,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                                 vertical: MediaQuery.sizeOf(context).height * 0.018
                                             ),
                                             child: ListTile(
-                                                tileColor: AppColors.productTileColor,
+                                                tileColor: AppColors.outletBgColor,
                                                 leading: Container(
                                                     width: MediaQuery.sizeOf(context).width * 0.13,
                                                     height: double.infinity,

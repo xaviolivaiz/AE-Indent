@@ -33,7 +33,9 @@ import 'package:ae_indent/src/features/product/ui/load/load.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
-import 'package:ae_indent/src/features/product/ui/remaining/employee_remaining_products.dart';
+import 'package:ae_indent/src/features/product/ui/purchased/purchased_details.dart';
+import 'package:ae_indent/src/features/product/ui/purchased/purchased_outlets.dart';
+import 'package:ae_indent/src/features/product/ui/purchased/purchased_products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products.dart';
 import 'package:ae_indent/src/features/product/ui/update_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_product_response.dart';
@@ -48,6 +50,7 @@ import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as emp
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_data;
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlets_data;
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_data;
+import 'package:ae_indent/src/models/api_models/purchased_product_detail_model.dart' as purchased_model;
 import 'package:ae_indent/src/models/api_models/registration_data_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -248,13 +251,6 @@ class Routes{
             builder: (BuildContext context) => const EmployeeHome()
         );
 
-      case RoutesName.employeeRemainingProductsActivity:
-        return MaterialPageRoute<EmployeeRemainingProducts>(
-            builder: (BuildContext context) => EmployeeRemainingProducts(
-              empId: settings.arguments.toString()
-            )
-        );
-
       case RoutesName.billingSelectionActivity:
         return MaterialPageRoute<BillingSelection>(
             builder: (BuildContext context) => const BillingSelection()
@@ -349,6 +345,25 @@ class Routes{
         return MaterialPageRoute<UpdateOutlet>(
             builder: (BuildContext context) => UpdateOutlet(
                 data: settings.arguments as outlets_data.Data
+            )
+        );
+
+      case RoutesName.purchasedOutletsActivity:
+        return MaterialPageRoute<PurchasedOutlets>(
+            builder: (BuildContext context) => const PurchasedOutlets()
+        );
+
+      case RoutesName.purchasedDetailsActivity:
+        return MaterialPageRoute<PurchasedDetails>(
+            builder: (BuildContext context) => PurchasedDetails(
+                data: settings.arguments as outlets_data.Data
+            )
+        );
+
+      case RoutesName.purchasedProductsActivity:
+        return MaterialPageRoute<PurchasedDetails>(
+            builder: (BuildContext context) => PurchasedProducts(
+                data: settings.arguments as purchased_model.Data
             )
         );
 

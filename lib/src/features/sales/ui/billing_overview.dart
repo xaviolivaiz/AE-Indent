@@ -148,7 +148,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                     
                           return listValue.quantity!.toInt() == 0 ?
                           const SizedBox() :
-                            Padding(
+                          Padding(
                               padding: EdgeInsets.symmetric(
                                   vertical: MediaQuery.sizeOf(context).height * 0.013
                               ),
@@ -239,7 +239,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                           );
                     
                         }
-                    ),
+                    )
                   ),
                   SizedBox(
                       height: MediaQuery.sizeOf(context).height / 2.8
@@ -287,7 +287,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: <Widget>[
                               Text(
-                                  'Today’s Total =   ₹${widget.grandTotal}',
+                                  'Today’s Total =   ${Utils.formatAmount(double.parse(widget.grandTotal.toString()))}',
                                   style: GoogleFonts.inter(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w400,
@@ -298,7 +298,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                   height: MediaQuery.sizeOf(context).height * 0.01
                               ),
                               Text(
-                                  'Outstanding =   ₹${widget.pendingTotal}',
+                                  'Outstanding =   ${Utils.formatAmount(double.parse(widget.pendingTotal.toString()))}',
                                   style: GoogleFonts.inter(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w400,
@@ -309,7 +309,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                   height: MediaQuery.sizeOf(context).height * 0.01
                               ),
                               Text(
-                                  'TOTAL BILL =   ₹${double.parse(widget.grandTotal) + double.parse(widget.pendingTotal)}',
+                                  'TOTAL BILL =   ${Utils.formatAmount(double.parse(widget.grandTotal) + double.parse(widget.pendingTotal))}',
                                   style: GoogleFonts.inter(
                                       fontSize: 16.sp,
                                       fontWeight: FontWeight.w600,
@@ -332,7 +332,7 @@ class _BillingOverviewState extends State<BillingOverview> {
                                   FormValidation.ignoreDots
                                 ],
                                 decoration: InputDecoration(
-                                    fillColor: AppColors.productTileColor,
+                                    fillColor: AppColors.outletBgColor,
                                     filled: true,
                                     hintText: 'Cash Received',
                                     hintStyle: GoogleFonts.inter(
@@ -378,7 +378,8 @@ class _BillingOverviewState extends State<BillingOverview> {
                                     shift: widget.data.shift,
                                     balance: (double.parse(widget.data.balance.toString()) - int.parse(_cash.text)).toString(),
                                     total: widget.data.total,
-                                    empId: widget.data.empId
+                                    empId: widget.data.empId,
+                                  outstanding: widget.data.outstanding
                                 );
 
                                 _salesBloc.add(AddSalesEvent(

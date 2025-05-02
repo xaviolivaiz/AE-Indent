@@ -11,6 +11,7 @@ class AddSaleModel {
   String? total;
   String? shift;
   String? empId;
+  String? outstanding;
 
   AddSaleModel(
       {this.productDetails,
@@ -23,6 +24,7 @@ class AddSaleModel {
         this.balance,
         this.total,
         this.shift,
+        this.outstanding,
       this.empId});
 
   AddSaleModel.fromJson(Map<String, dynamic> json) {
@@ -38,6 +40,7 @@ class AddSaleModel {
     total = json['total'];
     shift = json['shift'];
     empId = json['emp_id'];
+    outstanding = json['outstanding'];
 
   }
 
@@ -55,6 +58,7 @@ class AddSaleModel {
     data['total'] = total;
     data['shift'] = shift;
     data['emp_id'] = empId;
+    data['outstanding'] = outstanding;
     return data;
 
   }

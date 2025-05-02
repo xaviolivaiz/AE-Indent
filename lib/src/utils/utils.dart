@@ -7,6 +7,7 @@ import 'package:another_flushbar/flushbar_route.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -87,6 +88,16 @@ class Utils{
     }
 
     return -1;
+
+  }
+
+  static String formatAmount(double amount) {
+
+    return NumberFormat.currency(
+      locale: 'en_IN',
+      symbol: '₹',
+      decimalDigits: 2
+    ).format(amount);
 
   }
 

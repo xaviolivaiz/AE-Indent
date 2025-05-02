@@ -42,8 +42,8 @@ class _EmployeeHomeState extends State<EmployeeHome> {
     },
     <String, String>{
       'image' : 'remaining_product.png',
-      'name' : 'Remaining products',
-      'navigation' : RoutesName.employeeRemainingProductsActivity
+      'name' : 'Purchased products',
+      'navigation' : RoutesName.purchasedOutletsActivity
     }
   ];
   final AuthBloc _authBloc = AuthBloc();

@@ -448,6 +448,7 @@ class _BillingProductsState extends State<BillingProducts> {
                                       shift: widget.shift,
                                       balance: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
                                       total: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
+                                      outstanding: _loadBloc.pendingAmount.toString(),
                                       empId: val.empId
                                   );
 

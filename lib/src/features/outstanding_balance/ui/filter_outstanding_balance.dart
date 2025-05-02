@@ -4,6 +4,7 @@ import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
+import 'package:ae_indent/src/utils/utils.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -176,7 +177,7 @@ class _FilterOutstandingBalanceState extends State<FilterOutstandingBalance> {
                                               height: MediaQuery.sizeOf(context).height * 0.007
                                           ),
                                           Text(
-                                              '₹ ${_salesBloc.balance}',
+                                              Utils.formatAmount(double.parse(_salesBloc.balance.toString())),
                                               style: GoogleFonts.inter(
                                                   fontSize: 36.sp,
                                                   fontWeight: FontWeight.w700,
@@ -263,7 +264,7 @@ class _FilterOutstandingBalanceState extends State<FilterOutstandingBalance> {
                                                             )
                                                         ),
                                                         Text(
-                                                            _salesBloc.filteredData[index].balance.toString(),
+                                                            Utils.formatAmount(double.parse(_salesBloc.filteredData[index].balance.toString())),
                                                             style: GoogleFonts.inter(
                                                                 fontSize: 12.sp,
                                                                 fontWeight: FontWeight.w400,

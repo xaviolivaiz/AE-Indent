@@ -48,11 +48,11 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
           items: items
       ));
 
-      if(items.data != null){
-
-        items.data!.sort((Data a, Data b) => a.productName.toString().toLowerCase().compareTo(b.productName.toString().toLowerCase()));
-
-      }
+      // if(items.data != null){
+      //
+      //   items.data!.sort((Data a, Data b) => a.productName.toString().toLowerCase().compareTo(b.productName.toString().toLowerCase()));
+      //
+      // }
 
     }catch(e){
 

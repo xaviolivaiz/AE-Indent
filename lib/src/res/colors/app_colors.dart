@@ -37,7 +37,6 @@ class AppColors{
   static const Color activeToggleColor = Color(0xFFCCEFFF);
   static const Color calenderTitleBgColor = Color(0xFFB8E8FF);
   static const Color calenderShadowColor = Color(0xFF969696);
-  static const Color productTileColor = Color(0xFFF0FAFF);
   static const Color productImageBgColor = Color(0xFFCCEFFF);
   static const Color searchHintTextColor = Color(0xFF999999);
   static const Color dottedBorderColor = Color(0xFFD2D2D2);

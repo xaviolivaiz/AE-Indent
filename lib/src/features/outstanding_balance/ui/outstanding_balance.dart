@@ -4,6 +4,7 @@ import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
+import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -180,7 +181,7 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                                       )
                                                   ),
                                                   Text(
-                                                      successState.items.data![index].balance.toString(),
+                                                      Utils.formatAmount(double.parse(successState.items.data![index].balance.toString())),
                                                       style: GoogleFonts.inter(
                                                           fontSize: 12.sp,
                                                           fontWeight: FontWeight.w400,

@@ -32,7 +32,6 @@ class RoutesName{
   static const String editEmployeeActivity = 'edit_employee_activity';
   static const String deleteEmployeeActivity = 'delete_employee_activity';
   static const String employeeHomeActivity = 'employee_home_activity';
-  static const String employeeRemainingProductsActivity = 'employee_remaining_products_activity';
   static const String billingSelectionActivity = 'billing_selection_activity';
   static const String billingOutletsActivity = 'billing_outlets_activity';
   static const String billingProductsActivity = 'billing_products_activity';
@@ -47,5 +46,8 @@ class RoutesName{
   static const String employeeFilterOutstandingBalanceActivity = 'employee_filter_outstanding_balance_activity';
   static const String updateOutletResponseActivity = 'update_outlet_response_activity';
   static const String updateOutletActivity = 'update_outlet_activity';
+  static const String purchasedOutletsActivity = 'purchased_outlets_activity';
+  static const String purchasedDetailsActivity = 'purchased_details_activity';
+  static const String purchasedProductsActivity = 'purchased_products_activity';
 
 }
