@@ -84,18 +84,6 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                 title: _appbarWidgets.appbarTitle(
                     title: 'Outstanding Balance'
                 ),
-                actions: <Widget>[
-                  InkWell(
-                      onTap: ()=> Navigator.pushNamed(context, RoutesName.filterOutstandingBalanceActivity, arguments: widget.empId),
-                      child: const FaIcon(
-                          FontAwesomeIcons.sliders,
-                          color: AppColors.primaryColor
-                      )
-                  ),
-                  SizedBox(
-                      width: MediaQuery.sizeOf(context).width * 0.05
-                  )
-                ],
                 centerTitle: true,
                 forceMaterialTransparency: true
             ),
@@ -106,8 +94,86 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                 ),
               child: Column(
                 children: <Widget>[
-                  SizedBox(
-                      height: MediaQuery.sizeOf(context).height * 0.03
+                  BlocConsumer<SalesBloc,SalesState>(
+                      bloc: _salesBloc,
+                      listener: (BuildContext context, SalesState state){},
+                      builder: (BuildContext context, SalesState state){
+
+                        switch(state.runtimeType){
+
+                          case SalesProductLoadingState:
+                            return const Center(
+                                child: CircularProgressIndicator(
+                                  color: AppColors.primaryColor
+                                )
+                            );
+
+                          case SalesProductSuccessState:
+                            return Container(
+                                decoration: BoxDecoration(
+                                    color: AppColors.whiteColor,
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(
+                                        color: AppColors.blackColor.withOpacity(0.3)
+                                    ),
+                                    boxShadow: <BoxShadow>[
+                                      BoxShadow(
+                                          color: AppColors.blackColor.withOpacity(0.3),
+                                          offset: const Offset(0, 1),
+                                          blurRadius: 3
+                                      )
+                                    ]
+                                ),
+                                width: double.infinity,
+                                margin: EdgeInsets.symmetric(
+                                    vertical: MediaQuery.sizeOf(context).height * 0.03
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: MediaQuery.sizeOf(context).width * 0.03,
+                                    vertical: MediaQuery.sizeOf(context).height * 0.018
+                                ),
+                                child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                          'Overall Outstanding',
+                                          style: GoogleFonts.inter(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w500,
+                                              color: AppColors.blackColor
+                                          )
+                                      ),
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.007
+                                      ),
+                                      Text(
+                                          Utils.formatAmount(double.parse(_salesBloc.totalBalance.toString())),
+                                          style: GoogleFonts.inter(
+                                              fontSize: 36.sp,
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.primaryColor
+                                          )
+                                      ),
+                                      SizedBox(
+                                          height: MediaQuery.sizeOf(context).height * 0.007
+                                      )
+                                    ]
+                                )
+                            );
+
+                          case SalesProductErrorState:
+                            return const Center(
+                                child: Text(
+                                    'something went wrong'
+                                )
+                            );
+
+                          default:
+                            return Container();
+
+                        }
+
+                      }
                   ),
                   SizedBox(
                       height: MediaQuery.sizeOf(context).height * 0.066,
@@ -146,13 +212,13 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
 
                           case SalesProductLoadingState:
                             return const Center(
-                                child: CircularProgressIndicator()
+                                child: CircularProgressIndicator(
+                                    color: AppColors.primaryColor
+                                )
                             );
 
                           case SalesProductSuccessState:
-
                             final SalesProductSuccessState successState = state as SalesProductSuccessState;
-
                             return Expanded(
                               child: ListView.builder(
                                   shrinkWrap: true,
@@ -162,7 +228,9 @@ class _OutstandingBalanceState extends State<OutstandingBalance> {
                                   itemCount: successState.items.data!.length,
                                   itemBuilder: (BuildContext context, int index){
 
-                                    return Padding(
+                                    return double.parse(successState.items.data![index].balance.toString()) < 1 ?
+                                    const SizedBox() :
+                                    Padding(
                                         padding: EdgeInsets.symmetric(
                                             vertical: MediaQuery.sizeOf(context).height * 0.01
                                         ),

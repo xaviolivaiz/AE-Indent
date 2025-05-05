@@ -226,39 +226,6 @@ class _OutstandingBalanceDetailState extends State<OutstandingBalanceDetail> {
                             )
                           ]
                       )
-                  ),
-                  floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-                  floatingActionButton: Container(
-                      height: MediaQuery.sizeOf(context).height * 0.07,
-                      decoration: BoxDecoration(
-                          color: AppColors.primaryColor,
-                          borderRadius: BorderRadius.circular(8)
-                      ),
-                      width: MediaQuery.sizeOf(context).width / 1.1,
-                      padding: EdgeInsets.symmetric(
-                          horizontal: MediaQuery.sizeOf(context).width * 0.03
-                      ),
-                      child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: <Widget>[
-                            Text(
-                                'Outstanding Total',
-                                style: GoogleFonts.inter(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.whiteColor
-                                )
-                            ),
-                            Text(
-                                Utils.formatAmount(double.parse(_salesBloc.balance.toString())),
-                                style: GoogleFonts.inter(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.whiteColor
-                                )
-                            )
-                          ]
-                      )
                   )
               );
 

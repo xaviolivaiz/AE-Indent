@@ -24,19 +24,60 @@ class _OutletState extends State<Outlet> {
 
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   final OutletBloc _outletBloc = OutletBloc();
+  final TextEditingController _search = TextEditingController();
+  final FocusNode _searchFocus = FocusNode();
 
   @override
   void initState() {
 
     super.initState();
+
     _outletBloc.add(OutletInitialFetchEvent(
       isAdmin: true
     ));
+
+    _search.addListener(() {
+
+      if(_search.text != ''){
+
+        _outletBloc.add(SearchOutletEvent(
+            keyword: _search.text,
+            isAdmin: true
+        ));
+
+      }else{
+
+        _outletBloc.add(OutletInitialFetchEvent(
+            isAdmin: true
+        ));
+
+      }
+
+    });
+
+  }
+
+  @override
+  void dispose() {
+
+    super.dispose();
+    _search.dispose();
+    _searchFocus.dispose();
 
   }
 
   @override
   Widget build(BuildContext context) {
+
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
+        borderRadius: BorderRadius.all(
+            Radius.circular(8)
+        ),
+        borderSide: BorderSide(
+            color: AppColors.outlineBorderColor,
+            width: 1.3
+        )
+    );
 
     return PopScope(
       canPop: false,
@@ -52,113 +93,150 @@ class _OutletState extends State<Outlet> {
             centerTitle: true,
             forceMaterialTransparency: true
         ),
-        body: BlocConsumer<OutletBloc,OutletState>(
-            bloc: _outletBloc,
-            listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
-            buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
-            listener: (BuildContext context, OutletState state){
-
-              if(state is SuccessNavigationState){
-
-                Navigator.pushNamed(context, RoutesName.outletActivity);
-
-              }
-
-              if(state is FailureToastState){
-
-                Utils.flushBarMessage(
-                    title: 'Error',
-                    message: state.message,
-                    context: context,
-                    bgColor: AppColors.errorBgColor
-                );
-
-              }
-
-            },
-            builder: (BuildContext context, OutletState state){
-
-              switch(state.runtimeType){
-
-                case OutletLoadingState:
-                  return const Center(
-                      child: CircularProgressIndicator()
-                  );
-
-                case OutletSuccessState:
-                  final OutletSuccessState successState = state as OutletSuccessState;
-                  return ListView.builder(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: MediaQuery.sizeOf(context).width * 0.05,
-                          vertical: MediaQuery.sizeOf(context).height * 0.013
+        body: Padding(
+          padding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.sizeOf(context).width * 0.05,
+              vertical: MediaQuery.sizeOf(context).height * 0.013
+          ),
+          child: Column(
+            children: <Widget>[
+              TextFormField(
+                  focusNode: _searchFocus,
+                  keyboardType: TextInputType.text,
+                  controller: _search,
+                  textInputAction: TextInputAction.done,
+                  decoration: InputDecoration(
+                      prefixIcon: Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical: MediaQuery.sizeOf(context).height * 0.013
+                          ),
+                          child: SvgPicture.asset(
+                              'assets/images/ic_search.svg'
+                          )
                       ),
-                      itemCount: successState.items.data!.length,
-                      itemBuilder: (BuildContext context, int index){
+                      hintText: 'Search Product Name',
+                      hintStyle: GoogleFonts.inter(
+                          color: AppColors.outlineBorderColor,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 12.sp
+                      ),
+                      border: outlinedBorder,
+                      enabledBorder: outlinedBorder,
+                      focusedBorder: outlinedBorder
+                  ),
+                  onFieldSubmitted: (String val){}
+              ),
+              BlocConsumer<OutletBloc,OutletState>(
+                  bloc: _outletBloc,
+                  listenWhen: (OutletState previous, OutletState current) => current is OutletActionState,
+                  buildWhen: (OutletState previous, OutletState current) => current is !OutletActionState,
+                  listener: (BuildContext context, OutletState state){
 
-                        final Data listValue = successState.items.data![index];
+                    if(state is SuccessNavigationState){
 
-                        return Padding(
-                            padding: EdgeInsets.symmetric(
-                                vertical: MediaQuery.sizeOf(context).height * 0.013
-                            ),
-                            child: ListTile(
-                                onTap: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity, arguments: listValue),
-                                tileColor: AppColors.outletBgColor,
-                                title: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: <Widget>[
-                                      Text(
-                                          listValue.name.toString(),
-                                          style: GoogleFonts.inter(
-                                              fontSize: 12.sp,
-                                              fontWeight: FontWeight.w400,
-                                              color: AppColors.blackColor
-                                          )
-                                      ),
-                                      Text(
-                                          listValue.storeId.toString(),
-                                          style: GoogleFonts.inter(
-                                              fontSize: 12.sp,
-                                              fontWeight: FontWeight.w400,
-                                              color: AppColors.blackColor.withOpacity(0.6)
-                                          )
-                                      )
-                                    ]
-                                ),
-                                subtitle: Row(
-                                    children: <Widget>[
-                                      SvgPicture.asset(
-                                          'assets/images/location_navigator.svg'
-                                      ),
-                                      Text(
-                                          listValue.location.toString(),
-                                          style: GoogleFonts.inter(
-                                              fontSize: 11.sp,
-                                              fontWeight: FontWeight.w400,
-                                              color: AppColors.primaryColor
-                                          )
-                                      )
-                                    ]
-                                )
+                      Navigator.pushNamed(context, RoutesName.outletActivity);
+
+                    }
+
+                    if(state is FailureToastState){
+
+                      Utils.flushBarMessage(
+                          title: 'Error',
+                          message: state.message,
+                          context: context,
+                          bgColor: AppColors.errorBgColor
+                      );
+
+                    }
+
+                  },
+                  builder: (BuildContext context, OutletState state){
+
+                    switch(state.runtimeType){
+
+                      case OutletLoadingState:
+                        return const Center(
+                            child: CircularProgressIndicator()
+                        );
+
+                      case OutletSuccessState:
+                        final OutletSuccessState successState = state as OutletSuccessState;
+                        return Expanded(
+                          child: ListView.builder(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: MediaQuery.sizeOf(context).height * 0.013
+                              ),
+                              itemCount: successState.items.data!.length,
+                              itemBuilder: (BuildContext context, int index){
+
+                                final Data listValue = successState.items.data![index];
+
+                                return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: MediaQuery.sizeOf(context).height * 0.013
+                                    ),
+                                    child: ListTile(
+                                        onTap: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity, arguments: listValue),
+                                        tileColor: AppColors.outletBgColor,
+                                        title: Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: <Widget>[
+                                              Text(
+                                                  listValue.name.toString(),
+                                                  style: GoogleFonts.inter(
+                                                      fontSize: 12.sp,
+                                                      fontWeight: FontWeight.w400,
+                                                      color: AppColors.blackColor
+                                                  )
+                                              ),
+                                              Text(
+                                                  listValue.storeId.toString(),
+                                                  style: GoogleFonts.inter(
+                                                      fontSize: 12.sp,
+                                                      fontWeight: FontWeight.w400,
+                                                      color: AppColors.blackColor.withOpacity(0.6)
+                                                  )
+                                              )
+                                            ]
+                                        ),
+                                        subtitle: Row(
+                                            children: <Widget>[
+                                              SvgPicture.asset(
+                                                  'assets/images/location_navigator.svg'
+                                              ),
+                                              Text(
+                                                  listValue.location.toString(),
+                                                  style: GoogleFonts.inter(
+                                                      fontSize: 11.sp,
+                                                      fontWeight: FontWeight.w400,
+                                                      color: AppColors.primaryColor
+                                                  )
+                                              )
+                                            ]
+                                        )
+                                    )
+                                );
+
+                              }
+                          )
+                        );
+
+                      case OutletErrorState:
+                        return const Center(
+                            child: Text(
+                                'something went wrong'
                             )
                         );
 
-                      }
-                  );
+                      default:
+                        return Container();
 
-                case OutletErrorState:
-                  return const Center(
-                      child: Text(
-                          'something went wrong'
-                      )
-                  );
+                    }
 
-                default:
-                  return Container();
-
-              }
-
-            }
+                  }
+              )
+            ]
+          )
         ),
           floatingActionButton: FloatingActionButton(
               elevation: 0,
@@ -169,7 +247,7 @@ class _OutletState extends State<Outlet> {
                   'assets/images/ic_add.svg'
               )
           )
-      ),
+      )
     );
 
   }

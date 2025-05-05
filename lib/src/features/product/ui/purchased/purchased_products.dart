@@ -142,6 +142,7 @@ class _PurchasedProductsState extends State<PurchasedProducts> {
                                               vertical: MediaQuery.sizeOf(context).height * 0.013
                                           ),
                                           child: ListTile(
+                                            isThreeLine: true,
                                               leading: Container(
                                                   width: MediaQuery.sizeOf(context).width * 0.13,
                                                   height: double.infinity,
@@ -167,62 +168,67 @@ class _PurchasedProductsState extends State<PurchasedProducts> {
                                                       color: AppColors.blackColor
                                                   )
                                               ),
-                                              trailing: Wrap(
-                                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                                  children: <Widget>[
-                                                    Container(
-                                                        padding: EdgeInsets.symmetric(
-                                                            vertical: MediaQuery.sizeOf(context).height * 0.01,
-                                                            horizontal: MediaQuery.sizeOf(context).width * 0.03
-                                                        ),
-                                                        decoration: BoxDecoration(
-                                                            borderRadius: BorderRadius.circular(8),
-                                                            color: AppColors.greenColor
-                                                        ),
-                                                        child: Text(
-                                                            listValue.quantity.toString(),
-                                                            style: GoogleFonts.inter(
-                                                                fontSize: 12.sp,
-                                                                fontWeight: FontWeight.w400,
-                                                                color: AppColors.whiteColor
-                                                            )
-                                                        )
-                                                    ),
-                                                    Padding(
-                                                        padding: EdgeInsets.symmetric(
-                                                            horizontal: MediaQuery.sizeOf(context).width * 0.022
-                                                        ),
-                                                        child: Text(
-                                                            '*',
-                                                            style: GoogleFonts.inter(
-                                                                fontSize: 13.sp,
-                                                                fontWeight: FontWeight.w400,
-                                                                color: AppColors.blackColor
-                                                            )
-                                                        )
-                                                    ),
-                                                    Text(
-                                                        '₹${listValue.productPrice} =',
-                                                        style: GoogleFonts.inter(
-                                                            fontSize: 12.sp,
-                                                            fontWeight: FontWeight.w300,
-                                                            color: AppColors.blackColor
-                                                        )
-                                                    ),
-                                                    Padding(
-                                                        padding: EdgeInsets.only(
-                                                            left: MediaQuery.sizeOf(context).width * 0.018
-                                                        ),
-                                                        child: Text(
-                                                            Utils.formatAmount(double.parse(listValue.totalProductPrice.toString())),
-                                                            style: GoogleFonts.inter(
-                                                                fontSize: 16.sp,
-                                                                fontWeight: FontWeight.w700,
-                                                                color: AppColors.blackColor
-                                                            )
-                                                        )
-                                                    )
-                                                  ]
+                                              subtitle: Container(
+                                                margin: EdgeInsets.symmetric(
+                                                    vertical: MediaQuery.sizeOf(context).height * 0.013
+                                                ),
+                                                child: Wrap(
+                                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                                    children: <Widget>[
+                                                      Container(
+                                                          padding: EdgeInsets.symmetric(
+                                                              vertical: MediaQuery.sizeOf(context).height * 0.01,
+                                                              horizontal: MediaQuery.sizeOf(context).width * 0.03
+                                                          ),
+                                                          decoration: BoxDecoration(
+                                                              borderRadius: BorderRadius.circular(8),
+                                                              color: AppColors.greenColor
+                                                          ),
+                                                          child: Text(
+                                                              listValue.quantity.toString(),
+                                                              style: GoogleFonts.inter(
+                                                                  fontSize: 12.sp,
+                                                                  fontWeight: FontWeight.w400,
+                                                                  color: AppColors.whiteColor
+                                                              )
+                                                          )
+                                                      ),
+                                                      Padding(
+                                                          padding: EdgeInsets.symmetric(
+                                                              horizontal: MediaQuery.sizeOf(context).width * 0.022
+                                                          ),
+                                                          child: Text(
+                                                              '*',
+                                                              style: GoogleFonts.inter(
+                                                                  fontSize: 13.sp,
+                                                                  fontWeight: FontWeight.w400,
+                                                                  color: AppColors.blackColor
+                                                              )
+                                                          )
+                                                      ),
+                                                      Text(
+                                                          '₹${listValue.productPrice} =',
+                                                          style: GoogleFonts.inter(
+                                                              fontSize: 12.sp,
+                                                              fontWeight: FontWeight.w300,
+                                                              color: AppColors.blackColor
+                                                          )
+                                                      ),
+                                                      Padding(
+                                                          padding: EdgeInsets.only(
+                                                              left: MediaQuery.sizeOf(context).width * 0.018
+                                                          ),
+                                                          child: Text(
+                                                              Utils.formatAmount(double.parse(listValue.totalProductPrice.toString())),
+                                                              style: GoogleFonts.inter(
+                                                                  fontSize: 16.sp,
+                                                                  fontWeight: FontWeight.w700,
+                                                                  color: AppColors.blackColor
+                                                              )
+                                                          )
+                                                      )
+                                                    ]
+                                                ),
                                               )
                                           )
                                       );

@@ -33,7 +33,7 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
   DateTime _chosenDate = DateTime.now();
   double _cashTotal = 0;
   double _balance = 0;
-  double _totalDetailValue = 0;
+  double _totalBalance = 0;
   List<sales_filter.Data> _filteredData = <sales_filter.Data>[];
   DateTime _salesFilterChosenDate = DateTime.now();
   int _salesFilterShift = 1;
@@ -41,7 +41,7 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
   DateTime get chosenDate => _chosenDate;
   double get cashTotal => _cashTotal;
   double get balance => _balance;
-  double get totalDetailValue => _totalDetailValue;
+  double get totalBalance => _totalBalance;
   List<sales_filter.Data> get filteredData => _filteredData;
   DateTime get salesFilterChosenDate => _salesFilterChosenDate;
   int get salesFilterShift => _salesFilterShift;
@@ -184,8 +184,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
     emit(SalesOutletProductDetailLoadingState());
 
-    _totalDetailValue = 0;
-
     try{
 
       final Map<String,String> data = <String, String>{
@@ -195,12 +193,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
       };
 
       final SalesOutletProductDetailModel response = await _salesRepository.salesOutletProductDetail(data);
-
-      for(int i=0; i<response.data!.length; i++){
-
-        _totalDetailValue += int.parse(response.data![i].quantity.toString()) * double.parse(response.data![i].productPrice.toString());
-
-      }
 
       emit(SalesOutletProductDetailSuccessState(
           items: response
@@ -223,6 +215,8 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
     emit(SalesProductLoadingState());
 
+    _totalBalance = 0;
+
     try{
 
       final List<sales_filter.Data> salesData = <sales_filter.Data>[];
@@ -244,6 +238,8 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
             if(items.data![i].outlet.toString() == item.outletName.toString()){
 
               outlets.add(item.outletName.toString());
+
+              _totalBalance += double.parse(items.data![i].pending.toString());
 
               salesData.add(
                   sales_filter.Data(
