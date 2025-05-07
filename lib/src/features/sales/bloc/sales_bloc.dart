@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:ae_indent/src/features/product/repository/outlet_pending_repository.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
@@ -267,9 +266,11 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
       }
 
+      salesData.sort((sales_filter.Data a,sales_filter.Data b) => double.parse(a.balance.toString()).compareTo(double.parse(b.balance.toString())));
+
       emit(SalesProductSuccessState(
           items: sales_filter.SalesFilterModel(
-            data: salesData
+            data: salesData.reversed.toList()
           )
       ));
 
@@ -293,8 +294,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
       response.retainWhere((sales_filter.Data data){
 
-        log(data.outletName!.toString().toLowerCase());
-
         final String name = data.outletName!.toString().toLowerCase();
         final bool nameMatches = name.contains(event.keyword.toLowerCase());
 
@@ -314,9 +313,11 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
       });
 
+      response.sort((sales_filter.Data a,sales_filter.Data b) => double.parse(a.balance.toString()).compareTo(double.parse(b.balance.toString())));
+
       emit(SalesProductSuccessState(
           items: sales_filter.SalesFilterModel(
-              data: response
+              data: response.reversed.toList()
           )
       ));
 

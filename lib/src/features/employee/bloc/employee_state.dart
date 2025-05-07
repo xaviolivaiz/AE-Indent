@@ -57,3 +57,5 @@ class UpdateEmployeeSuccessState extends EmployeeActionState{}
 class EditEnabledState extends EmployeeState{}
 
 class EmptyValidationState extends EmployeeState{}
+
+class EmployeeTypeChangedState extends EmployeeState{}

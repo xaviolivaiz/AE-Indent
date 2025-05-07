@@ -54,3 +54,11 @@ class EmptyValidationClickedEvent extends EmployeeEvent{
   EmptyValidationClickedEvent({required this.isEnabled});
 
 }
+
+class EmployeeTypeChangeEvent extends EmployeeEvent{
+
+  final bool isShift;
+
+  EmployeeTypeChangeEvent({required this.isShift});
+
+}

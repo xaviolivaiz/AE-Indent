@@ -1,8 +1,4 @@
-import 'package:ae_indent/src/features/auth/ui/forget_password.dart';
 import 'package:ae_indent/src/features/auth/ui/login.dart';
-import 'package:ae_indent/src/features/auth/ui/otp_auth.dart';
-import 'package:ae_indent/src/features/auth/ui/register.dart';
-import 'package:ae_indent/src/features/auth/ui/verification_result.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand_detail.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/employee_cash_in_hand.dart';
@@ -27,7 +23,6 @@ import 'package:ae_indent/src/features/product/ui/add_products.dart';
 import 'package:ae_indent/src/features/product/ui/adjust_price.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load_response.dart';
-import 'package:ae_indent/src/features/product/ui/load/load.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
@@ -49,7 +44,6 @@ import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' a
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlets_data;
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_data;
 import 'package:ae_indent/src/models/api_models/purchased_product_detail_model.dart' as purchased_model;
-import 'package:ae_indent/src/models/api_models/registration_data_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
@@ -78,30 +72,6 @@ class Routes{
       case RoutesName.splashActivity:
         return MaterialPageRoute<Splash>(
             builder: (BuildContext context) => const Splash()
-        );
-
-      case RoutesName.registerActivity:
-        return MaterialPageRoute<Register>(
-            builder: (BuildContext context) => const Register()
-        );
-
-      case RoutesName.otpAuthActivity:
-        final List<dynamic> args = settings.arguments as List<dynamic>;
-        return MaterialPageRoute<OtpAuth>(
-            builder: (BuildContext context) => OtpAuth(
-              data: args.first as RegistrationDataModel,
-              otp: args.last
-            )
-        );
-
-      case RoutesName.verificationResultActivity:
-        return MaterialPageRoute<VerificationResult>(
-            builder: (BuildContext context) => const VerificationResult()
-        );
-
-      case RoutesName.forgetPasswordActivity:
-        return MaterialPageRoute<ForgetPassword>(
-            builder: (BuildContext context) => const ForgetPassword()
         );
 
       case RoutesName.adminDashboardActivity:
@@ -200,13 +170,6 @@ class Routes{
             builder: (BuildContext context) => OutstandingBalanceDetail(
                 data: args.first as Data,
               empId: args.last
-            )
-        );
-
-      case RoutesName.loadActivity:
-        return MaterialPageRoute<Products>(
-            builder: (BuildContext context) => Load(
-              empId: settings.arguments.toString()
             )
         );
 

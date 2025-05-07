@@ -1,9 +1,9 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/login_response_model.dart';
 import 'package:ae_indent/src/models/api_models/registration_response_model.dart';
-import 'package:ae_indent/src/models/api_models/send_otp_response_model.dart';
-import 'package:ae_indent/src/models/api_models/verify_email_response_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/res/data_urls/local_keys.dart';
@@ -27,39 +27,7 @@ class AuthRepository{
 
     }catch(e){
 
-      rethrow;
-
-    }
-
-  }
-
-  Future<VerifyEmailResponseModel> verifyEmail(String email) async{
-
-    try{
-
-      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.verifyEmailEndPoint,<String, String>{
-        'email' : email
-      });
-      return response = VerifyEmailResponseModel.fromJson(response);
-
-    }catch(e){
-
-      rethrow;
-
-    }
-
-  }
-
-  Future<SendOtpResponseModel> sendOtp(String email) async{
-
-    try{
-
-      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.sendEmailOtpEndPoint,<String, String>{
-        'email' : email
-      });
-      return response = SendOtpResponseModel.fromJson(response);
-
-    }catch(e){
+      log(e.toString());
 
       rethrow;
 

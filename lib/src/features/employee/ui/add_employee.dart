@@ -791,6 +791,59 @@ class _AddEmployeeState extends State<AddEmployee> {
                                         ]
                                     )
                                 ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                  children: <Widget>[
+                                    Expanded(
+                                      child: Row(
+                                        children: <Widget>[
+                                          Radio<bool>(
+                                            activeColor: AppColors.primaryColor,
+                                              value: true,
+                                              groupValue: _employeeBloc.isShift,
+                                              onChanged: (bool? val) => _employeeBloc.add(EmployeeTypeChangeEvent(
+                                                  isShift: val ?? true
+                                              ))
+                                          ),
+                                          Expanded(
+                                            child: Text(
+                                                'Shift',
+                                                style: GoogleFonts.inter(
+                                                    color: AppColors.textFieldLabelColor,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 14.sp
+                                                )
+                                            )
+                                          )
+                                        ]
+                                      )
+                                    ),
+                                    Expanded(
+                                      child: Row(
+                                        children: <Widget>[
+                                          Radio<bool>(
+                                              activeColor: AppColors.primaryColor,
+                                              value: false,
+                                              groupValue: _employeeBloc.isShift,
+                                              onChanged: (bool? val) => _employeeBloc.add(EmployeeTypeChangeEvent(
+                                                  isShift: val ?? false
+                                              ))
+                                          ),
+                                          Expanded(
+                                              child: Text(
+                                                  'Line Load',
+                                                  style: GoogleFonts.inter(
+                                                      color: AppColors.textFieldLabelColor,
+                                                      fontWeight: FontWeight.bold,
+                                                      fontSize: 14.sp
+                                                  )
+                                              )
+                                          )
+                                        ]
+                                      )
+                                    )
+                                  ]
+                                ),
                                 SizedBox(
                                     height: MediaQuery.sizeOf(context).height * 0.03
                                 ),
@@ -859,7 +912,8 @@ class _AddEmployeeState extends State<AddEmployee> {
                                                       ownerId: authSuccessData.items.empId,
                                                       empId: _empId.text,
                                                       mobile: _mobile.text,
-                                                      address: _address.text
+                                                      address: _address.text,
+                                                      isShift: _employeeBloc.isShift
                                                   );
 
                                                   _authBloc.add(RegistrationEvent(

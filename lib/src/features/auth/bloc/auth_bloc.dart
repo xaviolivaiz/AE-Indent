@@ -5,8 +5,6 @@ import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
 import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/models/api_models/login_response_model.dart';
 import 'package:ae_indent/src/models/api_models/registration_response_model.dart';
-import 'package:ae_indent/src/models/api_models/send_otp_response_model.dart';
-import 'package:ae_indent/src/models/api_models/verify_email_response_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/utils/utils.dart';
@@ -18,20 +16,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
 
   AuthBloc() : super(AuthInitialState()){
     on<LoginEvent>(_loginEvent);
-    on<VerifyEmailEvent>(_verifyEmailEvent);
-    on<SendOtpEvent>(_sendOtpEvent);
-    on<CompleteCountdownEvent>(_completeCountdownEvent);
-    on<SaveOtpEvent>(_saveOtpEvent);
     on<RegistrationEvent>(_registerEvent);
     on<FetchSavedUsersEvent>(_fetchSavedUsersEvent);
     on<LogoutEvent>(_logoutEvent);
   }
-
-  bool _countdownCompleted = false;
-  String _userOtpCode = '0';
-
-  bool get countdownCompleted => _countdownCompleted;
-  String get userOtpCode => _userOtpCode;
 
   FutureOr<void> _loginEvent(LoginEvent event, Emitter<AuthState> emit) async {
 
@@ -76,106 +64,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
       emit(LogInFailureToastState());
 
     }
-
-  }
-
-  FutureOr<void> _verifyEmailEvent(VerifyEmailEvent event, Emitter<AuthState> emit) async {
-
-    try{
-
-      emit(VerifyingEmailState());
-
-      final VerifyEmailResponseModel response = await _authRepository.verifyEmail(event.email);
-
-      if(bool.parse(response.status.toString()) == false){
-
-        emit(VerifyEmailSuccessState(
-            responseData: response
-        ));
-        emit(VerifiedEmailNavigationState());
-
-      }else{
-
-        emit(VerifyEmailErrorState(
-            message: response.message.toString()
-        ));
-
-        emit(VerifyEmailFailureToastState(
-            message: response.message.toString()
-        ));
-
-      }
-
-    }catch(e){
-
-      emit(VerifyEmailErrorState(
-          message: 'Something went wrong with server'
-      ));
-      emit(VerifyEmailFailureToastState(
-          message: 'Something went wrong with server'
-      ));
-
-    }
-
-  }
-
-  FutureOr<void> _sendOtpEvent(SendOtpEvent event, Emitter<AuthState> emit) async {
-
-    try{
-
-      emit(SendingOtpState());
-
-      final SendOtpResponseModel response = await _authRepository.sendOtp(event.email);
-
-      if(bool.parse(response.status.toString()) == true){
-
-        emit(OtpSentSuccessState(
-            responseData: response
-        ));
-        emit(NavigateToVerifyOtpState(
-            responseData: response
-        ));
-
-      }else{
-
-        emit(FailedOtpState(
-            message: response.message.toString()
-        ));
-
-        emit(FailedOtpToastState(
-            message: response.message.toString()
-        ));
-
-      }
-
-    }catch(e){
-
-      emit(FailedOtpState(
-          message: 'Something went wrong with server'
-      ));
-      emit(FailedOtpToastState(
-          message: 'Something went wrong with server'
-      ));
-
-    }
-
-  }
-
-  FutureOr<void> _completeCountdownEvent(CompleteCountdownEvent event, Emitter<AuthState> emit) async {
-
-    _countdownCompleted = true;
-
-    emit(CountDownCompletedState());
-
-  }
-
-  FutureOr<void> _saveOtpEvent(SaveOtpEvent event, Emitter<AuthState> emit) async {
-
-    _countdownCompleted = false;
-
-    _userOtpCode = event.otpCode;
-
-    emit(CountDownCompletedState());
 
   }
 

@@ -17,6 +17,7 @@ class LoginResponseModel {
   Map<String, dynamic> toJson() {
 
     final Map<String, dynamic> data = <String, dynamic>{};
+
     data['status'] = status;
 
     if (this.data != null) {
@@ -44,6 +45,7 @@ class Data {
   String? ownerId;
   String? mobile;
   String? address;
+  bool? isShift;
   String? updated;
   String? created;
 
@@ -58,8 +60,10 @@ class Data {
         this.ownerId,
         this.mobile,
         this.address,
+        this.isShift,
         this.updated,
-        this.created});
+        this.created
+      });
 
   Data.fromJson(Map<String, dynamic> json) {
 
@@ -73,6 +77,7 @@ class Data {
     ownerId = json['owner_id'];
     mobile = json['mobile'];
     address = json['address'];
+    isShift = json['is_shift'];
     updated = json['updated'];
     created = json['created'];
 
@@ -91,6 +96,7 @@ class Data {
     data['owner_id'] = ownerId;
     data['mobile'] = mobile;
     data['address'] = address;
+    data['is_shift'] = isShift;
     data['updated'] = updated;
     data['created'] = created;
     return data;

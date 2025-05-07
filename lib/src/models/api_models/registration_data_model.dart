@@ -9,8 +9,9 @@ class RegistrationDataModel {
   String? mobile;
   String? ownerId;
   String? address;
+  bool? isShift;
 
-  RegistrationDataModel({this.name, this.email, this.password, this.type, this.image, this.empId, this.mobile, this.address, this.ownerId});
+  RegistrationDataModel({this.name, this.email, this.password, this.type, this.image, this.empId, this.mobile, this.address, this.ownerId, this.isShift});
 
   RegistrationDataModel.fromJson(Map<String, dynamic> json) {
 
@@ -23,6 +24,7 @@ class RegistrationDataModel {
     mobile = json['mobile'];
     address = json['address'];
     ownerId = json['owner_id'];
+    isShift = json['is_shift'];
 
   }
 
@@ -38,6 +40,7 @@ class RegistrationDataModel {
     data['mobile'] = mobile;
     data['address'] = address;
     data['owner_id'] = ownerId;
+    data['is_shift'] = isShift;
     return data;
 
   }

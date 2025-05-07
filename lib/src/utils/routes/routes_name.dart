@@ -6,10 +6,6 @@ class RoutesName{
   static const String outletDetailActivity = 'outlet_detail_activity';
   static const String addOutletProductActivity = 'add_outlet_product_activity';
   static const String splashActivity = 'splash_activity';
-  static const String registerActivity = 'register_activity';
-  static const String otpAuthActivity = 'otp_auth_activity';
-  static const String verificationResultActivity = 'verification_result_activity';
-  static const String forgetPasswordActivity = 'forget_password_activity';
   static const String adminDashboardActivity = 'admin_dashboard_activity';
   static const String productsActivity = 'products_activity';
   static const String addProductActivity = 'add_product_activity';
@@ -24,7 +20,6 @@ class RoutesName{
   static const String cashInHandActivity = 'cash_in_hand_activity';
   static const String cashInHandDetailActivity = 'cash_in_hand_detail_activity';
   static const String outstandingBalanceDetailActivity = 'outstanding_balance_detail_activity';
-  static const String loadActivity = 'load_activity';
   static const String adminHomeActivity = 'admin_home_activity';
   static const String addEmployeeActivity = 'add_employee_activity';
   static const String employeesActivity = 'employees_activity';

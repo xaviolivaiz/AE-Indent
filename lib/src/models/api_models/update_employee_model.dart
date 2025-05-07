@@ -10,6 +10,7 @@ class UpdateEmployeeModel {
   String? mobile;
   String? ownerId;
   String? address;
+  bool? isShift;
 
   UpdateEmployeeModel({this.id, this.name, this.email, this.password, this.image, this.type, this.empId, this.mobile, this.address, this.ownerId});
 
@@ -25,6 +26,7 @@ class UpdateEmployeeModel {
     mobile = json['mobile'];
     address = json['address'];
     ownerId = json['owner_id'];
+    isShift = json['is_shift'];
 
   }
 
@@ -41,6 +43,7 @@ class UpdateEmployeeModel {
     data['mobile'] = mobile;
     data['address'] = address;
     data['owner_id'] = ownerId;
+    data['is_shift'] = isShift;
     return data;
 
   }

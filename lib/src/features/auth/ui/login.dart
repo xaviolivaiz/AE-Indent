@@ -188,7 +188,6 @@ class _LoginState extends State<Login> {
                                                   enabledBorder: outlinedBorder,
                                                   focusedBorder: outlinedBorder
                                               ),
-                                              // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                               onFieldSubmitted: (String val){
 
                                                 _emailFocus.unfocus();

@@ -54,6 +54,7 @@ class Data {
   String? updated;
   String? created;
   String? ownerId;
+  bool? isShift;
 
   Data(
       {this.id,
@@ -67,7 +68,9 @@ class Data {
         this.address,
         this.ownerId,
         this.updated,
-        this.created});
+        this.created,
+        this.isShift
+      });
 
   Data.fromJson(Map<String, dynamic> json) {
 
@@ -83,6 +86,7 @@ class Data {
     ownerId = json['owner_id'];
     updated = json['updated'];
     created = json['created'];
+    isShift = json['is_shift'];
 
   }
 
@@ -101,6 +105,7 @@ class Data {
     data['owner_id'] = ownerId;
     data['updated'] = updated;
     data['created'] = created;
+    data['is_shift'] = isShift;
     return data;
 
   }

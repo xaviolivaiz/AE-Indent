@@ -145,13 +145,26 @@ class _AddLoadState extends State<AddLoad> {
                             SizedBox(
                                 height: MediaQuery.sizeOf(context).height * 0.03
                             ),
-                            Text(
-                                'Shift ${widget.shift}',
-                                style: GoogleFonts.inter(
-                                    fontSize: 26.sp,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.primaryColor
-                                )
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: <Widget>[
+                                Text(
+                                    'Shift ${widget.shift}',
+                                    style: GoogleFonts.inter(
+                                        fontSize: 26.sp,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primaryColor
+                                    )
+                                ),
+                                Text(
+                                    DateFormat.changeDateFormat(widget.date),
+                                    style: GoogleFonts.inter(
+                                        fontSize: 26.sp,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.primaryColor
+                                    )
+                                ),
+                              ]
                             ),
                             SizedBox(
                                 height: MediaQuery.sizeOf(context).height * 0.03

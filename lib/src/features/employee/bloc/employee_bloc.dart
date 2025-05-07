@@ -24,22 +24,33 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
     on<UpdateEmployeeEvent>(_updateEmployeeEvent);
     on<EditEnableClickedEvent>(_editEnableClickedEvent);
     on<EmptyValidationClickedEvent>(_emptyValidationClickedEvent);
+    on<EmployeeTypeChangeEvent>(_employeeTypeChangeEvent);
   }
 
   String _selectedImage = '';
   bool _isEditEnabled = false;
   bool _isEmptyValidation = false;
   String _ownerId = '';
+  bool _isShift = true;
 
   String get selectedImage => _selectedImage;
   bool get isEditEnabled => _isEditEnabled;
   bool get isEmptyValidation => _isEmptyValidation;
+  bool get isShift => _isShift;
 
   FutureOr<void> _pickImageEvent(PickImageEvent event, Emitter<EmployeeState> emit) async {
 
     _selectedImage = event.image;
 
     emit(PickedImageState());
+
+  }
+
+  FutureOr<void> _employeeTypeChangeEvent(EmployeeTypeChangeEvent event, Emitter<EmployeeState> emit) async {
+
+    _isShift = event.isShift;
+
+    emit(EmployeeTypeChangedState());
 
   }
 

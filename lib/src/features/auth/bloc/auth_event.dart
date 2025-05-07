@@ -12,45 +12,11 @@ class LoginEvent extends AuthEvent{
 
 }
 
-class VerifyEmailEvent extends AuthEvent{
-
-  final String email;
-
-  VerifyEmailEvent({required this.email});
-
-}
-
-class SendOtpEvent extends AuthEvent{
-
-  final String email;
-
-  SendOtpEvent({required this.email});
-
-}
-
-class CompleteCountdownEvent extends AuthEvent{}
-
-class SaveOtpEvent extends AuthEvent{
-
-  final String otpCode;
-
-  SaveOtpEvent({required this.otpCode});
-
-}
-
 class RegistrationEvent extends AuthEvent{
 
   final Map<String,dynamic> data;
 
   RegistrationEvent({required this.data});
-
-}
-
-class ReSendOtpEvent extends AuthEvent{
-
-  final String email;
-
-  ReSendOtpEvent({required this.email});
 
 }
 
