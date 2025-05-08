@@ -97,7 +97,31 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
                 if(state is SelectedAdminDashboardIndexState){
 
-                  Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
+                  if(!bool.parse(widget.data.isShift.toString())){
+
+                    if(_inventoryBloc.selectedAdminDashboardIndex == 0){
+
+                      Navigator.pushNamed(context, RoutesName.counterCashInHandActivity, arguments: widget.data.empId.toString());
+
+                    }else if(_inventoryBloc.selectedAdminDashboardIndex == 2){
+
+                      Navigator.pushNamed(context, RoutesName.loadCounterActivity);
+
+                    }else if(_inventoryBloc.selectedAdminDashboardIndex == 3){
+
+                      Navigator.pushNamed(context, RoutesName.counterRemainingProductsActivity, arguments: widget.data.empId.toString());
+
+                    }else{
+
+                      Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
+
+                    }
+
+                  }else{
+
+                    Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
+
+                  }
 
                 }
 

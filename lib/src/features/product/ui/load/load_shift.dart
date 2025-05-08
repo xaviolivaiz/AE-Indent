@@ -21,7 +21,7 @@ class LoadShift extends StatelessWidget {
       backgroundColor: AppColors.whiteColor,
       appBar: AppBar(
           leading: appbarWidgets.leadingBackButton(
-              onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadDateActivity, arguments: empId)
+              onPressed: ()=> Navigator.pop(context)
           ),
           title: appbarWidgets.appbarTitle(
               title: 'Load'

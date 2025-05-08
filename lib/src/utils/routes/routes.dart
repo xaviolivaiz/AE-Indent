@@ -1,7 +1,9 @@
 import 'package:ae_indent/src/features/auth/ui/login.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand_detail.dart';
+import 'package:ae_indent/src/features/cash_in_hand/ui/counter_cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/employee_cash_in_hand.dart';
+import 'package:ae_indent/src/features/cash_in_hand/ui/employee_counter_cash_in_hand.dart';
 import 'package:ae_indent/src/features/employee/ui/add_employee.dart';
 import 'package:ae_indent/src/features/employee/ui/delete_employee.dart';
 import 'package:ae_indent/src/features/employee/ui/edit_employee.dart';
@@ -23,12 +25,14 @@ import 'package:ae_indent/src/features/product/ui/add_products.dart';
 import 'package:ae_indent/src/features/product/ui/adjust_price.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load_response.dart';
+import 'package:ae_indent/src/features/product/ui/load/load_counter.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
 import 'package:ae_indent/src/features/product/ui/purchased/purchased_details.dart';
 import 'package:ae_indent/src/features/product/ui/purchased/purchased_outlets.dart';
 import 'package:ae_indent/src/features/product/ui/purchased/purchased_products.dart';
+import 'package:ae_indent/src/features/product/ui/remaining/counter_remaining_products.dart';
 import 'package:ae_indent/src/features/product/ui/remaining/remaining_products.dart';
 import 'package:ae_indent/src/features/product/ui/update_product.dart';
 import 'package:ae_indent/src/features/product/ui/update_product_response.dart';
@@ -36,6 +40,7 @@ import 'package:ae_indent/src/features/sales/ui/billing_outlets.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_overview.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_products.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_selection.dart';
+import 'package:ae_indent/src/features/sales/ui/counter_billing_selection.dart';
 import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_model.dart' as add_sale_data;
@@ -311,6 +316,39 @@ class Routes{
         return MaterialPageRoute<PurchasedDetails>(
             builder: (BuildContext context) => PurchasedProducts(
                 data: settings.arguments as purchased_model.Data
+            )
+        );
+
+      case RoutesName.employeeCounterCashInHandActivity:
+        return MaterialPageRoute<EmployeeCounterCashInHand>(
+            builder: (BuildContext context) => EmployeeCounterCashInHand(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.counterBillingSelectionActivity:
+        return MaterialPageRoute<CounterBillingSelection>(
+            builder: (BuildContext context) => const CounterBillingSelection()
+        );
+
+      case RoutesName.counterCashInHandActivity:
+        return MaterialPageRoute<CounterCashInHand>(
+            builder: (BuildContext context) => CounterCashInHand(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.loadCounterActivity:
+        return MaterialPageRoute<LoadCounter>(
+            builder: (BuildContext context) => LoadCounter(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.counterRemainingProductsActivity:
+        return MaterialPageRoute<CounterRemainingProducts>(
+            builder: (BuildContext context) => CounterRemainingProducts(
+                empId: settings.arguments.toString()
             )
         );
 

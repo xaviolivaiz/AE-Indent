@@ -149,7 +149,8 @@ class _AddLoadState extends State<AddLoad> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: <Widget>[
                                 Text(
-                                    'Shift ${widget.shift}',
+                                    widget.shift == '3' ?
+                                    'Counter Sales' : 'Shift ${widget.shift}',
                                     style: GoogleFonts.inter(
                                         fontSize: 26.sp,
                                         fontWeight: FontWeight.w700,
@@ -159,11 +160,11 @@ class _AddLoadState extends State<AddLoad> {
                                 Text(
                                     DateFormat.changeDateFormat(widget.date),
                                     style: GoogleFonts.inter(
-                                        fontSize: 26.sp,
-                                        fontWeight: FontWeight.w700,
+                                        fontSize: 24.sp,
+                                        fontWeight: FontWeight.w600,
                                         color: AppColors.primaryColor
                                     )
-                                ),
+                                )
                               ]
                             ),
                             SizedBox(

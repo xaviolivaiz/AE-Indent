@@ -807,7 +807,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           ),
                                           Expanded(
                                             child: Text(
-                                                'Shift',
+                                                'Line Sales',
                                                 style: GoogleFonts.inter(
                                                     color: AppColors.textFieldLabelColor,
                                                     fontWeight: FontWeight.bold,
@@ -831,7 +831,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           ),
                                           Expanded(
                                               child: Text(
-                                                  'Line Load',
+                                                  'Counter Sales',
                                                   style: GoogleFonts.inter(
                                                       color: AppColors.textFieldLabelColor,
                                                       fontWeight: FontWeight.bold,

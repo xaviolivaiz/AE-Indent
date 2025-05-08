@@ -147,7 +147,27 @@ class _EmployeeHomeState extends State<EmployeeHome> {
 
                           if(state is SelectedEmployeeDashboardIndexState){
 
-                            Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
+                            if(!bool.parse(successData.items.isShift.toString())){
+
+                              if(_inventoryBloc.selectedEmployeeDashboardIndex == 0){
+
+                                Navigator.pushNamed(context, RoutesName.employeeCounterCashInHandActivity, arguments: successData.items.empId.toString());
+
+                              }else if(_inventoryBloc.selectedEmployeeDashboardIndex == 1){
+
+                                Navigator.pushNamed(context, RoutesName.counterBillingSelectionActivity);
+
+                              }else{
+
+                                Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
+
+                              }
+
+                            }else{
+
+                              Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
+
+                            }
 
                           }
 
