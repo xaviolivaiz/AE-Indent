@@ -63,7 +63,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
 
     return PopScope(
         canPop: false,
-      onPopInvoked: (bool val)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
+      onPopInvokedWithResult: (bool val, Object? res)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
       child: BlocConsumer<AuthBloc,AuthState>(
           bloc: _authBloc,
           listenWhen: (AuthState previous, AuthState current) => current is AuthActionState,
@@ -147,27 +147,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
 
                           if(state is SelectedEmployeeDashboardIndexState){
 
-                            if(!bool.parse(successData.items.isShift.toString())){
-
-                              if(_inventoryBloc.selectedEmployeeDashboardIndex == 0){
-
-                                Navigator.pushNamed(context, RoutesName.employeeCounterCashInHandActivity, arguments: successData.items.empId.toString());
-
-                              }else if(_inventoryBloc.selectedEmployeeDashboardIndex == 1){
-
-                                Navigator.pushNamed(context, RoutesName.counterBillingSelectionActivity);
-
-                              }else{
-
-                                Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
-
-                              }
-
-                            }else{
-
-                              Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
-
-                            }
+                            Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
 
                           }
 

@@ -143,8 +143,7 @@ class _AdminHomeState extends State<AdminHome> {
                                     enabledBorder: outlinedBorder,
                                     focusedBorder: outlinedBorder
                                 ),
-                                onTap: ()=> Navigator.pushNamed(context, RoutesName.employeesActivity),
-                                onFieldSubmitted: (String val){}
+                                onTap: ()=> Navigator.pushNamed(context, RoutesName.employeesActivity)
                             )
                         ),
                         SizedBox(
@@ -193,7 +192,19 @@ class _AdminHomeState extends State<AdminHome> {
                                         final Data items = successState.items.data![index];
 
                                         return GestureDetector(
-                                            onTap: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items),
+                                            onTap: (){
+
+                                              if(items.isShift ?? true){
+
+                                                Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items);
+
+                                              }else{
+
+                                                Navigator.pushNamed(context, RoutesName.counterAdminDashboardActivity, arguments: items);
+
+                                              }
+
+                                            },
                                             child: Card(
                                                 margin: EdgeInsets.symmetric(
                                                     vertical: MediaQuery.sizeOf(context).height * 0.013

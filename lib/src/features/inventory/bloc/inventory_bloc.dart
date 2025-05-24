@@ -9,13 +9,19 @@ class InventoryBloc extends Bloc<InventoryEvent,InventoryState>{
   InventoryBloc() : super(InventoryInitialState()){
     on<SelectedAdminDashboardIndexEvent>(_selectedAdminDashboardIndexEvent);
     on<SelectedEmployeeDashboardIndexEvent>(_selectedEmployeeDashboardIndexEvent);
+    on<SelectedCounterAdminDashboardIndexEvent>(_selectedCounterAdminDashboardIndexEvent);
+    on<SelectedCounterEmployeeDashboardIndexEvent>(_selectedCounterEmployeeDashboardIndexEvent);
   }
 
   int _selectedAdminDashboardIndex = -1;
   int _selectedEmployeeDashboardIndex = -1;
+  int _selectedCounterAdminDashboardIndex = -1;
+  int _selectedCounterEmployeeDashboardIndex = -1;
 
   int get selectedAdminDashboardIndex => _selectedAdminDashboardIndex;
   int get selectedEmployeeDashboardIndex => _selectedEmployeeDashboardIndex;
+  int get selectedCounterAdminDashboardIndex => _selectedCounterAdminDashboardIndex;
+  int get selectedCounterEmployeeDashboardIndex => _selectedCounterEmployeeDashboardIndex;
 
   FutureOr<void> _selectedAdminDashboardIndexEvent(SelectedAdminDashboardIndexEvent event, Emitter<InventoryState> emit) async {
 
@@ -30,6 +36,22 @@ class InventoryBloc extends Bloc<InventoryEvent,InventoryState>{
     _selectedEmployeeDashboardIndex = event.index;
 
     emit(SelectedEmployeeDashboardIndexState());
+
+  }
+
+  FutureOr<void> _selectedCounterAdminDashboardIndexEvent(SelectedCounterAdminDashboardIndexEvent event, Emitter<InventoryState> emit) async {
+
+    _selectedCounterAdminDashboardIndex = event.index;
+
+    emit(SelectedCounterAdminDashboardIndexState());
+
+  }
+
+  FutureOr<void> _selectedCounterEmployeeDashboardIndexEvent(SelectedCounterEmployeeDashboardIndexEvent event, Emitter<InventoryState> emit) async {
+
+    _selectedCounterEmployeeDashboardIndex = event.index;
+
+    emit(SelectedCounterEmployeeDashboardIndexState());
 
   }
 

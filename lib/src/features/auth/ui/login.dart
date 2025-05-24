@@ -55,7 +55,7 @@ class _LoginState extends State<Login> {
 
     return PopScope(
         canPop: false,
-      onPopInvoked: (bool val)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
+      onPopInvokedWithResult: (bool val, Object? res)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
       child: Scaffold(
         backgroundColor: AppColors.whiteColor,
         body: BlocConsumer<AuthBloc,AuthState>(
@@ -72,7 +72,15 @@ class _LoginState extends State<Login> {
 
                 }else{
 
-                  Navigator.pushNamed(context, RoutesName.employeeHomeActivity);
+                  if(state.isSalesEmployee){
+
+                    Navigator.pushNamed(context, RoutesName.employeeHomeActivity);
+
+                  }else{
+
+                    Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity);
+
+                  }
 
                 }
 

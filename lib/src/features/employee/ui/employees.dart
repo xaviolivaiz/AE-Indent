@@ -191,7 +191,19 @@ class _EmployeesState extends State<Employees> {
                                   final Data items = successState.items.data![index];
 
                                   return InkWell(
-                                      onTap: ()=> Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items),
+                                      onTap: (){
+
+                                        if(items.isShift ?? true){
+
+                                          Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items);
+
+                                        }else{
+
+                                          Navigator.pushNamed(context, RoutesName.counterAdminDashboardActivity, arguments: items);
+
+                                        }
+
+                                      },
                                       child: Card(
                                           margin: EdgeInsets.symmetric(
                                               vertical: MediaQuery.sizeOf(context).height * 0.013

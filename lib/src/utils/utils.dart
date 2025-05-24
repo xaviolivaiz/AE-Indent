@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:another_flushbar/flushbar.dart';
 import 'package:another_flushbar/flushbar_route.dart';
@@ -72,22 +71,6 @@ class Utils{
     file.writeAsBytesSync(response.bodyBytes);
 
     return file;
-
-  }
-
-  static int getIndexOfFilteredData(String outletNameToFind, List<Data> data) {
-
-    for (int k = 0; k < data.length; k++) {
-
-      if (data[k].outletName.toString().contains(outletNameToFind)) {
-
-        return k;
-
-      }
-
-    }
-
-    return -1;
 
   }
 

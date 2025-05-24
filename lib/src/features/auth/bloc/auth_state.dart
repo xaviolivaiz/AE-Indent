@@ -17,8 +17,9 @@ class LoginErrorState extends AuthState{}
 class LoggedInNavigationState extends AuthActionState{
 
   final bool isAdmin;
+  final bool isSalesEmployee;
 
-  LoggedInNavigationState({required this.isAdmin});
+  LoggedInNavigationState({required this.isAdmin, required this.isSalesEmployee});
 
 }
 

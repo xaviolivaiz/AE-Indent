@@ -10,3 +10,7 @@ class InventoryInitialState extends InventoryState{}
 class SelectedAdminDashboardIndexState extends InventoryActionState{}
 
 class SelectedEmployeeDashboardIndexState extends InventoryActionState{}
+
+class SelectedCounterAdminDashboardIndexState extends InventoryActionState{}
+
+class SelectedCounterEmployeeDashboardIndexState extends InventoryActionState{}

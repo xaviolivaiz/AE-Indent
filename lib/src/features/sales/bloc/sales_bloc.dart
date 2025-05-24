@@ -10,7 +10,6 @@ import 'package:ae_indent/src/models/api_models/sales_filter_model.dart' as sale
 import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_product_detail_model.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
-import 'package:ae_indent/src/utils/utils.dart';
 import 'package:bloc/bloc.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
@@ -33,7 +32,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
   double _cashTotal = 0;
   double _balance = 0;
   double _totalBalance = 0;
-  List<sales_filter.Data> _filteredData = <sales_filter.Data>[];
   DateTime _salesFilterChosenDate = DateTime.now();
   int _salesFilterShift = 1;
 
@@ -41,7 +39,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
   double get cashTotal => _cashTotal;
   double get balance => _balance;
   double get totalBalance => _totalBalance;
-  List<sales_filter.Data> get filteredData => _filteredData;
   DateTime get salesFilterChosenDate => _salesFilterChosenDate;
   int get salesFilterShift => _salesFilterShift;
 
@@ -98,7 +95,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
     try{
 
-      _filteredData = <sales_filter.Data>[];
       _salesFilterChosenDate = event.date;
       _salesFilterShift = event.shift;
 
@@ -110,23 +106,7 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
           }
       );
 
-      final List<String> outlets = <String>[];
-
       for(int i=0; i<response.data!.length; i++){
-
-        if(outlets.contains(response.data![i].outletName.toString())){
-
-          final int index = Utils.getIndexOfFilteredData(response.data![i].outletName.toString(), _filteredData);
-
-          _filteredData[index].cash = (double.parse(_filteredData[index].cash.toString()) + double.parse(response.data![i].cash.toString())).toString();
-          _filteredData[index].balance = (double.parse(_filteredData[index].balance.toString()) + double.parse(response.data![i].balance.toString())).toString();
-
-        }else{
-
-          _filteredData.add(response.data![i]);
-          outlets.add(response.data![i].outletName.toString());
-
-        }
 
         _cashTotal += double.parse(response.data![i].cash.toString());
         _balance += double.parse(response.data![i].balance.toString());

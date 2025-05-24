@@ -13,7 +13,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:table_calendar/table_calendar.dart';
 
 class CounterRemainingProducts extends StatefulWidget {
 
@@ -83,7 +82,7 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
         child: Scaffold(
             backgroundColor: AppColors.whiteColor,
             appBar: AppBar(
@@ -105,52 +104,9 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      BlocConsumer<RemainingProductsBloc,RemainingProductsState>(
-                          bloc: _remainingProductsBloc,
-                          listener: (BuildContext context, RemainingProductsState state){},
-                          builder: (BuildContext context, RemainingProductsState state){
-
-                            return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Container(
-                                      decoration: BoxDecoration(
-                                          color: AppColors.whiteColor,
-                                          borderRadius: BorderRadius.circular(10),
-                                          boxShadow: <BoxShadow>[
-                                            BoxShadow(
-                                                color: AppColors.calenderShadowColor.withOpacity(0.2),
-                                                offset: const Offset(0, 3),
-                                                blurRadius: 23
-                                            )
-                                          ]
-                                      ),
-                                      child: TableCalendar<dynamic>(
-                                          calendarFormat: CalendarFormat.twoWeeks,
-                                          daysOfWeekVisible: false,
-                                          onDaySelected: (DateTime date, DateTime events){
-
-                                            _remainingProductsBloc.add(FetchRemainingProductEvent(
-                                                date: date,
-                                                shift: 3,
-                                                empId: widget.empId
-                                            ));
-
-                                          },
-                                          currentDay: _remainingProductsBloc.chosenDate,
-                                          focusedDay: DateTime.now(),
-                                          firstDay: DateTime(2023),
-                                          lastDay: DateTime(2222)
-                                      )
-                                  )
-                                ]
-                            );
-
-                          }
-                      ),
                       Container(
-                          margin: EdgeInsets.symmetric(
-                              vertical: MediaQuery.sizeOf(context).height * 0.022
+                          margin: EdgeInsets.only(
+                              bottom: MediaQuery.sizeOf(context).height * 0.022
                           ),
                           height: MediaQuery.sizeOf(context).height * 0.066,
                           child: TextFormField(

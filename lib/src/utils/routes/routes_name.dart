@@ -43,10 +43,20 @@ class RoutesName{
   static const String purchasedDetailsActivity = 'purchased_details_activity';
   static const String purchasedProductsActivity = 'purchased_products_activity';
   static const String employeeCounterCashInHandActivity = 'employee_counter_cash_in_hand_activity';
-  static const String counterBillingSelectionActivity = 'counter_billing_selection_activity';
   static const String adminCounterDashboardActivity = 'admin_counter_dashboard_activity';
   static const String counterCashInHandActivity = 'counter_cash_in_hand_activity';
   static const String loadCounterActivity = 'load_counter_activity';
   static const String counterRemainingProductsActivity = 'counter_remaining_products_activity';
+  static const String counterAdminDashboardActivity = 'counter_admin_dashboard_activity';
+  static const String counterOutstandingBalanceActivity = 'counter_outstanding_balance_activity';
+  static const String addCounterLoadActivity = 'add_counter_load_activity';
+  static const String counterEmployeeHomeActivity = 'counter_employee_home_activity';
+  static const String counterPurchasedOutletsActivity = 'counter_purchased_outlets_activity';
+  static const String counterPurchasedDetailsActivity = 'counter_purchased_details_activity';
+  static const String counterPurchasedProductsActivity = 'counter_purchased_products_activity';
+  static const String counterBillingOutletsActivity = 'counter_billing_outlets_activity';
+  static const String counterBillingProductsActivity = 'counter_billing_products_activity';
+  static const String updateCounterSalesResponseActivity = 'update_counter_sales_response_activity';
+  static const String counterBillingOverviewActivity = 'counter_billing_overview_activity';
 
 }

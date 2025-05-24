@@ -83,7 +83,7 @@ class _AddLoadState extends State<AddLoad> {
   @override
   Widget build(BuildContext context) {
 
-    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
         ),
@@ -195,8 +195,7 @@ class _AddLoadState extends State<AddLoad> {
                                         border: outlinedBorder,
                                         enabledBorder: outlinedBorder,
                                         focusedBorder: outlinedBorder
-                                    ),
-                                    onFieldSubmitted: (String val){}
+                                    )
                                 )
                             ),
                             Padding(

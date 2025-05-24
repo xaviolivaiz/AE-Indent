@@ -18,3 +18,19 @@ class SelectedEmployeeDashboardIndexEvent extends InventoryEvent{
   SelectedEmployeeDashboardIndexEvent({required this.index});
 
 }
+
+class SelectedCounterAdminDashboardIndexEvent extends InventoryEvent{
+
+  final int index;
+
+  SelectedCounterAdminDashboardIndexEvent({required this.index});
+
+}
+
+class SelectedCounterEmployeeDashboardIndexEvent extends InventoryEvent{
+
+  final int index;
+
+  SelectedCounterEmployeeDashboardIndexEvent({required this.index});
+
+}

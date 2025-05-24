@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -27,9 +29,21 @@ class _SplashState extends State<Splash> {
 
         _authRepository.fetchSavedUser().then((UserDataModel val){
 
+          print((val.isShift ?? true).toString());
+
           if(val.type!.toLowerCase() == 'employee'){
 
-            Navigator.pushNamed(context, RoutesName.employeeHomeActivity);
+            print((val.isShift ?? true).toString());
+
+            if(val.isShift ?? true){
+
+              Navigator.pushNamed(context, RoutesName.employeeHomeActivity);
+
+            }else{
+
+              Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity);
+
+            }
 
           }else{
 
@@ -49,6 +63,8 @@ class _SplashState extends State<Splash> {
   void initState() {
 
     super.initState();
+
+
     Future<dynamic>.delayed(const Duration(seconds: 3), ()=> _navigateToActivity(context));
 
   }

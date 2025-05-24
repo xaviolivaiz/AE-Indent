@@ -44,7 +44,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity),
         child: BlocConsumer<SalesBloc,SalesState>(
             bloc: _salesBloc,
             listener: (BuildContext context, SalesState state){},
@@ -68,7 +68,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                       backgroundColor: AppColors.whiteColor,
                       appBar: AppBar(
                           leading: _appbarWidgets.leadingBackButton(
-                              onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity)
+                              onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity)
                           ),
                           title: _appbarWidgets.appbarTitle(
                               title: 'Cash In Hand'
@@ -100,8 +100,8 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                                         ]
                                     ),
                                     width: double.infinity,
-                                    margin: EdgeInsets.symmetric(
-                                        vertical: MediaQuery.sizeOf(context).height * 0.03
+                                    margin: EdgeInsets.only(
+                                        bottom: MediaQuery.sizeOf(context).height * 0.03
                                     ),
                                     padding: EdgeInsets.symmetric(
                                         horizontal: MediaQuery.sizeOf(context).width * 0.03,
@@ -110,70 +110,13 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                                     child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: <Widget>[
-                                          Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: <Widget>[
-                                                Text(
-                                                    'Overall Cash-In-Hand',
-                                                    style: GoogleFonts.inter(
-                                                        fontSize: 14.sp,
-                                                        fontWeight: FontWeight.w500,
-                                                        color: AppColors.blackColor
-                                                    )
-                                                ),
-                                                Container(
-                                                    decoration: BoxDecoration(
-                                                        color: AppColors.primaryColor,
-                                                        borderRadius: BorderRadius.circular(18)
-                                                    ),
-                                                    padding: EdgeInsets.symmetric(
-                                                        horizontal: MediaQuery.sizeOf(context).width * 0.022,
-                                                        vertical: MediaQuery.sizeOf(context).height * 0.008
-                                                    ),
-                                                    child: InkWell(
-                                                        onTap: () async{
-
-                                                          final DateTime? pickedDate = await showDatePicker(
-                                                              context: context,
-                                                              initialDate: _salesBloc.chosenDate,
-                                                              firstDate: DateTime(2023),
-                                                              lastDate: DateTime(2222)
-                                                          );
-
-                                                          if(pickedDate != null) {
-
-                                                            _salesBloc.add(SalesFilteredProductEvent(
-                                                                date: pickedDate,
-                                                                shift: 3,
-                                                                empId: widget.empId
-                                                            ));
-
-                                                          }
-
-                                                        },
-                                                        child: Row(
-                                                            children: <Widget>[
-                                                              Text(
-                                                                  'Select Date',
-                                                                  style: GoogleFonts.inter(
-                                                                      fontSize: 10.sp,
-                                                                      fontWeight: FontWeight.w500,
-                                                                      color: AppColors.whiteColor
-                                                                  )
-                                                              ),
-                                                              SizedBox(
-                                                                  width: MediaQuery.sizeOf(context).width * 0.01
-                                                              ),
-                                                              Icon(
-                                                                  Icons.calendar_month,
-                                                                  color: AppColors.whiteColor,
-                                                                  size: MediaQuery.sizeOf(context).height * 0.02
-                                                              )
-                                                            ]
-                                                        )
-                                                    )
-                                                )
-                                              ]
+                                          Text(
+                                              'Overall Cash-In-Hand',
+                                              style: GoogleFonts.inter(
+                                                  fontSize: 14.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: AppColors.blackColor
+                                              )
                                           ),
                                           SizedBox(
                                               height: MediaQuery.sizeOf(context).height * 0.007

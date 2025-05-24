@@ -10,6 +10,8 @@ import 'package:ae_indent/src/features/employee/ui/edit_employee.dart';
 import 'package:ae_indent/src/features/employee/ui/employees.dart';
 import 'package:ae_indent/src/features/inventory/ui/admin_dashboard.dart';
 import 'package:ae_indent/src/features/inventory/ui/admin_home.dart';
+import 'package:ae_indent/src/features/inventory/ui/counter_admin_dashboard.dart';
+import 'package:ae_indent/src/features/inventory/ui/counter_employee_home.dart';
 import 'package:ae_indent/src/features/inventory/ui/employee_home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet_response.dart';
@@ -17,18 +19,23 @@ import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
 import 'package:ae_indent/src/features/outlet/ui/update_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/update_outlet_response.dart';
+import 'package:ae_indent/src/features/outstanding_balance/ui/counter_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance_detail.dart';
 import 'package:ae_indent/src/features/product/ui/add_product_response.dart';
 import 'package:ae_indent/src/features/product/ui/add_products.dart';
 import 'package:ae_indent/src/features/product/ui/adjust_price.dart';
+import 'package:ae_indent/src/features/product/ui/load/add_counter_load.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load_response.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_counter.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
+import 'package:ae_indent/src/features/product/ui/purchased/counter_purchased_details.dart';
+import 'package:ae_indent/src/features/product/ui/purchased/counter_purchased_outlets.dart';
+import 'package:ae_indent/src/features/product/ui/purchased/counter_purchased_products.dart';
 import 'package:ae_indent/src/features/product/ui/purchased/purchased_details.dart';
 import 'package:ae_indent/src/features/product/ui/purchased/purchased_outlets.dart';
 import 'package:ae_indent/src/features/product/ui/purchased/purchased_products.dart';
@@ -40,7 +47,10 @@ import 'package:ae_indent/src/features/sales/ui/billing_outlets.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_overview.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_products.dart';
 import 'package:ae_indent/src/features/sales/ui/billing_selection.dart';
-import 'package:ae_indent/src/features/sales/ui/counter_billing_selection.dart';
+import 'package:ae_indent/src/features/sales/ui/counter_billing_outlets.dart';
+import 'package:ae_indent/src/features/sales/ui/counter_billing_overview.dart';
+import 'package:ae_indent/src/features/sales/ui/counter_billing_products.dart';
+import 'package:ae_indent/src/features/sales/ui/update_counter_sales_response.dart';
 import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_model.dart' as add_sale_data;
@@ -326,11 +336,6 @@ class Routes{
             )
         );
 
-      case RoutesName.counterBillingSelectionActivity:
-        return MaterialPageRoute<CounterBillingSelection>(
-            builder: (BuildContext context) => const CounterBillingSelection()
-        );
-
       case RoutesName.counterCashInHandActivity:
         return MaterialPageRoute<CounterCashInHand>(
             builder: (BuildContext context) => CounterCashInHand(
@@ -349,6 +354,82 @@ class Routes{
         return MaterialPageRoute<CounterRemainingProducts>(
             builder: (BuildContext context) => CounterRemainingProducts(
                 empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.counterAdminDashboardActivity:
+        return MaterialPageRoute<CounterAdminDashboard>(
+            builder: (BuildContext context) => CounterAdminDashboard(
+                data: settings.arguments as employee_data.Data
+            )
+        );
+
+      case RoutesName.counterOutstandingBalanceActivity:
+        return MaterialPageRoute<CounterOutstandingBalance>(
+            builder: (BuildContext context) => CounterOutstandingBalance(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.addCounterLoadActivity:
+        return MaterialPageRoute<AddCounterLoad>(
+            builder: (BuildContext context) => AddCounterLoad(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.counterEmployeeHomeActivity:
+        return MaterialPageRoute<CounterEmployeeHome>(
+            builder: (BuildContext context) => const CounterEmployeeHome()
+        );
+
+      case RoutesName.counterPurchasedOutletsActivity:
+        return MaterialPageRoute<CounterPurchasedOutlets>(
+            builder: (BuildContext context) => const CounterPurchasedOutlets()
+        );
+
+      case RoutesName.counterPurchasedDetailsActivity:
+        return MaterialPageRoute<CounterPurchasedDetails>(
+            builder: (BuildContext context) => CounterPurchasedDetails(
+                data: settings.arguments as outlets_data.Data
+            )
+        );
+
+      case RoutesName.counterPurchasedProductsActivity:
+        return MaterialPageRoute<CounterPurchasedProducts>(
+            builder: (BuildContext context) => CounterPurchasedProducts(
+                data: settings.arguments as purchased_model.Data
+            )
+        );
+
+      case RoutesName.counterBillingOutletsActivity:
+        return MaterialPageRoute<CounterBillingOutlets>(
+            builder: (BuildContext context) => const CounterBillingOutlets()
+        );
+
+      case RoutesName.counterBillingProductsActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
+        return MaterialPageRoute<CounterBillingProducts>(
+            builder: (BuildContext context) => CounterBillingProducts(
+                date: args[0],
+                shift: args[1],
+                data: args[2] as outlets_data.Data
+            )
+        );
+
+      case RoutesName.updateCounterSalesResponseActivity:
+        return MaterialPageRoute<UpdateCounterSalesResponse>(
+            builder: (BuildContext context) => const UpdateCounterSalesResponse()
+        );
+
+      case RoutesName.counterBillingOverviewActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
+        return MaterialPageRoute<CounterBillingOverview>(
+            builder: (BuildContext context) => CounterBillingOverview(
+                data: args.first as add_sale_data.AddSaleModel,
+                productData: args[1] as List<load_data.Data>,
+                grandTotal: args[2],
+                pendingTotal: args[3]
             )
         );
 

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -42,7 +43,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
         emit(LoginSuccessState());
         emit(SavedUsersDataState());
         emit(LoggedInNavigationState(
-          isAdmin: response.data!.type.toString() == 'owner'
+          isAdmin: response.data!.type.toString() == 'owner',
+            isSalesEmployee : response.data!.isShift ?? true
         ));
 
       }else{
