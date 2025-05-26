@@ -2,7 +2,7 @@ import 'package:ae_indent/src/features/product/bloc/purchased_product_bloc.dart'
 import 'package:ae_indent/src/features/product/bloc/purchased_product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_state.dart';
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlet_model;
-import 'package:ae_indent/src/models/api_models/purchased_product_detail_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -33,7 +33,7 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
 
     super.initState();
 
-    _purchasedProductBloc.add(PurchasedProductDetailFetchEvent(
+    _purchasedProductBloc.add(PurchasedStockDetailFetchEvent(
         outlet: widget.data.name.toString()
     ));
 
@@ -149,15 +149,15 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
 
                             switch(state.runtimeType){
 
-                              case PurchasedProductDetailLoadingState:
+                              case PurchasedStockDetailLoadingState:
                                 return const Center(
                                     child: CircularProgressIndicator(
                                         color: AppColors.primaryColor
                                     )
                                 );
 
-                              case PurchasedProductDetailSuccessState:
-                                final PurchasedProductDetailSuccessState successState = state as PurchasedProductDetailSuccessState;
+                              case PurchasedStockDetailSuccessState:
+                                final PurchasedStockDetailSuccessState successState = state as PurchasedStockDetailSuccessState;
                                 return Expanded(
                                     child: ListView.builder(
                                         shrinkWrap: true,
@@ -185,7 +185,7 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
                                                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                           children: <Widget>[
                                                             Text(
-                                                                listValue.date.toString(),
+                                                                listValue.toString(),
                                                                 style: GoogleFonts.inter(
                                                                     color: AppColors.blackColor,
                                                                     fontWeight: FontWeight.w500,
@@ -222,7 +222,7 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
                                     )
                                 );
 
-                              case PurchasedProductDetailErrorState:
+                              case PurchasedStockDetailErrorState:
                                 return const Center(
                                     child: Text(
                                         'something went wrong'

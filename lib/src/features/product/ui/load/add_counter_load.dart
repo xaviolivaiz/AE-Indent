@@ -6,7 +6,7 @@ import 'package:ae_indent/src/features/product/bloc/load_state.dart';
 import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
-import 'package:ae_indent/src/models/api_models/add_load_product_model.dart';
+import 'package:ae_indent/src/models/api_models/add_stock_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
@@ -80,7 +80,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
   @override
   Widget build(BuildContext context) {
 
-    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
         ),
@@ -92,11 +92,11 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
         child: BlocConsumer<LoadBloc,LoadState>(
             bloc: _loadBloc,
             buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
-            listener: (BuildContext context , LoadState state){
+            listener: (BuildContext context, LoadState state){
 
               if(state is LoadSuccessNavigationState){
 
@@ -178,8 +178,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                             border: outlinedBorder,
                                             enabledBorder: outlinedBorder,
                                             focusedBorder: outlinedBorder
-                                        ),
-                                        onFieldSubmitted: (String val){}
+                                        )
                                     )
                                 ),
                                 Padding(
@@ -424,8 +423,8 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                           ),
                                                           LoadingButton(
                                                               title: 'Update',
-                                                              loading: state is AddLoadProductLoadingState ? true : false,
-                                                              onPressed: state is AddLoadProductLoadingState ? (){} :
+                                                              loading: state is AddStockLoadingState ? true : false,
+                                                              onPressed: state is AddStockLoadingState ? (){} :
                                                                   (){
 
                                                                 if(_password.text == 'ae123'){
@@ -445,7 +444,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
 
                                                                       if(_productBloc.selectedProductIds.contains(successState.items.data![i].id!.toInt())){
 
-                                                                        final Map<String,dynamic> data = AddLoadProductModel(
+                                                                        final Map<String,dynamic> data = AddStockModel(
                                                                             id: successState.items.data![i].id,
                                                                             imageUrl: successState.items.data![i].image,
                                                                             productPrice: successState.items.data![i].price,
@@ -454,11 +453,11 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                                             productName: successState.items.data![i].name,
                                                                             quantity: successState.items.data![i].quantity.toString(),
                                                                             maximumQuantity: successState.items.data![i].quantity.toString(),
-                                                                            empId: widget.empId
+                                                                            ownerId: widget.empId
                                                                         ).toJson();
 
                                                                         _loadBloc.add(
-                                                                            AddLoadProductEvent(
+                                                                            AddStockEvent(
                                                                                 data: data
                                                                             )
                                                                         );

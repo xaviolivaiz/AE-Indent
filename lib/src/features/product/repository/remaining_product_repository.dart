@@ -1,6 +1,7 @@
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/remaining_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/remaining_stocks_data_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 
 class RemainingProductRepository{
@@ -17,6 +18,23 @@ class RemainingProductRepository{
         'emp_id' : empId
       });
       return response = RemainingProductsDataModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<RemainingStocksDataModel> fetchStocks(String empId) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.stocksEndPoint, <String, String>{
+        'emp_id' : empId
+      });
+      return response = RemainingStocksDataModel.fromJson(response);
 
     }catch (e){
 

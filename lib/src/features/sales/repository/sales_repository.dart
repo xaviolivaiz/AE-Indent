@@ -1,9 +1,11 @@
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_response_model.dart';
+import 'package:ae_indent/src/models/api_models/add_stock_sale_response_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_product_detail_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 
 class SalesRepository{
@@ -84,6 +86,70 @@ class SalesRepository{
       return response = SalesFilterModel.fromJson(response);
 
     }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<StocksSalesModel> fetchStocksSalesFilter(Map<String,String> data) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.stocksSalesFilterEndPoint, data);
+      return response = StocksSalesModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<StocksSalesModel> stocksSalesOutletDetail(String outletName, String empId) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(
+          ApiUrls.stocksSalesOutletsDetailEndPoint, <String, String>{'outlet' : outletName, 'emp_id': empId}
+      );
+      return response = StocksSalesModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<StocksSalesModel> fetchStocksSales(String empId) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(
+          ApiUrls.stocksSalesEndPoint, <String, String>{'emp_id': empId}
+      );
+      return response = StocksSalesModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<AddStockSaleResponseModel> addStockSale({required Map<String,dynamic> data}) async{
+
+    try{
+
+      dynamic response = await _apiService.getPostApiResponse(ApiUrls.stockSalesEndPoint, data);
+      return response = AddStockSaleResponseModel.fromJson(response);
+
+    }catch(e){
 
       rethrow;
 

@@ -1,4 +1,5 @@
 import 'package:ae_indent/src/models/api_models/add_sale_model.dart';
+import 'package:ae_indent/src/models/api_models/add_stock_sale_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -64,5 +65,47 @@ class SearchSalesProductEvent extends SalesEvent{
   final String keyword;
 
   SearchSalesProductEvent({required this.empId, required this.keyword});
+
+}
+
+class StocksSalesFilteredProductEvent extends SalesEvent{
+
+  final String empId;
+
+  StocksSalesFilteredProductEvent({required this.empId});
+
+}
+
+class StocksSalesOutletDetailEvent extends SalesEvent{
+
+  final String outletName;
+  final String empId;
+
+  StocksSalesOutletDetailEvent({required this.outletName, required this.empId});
+
+}
+
+class StocksSalesProductEvent extends SalesEvent{
+
+  final String empId;
+
+  StocksSalesProductEvent({required this.empId});
+
+}
+
+class SearchStocksSalesProductEvent extends SalesEvent{
+
+  final String empId;
+  final String keyword;
+
+  SearchStocksSalesProductEvent({required this.empId, required this.keyword});
+
+}
+
+class AddStockSalesEvent extends SalesEvent{
+
+  final AddStockSaleModel data;
+
+  AddStockSalesEvent({required this.data});
 
 }

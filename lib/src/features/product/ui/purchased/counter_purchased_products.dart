@@ -1,8 +1,8 @@
 import 'package:ae_indent/src/features/product/bloc/purchased_product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_state.dart';
-import 'package:ae_indent/src/models/api_models/purchased_product_detail_model.dart' as detail_model;
-import 'package:ae_indent/src/models/api_models/purchased_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/purchased_stocks_data_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart' as detail_model;
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
@@ -35,7 +35,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
     super.initState();
 
     _purchasedProductBloc.add(
-        PurchasedProductFetchEvent(
+        PurchasedStockFetchEvent(
             products: widget.data.productDetails.toString()
         )
     );
@@ -117,15 +117,15 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
 
                         switch(state.runtimeType){
 
-                          case PurchasedProductLoadingState:
+                          case PurchasedStockLoadingState:
                             return const Center(
                                 child: CircularProgressIndicator(
                                     color: AppColors.primaryColor
                                 )
                             );
 
-                          case PurchasedProductSuccessState:
-                            final PurchasedProductSuccessState successState = state as PurchasedProductSuccessState;
+                          case PurchasedStockSuccessState:
+                            final PurchasedStockSuccessState successState = state as PurchasedStockSuccessState;
                             return Expanded(
                                 child: ListView.builder(
                                     shrinkWrap: true,
@@ -135,7 +135,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                                     ),
                                     itemBuilder: (BuildContext context, int index){
 
-                                      final PurchasedProductsDataModel listValue = successState.items[index];
+                                      final PurchasedStocksDataModel listValue = successState.items[index];
 
                                       return Padding(
                                           padding: EdgeInsets.symmetric(
@@ -237,7 +237,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                                 )
                             );
 
-                          case PurchasedProductErrorState:
+                          case PurchasedStockErrorState:
                             return const Center(
                                 child: Text(
                                     'something went wrong'
@@ -264,14 +264,14 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
 
               switch(state.runtimeType){
 
-                case PurchasedProductLoadingState:
+                case PurchasedStockLoadingState:
                   return const Center(
                       child: CircularProgressIndicator(
                           color: AppColors.primaryColor
                       )
                   );
 
-                case PurchasedProductSuccessState:
+                case PurchasedStockSuccessState:
                   return BottomAppBar(
                       height: MediaQuery.sizeOf(context).height / 3,
                       color: AppColors.whiteColor,
@@ -344,7 +344,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                       )
                   );
 
-                case PurchasedProductErrorState:
+                case PurchasedStockErrorState:
                   return const Center(
                       child: Text(
                           'something went wrong'

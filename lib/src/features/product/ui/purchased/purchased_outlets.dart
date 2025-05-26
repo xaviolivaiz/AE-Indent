@@ -80,7 +80,7 @@ class _PurchasedOutletsState extends State<PurchasedOutlets> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
+      onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
       child: Scaffold(
           appBar: AppBar(
               leading: _appbarWidgets.leadingBackButton(

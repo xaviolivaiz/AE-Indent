@@ -33,3 +33,20 @@ class SearchRemainingProductEvent extends RemainingProductsEvent{
   SearchRemainingProductEvent({required this.date, required this.shift, required this.empId, required this.keyword});
 
 }
+
+class RemainingStocksInitialFetchEvent extends RemainingProductsEvent{
+
+  final String empId;
+
+  RemainingStocksInitialFetchEvent({required this.empId});
+
+}
+
+class SearchRemainingStockEvent extends RemainingProductsEvent{
+
+  final String empId;
+  final String keyword;
+
+  SearchRemainingStockEvent({required this.empId, required this.keyword});
+
+}

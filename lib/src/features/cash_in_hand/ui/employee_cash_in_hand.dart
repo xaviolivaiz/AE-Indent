@@ -45,7 +45,7 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
         child: BlocConsumer<SalesBloc,SalesState>(
             bloc: _salesBloc,
             listener: (BuildContext context, SalesState state){},

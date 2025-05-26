@@ -44,7 +44,7 @@ class _PurchasedDetailsState extends State<PurchasedDetails> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.purchasedOutletsActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.purchasedOutletsActivity),
         child: Scaffold(
             backgroundColor: AppColors.whiteColor,
             appBar: AppBar(

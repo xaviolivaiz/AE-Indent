@@ -1,6 +1,7 @@
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_detail_model.dart';
 import 'package:ae_indent/src/models/api_models/sales_outlet_product_detail_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -99,5 +100,79 @@ class SalesProductErrorState extends SalesState{
   final String message;
 
   SalesProductErrorState({required this.message});
+
+}
+
+class StocksSalesFilteredProductFetchState extends SalesState{}
+
+class StocksSalesFilteredProductLoadingState extends SalesState{}
+
+class StocksSalesFilteredProductSuccessState extends SalesState{
+
+  final StocksSalesModel items;
+
+  StocksSalesFilteredProductSuccessState({required this.items});
+
+}
+
+class StocksSalesFilteredProductErrorState extends SalesState{
+
+  final String message;
+
+  StocksSalesFilteredProductErrorState({required this.message});
+
+}
+
+class StocksSalesOutletDetailLoadingState extends SalesState{}
+
+class StocksSalesOutletDetailSuccessState extends SalesState{
+
+  final StocksSalesModel items;
+
+  StocksSalesOutletDetailSuccessState({required this.items});
+
+}
+
+class StocksSalesOutletDetailErrorState extends SalesState{
+
+  final String message;
+
+  StocksSalesOutletDetailErrorState({required this.message});
+
+}
+
+class StocksSalesOutletProductDetailLoadingState extends SalesState{}
+
+class StocksSalesOutletProductDetailSuccessState extends SalesState{
+
+  final SalesOutletProductDetailModel items;
+
+  StocksSalesOutletProductDetailSuccessState({required this.items});
+
+}
+
+class StocksSalesOutletProductDetailErrorState extends SalesState{
+
+  final String message;
+
+  StocksSalesOutletProductDetailErrorState({required this.message});
+
+}
+
+class StocksSalesProductLoadingState extends SalesState{}
+
+class StocksSalesProductSuccessState extends SalesState{
+
+  final StocksSalesModel items;
+
+  StocksSalesProductSuccessState({required this.items});
+
+}
+
+class StocksSalesProductErrorState extends SalesState{
+
+  final String message;
+
+  StocksSalesProductErrorState({required this.message});
 
 }

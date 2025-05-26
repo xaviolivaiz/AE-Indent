@@ -58,5 +58,8 @@ class RoutesName{
   static const String counterBillingProductsActivity = 'counter_billing_products_activity';
   static const String updateCounterSalesResponseActivity = 'update_counter_sales_response_activity';
   static const String counterBillingOverviewActivity = 'counter_billing_overview_activity';
+  static const String counterCashInHandDetailActivity = 'counter_cash_in_hand_detail_activity';
+  static const String counterEmployeeOutstandingBalanceActivity = 'counter_employee_outstanding_balance_activity';
+  static const String counterOutstandingBalanceDetailActivity = 'counter_outstanding_balance_detail_activity';
 
 }

@@ -1,7 +1,7 @@
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
-import 'package:ae_indent/src/models/api_models/add_sale_model.dart';
+import 'package:ae_indent/src/models/api_models/add_stock_sale_model.dart';
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
@@ -20,7 +20,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class CounterBillingOverview extends StatefulWidget {
 
-  final AddSaleModel data;
+  final AddStockSaleModel data;
   final List<Data> productData;
   final String grandTotal;
   final String pendingTotal;
@@ -367,22 +367,20 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
 
                               }else{
 
-                                final AddSaleModel data = AddSaleModel(
+                                final AddStockSaleModel data = AddStockSaleModel(
                                     productDetails: widget.data.productDetails,
-                                    date: widget.data.date,
                                     outletName: widget.data.outletName,
                                     outletNumber: widget.data.outletNumber,
                                     outletLocation: widget.data.outletLocation,
                                     outletStoreId: widget.data.outletStoreId,
                                     cash: _cash.text,
-                                    shift: widget.data.shift,
                                     balance: (double.parse(widget.data.balance.toString()) - int.parse(_cash.text)).toString(),
                                     total: widget.data.total,
                                     empId: widget.data.empId,
                                     outstanding: widget.data.outstanding
                                 );
 
-                                _salesBloc.add(AddSalesEvent(
+                                _salesBloc.add(AddStockSalesEvent(
                                     data: data
                                 ));
 

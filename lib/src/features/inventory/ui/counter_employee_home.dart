@@ -27,7 +27,7 @@ class _CounterEmployeeHomeState extends State<CounterEmployeeHome> {
   final List<Map<String,String>> _widgetData = <Map<String, String>>[
     <String, String>{
       'image' : 'outstanding_balance.png',
-      'name' : 'Cash in hand',
+      'name' : 'Cash in hand counter',
       'navigation' : RoutesName.employeeCounterCashInHandActivity
     },
     <String, String>{
@@ -38,7 +38,7 @@ class _CounterEmployeeHomeState extends State<CounterEmployeeHome> {
     <String, String>{
       'image' : 'sales.png',
       'name' : 'OutStanding balance',
-      'navigation' : RoutesName.counterOutstandingBalanceActivity
+      'navigation' : RoutesName.counterEmployeeOutstandingBalanceActivity
     },
     <String, String>{
       'image' : 'remaining_product.png',

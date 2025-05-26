@@ -1,7 +1,7 @@
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/purchased_product_detail_model.dart';
-import 'package:ae_indent/src/models/api_models/purchased_product_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 
 class PurchasedProductRepository{
@@ -23,12 +23,12 @@ class PurchasedProductRepository{
 
   }
 
-  Future<PurchasedProductModel> fetchPurchasedProduct(String empId, String outlet, String date) async {
+  Future<StocksSalesModel> fetchStockPurchasedProductDetail(String empId, String outlet) async {
 
     try{
 
-      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.purchasedProductsEndPoint, <String, String>{'emp_id' : empId, 'outlet' : outlet, 'date' : date});
-      return response = PurchasedProductModel.fromJson(response);
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.stocksSalesOutletsDetailEndPoint, <String, String>{'emp_id' : empId, 'outlet' : outlet});
+      return response = StocksSalesModel.fromJson(response);
 
     }catch (e){
 

@@ -51,7 +51,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
     return PopScope(
       canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
       child: Scaffold(
           backgroundColor: AppColors.whiteColor,
           appBar: AppBar(

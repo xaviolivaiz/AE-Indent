@@ -2,6 +2,7 @@ import 'package:ae_indent/src/features/auth/ui/login.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand_detail.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/counter_cash_in_hand.dart';
+import 'package:ae_indent/src/features/cash_in_hand/ui/counter_cash_in_hand_detail.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/employee_cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/employee_counter_cash_in_hand.dart';
 import 'package:ae_indent/src/features/employee/ui/add_employee.dart';
@@ -19,7 +20,9 @@ import 'package:ae_indent/src/features/outlet/ui/outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/outlet_detail.dart';
 import 'package:ae_indent/src/features/outlet/ui/update_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/update_outlet_response.dart';
+import 'package:ae_indent/src/features/outstanding_balance/ui/counter_employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/counter_outstanding_balance.dart';
+import 'package:ae_indent/src/features/outstanding_balance/ui/counter_outstanding_balance_detail.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance_detail.dart';
@@ -54,12 +57,14 @@ import 'package:ae_indent/src/features/sales/ui/update_counter_sales_response.da
 import 'package:ae_indent/src/features/sales/ui/update_sales_response.dart';
 import 'package:ae_indent/src/features/services/ui/splash.dart';
 import 'package:ae_indent/src/models/api_models/add_sale_model.dart' as add_sale_data;
+import 'package:ae_indent/src/models/api_models/add_stock_sale_model.dart' as add_sale_sale;
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as employee_data;
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_data;
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlets_data;
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_data;
 import 'package:ae_indent/src/models/api_models/purchased_product_detail_model.dart' as purchased_model;
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart' as stock_sales_model;
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
 
@@ -398,7 +403,7 @@ class Routes{
       case RoutesName.counterPurchasedProductsActivity:
         return MaterialPageRoute<CounterPurchasedProducts>(
             builder: (BuildContext context) => CounterPurchasedProducts(
-                data: settings.arguments as purchased_model.Data
+                data: settings.arguments as stock_sales_model.Data
             )
         );
 
@@ -408,12 +413,9 @@ class Routes{
         );
 
       case RoutesName.counterBillingProductsActivity:
-        final List<dynamic> args = settings.arguments as List<dynamic>;
         return MaterialPageRoute<CounterBillingProducts>(
             builder: (BuildContext context) => CounterBillingProducts(
-                date: args[0],
-                shift: args[1],
-                data: args[2] as outlets_data.Data
+                data: settings.arguments as outlets_data.Data
             )
         );
 
@@ -426,10 +428,35 @@ class Routes{
         final List<dynamic> args = settings.arguments as List<dynamic>;
         return MaterialPageRoute<CounterBillingOverview>(
             builder: (BuildContext context) => CounterBillingOverview(
-                data: args.first as add_sale_data.AddSaleModel,
+                data: args.first as add_sale_sale.AddStockSaleModel,
                 productData: args[1] as List<load_data.Data>,
                 grandTotal: args[2],
                 pendingTotal: args[3]
+            )
+        );
+
+      case RoutesName.counterCashInHandDetailActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
+        return MaterialPageRoute<CounterCashInHandDetail>(
+            builder: (BuildContext context) => CounterCashInHandDetail(
+                data: args.first as stock_sales_model.Data,
+                empId: args.last
+            )
+        );
+
+      case RoutesName.counterEmployeeOutstandingBalanceActivity:
+        return MaterialPageRoute<CounterEmployeeOutstandingBalance>(
+            builder: (BuildContext context) => CounterEmployeeOutstandingBalance(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.counterOutstandingBalanceDetailActivity:
+        final List<dynamic> args = settings.arguments as List<dynamic>;
+        return MaterialPageRoute<CounterOutstandingBalanceDetail>(
+            builder: (BuildContext context) => CounterOutstandingBalanceDetail(
+                data: args.first as stock_sales_model.Data,
+                empId: args.last
             )
         );
 

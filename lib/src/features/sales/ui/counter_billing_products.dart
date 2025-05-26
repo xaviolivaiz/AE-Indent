@@ -4,12 +4,11 @@ import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
-import 'package:ae_indent/src/features/product/bloc/product_state.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
-import 'package:ae_indent/src/models/api_models/add_sale_model.dart';
-import 'package:ae_indent/src/models/api_models/load_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/add_stock_sale_model.dart';
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outlet_data;
+import 'package:ae_indent/src/models/api_models/stocks_data_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
@@ -29,11 +28,9 @@ import 'package:google_fonts/google_fonts.dart';
 
 class CounterBillingProducts extends StatefulWidget {
 
-  final String date;
-  final String shift;
   final outlet_data.Data data;
 
-  const CounterBillingProducts({super.key, required this.date, required this.shift, required this.data});
+  const CounterBillingProducts({super.key, required this.data});
 
   @override
   State<CounterBillingProducts> createState() => _CounterBillingProductsState();
@@ -55,9 +52,7 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
 
     _authRepository.fetchSavedUser().then((UserDataModel value) {
 
-      _loadBloc.add(LoadBillingProductsFetchEvent(
-          date: widget.date,
-          shift: widget.shift,
+      _loadBloc.add(StocksBillingFetchEvent(
           outlet: widget.data.name.toString(),
           empId: value.empId.toString(),
           ownerId: value.ownerId.toString()
@@ -67,10 +62,8 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
 
         if(_search.text != ''){
 
-          _loadBloc.add(SearchBillingProductsEvent(
+          _loadBloc.add(SearchStocksBillingEvent(
               keyword: _search.text,
-              date: widget.date,
-              shift: widget.shift,
               outlet: widget.data.name.toString(),
               empId: value.empId.toString(),
               ownerId: value.ownerId.toString()
@@ -78,9 +71,7 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
 
         }else{
 
-          _loadBloc.add(LoadBillingProductsFetchEvent(
-              date: widget.date,
-              shift: widget.shift,
+          _loadBloc.add(StocksBillingFetchEvent(
               outlet: widget.data.name.toString(),
               empId: value.empId.toString(),
               ownerId: value.ownerId.toString()
@@ -109,12 +100,12 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
 
     return PopScope(
         canPop: false,
-        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.counterBillingOutletsActivity, arguments: <String>[widget.date, widget.shift]),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.counterBillingOutletsActivity),
         child: Scaffold(
             backgroundColor: AppColors.whiteColor,
             appBar: AppBar(
                 leading: _appbarWidgets.leadingBackButton(
-                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterBillingOutletsActivity, arguments: <String>[widget.date, widget.shift])
+                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterBillingOutletsActivity)
                 ),
                 centerTitle: true,
                 forceMaterialTransparency: true
@@ -223,14 +214,14 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
 
                                 switch(state.runtimeType){
 
-                                  case LoadProductsLoadingState:
+                                  case StocksLoadingState:
                                     return const Center(
                                         child: CircularProgressIndicator()
                                     );
 
-                                  case LoadProductsSuccessState:
+                                  case StocksSuccessState:
 
-                                    final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
+                                    final StocksSuccessState successState = state as StocksSuccessState;
 
                                     return ListView.builder(
                                         padding: EdgeInsets.only(
@@ -351,7 +342,7 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
                                         }
                                     );
 
-                                  case LoadProductErrorState:
+                                  case StocksErrorState:
                                     return const Center(
                                         child: Text(
                                             'something went wrong'
@@ -408,14 +399,14 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
 
                         switch(state.runtimeType){
 
-                          case ProductLoadingState:
+                          case StocksLoadingState:
                             return const Center(
                                 child: CircularProgressIndicator()
                             );
 
-                          case LoadProductsSuccessState:
+                          case StocksSuccessState:
 
-                            final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
+                            final StocksSuccessState successState = state as StocksSuccessState;
 
                             return LoadingButton(
                                 title: 'Next',
@@ -437,15 +428,13 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
 
                                   _authRepository.fetchSavedUser().then((UserDataModel val){
 
-                                    final AddSaleModel data = AddSaleModel(
+                                    final AddStockSaleModel data = AddStockSaleModel(
                                         productDetails: jsonEncode(productData),
-                                        date: widget.date,
                                         outletName: widget.data.name,
                                         outletNumber: widget.data.number,
                                         outletLocation: widget.data.location,
                                         outletStoreId: widget.data.storeId,
                                         cash: '',
-                                        shift: widget.shift,
                                         balance: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
                                         total: (_loadBloc.grandTotal + _loadBloc.pendingAmount).toString(),
                                         outstanding: _loadBloc.pendingAmount.toString(),
@@ -459,7 +448,7 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
                                 }
                             );
 
-                          case ProductErrorState:
+                          case StocksErrorState:
                             return const Center(
                                 child: Text(
                                     'something went wrong'

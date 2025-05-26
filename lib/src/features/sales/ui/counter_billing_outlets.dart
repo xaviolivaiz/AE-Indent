@@ -4,7 +4,6 @@ import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
 import 'package:ae_indent/src/models/api_models/outlets_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
-import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -179,7 +178,7 @@ class _CounterBillingOutletsState extends State<CounterBillingOutlets> {
                                                   vertical: MediaQuery.sizeOf(context).height * 0.013
                                               ),
                                               child: ListTile(
-                                                  onTap: ()=> Navigator.pushNamed(context, RoutesName.counterBillingProductsActivity, arguments: <dynamic>[DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first), '3', listValue]),
+                                                  onTap: ()=> Navigator.pushNamed(context, RoutesName.counterBillingProductsActivity, arguments: listValue),
                                                   tileColor: AppColors.outletBgColor,
                                                   title: Row(
                                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

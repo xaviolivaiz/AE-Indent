@@ -18,3 +18,19 @@ class PurchasedProductFetchEvent extends PurchasedProductEvent{
   PurchasedProductFetchEvent({required this.products});
 
 }
+
+class PurchasedStockDetailFetchEvent extends PurchasedProductEvent{
+
+  final String outlet;
+
+  PurchasedStockDetailFetchEvent({required this.outlet});
+
+}
+
+class PurchasedStockFetchEvent extends PurchasedProductEvent{
+
+  final String products;
+
+  PurchasedStockFetchEvent({required this.products});
+
+}

@@ -95,3 +95,32 @@ class SearchBillingProductsEvent extends LoadEvent{
   SearchBillingProductsEvent({required this.date,required this.shift, required this.outlet, required this.empId, required this.keyword, required this.ownerId});
 
 }
+
+class StocksBillingFetchEvent extends LoadEvent{
+
+  final String outlet;
+  final String empId;
+  final String ownerId;
+
+  StocksBillingFetchEvent({required this.outlet, required this.empId, required this.ownerId});
+
+}
+
+class SearchStocksBillingEvent extends LoadEvent{
+
+  final String outlet;
+  final String empId;
+  final String keyword;
+  final String ownerId;
+
+  SearchStocksBillingEvent({required this.outlet, required this.empId, required this.keyword, required this.ownerId});
+
+}
+
+class AddStockEvent extends LoadEvent{
+
+  final Map<String,dynamic> data;
+
+  AddStockEvent({required this.data});
+
+}

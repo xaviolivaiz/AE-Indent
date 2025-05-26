@@ -43,7 +43,7 @@ class _LoginState extends State<Login> {
   @override
   Widget build(BuildContext context) {
 
-    const OutlineInputBorder outlinedBorder =  OutlineInputBorder(
+    const OutlineInputBorder outlinedBorder = OutlineInputBorder(
         borderRadius: BorderRadius.all(
             Radius.circular(8)
         ),

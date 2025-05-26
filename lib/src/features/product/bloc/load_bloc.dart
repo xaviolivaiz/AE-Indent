@@ -10,6 +10,7 @@ import 'package:ae_indent/src/models/api_models/adjusted_products_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_product_model;
 import 'package:ae_indent/src/models/api_models/outlet_pending_data_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_data_model.dart' as stocks_model;
 import 'package:bloc/bloc.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
@@ -29,6 +30,9 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
     on<UpdateSalesLoadProductsValue>(_updateLoadProductsValue);
     on<LoadBillingProductsFetchEvent>(_loadBillingProductsFetchEvent);
     on<SearchBillingProductsEvent>(_searchLoadBillingProductsFetchEvent);
+    on<StocksBillingFetchEvent>(_stocksBillingFetchEvent);
+    on<SearchStocksBillingEvent>(_searchStocksBillingEvent);
+    on<AddStockEvent>(_addStockEvent);
   }
 
   DateTime _chosenDate = DateTime.now();
@@ -343,6 +347,151 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
       emit(LoadProductErrorState(
           message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _stocksBillingFetchEvent(StocksBillingFetchEvent event, Emitter<LoadState> emit) async {
+
+    try{
+
+      emit(StocksLoadingState());
+
+      final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
+        'outlet' : event.outlet,
+        'emp_id' : event.empId
+      });
+
+      _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+
+      final AdjustedProductsModel items = await _adjustPriceRepository.fetchAdjustProducts(
+          ownerId: event.ownerId,
+          outlet: event.outlet
+      );
+
+      final stocks_model.StocksDataModel productItems = await _productRepository.fetchStocksBillingProducts(event.ownerId);
+
+      final List<stocks_model.Data> updatedItems = productItems.data!.map((stocks_model.Data item) {
+
+        for(int i=0; i<items.data!.length; i++){
+
+          if(items.data![i].name.toString() == item.productName.toString()){
+
+            return stocks_model.Data(
+                id: item.id,
+                productId: item.productId,
+                productName: item.productName,
+                productDetails: item.productDetails,
+                productPrice: items.data![i].price,
+                productCategory: item.productCategory,
+                imageUrl: item.imageUrl,
+                quantity: item.quantity,
+                maxQuantity: item.maxQuantity,
+                totalProductPrice: item.totalProductPrice,
+                updated: item.updated,
+                created: item.created
+            );
+
+          }
+
+        }
+
+        return item;
+
+      }).toList();
+
+      emit(StocksSuccessState(
+          items: stocks_model.StocksDataModel(
+              data: updatedItems
+          )
+      ));
+
+    }catch(e){
+
+      emit(StocksErrorState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _searchStocksBillingEvent(SearchStocksBillingEvent event, Emitter<LoadState> emit) async {
+
+    try{
+
+      final OutletPendingDataModel data = await _outletPendingRepository.fetchOutletPending(<String, String>{
+        'outlet' : event.outlet.toString(),
+        'emp_id' : event.empId
+      });
+
+      _pendingAmount = double.parse(data.data!.pending == null ? '0' : data.data!.pending.toString());
+
+      final StocksSuccessState currentState = state as StocksSuccessState;
+
+      final List<stocks_model.Data> items = currentState.items.data as List<stocks_model.Data>;
+
+      items.retainWhere((stocks_model.Data data){
+
+        final String name = data.productName!.toString().toLowerCase();
+        final bool nameMatches = name.contains(event.keyword.toLowerCase());
+
+        if (nameMatches == true) {
+
+          return true;
+
+        }
+
+        if (event.keyword.isEmpty) {
+
+          return false;
+
+        }
+
+        return false;
+
+      });
+
+      emit(StocksSuccessState(
+          items: stocks_model.StocksDataModel(
+              data: items
+          )
+      ));
+
+    }catch(e){
+
+      emit(StocksErrorState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _addStockEvent(AddStockEvent event, Emitter<LoadState> emit) async {
+
+    emit(AddStockLoadingState());
+
+    final AddLoadProductResponseModel response = await _productRepository.addLoadProduct(
+        data: event.data
+    );
+
+    if(bool.parse(response.status.toString()) == true){
+
+      await FirebaseAnalytics.instance.logEvent(
+          name: 'load = ${event.data}'
+      );
+
+      emit(AddStockSuccessState());
+      emit(LoadSuccessNavigationState());
+
+    }else{
+
+      emit(AddStockErrorState());
+      emit(LoadFailureToastState(
+          message: response.message.toString()
       ));
 
     }

@@ -1,11 +1,10 @@
 import 'package:ae_indent/src/features/product/bloc/remaining_products_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_event.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_state.dart';
-import 'package:ae_indent/src/models/api_models/remaining_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/remaining_stocks_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
-import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -36,9 +35,7 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
 
     super.initState();
 
-    _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
-        date: DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
-        shift: '3',
+    _remainingProductsBloc.add(RemainingStocksInitialFetchEvent(
         empId: widget.empId
     ));
 
@@ -46,17 +43,13 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
 
       if(_search.text == ''){
 
-        _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
-            date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString().split(' ').first),
-            shift: '3',
+        _remainingProductsBloc.add(RemainingStocksInitialFetchEvent(
             empId: widget.empId
         ));
 
       }else{
 
-        _remainingProductsBloc.add(SearchRemainingProductEvent(
-            date: _remainingProductsBloc.chosenDate,
-            shift: 3,
+        _remainingProductsBloc.add(SearchRemainingStockEvent(
             empId: widget.empId,
             keyword: _search.text
         ));
@@ -166,15 +159,15 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
 
                             switch(state.runtimeType){
 
-                              case RemainingProductsLoadingState:
+                              case RemainingStocksLoadingState:
                                 return const Center(
                                     child: CircularProgressIndicator(
                                         color: AppColors.primaryColor
                                     )
                                 );
 
-                              case RemainingProductsSuccessState:
-                                final RemainingProductsSuccessState successState = state as RemainingProductsSuccessState;
+                              case RemainingStocksSuccessState:
+                                final RemainingStocksSuccessState successState = state as RemainingStocksSuccessState;
                                 return Expanded(
                                     child: ListView.builder(
                                         shrinkWrap: true,
@@ -248,7 +241,7 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
                                     )
                                 );
 
-                              case RemainingProductsErrorState:
+                              case RemainingStocksErrorState:
                                 return const Center(
                                     child: Text(
                                         'something went wrong'

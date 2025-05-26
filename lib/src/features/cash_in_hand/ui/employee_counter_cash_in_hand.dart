@@ -31,9 +31,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
 
     super.initState();
 
-    _salesBloc.add(SalesFilteredProductEvent(
-        date: DateTime.now(),
-        shift: 3,
+    _salesBloc.add(StocksSalesFilteredProductEvent(
         empId: widget.empId
     ));
 
@@ -52,7 +50,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
 
               switch(state.runtimeType){
 
-                case SalesFilteredProductLoadingState:
+                case StocksSalesFilteredProductLoadingState:
                   return const Scaffold(
                       backgroundColor: AppColors.whiteColor,
                       body: Center(
@@ -60,9 +58,9 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                       )
                   );
 
-                case SalesFilteredProductSuccessState:
+                case StocksSalesFilteredProductSuccessState:
 
-                  final SalesFilteredProductSuccessState successState = state as SalesFilteredProductSuccessState;
+                  final StocksSalesFilteredProductSuccessState successState = state as StocksSalesFilteredProductSuccessState;
 
                   return Scaffold(
                       backgroundColor: AppColors.whiteColor,
@@ -154,7 +152,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                                                   vertical: MediaQuery.sizeOf(context).height * 0.013
                                               ),
                                               child: ListTile(
-                                                  onTap: ()=> Navigator.pushNamed(context, RoutesName.cashInHandDetailActivity, arguments: <Object>[successState.items.data![index], widget.empId]),
+                                                  onTap: ()=> Navigator.pushNamed(context, RoutesName.counterCashInHandDetailActivity, arguments: <Object>[successState.items.data![index], widget.empId]),
                                                   tileColor: AppColors.outletBgColor,
                                                   title: Row(
                                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -203,22 +201,12 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                       )
                   );
 
-                case SalesFilteredProductErrorState:
+                case StocksSalesFilteredProductErrorState:
                   return const Scaffold(
                       backgroundColor: AppColors.whiteColor,
                       body: Center(
                           child: Text(
                               'something went wrong'
-                          )
-                      )
-                  );
-
-                case SalesFilteredProductFetchState:
-                  return const Scaffold(
-                      backgroundColor: AppColors.whiteColor,
-                      body: Center(
-                          child: CircularProgressIndicator(
-                              color: AppColors.primaryColor
                           )
                       )
                   );

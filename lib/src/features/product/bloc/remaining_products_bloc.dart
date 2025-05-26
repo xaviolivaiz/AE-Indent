@@ -4,6 +4,7 @@ import 'package:ae_indent/src/features/product/bloc/remaining_products_event.dar
 import 'package:ae_indent/src/features/product/bloc/remaining_products_state.dart';
 import 'package:ae_indent/src/features/product/repository/remaining_product_repository.dart';
 import 'package:ae_indent/src/models/api_models/remaining_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/remaining_stocks_data_model.dart' as stocks_model;
 import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:bloc/bloc.dart';
 
@@ -103,6 +104,28 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
       ));
 
     });
+
+  }
+
+  FutureOr<void> _remainingStocksInitialFetchEvent(RemainingStocksInitialFetchEvent event, Emitter<RemainingProductsState> emit) async {
+
+    emit(RemainingStocksLoadingState());
+
+    try{
+
+      final stocks_model.RemainingStocksDataModel items = await _productRepository.fetchStocks(event.empId);
+
+      emit(RemainingStocksSuccessState(
+          items: items
+      ));
+
+    }catch(e){
+
+      emit(RemainingStocksErrorState(
+          message: e.toString()
+      ));
+
+    }
 
   }
 

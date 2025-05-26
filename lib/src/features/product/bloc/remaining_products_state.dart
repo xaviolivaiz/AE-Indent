@@ -1,4 +1,5 @@
 import 'package:ae_indent/src/models/api_models/remaining_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/remaining_stocks_data_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -29,3 +30,23 @@ class RemainingProductsErrorState extends RemainingProductsState{
 }
 
 class DateSelectedState extends RemainingProductsState{}
+
+class RemainingStocksFetchState extends RemainingProductsState{}
+
+class RemainingStocksLoadingState extends RemainingProductsState{}
+
+class RemainingStocksSuccessState extends RemainingProductsState{
+
+  final RemainingStocksDataModel items;
+
+  RemainingStocksSuccessState({required this.items});
+
+}
+
+class RemainingStocksErrorState extends RemainingProductsState{
+
+  final String message;
+
+  RemainingStocksErrorState({required this.message});
+
+}

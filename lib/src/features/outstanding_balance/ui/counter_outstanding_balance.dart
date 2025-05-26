@@ -33,7 +33,7 @@ class _CounterOutstandingBalanceState extends State<CounterOutstandingBalance> {
 
     super.initState();
 
-    _salesBloc.add(SalesProductEvent(
+    _salesBloc.add(StocksSalesProductEvent(
         empId: widget.empId
     ));
 
@@ -41,14 +41,14 @@ class _CounterOutstandingBalanceState extends State<CounterOutstandingBalance> {
 
       if(_search.text != ''){
 
-        _salesBloc.add(SearchSalesProductEvent(
+        _salesBloc.add(SearchStocksSalesProductEvent(
             empId: widget.empId,
             keyword: _search.text
         ));
 
       }else{
 
-        _salesBloc.add(SalesProductEvent(
+        _salesBloc.add(StocksSalesProductEvent(
             empId: widget.empId
         ));
 
@@ -73,7 +73,7 @@ class _CounterOutstandingBalanceState extends State<CounterOutstandingBalance> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
         child: Scaffold(
             backgroundColor: AppColors.whiteColor,
             appBar: AppBar(
@@ -100,14 +100,14 @@ class _CounterOutstandingBalanceState extends State<CounterOutstandingBalance> {
 
                             switch(state.runtimeType){
 
-                              case SalesProductLoadingState:
+                              case StocksSalesProductLoadingState:
                                 return const Center(
                                     child: CircularProgressIndicator(
                                         color: AppColors.primaryColor
                                     )
                                 );
 
-                              case SalesProductSuccessState:
+                              case StocksSalesProductSuccessState:
                                 return Container(
                                     decoration: BoxDecoration(
                                         color: AppColors.whiteColor,
@@ -160,7 +160,7 @@ class _CounterOutstandingBalanceState extends State<CounterOutstandingBalance> {
                                     )
                                 );
 
-                              case SalesProductErrorState:
+                              case StocksSalesProductErrorState:
                                 return const Center(
                                     child: Text(
                                         'something went wrong'
@@ -209,15 +209,15 @@ class _CounterOutstandingBalanceState extends State<CounterOutstandingBalance> {
 
                             switch(state.runtimeType){
 
-                              case SalesProductLoadingState:
+                              case StocksSalesProductLoadingState:
                                 return const Center(
                                     child: CircularProgressIndicator(
                                         color: AppColors.primaryColor
                                     )
                                 );
 
-                              case SalesProductSuccessState:
-                                final SalesProductSuccessState successState = state as SalesProductSuccessState;
+                              case StocksSalesProductSuccessState:
+                                final StocksSalesProductSuccessState successState = state as StocksSalesProductSuccessState;
                                 return Expanded(
                                     child: ListView.builder(
                                         shrinkWrap: true,
@@ -279,7 +279,7 @@ class _CounterOutstandingBalanceState extends State<CounterOutstandingBalance> {
                                     )
                                 );
 
-                              case SalesProductErrorState:
+                              case StocksSalesProductErrorState:
                                 return const Center(
                                     child: Text(
                                         'something went wrong'

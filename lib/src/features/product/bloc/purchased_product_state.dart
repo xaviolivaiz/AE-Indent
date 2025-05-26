@@ -1,5 +1,7 @@
 import 'package:ae_indent/src/models/api_models/purchased_product_detail_model.dart';
 import 'package:ae_indent/src/models/api_models/purchased_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/purchased_stocks_data_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -46,5 +48,45 @@ class PurchasedProductErrorState extends PurchasedProductState{
   final String message;
 
   PurchasedProductErrorState({required this.message});
+
+}
+
+class PurchasedStockDetailFetchState extends PurchasedProductState{}
+
+class PurchasedStockDetailLoadingState extends PurchasedProductState{}
+
+class PurchasedStockDetailSuccessState extends PurchasedProductState{
+
+  final StocksSalesModel items;
+
+  PurchasedStockDetailSuccessState({required this.items});
+
+}
+
+class PurchasedStockDetailErrorState extends PurchasedProductState{
+
+  final String message;
+
+  PurchasedStockDetailErrorState({required this.message});
+
+}
+
+class PurchasedStockFetchState extends PurchasedProductState{}
+
+class PurchasedStockLoadingState extends PurchasedProductState{}
+
+class PurchasedStockSuccessState extends PurchasedProductState{
+
+  final List<PurchasedStocksDataModel> items;
+
+  PurchasedStockSuccessState({required this.items});
+
+}
+
+class PurchasedStockErrorState extends PurchasedProductState{
+
+  final String message;
+
+  PurchasedStockErrorState({required this.message});
 
 }
