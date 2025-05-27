@@ -62,3 +62,13 @@ class EmployeeTypeChangeEvent extends EmployeeEvent{
   EmployeeTypeChangeEvent({required this.isShift});
 
 }
+
+class CounterEmployeesFetchEvent extends EmployeeEvent{}
+
+class SelectedAssignedEmployeeEvent extends EmployeeEvent{
+
+  final String assignedEmployee;
+
+  SelectedAssignedEmployeeEvent({required this.assignedEmployee});
+
+}

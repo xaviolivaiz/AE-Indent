@@ -52,6 +52,7 @@ class Data {
   String? cash;
   String? outstanding;
   String? balance;
+  String? date;
   String? updated;
   String? created;
 
@@ -66,6 +67,7 @@ class Data {
         this.cash,
         this.outstanding,
         this.balance,
+        this.date,
         this.updated,
         this.created});
 
@@ -81,6 +83,7 @@ class Data {
     cash = json['cash'];
     outstanding = json['outstanding'];
     balance = json['balance'];
+    date = json['date'];
     updated = json['updated'];
     created = json['created'];
 
@@ -99,6 +102,7 @@ class Data {
     data['cash'] = cash;
     data['outstanding'] = outstanding;
     data['balance'] = balance;
+    data['date'] = date;
     data['updated'] = updated;
     data['created'] = created;
     return data;

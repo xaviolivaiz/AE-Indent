@@ -59,3 +59,25 @@ class EditEnabledState extends EmployeeState{}
 class EmptyValidationState extends EmployeeState{}
 
 class EmployeeTypeChangedState extends EmployeeState{}
+
+class CounterEmployeesInitialFetchState extends EmployeeState{}
+
+class CounterEmployeesLoadingState extends EmployeeState{}
+
+class CounterEmployeesSuccessState extends EmployeeState{
+
+  final List<String> items;
+
+  CounterEmployeesSuccessState({required this.items});
+
+}
+
+class CounterEmployeesErrorState extends EmployeeState{
+
+  final String message;
+
+  CounterEmployeesErrorState({required this.message});
+
+}
+
+class SelectedAssignedEmployeeState extends EmployeeState{}

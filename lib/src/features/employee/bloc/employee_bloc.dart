@@ -4,6 +4,7 @@ import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_event.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_state.dart';
 import 'package:ae_indent/src/features/employee/repository/employee_repository.dart';
+import 'package:ae_indent/src/models/api_models/counter_employees_model.dart' as counter_employees;
 import 'package:ae_indent/src/models/api_models/delete_employee_response_model.dart';
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/models/api_models/updated_employee_response_model.dart' as updated_data;
@@ -25,6 +26,8 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
     on<EditEnableClickedEvent>(_editEnableClickedEvent);
     on<EmptyValidationClickedEvent>(_emptyValidationClickedEvent);
     on<EmployeeTypeChangeEvent>(_employeeTypeChangeEvent);
+    on<CounterEmployeesFetchEvent>(_counterEmployeesFetchEvent);
+    on<SelectedAssignedEmployeeEvent>(_pickedAssignedEmployeeEvent);
   }
 
   String _selectedImage = '';
@@ -32,11 +35,13 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
   bool _isEmptyValidation = false;
   String _ownerId = '';
   bool _isShift = true;
+  String? _assignedEmployee;
 
   String get selectedImage => _selectedImage;
   bool get isEditEnabled => _isEditEnabled;
   bool get isEmptyValidation => _isEmptyValidation;
   bool get isShift => _isShift;
+  String? get assignedEmployee => _assignedEmployee;
 
   FutureOr<void> _pickImageEvent(PickImageEvent event, Emitter<EmployeeState> emit) async {
 
@@ -224,6 +229,50 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
     _isEmptyValidation = event.isEnabled;
 
     emit(EditEnabledState());
+
+  }
+
+  FutureOr<void> _counterEmployeesFetchEvent(CounterEmployeesFetchEvent event, Emitter<EmployeeState> emit) async {
+
+    emit(CounterEmployeesLoadingState());
+
+    try{
+
+      await _authRepository.fetchSavedUser().then((UserDataModel value) async{
+
+        _ownerId = value.empId.toString();
+
+        final counter_employees.CounterEmployeesModel items = await _employeeRepository.fetchCounterEmployees(value.empId.toString());
+
+        final List<String> emails = items.data!.map((counter_employees.Data item) => item.email.toString()).toList();
+
+        emit(CounterEmployeesSuccessState(
+            items: emails
+        ));
+
+      }).onError((Object? err, StackTrace trace){
+
+        emit(CounterEmployeesErrorState(
+            message: err.toString()
+        ));
+
+      });
+
+    }catch(e){
+
+      emit(CounterEmployeesErrorState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _pickedAssignedEmployeeEvent(SelectedAssignedEmployeeEvent event, Emitter<EmployeeState> emit) async {
+
+    _assignedEmployee = event.assignedEmployee;
+
+    emit(SelectedAssignedEmployeeState());
 
   }
 

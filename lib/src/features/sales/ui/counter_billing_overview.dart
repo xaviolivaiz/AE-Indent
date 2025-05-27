@@ -1,13 +1,16 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
 import 'package:ae_indent/src/models/api_models/add_stock_sale_model.dart';
-import 'package:ae_indent/src/models/api_models/load_products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
+import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -374,6 +377,7 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
                                     outletLocation: widget.data.outletLocation,
                                     outletStoreId: widget.data.outletStoreId,
                                     cash: _cash.text,
+                                    date: DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
                                     balance: (double.parse(widget.data.balance.toString()) - int.parse(_cash.text)).toString(),
                                     total: widget.data.total,
                                     empId: widget.data.empId,

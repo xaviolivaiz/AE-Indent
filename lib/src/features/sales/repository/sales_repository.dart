@@ -130,7 +130,7 @@ class SalesRepository{
     try{
 
       dynamic response = await _apiService.getQueryApiResponse(
-          ApiUrls.stocksSalesEndPoint, <String, String>{'emp_id': empId}
+          ApiUrls.stockSalesEndPoint, <String, String>{'emp_id': empId}
       );
       return response = StocksSalesModel.fromJson(response);
 

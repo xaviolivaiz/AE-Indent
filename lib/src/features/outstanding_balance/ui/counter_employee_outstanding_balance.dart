@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -161,6 +163,8 @@ class _CounterEmployeeOutstandingBalanceState extends State<CounterEmployeeOutst
                                 );
 
                               case StocksSalesProductErrorState:
+                                StocksSalesProductErrorState error = state as StocksSalesProductErrorState;
+                                log(error.message);
                                 return const Center(
                                     child: Text(
                                         'something went wrong'

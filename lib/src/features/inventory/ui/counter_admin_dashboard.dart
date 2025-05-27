@@ -97,15 +97,7 @@ class _CounterAdminDashboardState extends State<CounterAdminDashboard> {
 
                   if(state is SelectedCounterAdminDashboardIndexState){
 
-                    if(_inventoryBloc.selectedCounterAdminDashboardIndex == 2){
-
-                      Navigator.pushNamed(context, RoutesName.addCounterLoadActivity);
-
-                    }else{
-
-                      Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedCounterAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
-
-                    }
+                    Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedCounterAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
 
                   }
 

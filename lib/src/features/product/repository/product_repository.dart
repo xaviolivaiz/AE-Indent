@@ -169,10 +169,25 @@ class ProductRepository{
 
     try{
 
-      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.stocksEndPoint, <String, String>{'owner_id' : ownerId});
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.stocksProductEndPoint, <String, String>{'owner_id' : ownerId});
       return response = StocksDataModel.fromJson(response);
 
     }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<AddLoadProductResponseModel> addStock({required Map<String,dynamic> data}) async{
+
+    try{
+
+      dynamic response = await _apiService.getPostApiResponse(ApiUrls.stocksEndPoint, data);
+      return response = AddLoadProductResponseModel.fromJson(response);
+
+    }catch(e){
 
       rethrow;
 

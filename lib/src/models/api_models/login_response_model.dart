@@ -46,6 +46,7 @@ class Data {
   String? mobile;
   String? address;
   bool? isShift;
+  String? assignedTo;
   String? updated;
   String? created;
 
@@ -61,6 +62,7 @@ class Data {
         this.mobile,
         this.address,
         this.isShift,
+        this.assignedTo,
         this.updated,
         this.created
       });
@@ -78,6 +80,7 @@ class Data {
     mobile = json['mobile'];
     address = json['address'];
     isShift = json['is_shift'];
+    assignedTo = json['assigned_to'];
     updated = json['updated'];
     created = json['created'];
 
@@ -97,6 +100,7 @@ class Data {
     data['mobile'] = mobile;
     data['address'] = address;
     data['is_shift'] = isShift;
+    data['assigned_to'] = assignedTo;
     data['updated'] = updated;
     data['created'] = created;
     return data;

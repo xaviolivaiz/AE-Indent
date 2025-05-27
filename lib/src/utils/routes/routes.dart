@@ -64,6 +64,7 @@ import 'package:ae_indent/src/models/api_models/outlets_data_model.dart' as outl
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_data;
 import 'package:ae_indent/src/models/api_models/purchased_product_detail_model.dart' as purchased_model;
 import 'package:ae_indent/src/models/api_models/sales_filter_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_data_model.dart' as stocks_model;
 import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart' as stock_sales_model;
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:flutter/material.dart';
@@ -429,7 +430,7 @@ class Routes{
         return MaterialPageRoute<CounterBillingOverview>(
             builder: (BuildContext context) => CounterBillingOverview(
                 data: args.first as add_sale_sale.AddStockSaleModel,
-                productData: args[1] as List<load_data.Data>,
+                productData: args[1] as List<stocks_model.Data>,
                 grandTotal: args[2],
                 pendingTotal: args[3]
             )

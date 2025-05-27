@@ -1,5 +1,6 @@
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
+import 'package:ae_indent/src/models/api_models/counter_employees_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_employee_response_model.dart';
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/models/api_models/updated_employee_response_model.dart';
@@ -62,6 +63,21 @@ class EmployeeRepository{
       return response = UpdatedEmployeeResponseModel.fromJson(response);
 
     }catch(e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<CounterEmployeesModel> fetchCounterEmployees(String ownerId) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.counterEmployeesEndPoint, <String, String>{'owner_id' : ownerId});
+      return response = CounterEmployeesModel.fromJson(response);
+
+    }catch (e){
 
       rethrow;
 

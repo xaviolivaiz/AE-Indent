@@ -185,7 +185,7 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
                                                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                           children: <Widget>[
                                                             Text(
-                                                                listValue.toString(),
+                                                                listValue.date.toString(),
                                                                 style: GoogleFonts.inter(
                                                                     color: AppColors.blackColor,
                                                                     fontWeight: FontWeight.w500,

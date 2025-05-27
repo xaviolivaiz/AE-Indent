@@ -46,6 +46,8 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
   @override
   void initState() {
 
+    log(widget.empId);
+
     super.initState();
 
     _productBloc.add(ProductsInitialFetchEvent());
@@ -429,8 +431,6 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
 
                                                                 if(_password.text == 'ae123'){
 
-                                                                  log(_productBloc.selectedProductIds.length.toString());
-
                                                                   if(_productBloc.selectedProductIds.isEmpty){
 
                                                                     Utils.toastMessage(
@@ -455,6 +455,8 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                                             maximumQuantity: successState.items.data![i].quantity.toString(),
                                                                             ownerId: widget.empId
                                                                         ).toJson();
+
+                                                                        log(data.toString());
 
                                                                         _loadBloc.add(
                                                                             AddStockEvent(

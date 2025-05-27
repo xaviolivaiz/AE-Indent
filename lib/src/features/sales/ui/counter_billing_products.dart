@@ -276,7 +276,7 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
                                                           ),
                                                           children: <InlineSpan>[
                                                             TextSpan(
-                                                                text: ' ₹${listValue.productPrice}',
+                                                                text: ' ₹${listValue.ownerId}',
                                                                 style: GoogleFonts.inter(
                                                                     fontSize: 12.sp,
                                                                     fontWeight: FontWeight.w400,
@@ -314,7 +314,7 @@ class _CounterBillingProductsState extends State<CounterBillingProducts> {
                                                               onChanged: (String val){
 
                                                                 _loadBloc.add(
-                                                                    UpdateSalesLoadProductsValue(
+                                                                    UpdateSalesStocksProductsValue(
                                                                         itemId: listValue.id!.toInt(),
                                                                         newQuantity: val == '' || val == '0' ? 0 : int.parse(val),
                                                                         totalProductPrice: double.parse(val == '' || val == '0' ? '0' : val) * double.parse(listValue.productPrice.toString())

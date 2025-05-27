@@ -234,7 +234,7 @@ class _CounterOutstandingBalanceState extends State<CounterOutstandingBalance> {
                                                   vertical: MediaQuery.sizeOf(context).height * 0.01
                                               ),
                                               child: ListTile(
-                                                  onTap: ()=> Navigator.pushNamed(context, RoutesName.outstandingBalanceDetailActivity, arguments: <dynamic>[successState.items.data![index], widget.empId]),
+                                                  onTap: ()=> Navigator.pushNamed(context, RoutesName.counterOutstandingBalanceDetailActivity, arguments: <dynamic>[successState.items.data![index], widget.empId]),
                                                   tileColor: AppColors.outletBgColor,
                                                   title: Row(
                                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

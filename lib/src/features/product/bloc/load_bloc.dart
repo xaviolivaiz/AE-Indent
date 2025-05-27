@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -33,6 +34,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
     on<StocksBillingFetchEvent>(_stocksBillingFetchEvent);
     on<SearchStocksBillingEvent>(_searchStocksBillingEvent);
     on<AddStockEvent>(_addStockEvent);
+    on<UpdateSalesStocksProductsValue>(_updateSalesStocksProductsValue);
   }
 
   DateTime _chosenDate = DateTime.now();
@@ -371,7 +373,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
           outlet: event.outlet
       );
 
-      final stocks_model.StocksDataModel productItems = await _productRepository.fetchStocksBillingProducts(event.ownerId);
+      final stocks_model.StocksDataModel productItems = await _productRepository.fetchStocksBillingProducts(event.empId);
 
       final List<stocks_model.Data> updatedItems = productItems.data!.map((stocks_model.Data item) {
 
@@ -389,6 +391,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
                 imageUrl: item.imageUrl,
                 quantity: item.quantity,
                 maxQuantity: item.maxQuantity,
+                ownerId: item.ownerId,
                 totalProductPrice: item.totalProductPrice,
                 updated: item.updated,
                 created: item.created
@@ -474,7 +477,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
     emit(AddStockLoadingState());
 
-    final AddLoadProductResponseModel response = await _productRepository.addLoadProduct(
+    final AddLoadProductResponseModel response = await _productRepository.addStock(
         data: event.data
     );
 
@@ -492,6 +495,71 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
       emit(AddStockErrorState());
       emit(LoadFailureToastState(
           message: response.message.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _updateSalesStocksProductsValue(UpdateSalesStocksProductsValue event, Emitter<LoadState> emit) async {
+
+    if (state is StocksSuccessState) {
+
+      _grandTotal = 0;
+
+      final StocksSuccessState currentState = state as StocksSuccessState;
+      final List<stocks_model.Data> updatedItems = currentState.items.data!.map((stocks_model.Data item) {
+
+        log(item.ownerId.toString());
+
+        if (item.id == event.itemId) {
+
+          if(event.totalProductPrice != 0){
+
+            if(!_selectedSaleIds.contains(event.itemId)){
+
+              _selectedSaleIds.add(item.id!.toInt());
+
+            }
+
+            _grandTotal += event.totalProductPrice;
+
+          }
+
+          return stocks_model.Data(
+              id: item.id,
+              productId: item.productId,
+              productName: item.productName,
+              productDetails: item.productDetails,
+              productPrice: item.productPrice,
+              productCategory: item.productCategory,
+              imageUrl: item.imageUrl,
+              quantity: event.newQuantity,
+              maxQuantity: item.maxQuantity,
+              ownerId: item.ownerId,
+              totalProductPrice: event.totalProductPrice.toString(),
+              updated: item.updated,
+              created: item.created
+          );
+
+        }else{
+
+          if(_selectedSaleIds.contains(item.id)){
+
+            _grandTotal += double.parse(item.totalProductPrice.toString());
+
+          }
+
+          return item;
+
+        }
+
+      }).toList();
+
+      emit(StocksSuccessState(
+          items: stocks_model.StocksDataModel(
+              data: updatedItems
+          )
       ));
 
     }

@@ -11,6 +11,7 @@ class UserDataModel {
   String? address;
   String? ownerId;
   bool? isShift;
+  String? assignedTo;
   String? updated;
   String? created;
 
@@ -26,6 +27,7 @@ class UserDataModel {
         this.address,
         this.isShift,
         this.ownerId,
+        this.assignedTo,
         this.updated,
         this.created});
 
@@ -42,6 +44,7 @@ class UserDataModel {
     address = json['address'];
     ownerId = json['owner_id'];
     isShift = json['is_shift'];
+    assignedTo = json['assigned_to'];
     updated = json['updated'];
     created = json['created'];
 
@@ -61,6 +64,7 @@ class UserDataModel {
     data['address'] = address;
     data['owner_id'] = ownerId;
     data['is_shift'] = isShift;
+    data['assigned_to'] = assignedTo;
     data['updated'] = updated;
     data['created'] = created;
     return data;

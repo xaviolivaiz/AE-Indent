@@ -124,3 +124,13 @@ class AddStockEvent extends LoadEvent{
   AddStockEvent({required this.data});
 
 }
+
+class UpdateSalesStocksProductsValue extends LoadEvent {
+
+  final int itemId;
+  final int newQuantity;
+  final double totalProductPrice;
+
+  UpdateSalesStocksProductsValue({required this.itemId, required this.newQuantity, required this.totalProductPrice});
+
+}

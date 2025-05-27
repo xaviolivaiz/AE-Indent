@@ -199,7 +199,7 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
                                           children: <Widget>[
                                             ListTile(
                                                 title: Text(
-                                                    'Cash In Hand on ${successState.items.data![index]}',
+                                                    'Cash In Hand on ${successState.items.data![index].date}',
                                                     style: GoogleFonts.inter(
                                                         fontSize: 12.sp,
                                                         fontWeight: FontWeight.w400,

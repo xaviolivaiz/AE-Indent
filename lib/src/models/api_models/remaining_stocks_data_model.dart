@@ -34,7 +34,6 @@ class RemainingStocksDataModel {
     }
 
     data['status'] = status;
-
     return data;
 
   }
@@ -51,8 +50,9 @@ class Data {
   String? productDetails;
   String? productCategory;
   String? quantity;
-  String? maxQuantity;
   String? totalProductPrice;
+  String? maxQuantity;
+  String? ownerId;
   String? updated;
   String? created;
 
@@ -65,8 +65,9 @@ class Data {
         this.productDetails,
         this.productCategory,
         this.quantity,
-        this.maxQuantity,
         this.totalProductPrice,
+        this.maxQuantity,
+        this.ownerId,
         this.updated,
         this.created});
 
@@ -80,8 +81,9 @@ class Data {
     productDetails = json['product_details'];
     productCategory = json['product_category'];
     quantity = json['quantity'];
-    maxQuantity = json['max_quantity'];
     totalProductPrice = json['total_product_price'];
+    maxQuantity = json['max_quantity'];
+    ownerId = json['owner_id'];
     updated = json['updated'];
     created = json['created'];
 
@@ -90,7 +92,6 @@ class Data {
   Map<String, dynamic> toJson() {
 
     final Map<String, dynamic> data = <String, dynamic>{};
-
     data['id'] = id;
     data['product_id'] = productId;
     data['image_url'] = imageUrl;
@@ -101,6 +102,7 @@ class Data {
     data['quantity'] = quantity;
     data['total_product_price'] = totalProductPrice;
     data['max_quantity'] = maxQuantity;
+    data['owner_id'] = ownerId;
     data['updated'] = updated;
     data['created'] = created;
     return data;

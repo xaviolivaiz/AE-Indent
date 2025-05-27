@@ -56,7 +56,7 @@ class _AdminHomeState extends State<AdminHome> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
+        onPopInvokedWithResult: (bool val, Object? res)=> SystemChannels.platform.invokeMethod('SystemNavigator.pop'),
         child: BlocConsumer<AuthBloc,AuthState>(
             bloc: _authBloc,
             listenWhen: (AuthState previous, AuthState current) => current is AuthActionState,
@@ -180,57 +180,60 @@ class _AdminHomeState extends State<AdminHome> {
 
                                   final EmployeeSuccessState successState = state as EmployeeSuccessState;
 
-                                  return ListView.builder(
-                                      padding: EdgeInsets.symmetric(
-                                          vertical: MediaQuery.sizeOf(context).height * 0.01,
-                                          horizontal: MediaQuery.sizeOf(context).width * 0.05
-                                      ),
-                                      shrinkWrap: true,
-                                      itemCount: successState.items.data!.length,
-                                      itemBuilder: (BuildContext context, int index){
+                                  return SizedBox(
+                                    height: MediaQuery.sizeOf(context).height / 2.5,
+                                    child: ListView.builder(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: MediaQuery.sizeOf(context).height * 0.01,
+                                            horizontal: MediaQuery.sizeOf(context).width * 0.05
+                                        ),
+                                        shrinkWrap: true,
+                                        itemCount: successState.items.data!.length,
+                                        itemBuilder: (BuildContext context, int index){
 
-                                        final Data items = successState.items.data![index];
+                                          final Data items = successState.items.data![index];
 
-                                        return GestureDetector(
-                                            onTap: (){
+                                          return GestureDetector(
+                                              onTap: (){
 
-                                              if(items.isShift ?? true){
+                                                if(items.isShift ?? true){
 
-                                                Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items);
+                                                  Navigator.pushNamed(context, RoutesName.adminDashboardActivity, arguments: items);
 
-                                              }else{
+                                                }else{
 
-                                                Navigator.pushNamed(context, RoutesName.counterAdminDashboardActivity, arguments: items);
+                                                  Navigator.pushNamed(context, RoutesName.counterAdminDashboardActivity, arguments: items);
 
-                                              }
+                                                }
 
-                                            },
-                                            child: Card(
-                                                margin: EdgeInsets.symmetric(
-                                                    vertical: MediaQuery.sizeOf(context).height * 0.013
-                                                ),
-                                                color: AppColors.outletBgColor,
-                                                elevation: 0,
-                                                child: ListTile(
-                                                    tileColor: AppColors.outletBgColor,
-                                                    leading: CircleAvatar(
-                                                        backgroundImage: CachedNetworkImageProvider(
-                                                            '${ApiUrls.imageUrl}${items.image}'
-                                                        )
-                                                    ),
-                                                    title: Text(
-                                                        items.name.toString(),
-                                                        style: GoogleFonts.inter(
-                                                            fontSize: 12.sp,
-                                                            fontWeight: FontWeight.w400,
-                                                            color: AppColors.blackColor
-                                                        )
-                                                    )
-                                                )
-                                            )
-                                        );
+                                              },
+                                              child: Card(
+                                                  margin: EdgeInsets.symmetric(
+                                                      vertical: MediaQuery.sizeOf(context).height * 0.013
+                                                  ),
+                                                  color: AppColors.outletBgColor,
+                                                  elevation: 0,
+                                                  child: ListTile(
+                                                      tileColor: AppColors.outletBgColor,
+                                                      leading: CircleAvatar(
+                                                          backgroundImage: CachedNetworkImageProvider(
+                                                              '${ApiUrls.imageUrl}${items.image}'
+                                                          )
+                                                      ),
+                                                      title: Text(
+                                                          items.name.toString(),
+                                                          style: GoogleFonts.inter(
+                                                              fontSize: 12.sp,
+                                                              fontWeight: FontWeight.w400,
+                                                              color: AppColors.blackColor
+                                                          )
+                                                      )
+                                                  )
+                                              )
+                                          );
 
-                                      }
+                                        }
+                                    )
                                   );
 
                                 case EmployeeErrorState:
@@ -251,7 +254,7 @@ class _AdminHomeState extends State<AdminHome> {
                   ),
                   bottomNavigationBar: BottomAppBar(
                       color: Colors.transparent,
-                      height: MediaQuery.sizeOf(context).height / 2.8,
+                      height: MediaQuery.sizeOf(context).height / 3,
                       child: Column(
                           children: <Widget>[
                             LoadingButton(

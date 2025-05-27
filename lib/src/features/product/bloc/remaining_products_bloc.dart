@@ -16,6 +16,7 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
     on<RemainingProductsInitialFetchEvent>(_productInitialFetchEvent);
     on<FetchRemainingProductEvent>(_fetchRemainingProductEvent);
     on<SearchRemainingProductEvent>(_searchRemainingProductEvent);
+    on<RemainingStocksInitialFetchEvent>(_remainingStocksInitialFetchEvent);
   }
 
   DateTime _chosenDate = DateTime.now();
@@ -48,12 +49,6 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
       emit(RemainingProductsSuccessState(
           items: items
       ));
-
-      // if(items.data != null){
-      //
-      //   items.data!.sort((Data a, Data b) => a.productName.toString().toLowerCase().compareTo(b.productName.toString().toLowerCase()));
-      //
-      // }
 
     }catch(e){
 

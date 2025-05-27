@@ -199,7 +199,7 @@ class _CounterOutstandingBalanceDetailState extends State<CounterOutstandingBala
                                           children: <Widget>[
                                             ListTile(
                                                 title: Text(
-                                                    'Outstanding Balance on ${successState.items.data![index]}',
+                                                    'Outstanding Balance on ${successState.items.data![index].date}',
                                                     style: GoogleFonts.inter(
                                                         fontSize: 12.sp,
                                                         fontWeight: FontWeight.w400,
