@@ -31,6 +31,7 @@ class _AdminHomeState extends State<AdminHome> {
   final AppbarWidgets _appbarWidgets = AppbarWidgets();
   final EmployeeBloc _employeeBloc = EmployeeBloc();
   final AuthBloc _authBloc = AuthBloc();
+  final EmployeeBloc _counterEmployeeBloc = EmployeeBloc();
 
   @override
   void initState() {
@@ -39,7 +40,9 @@ class _AdminHomeState extends State<AdminHome> {
 
     _employeeBloc.add(RecentEmployeeFetchEvent());
 
-  }
+    _counterEmployeeBloc.add(CounterEmployeesFetchEvent());
+
+  } 
 
   @override
   Widget build(BuildContext context) {
@@ -275,11 +278,40 @@ class _AdminHomeState extends State<AdminHome> {
                             SizedBox(
                                 height: MediaQuery.sizeOf(context).height * 0.018
                             ),
-                            LoadingButton(
-                                title: 'Add Employees',
-                                btnWidth: double.infinity,
-                                btnHeight: MediaQuery.sizeOf(context).height * 0.055,
-                                onPressed: ()=> Navigator.pushNamed(context, RoutesName.addEmployeeActivity)
+                            BlocConsumer<EmployeeBloc,EmployeeState>(
+                                bloc: _counterEmployeeBloc,
+                                listenWhen: (EmployeeState previous, EmployeeState current) => current is EmployeeActionState,
+                                buildWhen: (EmployeeState previous, EmployeeState current) => current is !EmployeeActionState,
+                                listener: (BuildContext context , EmployeeState state){},
+                                builder: (BuildContext context, EmployeeState state){
+
+                                  switch(state.runtimeType){
+
+                                    case CounterEmployeesLoadingState:
+                                      return const Center(
+                                          child: CircularProgressIndicator()
+                                      );
+
+                                    case CounterEmployeesSuccessState:
+                                      final CounterEmployeesSuccessState successState = state as CounterEmployeesSuccessState;
+                                      return LoadingButton(
+                                          title: 'Add Employees',
+                                          btnWidth: double.infinity,
+                                          btnHeight: MediaQuery.sizeOf(context).height * 0.055,
+                                          onPressed: ()=> Navigator.pushNamed(context, RoutesName.addEmployeeActivity, arguments: successState.items)
+                                      );
+
+                                    case CounterEmployeesErrorState:
+                                      return const Center(
+                                          child: CircularProgressIndicator()
+                                      );
+
+                                    default:
+                                      return Container();
+
+                                  }
+
+                                }
                             ),
                             SizedBox(
                                 height: MediaQuery.sizeOf(context).height * 0.018

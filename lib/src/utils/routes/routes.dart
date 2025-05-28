@@ -122,7 +122,7 @@ class Routes{
       case RoutesName.loadDateActivity:
         return MaterialPageRoute<LoadDate>(
             builder: (BuildContext context) => LoadDate(
-              empId: settings.arguments.toString()
+              data: settings.arguments as employee_data.Data
             )
         );
 
@@ -131,7 +131,7 @@ class Routes{
         return MaterialPageRoute<LoadShift>(
             builder: (BuildContext context) => LoadShift(
               date: args.first,
-              empId: args.last
+              data: args.last as employee_data.Data
             )
         );
 
@@ -141,7 +141,7 @@ class Routes{
             builder: (BuildContext context) => AddLoad(
               date: args.first,
               shift: args[1],
-              empId: args.last
+              data: args.last as employee_data.Data
             )
         );
 
@@ -201,7 +201,9 @@ class Routes{
 
       case RoutesName.addEmployeeActivity:
         return MaterialPageRoute<AddEmployee>(
-            builder: (BuildContext context) => const AddEmployee()
+            builder: (BuildContext context) => AddEmployee(
+              counterEmployees: settings.arguments as List<String>
+            )
         );
 
       case RoutesName.employeesActivity:

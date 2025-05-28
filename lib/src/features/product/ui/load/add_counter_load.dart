@@ -46,8 +46,6 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
   @override
   void initState() {
 
-    log(widget.empId);
-
     super.initState();
 
     _productBloc.add(ProductsInitialFetchEvent());

@@ -46,6 +46,7 @@ class AuthRepository{
 
     }catch(e){
 
+      log(e.toString());
       rethrow;
 
     }
