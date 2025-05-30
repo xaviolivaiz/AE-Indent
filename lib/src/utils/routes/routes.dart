@@ -32,7 +32,6 @@ import 'package:ae_indent/src/features/product/ui/adjust_price.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_counter_load.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load_response.dart';
-import 'package:ae_indent/src/features/product/ui/load/load_counter.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_shift.dart';
 import 'package:ae_indent/src/features/product/ui/products.dart';
@@ -122,7 +121,7 @@ class Routes{
       case RoutesName.loadDateActivity:
         return MaterialPageRoute<LoadDate>(
             builder: (BuildContext context) => LoadDate(
-              data: settings.arguments as employee_data.Data
+                empId: settings.arguments.toString()
             )
         );
 
@@ -131,7 +130,7 @@ class Routes{
         return MaterialPageRoute<LoadShift>(
             builder: (BuildContext context) => LoadShift(
               date: args.first,
-              data: args.last as employee_data.Data
+                empId: args.last
             )
         );
 
@@ -141,7 +140,7 @@ class Routes{
             builder: (BuildContext context) => AddLoad(
               date: args.first,
               shift: args[1],
-              data: args.last as employee_data.Data
+                empId: args.last
             )
         );
 
@@ -347,13 +346,6 @@ class Routes{
       case RoutesName.counterCashInHandActivity:
         return MaterialPageRoute<CounterCashInHand>(
             builder: (BuildContext context) => CounterCashInHand(
-                empId: settings.arguments.toString()
-            )
-        );
-
-      case RoutesName.loadCounterActivity:
-        return MaterialPageRoute<LoadCounter>(
-            builder: (BuildContext context) => LoadCounter(
                 empId: settings.arguments.toString()
             )
         );

@@ -1,4 +1,5 @@
 import 'package:ae_indent/src/models/api_models/products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_data_model.dart';
 import 'package:meta/meta.dart';
 
 @immutable
@@ -63,3 +64,23 @@ class UpdateProductLoadingState extends ProductState{}
 class UpdateProductSuccessState extends ProductState{}
 
 class UpdateProductErrorState extends ProductState{}
+
+class EmployeeStocksFetchState extends ProductState{}
+
+class EmployeeStocksLoadingState extends ProductState{}
+
+class EmployeeStocksSuccessState extends ProductState{
+
+  final StocksDataModel items;
+
+  EmployeeStocksSuccessState({required this.items});
+
+}
+
+class EmployeeStocksErrorState extends ProductState{
+
+  final String message;
+
+  EmployeeStocksErrorState({required this.message});
+
+}

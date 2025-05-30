@@ -7,6 +7,7 @@ import 'package:ae_indent/src/features/product/repository/product_repository.dar
 import 'package:ae_indent/src/models/api_models/add_product_response.dart';
 import 'package:ae_indent/src/models/api_models/delete_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_model;
+import 'package:ae_indent/src/models/api_models/stocks_data_model.dart';
 import 'package:ae_indent/src/models/api_models/update_product_response_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:bloc/bloc.dart';
@@ -25,6 +26,7 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
     on<SwitchedEvent>(_switchedEvent);
     on<UpdateLoadProductsValue>(_updateLoadProductsValue);
     on<UpdateProductEvent>(_updateProductEvent);
+    on<EmployeeStocksInitialFetchEvent>(_employeeStocksInitialFetchEvent);
   }
 
   String _selectedImage = '';
@@ -241,6 +243,40 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
       emit(UpdateProductErrorState());
       emit(FailureToastState(
           message: response.message.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _employeeStocksInitialFetchEvent(EmployeeStocksInitialFetchEvent event, Emitter<ProductState> emit) async {
+
+    emit(EmployeeStocksLoadingState());
+
+    try{
+
+      await _authRepository.fetchSavedUser().then((UserDataModel value) async{
+
+        _ownerId = value.empId.toString();
+
+        final StocksDataModel items = await _productRepository.employeeStocks(value.assignedTo.toString());
+
+        emit(EmployeeStocksSuccessState(
+            items: items
+        ));
+
+      }).onError((Object? err, StackTrace trace){
+
+        emit(EmployeeStocksErrorState(
+            message: err.toString()
+        ));
+
+      });
+
+    }catch(e){
+
+      emit(EmployeeStocksErrorState(
+          message: e.toString()
       ));
 
     }

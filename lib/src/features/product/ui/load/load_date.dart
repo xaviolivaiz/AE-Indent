@@ -1,7 +1,6 @@
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
-import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -13,9 +12,9 @@ import 'package:table_calendar/table_calendar.dart';
 
 class LoadDate extends StatefulWidget {
 
-  final Data data;
+  final String empId;
 
-  const LoadDate({super.key, required this.data});
+  const LoadDate({super.key, required this.empId});
 
   @override
   State<LoadDate> createState() => _LoadDateState();
@@ -107,7 +106,7 @@ class _LoadDateState extends State<LoadDate> {
                   backgroundColor: Colors.transparent,
                   elevation: 0,
                   foregroundColor: Colors.transparent,
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity, arguments: <String>[_loadBloc.chosenDate.toString().split(' ').first, widget.data.empId.toString()]),
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity, arguments: <String>[_loadBloc.chosenDate.toString().split(' ').first, widget.empId]),
                   child: Container(
                       width: MediaQuery.sizeOf(context).width * 0.3,
                       height: MediaQuery.sizeOf(context).height * 0.05,

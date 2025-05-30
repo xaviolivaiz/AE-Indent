@@ -195,4 +195,19 @@ class ProductRepository{
 
   }
 
+  Future<StocksDataModel> employeeStocks(String email) async{
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.employeeStocksEndPoint, <String, String>{'email' : email});
+      return response = StocksDataModel.fromJson(response);
+
+    }catch(e){
+
+      rethrow;
+
+    }
+
+  }
+
 }

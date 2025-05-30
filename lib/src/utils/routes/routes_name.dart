@@ -45,7 +45,6 @@ class RoutesName{
   static const String employeeCounterCashInHandActivity = 'employee_counter_cash_in_hand_activity';
   static const String adminCounterDashboardActivity = 'admin_counter_dashboard_activity';
   static const String counterCashInHandActivity = 'counter_cash_in_hand_activity';
-  static const String loadCounterActivity = 'load_counter_activity';
   static const String counterRemainingProductsActivity = 'counter_remaining_products_activity';
   static const String counterAdminDashboardActivity = 'counter_admin_dashboard_activity';
   static const String counterOutstandingBalanceActivity = 'counter_outstanding_balance_activity';

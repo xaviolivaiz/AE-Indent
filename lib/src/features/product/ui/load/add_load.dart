@@ -7,8 +7,7 @@ import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
 import 'package:ae_indent/src/models/api_models/add_load_product_model.dart';
-import 'package:ae_indent/src/models/api_models/employee_data_model.dart' as employee_model;
-import 'package:ae_indent/src/models/api_models/products_data_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
@@ -16,6 +15,7 @@ import 'package:ae_indent/src/res/components/loading_button.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
+import 'package:ae_indent/src/utils/text_range_validation.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -29,9 +29,9 @@ class AddLoad extends StatefulWidget {
 
   final String date;
   final String shift;
-  final employee_model.Data data;
+  final String empId;
 
-  const AddLoad({super.key, required this.date, required this.shift, required this.data});
+  const AddLoad({super.key, required this.date, required this.shift, required this.empId});
 
   @override
   State<AddLoad> createState() => _AddLoadState();
@@ -52,17 +52,17 @@ class _AddLoadState extends State<AddLoad> {
 
     super.initState();
 
-    _productBloc.add(ProductsInitialFetchEvent());
+    _productBloc.add(EmployeeStocksInitialFetchEvent());
 
     _search.addListener(() {
 
       if(_search.text == ''){
 
-        _productBloc.add(ProductsInitialFetchEvent());
+        _productBloc.add(EmployeeStocksInitialFetchEvent());
 
       }else{
 
-        _productBloc.add(SearchProductsEvent(
+        _productBloc.add(SearchEmployeeStocksEvent(
             keyword: _search.text
         ));
 
@@ -214,13 +214,13 @@ class _AddLoadState extends State<AddLoad> {
 
                                   switch(state.runtimeType){
 
-                                    case ProductLoadingState:
+                                    case EmployeeStocksLoadingState:
                                       return const Center(
                                           child: CircularProgressIndicator()
                                       );
 
-                                    case ProductSuccessState:
-                                      final ProductSuccessState successState = state as ProductSuccessState;
+                                    case EmployeeStocksSuccessState:
+                                      final EmployeeStocksSuccessState successState = state as EmployeeStocksSuccessState;
                                       return ListView.builder(
                                           shrinkWrap: true,
                                           physics: const NeverScrollableScrollPhysics(),
@@ -233,7 +233,9 @@ class _AddLoadState extends State<AddLoad> {
                                                 padding: EdgeInsets.symmetric(
                                                     vertical: MediaQuery.sizeOf(context).height * 0.013
                                                 ),
-                                                child: ListTile(
+                                                child: listValue.maxQuantity!.toInt() <= 0 ?
+                                                const SizedBox() :
+                                                ListTile(
                                                     leading: Container(
                                                         width: MediaQuery.sizeOf(context).width * 0.13,
                                                         height: double.infinity,
@@ -246,13 +248,13 @@ class _AddLoadState extends State<AddLoad> {
                                                           image: DecorationImage(
                                                             fit: BoxFit.cover,
                                                               image: CachedNetworkImageProvider(
-                                                                  '${ApiUrls.imageUrl}${listValue.image}'
+                                                                  '${ApiUrls.imageUrl}${listValue.imageUrl}'
                                                               )
                                                           )
                                                         )
                                                     ),
                                                     title: Text(
-                                                        listValue.name.toString(),
+                                                        listValue.productName.toString(),
                                                         style: GoogleFonts.inter(
                                                             fontSize: 12.sp,
                                                             fontWeight: FontWeight.w400,
@@ -260,7 +262,7 @@ class _AddLoadState extends State<AddLoad> {
                                                         )
                                                     ),
                                                     subtitle: Text(
-                                                        '₹ ${listValue.price}',
+                                                        '₹ ${listValue.productPrice}',
                                                         style: GoogleFonts.inter(
                                                             fontSize: 16.sp,
                                                             fontWeight: FontWeight.w700,
@@ -284,7 +286,8 @@ class _AddLoadState extends State<AddLoad> {
                                                             textInputAction: TextInputAction.next,
                                                             inputFormatters: <TextInputFormatter>[
                                                               FormValidation.allowedIntegers,
-                                                              FormValidation.ignoreDots
+                                                              FormValidation.ignoreDots,
+                                                              TextFieldRangeValidation(0, int.parse(listValue.maxQuantity.toString()))
                                                             ],
                                                             textAlign: TextAlign.center,
                                                             onChanged: (String val){
@@ -324,7 +327,7 @@ class _AddLoadState extends State<AddLoad> {
                                           }
                                       );
 
-                                    case ProductErrorState:
+                                    case EmployeeStocksErrorState:
                                       return const Center(
                                           child: Text(
                                               'something went wrong'
@@ -352,13 +355,13 @@ class _AddLoadState extends State<AddLoad> {
 
                     switch(state.runtimeType){
 
-                      case ProductLoadingState:
+                      case EmployeeStocksLoadingState:
                         return const Center(
                             child: CircularProgressIndicator()
                         );
 
-                      case ProductSuccessState:
-                        final ProductSuccessState successState = state as ProductSuccessState;
+                      case EmployeeStocksSuccessState:
+                        final EmployeeStocksSuccessState successState = state as EmployeeStocksSuccessState;
                         return BottomAppBar(
                             color: AppColors.whiteColor,
                             shadowColor: AppColors.whiteColor,
@@ -465,15 +468,15 @@ class _AddLoadState extends State<AddLoad> {
                                                                     final Map<String,dynamic> data = AddLoadProductModel(
                                                                         id: successState.items.data![i].id,
                                                                         shift: int.parse(widget.shift),
-                                                                        imageUrl: successState.items.data![i].image,
-                                                                        productPrice: successState.items.data![i].price,
-                                                                        productDetails: successState.items.data![i].details,
-                                                                        productCategory: successState.items.data![i].category,
-                                                                        productName: successState.items.data![i].name,
+                                                                        imageUrl: successState.items.data![i].imageUrl,
+                                                                        productPrice: successState.items.data![i].productPrice,
+                                                                        productDetails: successState.items.data![i].productDetails,
+                                                                        productCategory: successState.items.data![i].productCategory,
+                                                                        productName: successState.items.data![i].productName,
                                                                         date: DateFormat.changeDateFormat(widget.date),
                                                                         quantity: successState.items.data![i].quantity.toString(),
                                                                         maximumQuantity: successState.items.data![i].quantity.toString(),
-                                                                        empId: widget.data.empId.toString()
+                                                                        empId: widget.empId.toString()
                                                                     ).toJson();
 
                                                                     _loadBloc.add(
@@ -513,7 +516,7 @@ class _AddLoadState extends State<AddLoad> {
                             )
                         );
 
-                      case ProductErrorState:
+                      case EmployeeStocksErrorState:
                         return const Center(
                             child: Text(
                                 'something went wrong'

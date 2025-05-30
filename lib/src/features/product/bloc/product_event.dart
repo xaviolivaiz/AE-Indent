@@ -70,3 +70,13 @@ class UpdateProductEvent extends ProductEvent{
   UpdateProductEvent({required this.data});
 
 }
+
+class EmployeeStocksInitialFetchEvent extends ProductEvent{}
+
+class SearchEmployeeStocksEvent extends ProductEvent{
+
+  final String keyword;
+
+  SearchEmployeeStocksEvent({required this.keyword});
+
+}

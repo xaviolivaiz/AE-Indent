@@ -18,7 +18,7 @@ dependencies:
   flutter_bloc: ^8.1.5
   equatable: ^2.0.5
   email_validator: ^2.1.17
-  firebase_core: ^2.31.0
+  firebase_core: ^3.13.1
   meta:
   image_picker: ^1.1.1
   nested: ^1.0.0
@@ -27,8 +27,8 @@ dependencies:
   fluttertoast: ^8.2.5
   another_flushbar: ^1.12.30
   connectivity_wrapper: ^1.1.4
-  firebase_crashlytics: ^3.5.7
-  firebase_analytics: ^10.10.7
+  firebase_crashlytics: ^4.3.6
+  firebase_analytics: ^11.4.6
   cached_network_image: ^3.3.1
   google_fonts: ^6.2.1
   customizable_counter: ^1.0.4

@@ -1,4 +1,3 @@
-import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -9,9 +8,9 @@ import 'package:google_fonts/google_fonts.dart';
 class LoadShift extends StatelessWidget {
 
   final String date;
-  final Data data;
+  final String empId;
 
-  const LoadShift({super.key, required this.date, required this.data});
+  const LoadShift({super.key, required this.date, required this.empId});
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +36,7 @@ class LoadShift extends StatelessWidget {
         ),
         children: <Widget>[
           ListTile(
-            onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <dynamic>[date, '1', data]),
+            onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '1', empId]),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15)
             ),
@@ -59,7 +58,7 @@ class LoadShift extends StatelessWidget {
             height: MediaQuery.sizeOf(context).height * 0.03
           ),
           ListTile(
-              onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <dynamic>[date, '2', data]),
+              onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '2', empId]),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15)
               ),
