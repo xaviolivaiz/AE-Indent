@@ -9,8 +9,9 @@ class LoadShift extends StatelessWidget {
 
   final String date;
   final String empId;
+  final String assignedEmail;
 
-  const LoadShift({super.key, required this.date, required this.empId});
+  const LoadShift({super.key, required this.date, required this.empId, required this.assignedEmail});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +37,7 @@ class LoadShift extends StatelessWidget {
         ),
         children: <Widget>[
           ListTile(
-            onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '1', empId]),
+            onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '1', empId, assignedEmail]),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(15)
             ),
@@ -58,7 +59,7 @@ class LoadShift extends StatelessWidget {
             height: MediaQuery.sizeOf(context).height * 0.03
           ),
           ListTile(
-              onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '2', empId]),
+              onTap: ()=> Navigator.pushNamed(context, RoutesName.addLoadActivity, arguments: <String>[date, '2', empId, assignedEmail]),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15)
               ),

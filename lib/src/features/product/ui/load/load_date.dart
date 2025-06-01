@@ -13,8 +13,9 @@ import 'package:table_calendar/table_calendar.dart';
 class LoadDate extends StatefulWidget {
 
   final String empId;
+  final String assignedEmail;
 
-  const LoadDate({super.key, required this.empId});
+  const LoadDate({super.key, required this.empId, required this.assignedEmail});
 
   @override
   State<LoadDate> createState() => _LoadDateState();
@@ -106,7 +107,7 @@ class _LoadDateState extends State<LoadDate> {
                   backgroundColor: Colors.transparent,
                   elevation: 0,
                   foregroundColor: Colors.transparent,
-                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity, arguments: <String>[_loadBloc.chosenDate.toString().split(' ').first, widget.empId]),
+                  onPressed: ()=> Navigator.pushNamed(context, RoutesName.loadShiftActivity, arguments: <String>[_loadBloc.chosenDate.toString().split(' ').first, widget.empId, widget.assignedEmail]),
                   child: Container(
                       width: MediaQuery.sizeOf(context).width * 0.3,
                       height: MediaQuery.sizeOf(context).height * 0.05,

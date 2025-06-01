@@ -119,9 +119,11 @@ class Routes{
         );
 
       case RoutesName.loadDateActivity:
+        final List<String> args = settings.arguments as List<String>;
         return MaterialPageRoute<LoadDate>(
             builder: (BuildContext context) => LoadDate(
-                empId: settings.arguments.toString()
+                empId: args.first,
+              assignedEmail: args.last
             )
         );
 
@@ -130,7 +132,8 @@ class Routes{
         return MaterialPageRoute<LoadShift>(
             builder: (BuildContext context) => LoadShift(
               date: args.first,
-                empId: args.last
+                empId: args[1],
+              assignedEmail: args.last
             )
         );
 
@@ -140,7 +143,8 @@ class Routes{
             builder: (BuildContext context) => AddLoad(
               date: args.first,
               shift: args[1],
-                empId: args.last
+                empId: args[2],
+              assignedEmail: args.last
             )
         );
 

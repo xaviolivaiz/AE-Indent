@@ -255,23 +255,11 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
     try{
 
-      await _authRepository.fetchSavedUser().then((UserDataModel value) async{
+      final StocksDataModel items = await _productRepository.employeeStocks(event.assignedEmail);
 
-        _ownerId = value.empId.toString();
-
-        final StocksDataModel items = await _productRepository.employeeStocks(value.assignedTo.toString());
-
-        emit(EmployeeStocksSuccessState(
-            items: items
-        ));
-
-      }).onError((Object? err, StackTrace trace){
-
-        emit(EmployeeStocksErrorState(
-            message: err.toString()
-        ));
-
-      });
+      emit(EmployeeStocksSuccessState(
+          items: items
+      ));
 
     }catch(e){
 

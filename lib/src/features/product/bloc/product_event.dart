@@ -71,12 +71,19 @@ class UpdateProductEvent extends ProductEvent{
 
 }
 
-class EmployeeStocksInitialFetchEvent extends ProductEvent{}
+class EmployeeStocksInitialFetchEvent extends ProductEvent{
+
+  final String assignedEmail;
+
+  EmployeeStocksInitialFetchEvent({required this.assignedEmail});
+
+}
 
 class SearchEmployeeStocksEvent extends ProductEvent{
 
   final String keyword;
+  final String assignedEmail;
 
-  SearchEmployeeStocksEvent({required this.keyword});
+  SearchEmployeeStocksEvent({required this.keyword, required this.assignedEmail});
 
 }

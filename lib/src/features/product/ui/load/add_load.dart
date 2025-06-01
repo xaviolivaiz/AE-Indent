@@ -30,8 +30,9 @@ class AddLoad extends StatefulWidget {
   final String date;
   final String shift;
   final String empId;
+  final String assignedEmail;
 
-  const AddLoad({super.key, required this.date, required this.shift, required this.empId});
+  const AddLoad({super.key, required this.date, required this.shift, required this.empId, required this.assignedEmail});
 
   @override
   State<AddLoad> createState() => _AddLoadState();
@@ -52,19 +53,23 @@ class _AddLoadState extends State<AddLoad> {
 
     super.initState();
 
-    _productBloc.add(EmployeeStocksInitialFetchEvent());
+    _productBloc.add(EmployeeStocksInitialFetchEvent(
+      assignedEmail: widget.assignedEmail
+    ));
 
     _search.addListener(() {
 
       if(_search.text == ''){
 
-        _productBloc.add(EmployeeStocksInitialFetchEvent());
+        _productBloc.add(EmployeeStocksInitialFetchEvent(
+            assignedEmail: widget.assignedEmail
+        ));
 
       }else{
 
-        _productBloc.add(SearchEmployeeStocksEvent(
-            keyword: _search.text
-        ));
+        // _productBloc.add(SearchEmployeeStocksEvent(
+        //     keyword: _search.text
+        // ));
 
       }
 
