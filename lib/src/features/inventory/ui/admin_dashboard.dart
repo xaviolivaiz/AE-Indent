@@ -97,7 +97,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
                 if(state is SelectedAdminDashboardIndexState){
 
-                  if(_inventoryBloc.selectedCounterAdminDashboardIndex == 2){
+                  if(_inventoryBloc.selectedAdminDashboardIndex == 2){
 
                     Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: <String>[widget.data.empId.toString(), widget.data.assignedTo.toString()]);
 

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
@@ -262,6 +263,8 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
       ));
 
     }catch(e){
+
+      log(e.toString());
 
       emit(EmployeeStocksErrorState(
           message: e.toString()
