@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -455,9 +453,7 @@ class _AddLoadState extends State<AddLoad> {
 
                                                             if(_password.text == 'ae123'){
 
-                                                              log(_productBloc.selectedProductIds.length.toString());
-
-                                                              if(_productBloc.selectedProductIds.isEmpty){
+                                                              if(_productBloc.selectedLoadProductIds.isEmpty){
 
                                                                 Utils.toastMessage(
                                                                     message: 'Pick atleast one product',
@@ -468,10 +464,10 @@ class _AddLoadState extends State<AddLoad> {
 
                                                                 for(int i=0; i<successState.items.data!.length; i++){
 
-                                                                  if(_productBloc.selectedProductIds.contains(successState.items.data![i].id!.toInt())){
+                                                                  if(_productBloc.selectedLoadProductIds.contains(successState.items.data![i].id!.toInt())){
 
                                                                     final Map<String,dynamic> data = AddLoadProductModel(
-                                                                        id: successState.items.data![i].id,
+                                                                        id: int.parse(successState.items.data![i].productId.toString()),
                                                                         shift: int.parse(widget.shift),
                                                                         imageUrl: successState.items.data![i].imageUrl,
                                                                         productPrice: successState.items.data![i].productPrice,

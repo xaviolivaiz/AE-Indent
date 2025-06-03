@@ -54,12 +54,12 @@ class ChangeQuantityEvent extends ProductEvent{
 
 }
 
-class UpdateLoadProductsValue extends ProductEvent {
+class UpdateCounterLoadProductsValue extends ProductEvent {
 
   final int itemId;
   final int newQuantity;
 
-  UpdateLoadProductsValue({required this.itemId, required this.newQuantity});
+  UpdateCounterLoadProductsValue({required this.itemId, required this.newQuantity});
 
 }
 
@@ -85,5 +85,14 @@ class SearchEmployeeStocksEvent extends ProductEvent{
   final String assignedEmail;
 
   SearchEmployeeStocksEvent({required this.keyword, required this.assignedEmail});
+
+}
+
+class UpdateLoadProductsValue extends ProductEvent {
+
+  final int itemId;
+  final int newQuantity;
+
+  UpdateLoadProductsValue({required this.itemId, required this.newQuantity});
 
 }

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
@@ -8,7 +7,7 @@ import 'package:ae_indent/src/features/product/repository/product_repository.dar
 import 'package:ae_indent/src/models/api_models/add_product_response.dart';
 import 'package:ae_indent/src/models/api_models/delete_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/products_data_model.dart' as product_model;
-import 'package:ae_indent/src/models/api_models/stocks_data_model.dart';
+import 'package:ae_indent/src/models/api_models/stocks_data_model.dart' as stocks_model;
 import 'package:ae_indent/src/models/api_models/update_product_response_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:bloc/bloc.dart';
@@ -25,15 +24,17 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
     on<SearchProductsEvent>(_searchProductsEvent);
     on<PickImageEvent>(_pickImageEvent);
     on<SwitchedEvent>(_switchedEvent);
-    on<UpdateLoadProductsValue>(_updateLoadProductsValue);
+    on<UpdateCounterLoadProductsValue>(_updateCounterLoadProductsValue);
     on<UpdateProductEvent>(_updateProductEvent);
     on<EmployeeStocksInitialFetchEvent>(_employeeStocksInitialFetchEvent);
+    on<UpdateLoadProductsValue>(_updateLoadProductsValue);
   }
 
   String _selectedImage = '';
   String _switchValue = 'Gram';
   final List<String> _ddList = <String>['Gram','Litre', 'Piece', 'Box'];
   final List<int> _selectedProductIds = <int>[];
+  final List<int> _selectedLoadProductIds = <int>[];
   final List<int> _changedProductPriceIds = <int>[];
   String _ownerId = '';
 
@@ -41,6 +42,7 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
   String get switchValue => _switchValue;
   List<String> get ddList => _ddList;
   List<int> get selectedProductIds => _selectedProductIds;
+  List<int> get selectedLoadProductIds => _selectedLoadProductIds;
   List<int> get changedProductPriceIds => _changedProductPriceIds;
 
   FutureOr<void> _productInitialFetchEvent(ProductsInitialFetchEvent event, Emitter<ProductState> emit) async {
@@ -185,7 +187,7 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
   }
 
-  FutureOr<void> _updateLoadProductsValue(UpdateLoadProductsValue event, Emitter<ProductState> emit) async {
+  FutureOr<void> _updateCounterLoadProductsValue(UpdateCounterLoadProductsValue event, Emitter<ProductState> emit) async {
 
     if (state is ProductSuccessState) {
 
@@ -208,6 +210,7 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
               category: item.category,
               image: item.image,
               quantity: event.newQuantity,
+            ownerId: item.ownerId,
             updated: item.updated,
             created: item.created
           );
@@ -256,7 +259,7 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
     try{
 
-      final StocksDataModel items = await _productRepository.employeeStocks(event.assignedEmail);
+      final stocks_model.StocksDataModel items = await _productRepository.employeeStocks(event.assignedEmail);
 
       emit(EmployeeStocksSuccessState(
           items: items
@@ -264,10 +267,55 @@ class ProductBloc extends Bloc<ProductEvent,ProductState>{
 
     }catch(e){
 
-      log(e.toString());
-
       emit(EmployeeStocksErrorState(
           message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _updateLoadProductsValue(UpdateLoadProductsValue event, Emitter<ProductState> emit) async {
+
+    if (state is EmployeeStocksSuccessState) {
+
+      final EmployeeStocksSuccessState currentState = state as EmployeeStocksSuccessState;
+      final List<stocks_model.Data> updatedItems = currentState.items.data!.map((stocks_model.Data item) {
+
+        if (item.id == event.itemId) {
+
+          if(!_selectedLoadProductIds.contains(event.itemId)){
+
+            _selectedLoadProductIds.add(item.id!.toInt());
+
+          }
+
+          return stocks_model.Data(
+              id: item.id,
+              productId: item.productId,
+              productName: item.productName,
+              productDetails: item.productDetails,
+              productPrice: item.productPrice,
+              productCategory: item.productCategory,
+              imageUrl: item.imageUrl,
+              quantity: event.newQuantity,
+              maxQuantity: item.maxQuantity,
+              totalProductPrice: item.totalProductPrice,
+              ownerId: item.ownerId,
+              updated: item.updated,
+              created: item.created
+          );
+
+        }
+
+        return item;
+
+      }).toList();
+
+      emit(EmployeeStocksSuccessState(
+          items: stocks_model.StocksDataModel(
+              data: updatedItems
+          )
       ));
 
     }

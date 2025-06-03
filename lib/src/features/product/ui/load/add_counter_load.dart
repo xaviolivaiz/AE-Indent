@@ -276,7 +276,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                                     if(int.parse(val) != 0){
 
                                                                       _productBloc.add(
-                                                                          UpdateLoadProductsValue(
+                                                                          UpdateCounterLoadProductsValue(
                                                                               itemId: listValue.id!.toInt(),
                                                                               newQuantity: int.parse(val)
                                                                           )
