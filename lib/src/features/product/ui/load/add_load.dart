@@ -477,7 +477,8 @@ class _AddLoadState extends State<AddLoad> {
                                                                         date: DateFormat.changeDateFormat(widget.date),
                                                                         quantity: successState.items.data![i].quantity.toString(),
                                                                         maximumQuantity: successState.items.data![i].quantity.toString(),
-                                                                        empId: widget.empId.toString()
+                                                                        empId: widget.empId.toString(),
+                                                                        assigned: widget.assignedEmail
                                                                     ).toJson();
 
                                                                     _loadBloc.add(

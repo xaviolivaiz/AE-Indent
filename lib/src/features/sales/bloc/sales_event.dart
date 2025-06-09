@@ -109,3 +109,33 @@ class AddStockSalesEvent extends SalesEvent{
   AddStockSalesEvent({required this.data});
 
 }
+
+class SalesMonthFilteredProductEvent extends SalesEvent{
+
+  final String empId;
+  final int month;
+  final int year;
+  final int shift;
+
+  SalesMonthFilteredProductEvent({required this.empId, required this.month, required this.year, required this.shift});
+
+}
+
+class StockSalesMonthFilteredProductEvent extends SalesEvent{
+
+  final String empId;
+  final int month;
+  final int year;
+
+  StockSalesMonthFilteredProductEvent({required this.empId, required this.month, required this.year});
+
+}
+
+class StockSalesDateFilteredProductEvent extends SalesEvent{
+
+  final String empId;
+  final DateTime date;
+
+  StockSalesDateFilteredProductEvent({required this.empId, required this.date});
+
+}

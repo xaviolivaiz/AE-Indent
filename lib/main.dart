@@ -9,8 +9,10 @@ import 'package:connectivity_wrapper/connectivity_wrapper.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hive/hive.dart';
+import 'package:month_year_picker/month_year_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
 void main() async{
@@ -57,6 +59,15 @@ class MyApp extends StatelessWidget {
 
     return ConnectivityAppWrapper(
       app: MaterialApp(
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            MonthYearPickerLocalizations.delegate,
+          ],
+          supportedLocales: const <Locale>[
+            Locale('en')
+          ],
           debugShowCheckedModeBanner: false,
           onGenerateRoute: Routes.generateRouteSettings,
           initialRoute: RoutesName.splashActivity,

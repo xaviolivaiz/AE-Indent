@@ -34,6 +34,9 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
     on<StocksSalesProductEvent>(_stocksSalesProductEvent);
     on<SearchStocksSalesProductEvent>(_searchStocksSalesProductEvent);
     on<AddStockSalesEvent>(_addStockSalesEvent);
+    on<SalesMonthFilteredProductEvent>(_salesMonthFilteredProductEvent);
+    on<StockSalesMonthFilteredProductEvent>(_stockSalesMonthFilteredProductEvent);
+    on<StockSalesDateFilteredProductEvent>(_stockSalesDataFilteredProductEvent);
   }
 
   DateTime _chosenDate = DateTime.now();
@@ -42,6 +45,8 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
   double _totalBalance = 0;
   DateTime _salesFilterChosenDate = DateTime.now();
   int _salesFilterShift = 1;
+  int _selectedMonth = DateTime.now().month;
+  int _selectedYear = DateTime.now().year;
 
   DateTime get chosenDate => _chosenDate;
   double get cashTotal => _cashTotal;
@@ -49,6 +54,8 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
   double get totalBalance => _totalBalance;
   DateTime get salesFilterChosenDate => _salesFilterChosenDate;
   int get salesFilterShift => _salesFilterShift;
+  int get selectedMonth => _selectedMonth;
+  int get selectedYear => _selectedYear;
 
   FutureOr<void> _datePickedEvent(DatePickedEvent event, Emitter<SalesState> emit) async {
 
@@ -539,6 +546,129 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
       emit(AddSalesErrorState());
       emit(SalesFailureToastState(
           message: response.message.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _salesMonthFilteredProductEvent(SalesMonthFilteredProductEvent event, Emitter<SalesState> emit) async {
+
+    emit(SalesFilteredProductLoadingState());
+
+    _cashTotal = 0;
+    _balance = 0;
+
+    try{
+
+      _salesFilterShift = event.shift;
+      _selectedMonth = event.month;
+      _selectedYear = event.year;
+
+      final sales_filter.SalesFilterModel response = await _salesRepository.fetchMonthSalesFilter(
+          <String, String>{
+            'year' : event.year.toString(),
+            'month' : event.month.toString(),
+            'shift' : event.shift.toString(),
+            'emp_id' : event.empId
+          }
+      );
+
+      for(int i=0; i<response.data!.length; i++){
+
+        _cashTotal += double.parse(response.data![i].cash.toString());
+        _balance += double.parse(response.data![i].balance.toString());
+
+      }
+
+      emit(SalesFilteredProductSuccessState(
+          items: response
+      ));
+
+    }catch(e){
+
+      emit(SalesFilteredProductErrorState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _stockSalesMonthFilteredProductEvent(StockSalesMonthFilteredProductEvent event, Emitter<SalesState> emit) async {
+
+    emit(StocksSalesFilteredProductLoadingState());
+
+    _cashTotal = 0;
+    _balance = 0;
+
+    try{
+
+      _selectedMonth = event.month;
+      _selectedYear = event.year;
+
+      final stocks_sales_model.StocksSalesModel response = await _salesRepository.fetchStocksMonthSalesFilter(
+          <String, String>{
+            'year' : event.year.toString(),
+            'month' : event.month.toString(),
+            'emp_id' : event.empId
+          }
+      );
+
+      for(int i=0; i<response.data!.length; i++){
+
+        _cashTotal += double.parse(response.data![i].cash.toString());
+        _balance += double.parse(response.data![i].balance.toString());
+
+      }
+
+      emit(StocksSalesFilteredProductSuccessState(
+          items: response
+      ));
+
+    }catch(e){
+
+      emit(StocksSalesFilteredProductErrorState(
+          message: e.toString()
+      ));
+
+    }
+
+  }
+
+  FutureOr<void> _stockSalesDataFilteredProductEvent(StockSalesDateFilteredProductEvent event, Emitter<SalesState> emit) async {
+
+    emit(StocksSalesFilteredProductLoadingState());
+
+    _cashTotal = 0;
+    _balance = 0;
+
+    try{
+
+      _chosenDate = event.date;
+
+      final stocks_sales_model.StocksSalesModel response = await _salesRepository.fetchStocksDateSalesFilter(
+          <String, String>{
+            'date' : DateFormat.changeDateFormat(event.date.toString().split(' ').first),
+            'emp_id' : event.empId
+          }
+      );
+
+      for(int i=0; i<response.data!.length; i++){
+
+        _cashTotal += double.parse(response.data![i].cash.toString());
+        _balance += double.parse(response.data![i].balance.toString());
+
+      }
+
+      emit(StocksSalesFilteredProductSuccessState(
+          items: response
+      ));
+
+    }catch(e){
+
+      emit(StocksSalesFilteredProductErrorState(
+          message: e.toString()
       ));
 
     }

@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:month_year_picker/month_year_picker.dart';
 
 class EmployeeCounterCashInHand extends StatefulWidget {
 
@@ -126,6 +127,117 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                                                   fontWeight: FontWeight.w700,
                                                   color: AppColors.primaryColor
                                               )
+                                          ),
+                                          SizedBox(
+                                              height: MediaQuery.sizeOf(context).height * 0.007
+                                          ),
+                                          Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: <Widget>[
+                                                Container(
+                                                    decoration: BoxDecoration(
+                                                        color: AppColors.primaryColor,
+                                                        borderRadius: BorderRadius.circular(18)
+                                                    ),
+                                                    padding: EdgeInsets.symmetric(
+                                                        horizontal: MediaQuery.sizeOf(context).width * 0.022,
+                                                        vertical: MediaQuery.sizeOf(context).height * 0.008
+                                                    ),
+                                                    child: InkWell(
+                                                        onTap: () async{
+
+                                                          final DateTime? pickedDate = await showDatePicker(
+                                                              context: context,
+                                                              initialDate: _salesBloc.chosenDate,
+                                                              firstDate: DateTime(2023),
+                                                              lastDate: DateTime(2222)
+                                                          );
+
+                                                          if(pickedDate != null) {
+
+                                                            _salesBloc.add(StockSalesDateFilteredProductEvent(
+                                                                date: pickedDate,
+                                                                empId: widget.empId
+                                                            ));
+
+                                                          }
+
+                                                        },
+                                                        child: Row(
+                                                            children: <Widget>[
+                                                              Text(
+                                                                  'Select Date',
+                                                                  style: GoogleFonts.inter(
+                                                                      fontSize: 10.sp,
+                                                                      fontWeight: FontWeight.w500,
+                                                                      color: AppColors.whiteColor
+                                                                  )
+                                                              ),
+                                                              SizedBox(
+                                                                  width: MediaQuery.sizeOf(context).width * 0.01
+                                                              ),
+                                                              Icon(
+                                                                  Icons.calendar_month,
+                                                                  color: AppColors.whiteColor,
+                                                                  size: MediaQuery.sizeOf(context).height * 0.02
+                                                              )
+                                                            ]
+                                                        )
+                                                    )
+                                                ),
+                                                Container(
+                                                    decoration: BoxDecoration(
+                                                        color: AppColors.primaryColor,
+                                                        borderRadius: BorderRadius.circular(18)
+                                                    ),
+                                                    padding: EdgeInsets.symmetric(
+                                                        horizontal: MediaQuery.sizeOf(context).width * 0.022,
+                                                        vertical: MediaQuery.sizeOf(context).height * 0.008
+                                                    ),
+                                                    child: InkWell(
+                                                        onTap: () async{
+
+                                                          final DateTime? selected = await showMonthYearPicker(
+                                                            context: context,
+                                                            initialDate: DateTime.now(),
+                                                            firstDate: DateTime(2024),
+                                                            lastDate: DateTime(2222),
+                                                          );
+
+                                                          if(selected != null) {
+
+                                                            _salesBloc.add(StockSalesMonthFilteredProductEvent(
+                                                                month: selected.month,
+                                                                year: selected.year,
+                                                                empId: widget.empId
+                                                            ));
+
+                                                          }
+
+                                                        },
+                                                        child: Row(
+                                                            children: <Widget>[
+                                                              Text(
+                                                                  'Select Month',
+                                                                  style: GoogleFonts.inter(
+                                                                      fontSize: 10.sp,
+                                                                      fontWeight: FontWeight.w500,
+                                                                      color: AppColors.whiteColor
+                                                                  )
+                                                              ),
+                                                              SizedBox(
+                                                                  width: MediaQuery.sizeOf(context).width * 0.01
+                                                              ),
+                                                              Icon(
+                                                                  Icons.calendar_month,
+                                                                  color: AppColors.whiteColor,
+                                                                  size: MediaQuery.sizeOf(context).height * 0.02
+                                                              )
+                                                            ]
+                                                        )
+                                                    )
+                                                )
+                                              ]
                                           )
                                         ]
                                     )

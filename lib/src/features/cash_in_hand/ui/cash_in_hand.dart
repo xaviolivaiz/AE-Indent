@@ -11,6 +11,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:month_year_picker/month_year_picker.dart';
 
 class CashInHand extends StatefulWidget {
 
@@ -190,43 +191,101 @@ class _CashInHandState extends State<CashInHand> {
                                           SizedBox(
                                               height: MediaQuery.sizeOf(context).height * 0.007
                                           ),
-                                          AnimatedToggleSwitch<int>.size(
-                                              borderWidth: 1,
-                                              indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
-                                              height: MediaQuery.sizeOf(context).height * 0.033,
-                                              current: _salesBloc.salesFilterShift,
-                                              style: ToggleStyle(
-                                                  borderColor: AppColors.blackColor.withOpacity(0.2),
-                                                  indicatorColor: AppColors.primaryColor,
-                                                  backgroundColor: AppColors.whiteColor
-                                              ),
-                                              customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: <Widget>[
+                                              AnimatedToggleSwitch<int>.size(
+                                                  borderWidth: 1,
+                                                  indicatorSize: Size.fromWidth(MediaQuery.sizeOf(context).width * 0.16),
+                                                  height: MediaQuery.sizeOf(context).height * 0.033,
+                                                  current: _salesBloc.salesFilterShift,
+                                                  style: ToggleStyle(
+                                                      borderColor: AppColors.blackColor.withOpacity(0.2),
+                                                      indicatorColor: AppColors.primaryColor,
+                                                      backgroundColor: AppColors.whiteColor
+                                                  ),
+                                                  customIconBuilder: (BuildContext context, StyledToggleProperties<int> local, GlobalToggleProperties<int> global){
 
-                                                return Container(
-                                                    padding: EdgeInsets.symmetric(
-                                                        horizontal: MediaQuery.sizeOf(context).width * 0.01
-                                                    ),
-                                                    child: Text(
-                                                        'Shift ${local.index + 1}',
-                                                        style: GoogleFonts.inter(
-                                                            fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
-                                                            fontWeight: FontWeight.w400,
-                                                            color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
+                                                    return Container(
+                                                        padding: EdgeInsets.symmetric(
+                                                            horizontal: MediaQuery.sizeOf(context).width * 0.01
+                                                        ),
+                                                        child: Text(
+                                                            'Shift ${local.index + 1}',
+                                                            style: GoogleFonts.inter(
+                                                                fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
+                                                                fontWeight: FontWeight.w400,
+                                                                color: local.index == global.currentIndex ? AppColors.whiteColor : AppColors.blackColor
+                                                            )
                                                         )
-                                                    )
-                                                );
+                                                    );
 
-                                              },
-                                              values: const <int>[1,2],
-                                              onChanged: (int val){
+                                                  },
+                                                  values: const <int>[1,2],
+                                                  onChanged: (int val){
 
-                                                _salesBloc.add(SalesFilteredProductEvent(
-                                                    date: _salesBloc.salesFilterChosenDate,
-                                                    shift: val,
-                                                    empId: widget.empId
-                                                ));
+                                                    _salesBloc.add(SalesFilteredProductEvent(
+                                                        date: _salesBloc.salesFilterChosenDate,
+                                                        shift: val,
+                                                        empId: widget.empId
+                                                    ));
 
-                                              }
+                                                  }
+                                              ),
+                                              Container(
+                                                  decoration: BoxDecoration(
+                                                      color: AppColors.primaryColor,
+                                                      borderRadius: BorderRadius.circular(18)
+                                                  ),
+                                                  padding: EdgeInsets.symmetric(
+                                                      horizontal: MediaQuery.sizeOf(context).width * 0.022,
+                                                      vertical: MediaQuery.sizeOf(context).height * 0.008
+                                                  ),
+                                                  child: InkWell(
+                                                      onTap: () async{
+
+                                                        final DateTime? selected = await showMonthYearPicker(
+                                                          context: context,
+                                                          initialDate: DateTime.now(),
+                                                          firstDate: DateTime(2024),
+                                                          lastDate: DateTime(2222),
+                                                        );
+
+                                                        if(selected != null) {
+
+                                                          _salesBloc.add(SalesMonthFilteredProductEvent(
+                                                              month: selected.month,
+                                                              year: selected.year,
+                                                              shift: _salesBloc.salesFilterShift,
+                                                              empId: widget.empId
+                                                          ));
+
+                                                        }
+
+                                                      },
+                                                      child: Row(
+                                                          children: <Widget>[
+                                                            Text(
+                                                                'Select Month',
+                                                                style: GoogleFonts.inter(
+                                                                    fontSize: 10.sp,
+                                                                    fontWeight: FontWeight.w500,
+                                                                    color: AppColors.whiteColor
+                                                                )
+                                                            ),
+                                                            SizedBox(
+                                                                width: MediaQuery.sizeOf(context).width * 0.01
+                                                            ),
+                                                            Icon(
+                                                                Icons.calendar_month,
+                                                                color: AppColors.whiteColor,
+                                                                size: MediaQuery.sizeOf(context).height * 0.02
+                                                            )
+                                                          ]
+                                                      )
+                                                  )
+                                              )
+                                            ]
                                           )
                                         ]
                                     )

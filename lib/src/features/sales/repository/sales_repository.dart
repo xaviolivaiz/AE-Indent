@@ -157,4 +157,49 @@ class SalesRepository{
 
   }
 
+  Future<SalesFilterModel> fetchMonthSalesFilter(Map<String,String> data) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.monthSalesFilterEndPoint, data);
+      return response = SalesFilterModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<StocksSalesModel> fetchStocksMonthSalesFilter(Map<String,String> data) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.monthStocksSalesFilterEndPoint, data);
+      return response = StocksSalesModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<StocksSalesModel> fetchStocksDateSalesFilter(Map<String,String> data) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.dateStocksSalesFilterEndPoint, data);
+      return response = StocksSalesModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
 }

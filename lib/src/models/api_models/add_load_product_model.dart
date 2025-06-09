@@ -11,6 +11,7 @@ class AddLoadProductModel {
   String? quantity;
   String? maximumQuantity;
   String? empId;
+  String? assigned;
 
   AddLoadProductModel(
       {this.id,
@@ -23,7 +24,8 @@ class AddLoadProductModel {
         this.date,
         this.quantity,
         this.maximumQuantity,
-        this.empId
+        this.empId,
+        this.assigned
       }
   );
 
@@ -40,6 +42,7 @@ class AddLoadProductModel {
     quantity = json['quantity'];
     empId = json['emp_id'];
     maximumQuantity = json['max_quantity'];
+    assigned = json['assigned'];
 
   }
 
@@ -57,6 +60,7 @@ class AddLoadProductModel {
     data['quantity'] = quantity;
     data['max_quantity'] = maximumQuantity;
     data['emp_id'] = empId;
+    data['assigned'] = assigned;
     return data;
 
   }
