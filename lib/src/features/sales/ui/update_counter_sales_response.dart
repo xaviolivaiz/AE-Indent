@@ -18,7 +18,7 @@ class _UpdateCounterSalesResponseState extends State<UpdateCounterSalesResponse>
   void initState() {
 
     super.initState();
-    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity));
+    Future<dynamic>.delayed(const Duration(seconds: 3), ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeDashboardActivity));
 
   }
 
@@ -27,7 +27,7 @@ class _UpdateCounterSalesResponseState extends State<UpdateCounterSalesResponse>
 
     return PopScope(
         canPop: false,
-        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.counterEmployeeDashboardActivity),
         child: Scaffold(
             backgroundColor: AppColors.primaryColor,
             body: Column(

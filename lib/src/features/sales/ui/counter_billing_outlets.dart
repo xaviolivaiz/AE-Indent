@@ -81,12 +81,12 @@ class _CounterBillingOutletsState extends State<CounterBillingOutlets> {
 
     return PopScope(
         canPop: false,
-        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.counterEmployeeDashboardActivity),
         child: Scaffold(
             backgroundColor: AppColors.whiteColor,
             appBar: AppBar(
                 leading: _appbarWidgets.leadingBackButton(
-                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity)
+                    onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeDashboardActivity)
                 ),
                 title: _appbarWidgets.appbarTitle(
                     title: 'Select store'

@@ -72,3 +72,5 @@ class SelectedAssignedEmployeeEvent extends EmployeeEvent{
   SelectedAssignedEmployeeEvent({required this.assignedEmployee});
 
 }
+
+class CounterSalesEmployeesFetchEvent extends EmployeeEvent{}

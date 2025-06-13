@@ -14,3 +14,5 @@ class SelectedEmployeeDashboardIndexState extends InventoryActionState{}
 class SelectedCounterAdminDashboardIndexState extends InventoryActionState{}
 
 class SelectedCounterEmployeeDashboardIndexState extends InventoryActionState{}
+
+class SelectedCounterSalesEmployeeDashboardIndexState extends InventoryActionState{}

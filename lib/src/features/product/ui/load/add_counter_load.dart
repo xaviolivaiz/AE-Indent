@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -453,8 +451,6 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                                             maximumQuantity: successState.items.data![i].quantity.toString(),
                                                                             ownerId: widget.empId
                                                                         ).toJson();
-
-                                                                        log(data.toString());
 
                                                                         _loadBloc.add(
                                                                             AddStockEvent(

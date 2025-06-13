@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
 import 'package:ae_indent/src/features/product/repository/adjust_price_repository.dart';
@@ -12,6 +13,7 @@ import 'package:ae_indent/src/models/api_models/delete_load_product_response_mod
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_product_model;
 import 'package:ae_indent/src/models/api_models/outlet_pending_data_model.dart';
 import 'package:ae_indent/src/models/api_models/stocks_data_model.dart' as stocks_model;
+import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:bloc/bloc.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
@@ -20,6 +22,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
   final ProductRepository _productRepository = ProductRepository();
   final OutletPendingRepository _outletPendingRepository = OutletPendingRepository();
   final AdjustPriceRepository _adjustPriceRepository = AdjustPriceRepository();
+  final AuthRepository _authRepository = AuthRepository();
 
   LoadBloc() : super(LoadInitialState()){
     on<AddLoadDatePickedEvent>(_addLoadDatePickedEvent);
@@ -79,27 +82,42 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
     emit(AddLoadProductLoadingState());
 
-    final AddLoadProductResponseModel response = await _productRepository.addLoadProduct(
-        data: event.data
-    );
+    await _authRepository.fetchSavedUser().then((UserDataModel value) async{
 
-    if(bool.parse(response.status.toString()) == true){
-
-      await FirebaseAnalytics.instance.logEvent(
-          name: 'load = ${event.data}'
+      final AddLoadProductResponseModel response = await _productRepository.addLoadProduct(
+          data: event.data
       );
 
-      emit(AddLoadProductSuccessState());
-      emit(LoadSuccessNavigationState());
+      if(bool.parse(response.status.toString()) == true){
 
-    }else{
+        emit(AddLoadProductSuccessState());
+
+        if(event.data['assigned'] == value.email){
+
+          emit(CounterSalesLoadSuccessNavigationState());
+
+        }else{
+
+          emit(LoadSuccessNavigationState());
+
+        }
+
+      }else{
+
+        emit(AddLoadProductErrorState());
+        emit(LoadFailureToastState(
+            message: response.message.toString()
+        ));
+
+      }
+    }).onError((Object? err, StackTrace trace){
 
       emit(AddLoadProductErrorState());
       emit(LoadFailureToastState(
-          message: response.message.toString()
+          message: err.toString()
       ));
 
-    }
+    });
 
   }
 

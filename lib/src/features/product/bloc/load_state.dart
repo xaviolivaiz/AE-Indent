@@ -88,3 +88,5 @@ class AddStockLoadingState extends LoadState{}
 class AddStockSuccessState extends LoadState{}
 
 class AddStockErrorState extends LoadState{}
+
+class CounterSalesLoadSuccessNavigationState extends LoadState{}

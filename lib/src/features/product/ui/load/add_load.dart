@@ -97,212 +97,396 @@ class _AddLoadState extends State<AddLoad> {
         )
     );
 
-    return PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
-      child: BlocConsumer<LoadBloc,LoadState>(
-          bloc: _loadBloc,
-          buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
-          listener: (BuildContext context , LoadState state){
+    return BlocConsumer<LoadBloc,LoadState>(
+        bloc: _loadBloc,
+        buildWhen: (LoadState previous, LoadState current) => current is !LoadActionState,
+        listener: (BuildContext context , LoadState state){
 
-            if(state is LoadSuccessNavigationState){
+          if(state is CounterSalesLoadSuccessNavigationState){
 
-              Navigator.pushNamed(context, RoutesName.addLoadResponseActivity);
+            Navigator.pushNamed(context, RoutesName.addCounterSalesEmployeeLoadResponseActivity);
 
-            }
+          }
 
-            if(state is LoadFailureToastState){
+          if(state is LoadSuccessNavigationState){
 
-              Utils.flushBarMessage(
-                  title: 'Error',
-                  message: 'Product not added',
-                  context: context,
-                  bgColor: AppColors.errorBgColor
-              );
+            Navigator.pushNamed(context, RoutesName.addLoadResponseActivity);
 
-            }
+          }
 
-          },
-          builder: (BuildContext context, LoadState state){
+          if(state is LoadFailureToastState){
 
-            return Scaffold(
-                backgroundColor: AppColors.whiteColor,
-                appBar: AppBar(
-                    leading: _appbarWidgets.leadingBackButton(
-                      onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
+            Utils.flushBarMessage(
+                title: 'Error',
+                message: 'Product not added',
+                context: context,
+                bgColor: AppColors.errorBgColor
+            );
+
+          }
+
+        },
+        builder: (BuildContext context, LoadState state){
+
+          return Scaffold(
+              backgroundColor: AppColors.whiteColor,
+              appBar: AppBar(
+                  leading: _appbarWidgets.leadingBackButton(
+                    onPressed: ()=> Navigator.pop(context)
+                  ),
+                  title: _appbarWidgets.appbarTitle(
+                      title: 'Load'
+                  ),
+                  centerTitle: true,
+                  forceMaterialTransparency: true
+              ),
+              body: SingleChildScrollView(
+                child: Padding(
+                    padding: EdgeInsets.symmetric(
+                        vertical: MediaQuery.sizeOf(context).height * 0.01,
+                        horizontal: MediaQuery.sizeOf(context).width * 0.05
                     ),
-                    title: _appbarWidgets.appbarTitle(
-                        title: 'Load'
-                    ),
-                    centerTitle: true,
-                    forceMaterialTransparency: true
-                ),
-                body: SingleChildScrollView(
-                  child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          vertical: MediaQuery.sizeOf(context).height * 0.01,
-                          horizontal: MediaQuery.sizeOf(context).width * 0.05
-                      ),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).height * 0.03
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: <Widget>[
-                                Text(
-                                    widget.shift == '3' ?
-                                    'Counter Sales' : 'Shift ${widget.shift}',
-                                    style: GoogleFonts.inter(
-                                        fontSize: 26.sp,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primaryColor
-                                    )
-                                ),
-                                Text(
-                                    DateFormat.changeDateFormat(widget.date),
-                                    style: GoogleFonts.inter(
-                                        fontSize: 24.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.primaryColor
-                                    )
-                                )
-                              ]
-                            ),
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).height * 0.03
-                            ),
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).height * 0.066,
-                                child: TextFormField(
-                                    focusNode: _searchFocus,
-                                    keyboardType: TextInputType.text,
-                                    controller: _search,
-                                    textInputAction: TextInputAction.done,
-                                    decoration: InputDecoration(
-                                        prefixIcon: Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              vertical: MediaQuery.sizeOf(context).height * 0.013
-                                          ),
-                                          child: SvgPicture.asset(
-                                              'assets/images/ic_search.svg'
-                                          )
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          SizedBox(
+                              height: MediaQuery.sizeOf(context).height * 0.03
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: <Widget>[
+                              Text(
+                                  widget.shift == '3' ?
+                                  'Counter Sales' : 'Shift ${widget.shift}',
+                                  style: GoogleFonts.inter(
+                                      fontSize: 26.sp,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.primaryColor
+                                  )
+                              ),
+                              Text(
+                                  DateFormat.changeDateFormat(widget.date),
+                                  style: GoogleFonts.inter(
+                                      fontSize: 24.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primaryColor
+                                  )
+                              )
+                            ]
+                          ),
+                          SizedBox(
+                              height: MediaQuery.sizeOf(context).height * 0.03
+                          ),
+                          SizedBox(
+                              height: MediaQuery.sizeOf(context).height * 0.066,
+                              child: TextFormField(
+                                  focusNode: _searchFocus,
+                                  keyboardType: TextInputType.text,
+                                  controller: _search,
+                                  textInputAction: TextInputAction.done,
+                                  decoration: InputDecoration(
+                                      prefixIcon: Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: MediaQuery.sizeOf(context).height * 0.013
                                         ),
-                                        hintText: 'Search',
-                                        hintStyle: GoogleFonts.inter(
-                                            color: AppColors.outlineBorderColor,
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 12.sp
-                                        ),
-                                        border: outlinedBorder,
-                                        enabledBorder: outlinedBorder,
-                                        focusedBorder: outlinedBorder
-                                    )
-                                )
-                            ),
-                            Padding(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: MediaQuery.sizeOf(context).height * 0.015
-                                ),
-                                child: Divider(
-                                    color: AppColors.blackColor.withOpacity(0.2)
-                                )
-                            ),
-                            BlocConsumer<ProductBloc,ProductState>(
-                                bloc: _productBloc,
-                                listener: (BuildContext context, ProductState state){},
-                                builder: (BuildContext context, ProductState state){
+                                        child: SvgPicture.asset(
+                                            'assets/images/ic_search.svg'
+                                        )
+                                      ),
+                                      hintText: 'Search',
+                                      hintStyle: GoogleFonts.inter(
+                                          color: AppColors.outlineBorderColor,
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 12.sp
+                                      ),
+                                      border: outlinedBorder,
+                                      enabledBorder: outlinedBorder,
+                                      focusedBorder: outlinedBorder
+                                  )
+                              )
+                          ),
+                          Padding(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: MediaQuery.sizeOf(context).height * 0.015
+                              ),
+                              child: Divider(
+                                  color: AppColors.blackColor.withOpacity(0.2)
+                              )
+                          ),
+                          BlocConsumer<ProductBloc,ProductState>(
+                              bloc: _productBloc,
+                              listener: (BuildContext context, ProductState state){},
+                              builder: (BuildContext context, ProductState state){
 
-                                  switch(state.runtimeType){
+                                switch(state.runtimeType){
 
-                                    case EmployeeStocksLoadingState:
-                                      return const Center(
-                                          child: CircularProgressIndicator()
-                                      );
+                                  case EmployeeStocksLoadingState:
+                                    return const Center(
+                                        child: CircularProgressIndicator()
+                                    );
 
-                                    case EmployeeStocksSuccessState:
-                                      final EmployeeStocksSuccessState successState = state as EmployeeStocksSuccessState;
-                                      return ListView.builder(
-                                          shrinkWrap: true,
-                                          physics: const NeverScrollableScrollPhysics(),
-                                          itemCount: successState.items.data!.length,
-                                          itemBuilder: (BuildContext context, int index){
+                                  case EmployeeStocksSuccessState:
+                                    final EmployeeStocksSuccessState successState = state as EmployeeStocksSuccessState;
+                                    return ListView.builder(
+                                        shrinkWrap: true,
+                                        physics: const NeverScrollableScrollPhysics(),
+                                        itemCount: successState.items.data!.length,
+                                        itemBuilder: (BuildContext context, int index){
 
-                                            final Data listValue = successState.items.data![index];
+                                          final Data listValue = successState.items.data![index];
 
-                                            return Padding(
-                                                padding: EdgeInsets.symmetric(
-                                                    vertical: MediaQuery.sizeOf(context).height * 0.013
-                                                ),
-                                                child: listValue.maxQuantity!.toInt() <= 0 ?
-                                                const SizedBox() :
-                                                ListTile(
-                                                    leading: Container(
-                                                        width: MediaQuery.sizeOf(context).width * 0.13,
-                                                        height: double.infinity,
-                                                        padding: EdgeInsets.symmetric(
-                                                            vertical: MediaQuery.sizeOf(context).height * 0.01
-                                                        ),
-                                                        decoration: BoxDecoration(
-                                                            borderRadius: BorderRadius.circular(18),
-                                                            color: AppColors.productImageBgColor,
-                                                          image: DecorationImage(
-                                                            fit: BoxFit.cover,
-                                                              image: CachedNetworkImageProvider(
-                                                                  '${ApiUrls.imageUrl}${listValue.imageUrl}'
-                                                              )
-                                                          )
-                                                        )
-                                                    ),
-                                                    title: Text(
-                                                        listValue.productName.toString(),
-                                                        style: GoogleFonts.inter(
-                                                            fontSize: 12.sp,
-                                                            fontWeight: FontWeight.w400,
-                                                            color: AppColors.blackColor
-                                                        )
-                                                    ),
-                                                    subtitle: Text(
-                                                        '₹ ${listValue.productPrice}',
-                                                        style: GoogleFonts.inter(
-                                                            fontSize: 16.sp,
-                                                            fontWeight: FontWeight.w700,
-                                                            color: AppColors.primaryColor
-                                                        )
-                                                    ),
-                                                    trailing: Container(
-                                                      decoration: BoxDecoration(
-                                                        borderRadius: BorderRadius.circular(8),
-                                                        border: Border.all(
-                                                            color: AppColors.outlineBorderColor,
-                                                            width: 1.3
-                                                        )
+                                          return Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                  vertical: MediaQuery.sizeOf(context).height * 0.013
+                                              ),
+                                              child: listValue.maxQuantity!.toInt() <= 0 ?
+                                              const SizedBox() :
+                                              ListTile(
+                                                  leading: Container(
+                                                      width: MediaQuery.sizeOf(context).width * 0.13,
+                                                      height: double.infinity,
+                                                      padding: EdgeInsets.symmetric(
+                                                          vertical: MediaQuery.sizeOf(context).height * 0.01
                                                       ),
-                                                      width: MediaQuery.sizeOf(context).width * 0.18,
-                                                        alignment: Alignment.center,
-                                                        height: MediaQuery.sizeOf(context).height * 0.05,
+                                                      decoration: BoxDecoration(
+                                                          borderRadius: BorderRadius.circular(18),
+                                                          color: AppColors.productImageBgColor,
+                                                        image: DecorationImage(
+                                                          fit: BoxFit.cover,
+                                                            image: CachedNetworkImageProvider(
+                                                                '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                            )
+                                                        )
+                                                      )
+                                                  ),
+                                                  title: Text(
+                                                      listValue.productName.toString(),
+                                                      style: GoogleFonts.inter(
+                                                          fontSize: 12.sp,
+                                                          fontWeight: FontWeight.w400,
+                                                          color: AppColors.blackColor
+                                                      )
+                                                  ),
+                                                  subtitle: Text(
+                                                      '₹ ${listValue.productPrice}',
+                                                      style: GoogleFonts.inter(
+                                                          fontSize: 16.sp,
+                                                          fontWeight: FontWeight.w700,
+                                                          color: AppColors.primaryColor
+                                                      )
+                                                  ),
+                                                  trailing: Container(
+                                                    decoration: BoxDecoration(
+                                                      borderRadius: BorderRadius.circular(8),
+                                                      border: Border.all(
+                                                          color: AppColors.outlineBorderColor,
+                                                          width: 1.3
+                                                      )
+                                                    ),
+                                                    width: MediaQuery.sizeOf(context).width * 0.18,
+                                                      alignment: Alignment.center,
+                                                      height: MediaQuery.sizeOf(context).height * 0.05,
+                                                      child: TextFormField(
+                                                        maxLength: 4,
+                                                          keyboardType: TextInputType.number,
+                                                          textInputAction: TextInputAction.next,
+                                                          inputFormatters: <TextInputFormatter>[
+                                                            FormValidation.allowedIntegers,
+                                                            FormValidation.ignoreDots,
+                                                            TextFieldRangeValidation(0, int.parse(listValue.maxQuantity.toString()))
+                                                          ],
+                                                          textAlign: TextAlign.center,
+                                                          onChanged: (String val){
+
+                                                            if(val != ''){
+
+                                                              if(int.parse(val) != 0){
+
+                                                                _productBloc.add(
+                                                                    UpdateLoadProductsValue(
+                                                                        itemId: listValue.id!.toInt(),
+                                                                        newQuantity: int.parse(val)
+                                                                    )
+                                                                );
+
+                                                              }
+
+                                                            }
+
+                                                          },
+                                                          decoration: InputDecoration(
+                                                            counterText: '',
+                                                              hintText: 'qty',
+                                                              hintStyle: GoogleFonts.inter(
+                                                                  color: AppColors.blackColor.withOpacity(0.5),
+                                                                  fontWeight: FontWeight.w400,
+                                                                  fontSize: 11.sp
+                                                              ),
+                                                              border: InputBorder.none,
+                                                              enabledBorder: InputBorder.none
+                                                          )
+                                                      )
+                                                  )
+                                              )
+                                          );
+
+                                        }
+                                    );
+
+                                  case EmployeeStocksErrorState:
+                                    return const Center(
+                                        child: Text(
+                                            'something went wrong'
+                                        )
+                                    );
+
+                                  default:
+                                    return Container();
+
+                                }
+
+                              }
+                          ),
+                          SizedBox(
+                              height: MediaQuery.sizeOf(context).height * 0.1
+                          )
+                        ]
+                    )
+                )
+              ),
+              bottomSheet: BlocBuilder<ProductBloc,ProductState>(
+                bloc: _productBloc,
+                buildWhen: (ProductState previous, ProductState current) => current is !ProductActionState,
+                builder: (BuildContext context, ProductState state){
+
+                  switch(state.runtimeType){
+
+                    case EmployeeStocksLoadingState:
+                      return const Center(
+                          child: CircularProgressIndicator()
+                      );
+
+                    case EmployeeStocksSuccessState:
+                      final EmployeeStocksSuccessState successState = state as EmployeeStocksSuccessState;
+                      return BottomAppBar(
+                          color: AppColors.whiteColor,
+                          shadowColor: AppColors.whiteColor,
+                          elevation: 0,
+                          child: LoadingButton(
+                              title: 'Update',
+                              btnWidth: double.infinity,
+                              loading: state is AddLoadProductLoadingState ? true : false,
+                              onPressed: (){
+
+                                showAdaptiveDialog(
+                                    context: context,
+                                    builder: (BuildContext context){
+
+                                      return Dialog(
+                                          shape: RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.circular(18)
+                                          ),
+                                          child: Container(
+                                              height: MediaQuery.sizeOf(context).height / 4,
+                                              decoration: BoxDecoration(
+                                                  color: AppColors.whiteColor,
+                                                  borderRadius: BorderRadius.circular(18)
+                                              ),
+                                              width: MediaQuery.sizeOf(context).width / 1.2,
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: MediaQuery.sizeOf(context).width * 0.03
+                                              ),
+                                              child: Column(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                                  children: <Widget>[
+                                                    SizedBox(
+                                                        height: MediaQuery.sizeOf(context).height * 0.066,
                                                         child: TextFormField(
-                                                          maxLength: 4,
-                                                            keyboardType: TextInputType.number,
-                                                            textInputAction: TextInputAction.next,
+                                                            focusNode: _passwordFocus,
+                                                            controller: _password,
+                                                            keyboardType: TextInputType.text,
+                                                            textInputAction: TextInputAction.done,
                                                             inputFormatters: <TextInputFormatter>[
-                                                              FormValidation.allowedIntegers,
-                                                              FormValidation.ignoreDots,
-                                                              TextFieldRangeValidation(0, int.parse(listValue.maxQuantity.toString()))
+                                                              FormValidation.ignoreDots
                                                             ],
-                                                            textAlign: TextAlign.center,
-                                                            onChanged: (String val){
+                                                            decoration: InputDecoration(
+                                                                filled: true,
+                                                                fillColor: AppColors.outletBgColor,
+                                                                hintText: 'Enter your password',
+                                                                hintStyle: GoogleFonts.inter(
+                                                                    color: AppColors.blackColor.withOpacity(0.5),
+                                                                    fontWeight: FontWeight.w400,
+                                                                    fontSize: 12.sp
+                                                                ),
+                                                                border: OutlineInputBorder(
+                                                                    borderRadius: const BorderRadius.all(
+                                                                        Radius.circular(8)
+                                                                    ),
+                                                                    borderSide: BorderSide(
+                                                                        color: AppColors.blackColor.withOpacity(0.2),
+                                                                        width: 1.3
+                                                                    )
+                                                                ),
+                                                                enabledBorder: OutlineInputBorder(
+                                                                    borderRadius: const BorderRadius.all(
+                                                                        Radius.circular(8)
+                                                                    ),
+                                                                    borderSide: BorderSide(
+                                                                        color: AppColors.blackColor.withOpacity(0.2),
+                                                                        width: 1.3
+                                                                    )
+                                                                ),
+                                                                focusedBorder: OutlineInputBorder(
+                                                                    borderRadius: const BorderRadius.all(
+                                                                        Radius.circular(8)
+                                                                    ),
+                                                                    borderSide: BorderSide(
+                                                                        color: AppColors.blackColor.withOpacity(0.2),
+                                                                        width: 1.3
+                                                                    )
+                                                                )
+                                                            )
+                                                        )
+                                                    ),
+                                                    LoadingButton(
+                                                        title: 'Update',
+                                                        loading: state is AddLoadProductLoadingState ? true : false,
+                                                        onPressed: state is AddLoadProductLoadingState ? (){} :
+                                                            (){
 
-                                                              if(val != ''){
+                                                          if(_password.text == 'ae123'){
 
-                                                                if(int.parse(val) != 0){
+                                                            if(_productBloc.selectedLoadProductIds.isEmpty){
 
-                                                                  _productBloc.add(
-                                                                      UpdateLoadProductsValue(
-                                                                          itemId: listValue.id!.toInt(),
-                                                                          newQuantity: int.parse(val)
+                                                              Utils.toastMessage(
+                                                                  message: 'Pick atleast one product',
+                                                                  bgColor: AppColors.errorBgColor
+                                                              );
+
+                                                            }else{
+
+                                                              for(int i=0; i<successState.items.data!.length; i++){
+
+                                                                if(_productBloc.selectedLoadProductIds.contains(successState.items.data![i].id!.toInt())){
+
+                                                                  final Map<String,dynamic> data = AddLoadProductModel(
+                                                                      id: int.parse(successState.items.data![i].productId.toString()),
+                                                                      shift: int.parse(widget.shift),
+                                                                      imageUrl: successState.items.data![i].imageUrl,
+                                                                      productPrice: successState.items.data![i].productPrice,
+                                                                      productDetails: successState.items.data![i].productDetails,
+                                                                      productCategory: successState.items.data![i].productCategory,
+                                                                      productName: successState.items.data![i].productName,
+                                                                      date: DateFormat.changeDateFormat(widget.date),
+                                                                      quantity: successState.items.data![i].quantity.toString(),
+                                                                      maximumQuantity: successState.items.data![i].quantity.toString(),
+                                                                      empId: widget.empId.toString(),
+                                                                      assigned: widget.assignedEmail
+                                                                  ).toJson();
+
+                                                                  _loadBloc.add(
+                                                                      AddLoadProductEvent(
+                                                                          data: data
                                                                       )
                                                                   );
 
@@ -310,232 +494,50 @@ class _AddLoadState extends State<AddLoad> {
 
                                                               }
 
-                                                            },
-                                                            decoration: InputDecoration(
-                                                              counterText: '',
-                                                                hintText: 'qty',
-                                                                hintStyle: GoogleFonts.inter(
-                                                                    color: AppColors.blackColor.withOpacity(0.5),
-                                                                    fontWeight: FontWeight.w400,
-                                                                    fontSize: 11.sp
-                                                                ),
-                                                                border: InputBorder.none,
-                                                                enabledBorder: InputBorder.none
-                                                            )
-                                                        )
+                                                            }
+
+                                                          }else{
+
+                                                            Utils.toastMessage(
+                                                                message: 'Wrong Password',
+                                                                bgColor: AppColors.errorBgColor
+                                                            );
+
+                                                          }
+
+                                                        },
+                                                        btnWidth: double.infinity,
+                                                        btnHeight: MediaQuery.sizeOf(context).height * 0.07
                                                     )
-                                                )
-                                            );
-
-                                          }
-                                      );
-
-                                    case EmployeeStocksErrorState:
-                                      return const Center(
-                                          child: Text(
-                                              'something went wrong'
+                                                  ]
+                                              )
                                           )
                                       );
 
-                                    default:
-                                      return Container();
+                                    }
+                                );
 
-                                  }
+                              }
+                          )
+                      );
 
-                                }
-                            ),
-                            SizedBox(
-                                height: MediaQuery.sizeOf(context).height * 0.1
-                            )
-                          ]
-                      )
-                  )
-                ),
-                bottomSheet: BlocBuilder<ProductBloc,ProductState>(
-                  bloc: _productBloc,
-                  buildWhen: (ProductState previous, ProductState current) => current is !ProductActionState,
-                  builder: (BuildContext context, ProductState state){
+                    case EmployeeStocksErrorState:
+                      return const Center(
+                          child: Text(
+                              'something went wrong'
+                          )
+                      );
 
-                    switch(state.runtimeType){
-
-                      case EmployeeStocksLoadingState:
-                        return const Center(
-                            child: CircularProgressIndicator()
-                        );
-
-                      case EmployeeStocksSuccessState:
-                        final EmployeeStocksSuccessState successState = state as EmployeeStocksSuccessState;
-                        return BottomAppBar(
-                            color: AppColors.whiteColor,
-                            shadowColor: AppColors.whiteColor,
-                            elevation: 0,
-                            child: LoadingButton(
-                                title: 'Update',
-                                btnWidth: double.infinity,
-                                loading: state is AddLoadProductLoadingState ? true : false,
-                                onPressed: (){
-
-                                  showAdaptiveDialog(
-                                      context: context,
-                                      builder: (BuildContext context){
-
-                                        return Dialog(
-                                            shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(18)
-                                            ),
-                                            child: Container(
-                                                height: MediaQuery.sizeOf(context).height / 4,
-                                                decoration: BoxDecoration(
-                                                    color: AppColors.whiteColor,
-                                                    borderRadius: BorderRadius.circular(18)
-                                                ),
-                                                width: MediaQuery.sizeOf(context).width / 1.2,
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: MediaQuery.sizeOf(context).width * 0.03
-                                                ),
-                                                child: Column(
-                                                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                                    children: <Widget>[
-                                                      SizedBox(
-                                                          height: MediaQuery.sizeOf(context).height * 0.066,
-                                                          child: TextFormField(
-                                                              focusNode: _passwordFocus,
-                                                              controller: _password,
-                                                              keyboardType: TextInputType.text,
-                                                              textInputAction: TextInputAction.done,
-                                                              inputFormatters: <TextInputFormatter>[
-                                                                FormValidation.ignoreDots
-                                                              ],
-                                                              decoration: InputDecoration(
-                                                                  filled: true,
-                                                                  fillColor: AppColors.outletBgColor,
-                                                                  hintText: 'Enter your password',
-                                                                  hintStyle: GoogleFonts.inter(
-                                                                      color: AppColors.blackColor.withOpacity(0.5),
-                                                                      fontWeight: FontWeight.w400,
-                                                                      fontSize: 12.sp
-                                                                  ),
-                                                                  border: OutlineInputBorder(
-                                                                      borderRadius: const BorderRadius.all(
-                                                                          Radius.circular(8)
-                                                                      ),
-                                                                      borderSide: BorderSide(
-                                                                          color: AppColors.blackColor.withOpacity(0.2),
-                                                                          width: 1.3
-                                                                      )
-                                                                  ),
-                                                                  enabledBorder: OutlineInputBorder(
-                                                                      borderRadius: const BorderRadius.all(
-                                                                          Radius.circular(8)
-                                                                      ),
-                                                                      borderSide: BorderSide(
-                                                                          color: AppColors.blackColor.withOpacity(0.2),
-                                                                          width: 1.3
-                                                                      )
-                                                                  ),
-                                                                  focusedBorder: OutlineInputBorder(
-                                                                      borderRadius: const BorderRadius.all(
-                                                                          Radius.circular(8)
-                                                                      ),
-                                                                      borderSide: BorderSide(
-                                                                          color: AppColors.blackColor.withOpacity(0.2),
-                                                                          width: 1.3
-                                                                      )
-                                                                  )
-                                                              )
-                                                          )
-                                                      ),
-                                                      LoadingButton(
-                                                          title: 'Update',
-                                                          loading: state is AddLoadProductLoadingState ? true : false,
-                                                          onPressed: state is AddLoadProductLoadingState ? (){} :
-                                                              (){
-
-                                                            if(_password.text == 'ae123'){
-
-                                                              if(_productBloc.selectedLoadProductIds.isEmpty){
-
-                                                                Utils.toastMessage(
-                                                                    message: 'Pick atleast one product',
-                                                                    bgColor: AppColors.errorBgColor
-                                                                );
-
-                                                              }else{
-
-                                                                for(int i=0; i<successState.items.data!.length; i++){
-
-                                                                  if(_productBloc.selectedLoadProductIds.contains(successState.items.data![i].id!.toInt())){
-
-                                                                    final Map<String,dynamic> data = AddLoadProductModel(
-                                                                        id: int.parse(successState.items.data![i].productId.toString()),
-                                                                        shift: int.parse(widget.shift),
-                                                                        imageUrl: successState.items.data![i].imageUrl,
-                                                                        productPrice: successState.items.data![i].productPrice,
-                                                                        productDetails: successState.items.data![i].productDetails,
-                                                                        productCategory: successState.items.data![i].productCategory,
-                                                                        productName: successState.items.data![i].productName,
-                                                                        date: DateFormat.changeDateFormat(widget.date),
-                                                                        quantity: successState.items.data![i].quantity.toString(),
-                                                                        maximumQuantity: successState.items.data![i].quantity.toString(),
-                                                                        empId: widget.empId.toString(),
-                                                                        assigned: widget.assignedEmail
-                                                                    ).toJson();
-
-                                                                    _loadBloc.add(
-                                                                        AddLoadProductEvent(
-                                                                            data: data
-                                                                        )
-                                                                    );
-
-                                                                  }
-
-                                                                }
-
-                                                              }
-
-                                                            }else{
-
-                                                              Utils.toastMessage(
-                                                                  message: 'Wrong Password',
-                                                                  bgColor: AppColors.errorBgColor
-                                                              );
-
-                                                            }
-
-                                                          },
-                                                          btnWidth: double.infinity,
-                                                          btnHeight: MediaQuery.sizeOf(context).height * 0.07
-                                                      )
-                                                    ]
-                                                )
-                                            )
-                                        );
-
-                                      }
-                                  );
-
-                                }
-                            )
-                        );
-
-                      case EmployeeStocksErrorState:
-                        return const Center(
-                            child: Text(
-                                'something went wrong'
-                            )
-                        );
-
-                      default:
-                        return Container();
-
-                    }
+                    default:
+                      return Container();
 
                   }
-                )
-            );
 
-          }
-      )
+                }
+              )
+          );
+
+        }
     );
 
   }

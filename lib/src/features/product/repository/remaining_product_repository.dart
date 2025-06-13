@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/remaining_products_data_model.dart';
@@ -13,10 +11,6 @@ class RemainingProductRepository{
   Future<RemainingProductsDataModel> fetchProducts(String date, String shift, String empId) async {
 
     try{
-
-      log(date);
-      log(shift);
-      log(empId);
 
       dynamic response = await _apiService.getQueryApiResponse(ApiUrls.ownerLoadBillingProductsEndPoint, <String, String>{
         'date' : date,

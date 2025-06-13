@@ -85,4 +85,19 @@ class EmployeeRepository{
 
   }
 
+  Future<EmployeeDataModel> fetchCounterSalesEmployees(String email) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.counterSalesEmployeesEndPoint, <String, String>{'email' : email});
+      return response = EmployeeDataModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
 }

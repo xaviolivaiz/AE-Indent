@@ -28,6 +28,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
     on<EmployeeTypeChangeEvent>(_employeeTypeChangeEvent);
     on<CounterEmployeesFetchEvent>(_counterEmployeesFetchEvent);
     on<SelectedAssignedEmployeeEvent>(_pickedAssignedEmployeeEvent);
+    on<CounterSalesEmployeesFetchEvent>(_counterSalesEmployeesFetchEvent);
   }
 
   String _selectedImage = '';
@@ -273,6 +274,38 @@ class EmployeeBloc extends Bloc<EmployeeEvent,EmployeeState>{
     _assignedEmployee = event.assignedEmployee;
 
     emit(SelectedAssignedEmployeeState());
+
+  }
+
+  FutureOr<void> _counterSalesEmployeesFetchEvent(CounterSalesEmployeesFetchEvent event, Emitter<EmployeeState> emit) async {
+
+    emit(EmployeeLoadingState());
+
+    try{
+
+      await _authRepository.fetchSavedUser().then((UserDataModel value) async{
+
+        final EmployeeDataModel items = await _employeeRepository.fetchCounterSalesEmployees(value.email.toString());
+
+        emit(EmployeeSuccessState(
+            items: items
+        ));
+
+      }).onError((Object? err, StackTrace trace){
+
+        emit(EmployeeErrorState(
+            message: err.toString()
+        ));
+
+      });
+
+    }catch(e){
+
+      emit(EmployeeErrorState(
+          message: e.toString()
+      ));
+
+    }
 
   }
 

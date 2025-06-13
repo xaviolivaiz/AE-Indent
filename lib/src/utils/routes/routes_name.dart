@@ -49,7 +49,7 @@ class RoutesName{
   static const String counterAdminDashboardActivity = 'counter_admin_dashboard_activity';
   static const String counterOutstandingBalanceActivity = 'counter_outstanding_balance_activity';
   static const String addCounterLoadActivity = 'add_counter_load_activity';
-  static const String counterEmployeeHomeActivity = 'counter_employee_home_activity';
+  static const String counterEmployeeDashboardActivity = 'counter_employee_dashboard_activity';
   static const String counterPurchasedOutletsActivity = 'counter_purchased_outlets_activity';
   static const String counterPurchasedDetailsActivity = 'counter_purchased_details_activity';
   static const String counterPurchasedProductsActivity = 'counter_purchased_products_activity';
@@ -60,5 +60,10 @@ class RoutesName{
   static const String counterCashInHandDetailActivity = 'counter_cash_in_hand_detail_activity';
   static const String counterEmployeeOutstandingBalanceActivity = 'counter_employee_outstanding_balance_activity';
   static const String counterOutstandingBalanceDetailActivity = 'counter_outstanding_balance_detail_activity';
+  static const String counterEmployeeHomeActivity = 'counter_employee_home_activity';
+  static const String counterSalesEmployeeDashboardActivity = 'counter_sales_employee_dashboard_activity';
+  static const String counterSalesEmployeeCashInHandActivity = 'counter_sales_employee_ash_in_hand_activity';
+  static const String counterSalesEmployeeOutstandingBalanceActivity = 'counter_sales_employee_outstanding_balance_activity';
+  static const String addCounterSalesEmployeeLoadResponseActivity = 'add_counter_sales_employee_load_response_activity';
 
 }

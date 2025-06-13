@@ -3,6 +3,7 @@ import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/cash_in_hand_detail.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/counter_cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/counter_cash_in_hand_detail.dart';
+import 'package:ae_indent/src/features/cash_in_hand/ui/counter_sales_employee_cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/employee_cash_in_hand.dart';
 import 'package:ae_indent/src/features/cash_in_hand/ui/employee_counter_cash_in_hand.dart';
 import 'package:ae_indent/src/features/employee/ui/add_employee.dart';
@@ -12,7 +13,9 @@ import 'package:ae_indent/src/features/employee/ui/employees.dart';
 import 'package:ae_indent/src/features/inventory/ui/admin_dashboard.dart';
 import 'package:ae_indent/src/features/inventory/ui/admin_home.dart';
 import 'package:ae_indent/src/features/inventory/ui/counter_admin_dashboard.dart';
+import 'package:ae_indent/src/features/inventory/ui/counter_employee_dashboard.dart';
 import 'package:ae_indent/src/features/inventory/ui/counter_employee_home.dart';
+import 'package:ae_indent/src/features/inventory/ui/counter_sales_employee_dashboard.dart';
 import 'package:ae_indent/src/features/inventory/ui/employee_home.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet.dart';
 import 'package:ae_indent/src/features/outlet/ui/add_outlet_response.dart';
@@ -23,6 +26,7 @@ import 'package:ae_indent/src/features/outlet/ui/update_outlet_response.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/counter_employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/counter_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/counter_outstanding_balance_detail.dart';
+import 'package:ae_indent/src/features/outstanding_balance/ui/counter_sales_employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/employee_outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance.dart';
 import 'package:ae_indent/src/features/outstanding_balance/ui/outstanding_balance_detail.dart';
@@ -30,6 +34,7 @@ import 'package:ae_indent/src/features/product/ui/add_product_response.dart';
 import 'package:ae_indent/src/features/product/ui/add_products.dart';
 import 'package:ae_indent/src/features/product/ui/adjust_price.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_counter_load.dart';
+import 'package:ae_indent/src/features/product/ui/load/add_counter_sales_load_response.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load.dart';
 import 'package:ae_indent/src/features/product/ui/load/add_load_response.dart';
 import 'package:ae_indent/src/features/product/ui/load/load_date.dart';
@@ -382,9 +387,9 @@ class Routes{
             )
         );
 
-      case RoutesName.counterEmployeeHomeActivity:
-        return MaterialPageRoute<CounterEmployeeHome>(
-            builder: (BuildContext context) => const CounterEmployeeHome()
+      case RoutesName.counterEmployeeDashboardActivity:
+        return MaterialPageRoute<CounterEmployeeDashboard>(
+            builder: (BuildContext context) => const CounterEmployeeDashboard()
         );
 
       case RoutesName.counterPurchasedOutletsActivity:
@@ -457,6 +462,37 @@ class Routes{
                 data: args.first as stock_sales_model.Data,
                 empId: args.last
             )
+        );
+
+      case RoutesName.counterEmployeeHomeActivity:
+        return MaterialPageRoute<CounterEmployeeHome>(
+            builder: (BuildContext context) => const CounterEmployeeHome()
+        );
+
+      case RoutesName.counterSalesEmployeeDashboardActivity:
+        return MaterialPageRoute<CounterSalesEmployeeDashboard>(
+            builder: (BuildContext context) => CounterSalesEmployeeDashboard(
+                data: settings.arguments as employee_data.Data
+            )
+        );
+
+      case RoutesName.counterSalesEmployeeCashInHandActivity:
+        return MaterialPageRoute<CounterSalesEmployeeCashInHand>(
+            builder: (BuildContext context) => CounterSalesEmployeeCashInHand(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.counterSalesEmployeeOutstandingBalanceActivity:
+        return MaterialPageRoute<CounterSalesEmployeeOutstandingBalance>(
+            builder: (BuildContext context) => CounterSalesEmployeeOutstandingBalance(
+                empId: settings.arguments.toString()
+            )
+        );
+
+      case RoutesName.addCounterSalesEmployeeLoadResponseActivity:
+        return MaterialPageRoute<AddCounterSalesLoadResponse>(
+            builder: (BuildContext context) => const AddCounterSalesLoadResponse()
         );
 
       default:
