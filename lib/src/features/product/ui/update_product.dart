@@ -10,7 +10,6 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
-import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -384,7 +383,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                             width: MediaQuery.sizeOf(context).width / 2,
                                             height: MediaQuery.sizeOf(context).height * 0.18,
                                           child: CachedNetworkImage(
-                                            imageUrl: '${ApiUrls.imageUrl}${widget.data.image}'
+                                            imageUrl: widget.data.image.toString()
                                           )
                                         ),
                                         Container(
@@ -608,7 +607,7 @@ class _UpdateProductState extends State<UpdateProduct> {
 
                             }else{
 
-                              final File file = await Utils.fileFromImageUrl('${ApiUrls.imageUrl}${widget.data.image}');
+                              final File file = await Utils.fileFromImageUrl(widget.data.image.toString());
 
                               final Map<String,dynamic> data = UpdateProductModel(
                                 id: widget.data.id!.toInt(),

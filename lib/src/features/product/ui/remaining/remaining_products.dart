@@ -8,7 +8,6 @@ import 'package:ae_indent/src/models/api_models/add_stock_model.dart';
 import 'package:ae_indent/src/models/api_models/remaining_products_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
-import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/date_format.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
@@ -23,8 +22,9 @@ import 'package:table_calendar/table_calendar.dart';
 class RemainingProducts extends StatefulWidget {
 
   final String empId;
+  final String assignedEmail;
 
-  const RemainingProducts({super.key, required this.empId});
+  const RemainingProducts({super.key, required this.empId, required this.assignedEmail});
 
   @override
   State<RemainingProducts> createState() => _RemainingProductsState();
@@ -46,7 +46,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
     _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
       date: DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
       shift: '1',
-      empId: widget.empId
+      empId: widget.empId,
+      assignedEmail: widget.assignedEmail
     ));
 
     _search.addListener(() {
@@ -56,7 +57,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
         _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
             date: DateFormat.changeDateFormat(_remainingProductsBloc.chosenDate.toString().split(' ').first),
             shift: _remainingProductsBloc.shift.toString(),
-            empId: widget.empId
+            empId: widget.empId,
+          assignedEmail: widget.assignedEmail
         ));
 
       }else{
@@ -65,7 +67,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
             date: _remainingProductsBloc.chosenDate,
             shift: _remainingProductsBloc.shift,
             empId: widget.empId,
-            keyword: _search.text
+            keyword: _search.text,
+            assignedEmail: widget.assignedEmail
         ));
 
       }
@@ -126,7 +129,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
                               _remainingProductsBloc.add(RemainingProductsInitialFetchEvent(
                                   date: DateFormat.changeDateFormat(DateTime.now().toString().split(' ').first),
                                   shift: '1',
-                                  empId: widget.empId
+                                  empId: widget.empId,
+                                assignedEmail: widget.assignedEmail
                               ));
 
                             }
@@ -159,7 +163,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                       productName: successState.items.data![i].productName,
                                       quantity: successState.items.data![i].quantity.toString(),
                                       maximumQuantity: successState.items.data![i].quantity.toString(),
-                                      ownerId: widget.empId
+                                      ownerId: _remainingProductsBloc.ownerId
                                   ).toJson();
 
                                   _loadBloc.add(
@@ -193,6 +197,9 @@ class _RemainingProductsState extends State<RemainingProducts> {
                   }
 
                 }
+            ),
+            SizedBox(
+              width: MediaQuery.sizeOf(context).width * 0.05
             )
           ]
         ),
@@ -387,7 +394,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                                       color: AppColors.productImageBgColor,
                                                       image: DecorationImage(
                                                           image: CachedNetworkImageProvider(
-                                                              '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                              listValue.imageUrl.toString()
                                                           )
                                                       )
                                                   )

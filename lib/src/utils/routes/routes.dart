@@ -166,9 +166,11 @@ class Routes{
         );
 
       case RoutesName.remainingProductActivity:
+        final List<String> args = settings.arguments as List<String>;
         return MaterialPageRoute<RemainingProducts>(
             builder: (BuildContext context) => RemainingProducts(
-              empId: settings.arguments.toString()
+              empId: args.first,
+              assignedEmail: args.last
             )
         );
 

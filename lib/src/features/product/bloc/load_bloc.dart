@@ -501,14 +501,17 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
     if(bool.parse(response.status.toString()) == true){
 
-      await FirebaseAnalytics.instance.logEvent(
-          name: 'load = ${event.data}'
-      );
+      // await FirebaseAnalytics.instance.logEvent(
+      //     name: 'load = ${event.data}'
+      // );
 
+      log(response.message.toString());
       emit(AddStockSuccessState());
       emit(LoadSuccessNavigationState());
 
     }else{
+
+      log(response.message.toString());
 
       emit(AddStockErrorState());
       emit(LoadFailureToastState(

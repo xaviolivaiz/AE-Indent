@@ -2,6 +2,7 @@ import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/counter_employees_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_employee_response_model.dart';
+import 'package:ae_indent/src/models/api_models/email_user_data_model.dart';
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/models/api_models/updated_employee_response_model.dart';
 import 'package:ae_indent/src/res/data_urls/api_urls.dart';
@@ -91,6 +92,21 @@ class EmployeeRepository{
 
       dynamic response = await _apiService.getQueryApiResponse(ApiUrls.counterSalesEmployeesEndPoint, <String, String>{'email' : email});
       return response = EmployeeDataModel.fromJson(response);
+
+    }catch (e){
+
+      rethrow;
+
+    }
+
+  }
+
+  Future<EmailUserDataModel> fetchUserDataByEmail(String email) async {
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.userDataByEmailEndPoint, <String, String>{'email' : email});
+      return response = EmailUserDataModel.fromJson(response);
 
     }catch (e){
 

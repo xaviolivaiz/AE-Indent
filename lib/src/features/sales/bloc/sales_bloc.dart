@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:ae_indent/src/features/product/repository/outlet_pending_repository.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
@@ -265,7 +264,7 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
 
       emit(SalesProductSuccessState(
           items: sales_filter.SalesFilterModel(
-            data: salesData.reversed.toList()
+            data: salesData
           )
       ));
 
@@ -458,8 +457,6 @@ class SalesBloc extends Bloc<SalesEvent,SalesState>{
       ));
 
     }catch(e){
-
-      log(e.toString());
 
       emit(StocksSalesProductErrorState(
           message: e.toString()

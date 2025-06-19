@@ -5,7 +5,6 @@ import 'package:ae_indent/src/models/api_models/purchased_stocks_data_model.dart
 import 'package:ae_indent/src/models/api_models/stocks_sales_model.dart' as detail_model;
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
-import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -155,7 +154,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                                                       image: DecorationImage(
                                                           fit: BoxFit.cover,
                                                           image: CachedNetworkImageProvider(
-                                                              '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                              listValue.imageUrl.toString()
                                                           )
                                                       )
                                                   )

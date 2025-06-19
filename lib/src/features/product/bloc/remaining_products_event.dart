@@ -8,8 +8,9 @@ class RemainingProductsInitialFetchEvent extends RemainingProductsEvent{
   final String date;
   final String shift;
   final String empId;
+  final String assignedEmail;
 
-  RemainingProductsInitialFetchEvent({required this.date, required this.shift, required this.empId});
+  RemainingProductsInitialFetchEvent({required this.date, required this.shift, required this.empId, required this.assignedEmail});
 
 }
 
@@ -29,8 +30,9 @@ class SearchRemainingProductEvent extends RemainingProductsEvent{
   final int shift;
   final String empId;
   final String keyword;
+  final String assignedEmail;
 
-  SearchRemainingProductEvent({required this.date, required this.shift, required this.empId, required this.keyword});
+  SearchRemainingProductEvent({required this.date, required this.shift, required this.empId, required this.keyword, required this.assignedEmail});
 
 }
 

@@ -5,7 +5,6 @@ import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
-import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -205,7 +204,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                                   tileColor: AppColors.outletBgColor,
                                                   leading: CircleAvatar(
                                                       backgroundImage: CachedNetworkImageProvider(
-                                                          '${ApiUrls.imageUrl}${items.image}'
+                                                          items.image.toString()
                                                       )
                                                   ),
                                                   title: Text(

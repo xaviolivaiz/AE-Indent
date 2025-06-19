@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:ae_indent/src/features/employee/repository/employee_repository.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_event.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_state.dart';
 import 'package:ae_indent/src/features/product/repository/remaining_product_repository.dart';
+import 'package:ae_indent/src/models/api_models/email_user_data_model.dart';
 import 'package:ae_indent/src/models/api_models/remaining_products_data_model.dart';
 import 'package:ae_indent/src/models/api_models/remaining_stocks_data_model.dart' as stocks_model;
 import 'package:ae_indent/src/utils/date_format.dart';
@@ -11,6 +13,7 @@ import 'package:bloc/bloc.dart';
 class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProductsState>{
 
   final RemainingProductRepository _productRepository = RemainingProductRepository();
+  final EmployeeRepository _employeeRepository = EmployeeRepository();
 
   RemainingProductsBloc() : super(RemainingProductsInitialState()){
     on<RemainingProductsInitialFetchEvent>(_productInitialFetchEvent);
@@ -21,9 +24,11 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
 
   DateTime _chosenDate = DateTime.now();
   int _shift = 1;
+  String _ownerId = '';
 
   DateTime get chosenDate => _chosenDate;
   int get shift => _shift;
+  String get ownerId => _ownerId;
 
   FutureOr<void> _fetchRemainingProductEvent(FetchRemainingProductEvent event, Emitter<RemainingProductsState> emit) async {
 
@@ -44,11 +49,23 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
 
     try{
 
-      final RemainingProductsDataModel items = await _productRepository.fetchProducts(event.date, event.shift, event.empId);
+      await _employeeRepository.fetchUserDataByEmail(event.assignedEmail).then((EmailUserDataModel value) async{
 
-      emit(RemainingProductsSuccessState(
-          items: items
-      ));
+        _ownerId = value.empId.toString();
+
+        final RemainingProductsDataModel items = await _productRepository.fetchProducts(event.date, event.shift, event.empId);
+
+        emit(RemainingProductsSuccessState(
+            items: items
+        ));
+
+      }).onError((Object? err, StackTrace trace){
+
+        emit(RemainingProductsErrorState(
+            message: err.toString()
+        ));
+
+      });
 
     }catch(e){
 
@@ -68,6 +85,8 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
     _shift = event.shift;
 
     await _productRepository.fetchProducts(DateFormat.changeDateFormat(event.date.toString().split(' ').first), event.shift.toString(), event.empId).then((RemainingProductsDataModel value){
+
+      _ownerId = _ownerId;
 
       value.data!.retainWhere((Data data){
 

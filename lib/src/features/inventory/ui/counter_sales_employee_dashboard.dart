@@ -70,7 +70,7 @@ class _CounterSalesEmployeeDashboardState extends State<CounterSalesEmployeeDash
                 ),
                 actions: <Widget>[
                   InkWell(
-                      onTap: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+                      onTap: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity),
                       child: const Icon(
                           Icons.home,
                           color: AppColors.whiteColor
@@ -94,7 +94,7 @@ class _CounterSalesEmployeeDashboardState extends State<CounterSalesEmployeeDash
 
                   if(state is SelectedCounterSalesEmployeeDashboardIndexState){
 
-                    if(_inventoryBloc.selectedCounterSalesEmployeeDashboardIndex == 2){
+                    if(_inventoryBloc.selectedCounterSalesEmployeeDashboardIndex == 2 || _inventoryBloc.selectedCounterSalesEmployeeDashboardIndex == 3){
 
                       Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedCounterSalesEmployeeDashboardIndex]['navigation'].toString(), arguments: <String>[widget.data.empId.toString(), widget.data.assignedTo.toString()]);
 

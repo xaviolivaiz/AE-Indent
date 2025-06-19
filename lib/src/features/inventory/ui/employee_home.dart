@@ -6,7 +6,6 @@ import 'package:ae_indent/src/features/inventory/bloc/inventory_event.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_state.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/custom_fonts.dart';
-import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -108,7 +107,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
                             ) :
                             CircleAvatar(
                                 backgroundImage: CachedNetworkImageProvider(
-                                    '${ApiUrls.imageUrl}${successData.items.image}'
+                                    successData.items.image.toString()
                                 )
                             )
                         ),

@@ -560,7 +560,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             _employeeBloc.selectedImage == '' ?
                             CachedNetworkImage(
-                              imageUrl: '${ApiUrls.imageUrl}${widget.data.image}',
+                              imageUrl: widget.data.image.toString(),
                                 fit: BoxFit.cover,
                                 height: MediaQuery.sizeOf(context).height * 0.08,
                                 width: MediaQuery.sizeOf(context).height * 0.1
@@ -822,7 +822,7 @@ class _EditEmployeeState extends State<EditEmployee> {
 
                                   }else{
 
-                                    final File file = await Utils.fileFromImageUrl('${ApiUrls.imageUrl}${widget.data.image}');
+                                    final File file = await Utils.fileFromImageUrl(widget.data.image.toString());
 
                                     final UpdateEmployeeModel data = UpdateEmployeeModel(
                                       id: widget.data.id!.toInt(),

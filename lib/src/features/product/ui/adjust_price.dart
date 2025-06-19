@@ -6,7 +6,6 @@ import 'package:ae_indent/src/models/api_models/products_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
-import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -150,7 +149,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
                                                 const SizedBox(),
                                                 Align(
                                                     child: CachedNetworkImage(
-                                                        imageUrl: '${ApiUrls.imageUrl}${listValue.image}'
+                                                        imageUrl: listValue.image.toString()
                                                     )
                                                 )
                                               ]

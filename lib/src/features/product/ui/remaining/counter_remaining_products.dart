@@ -4,7 +4,6 @@ import 'package:ae_indent/src/features/product/bloc/remaining_products_state.dar
 import 'package:ae_indent/src/models/api_models/remaining_stocks_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
-import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -196,7 +195,7 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
                                                           color: AppColors.productImageBgColor,
                                                           image: DecorationImage(
                                                               image: CachedNetworkImageProvider(
-                                                                  '${ApiUrls.imageUrl}${listValue.imageUrl}'
+                                                                  listValue.imageUrl.toString()
                                                               )
                                                           )
                                                       )
