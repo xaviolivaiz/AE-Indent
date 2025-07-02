@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_state.dart';
@@ -53,7 +54,7 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
                     onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterPurchasedOutletsActivity)
                 ),
                 title: _appbarWidgets.appbarTitle(
-                    title: 'Purchased details'
+                    title: AppLocalizations.of(context)!.purchasedDetails
                 ),
                 centerTitle: true,
                 forceMaterialTransparency: true
@@ -114,7 +115,7 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: <Widget>[
                             Text(
-                                'Date',
+                                AppLocalizations.of(context)!.date,
                                 style: GoogleFonts.inter(
                                     color: AppColors.blackColor,
                                     fontWeight: FontWeight.w500,
@@ -122,7 +123,7 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
                                 )
                             ),
                             Text(
-                                'Bill Amount',
+                                AppLocalizations.of(context)!.billAmount,
                                 style: GoogleFonts.inter(
                                     color: AppColors.blackColor,
                                     fontWeight: FontWeight.w500,
@@ -130,7 +131,7 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
                                 )
                             ),
                             Text(
-                                'Cash Received',
+                                AppLocalizations.of(context)!.cashReceived,
                                 style: GoogleFonts.inter(
                                     color: AppColors.blackColor,
                                     fontWeight: FontWeight.w500,
@@ -223,9 +224,9 @@ class _CounterPurchasedDetailsState extends State<CounterPurchasedDetails> {
                                 );
 
                               case PurchasedStockDetailErrorState:
-                                return const Center(
+                                return Center(
                                     child: Text(
-                                        'something went wrong'
+                                        AppLocalizations.of(context)!.somethingWentWrong
                                     )
                                 );
 

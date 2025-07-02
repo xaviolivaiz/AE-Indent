@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_bloc.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_event.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_state.dart';
@@ -22,32 +23,33 @@ class AdminDashboard extends StatefulWidget {
 
 class _AdminDashboardState extends State<AdminDashboard> {
 
-  final List<Map<String,String>> _widgetData = <Map<String, String>>[
-    <String, String>{
-      'image' : 'cash_in_hand.png',
-      'name' : 'Cash in hand',
-      'navigation' : RoutesName.cashInHandActivity
-    },
-    <String, String>{
-      'image' : 'outstanding_balance.png',
-      'name' : 'OutStanding balance',
-      'navigation' : RoutesName.outstandingBalanceActivity
-    },
-    <String, String>{
-      'image' : 'update_product.png',
-      'name' : 'Load',
-      'navigation' : RoutesName.loadDateActivity
-    },
-    <String, String>{
-      'image' : 'remaining_product.png',
-      'name' : 'Remaining Products',
-      'navigation' : RoutesName.remainingProductActivity
-    }
-  ];
   final InventoryBloc _inventoryBloc = InventoryBloc();
 
   @override
   Widget build(BuildContext context) {
+
+    final List<Map<String,String>> widgetData = <Map<String, String>>[
+      <String, String>{
+        'image' : 'cash_in_hand.png',
+        'name' : AppLocalizations.of(context)!.cashInHand,
+        'navigation' : RoutesName.cashInHandActivity
+      },
+      <String, String>{
+        'image' : 'outstanding_balance.png',
+        'name' : AppLocalizations.of(context)!.outStandingBalance,
+        'navigation' : RoutesName.outstandingBalanceActivity
+      },
+      <String, String>{
+        'image' : 'update_product.png',
+        'name' : AppLocalizations.of(context)!.load,
+        'navigation' : RoutesName.loadDateActivity
+      },
+      <String, String>{
+        'image' : 'remaining_product.png',
+        'name' : AppLocalizations.of(context)!.remainingProducts,
+        'navigation' : RoutesName.remainingProductActivity
+      }
+    ];
 
     return PopScope(
       canPop: false,
@@ -99,11 +101,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
                   if(_inventoryBloc.selectedAdminDashboardIndex == 2 || _inventoryBloc.selectedAdminDashboardIndex == 3){
 
-                    Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: <String>[widget.data.empId.toString(), widget.data.assignedTo.toString()]);
+                    Navigator.pushNamed(context, widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: <String>[widget.data.empId.toString(), widget.data.assignedTo.toString()]);
 
                   }else{
 
-                    Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
+                    Navigator.pushNamed(context, widgetData[_inventoryBloc.selectedAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
 
                   }
 
@@ -121,7 +123,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     //     crossAxisCount: 2,
                     //     childAspectRatio: 1.03
                     // ),
-                    itemCount: _widgetData.length,
+                    itemCount: widgetData.length,
                     itemBuilder: (BuildContext context, int index){
 
                       return GestureDetector(
@@ -158,11 +160,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
                                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                                   children: <Widget>[
                                     Image.asset(
-                                        'assets/images/${_widgetData[index]['image']}',
+                                        'assets/images/${widgetData[index]['image']}',
                                         height: MediaQuery.sizeOf(context).height * 0.088
                                     ),
                                     Text(
-                                        _widgetData[index]['name'].toString(),
+                                        widgetData[index]['name'].toString(),
                                         style: _inventoryBloc.selectedAdminDashboardIndex == index ?
                                         GoogleFonts.inter(
                                             fontSize: 13.sp,

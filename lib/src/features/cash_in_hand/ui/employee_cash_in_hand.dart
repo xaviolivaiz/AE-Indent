@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -73,7 +74,7 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                               onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity)
                           ),
                           title: _appbarWidgets.appbarTitle(
-                              title: 'Cash In Hand'
+                              title: AppLocalizations.of(context)!.cashInHand
                           ),
                           centerTitle: true,
                           forceMaterialTransparency: true
@@ -116,7 +117,7 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: <Widget>[
                                                 Text(
-                                                    'Overall Cash-In-Hand',
+                                                    AppLocalizations.of(context)!.overallCashInHand,
                                                     style: GoogleFonts.inter(
                                                         fontSize: 14.sp,
                                                         fontWeight: FontWeight.w500,
@@ -156,7 +157,7 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                                                         child: Row(
                                                             children: <Widget>[
                                                               Text(
-                                                                  'Select Date',
+                                                                  AppLocalizations.of(context)!.selectDate,
                                                                   style: GoogleFonts.inter(
                                                                       fontSize: 10.sp,
                                                                       fontWeight: FontWeight.w500,
@@ -211,7 +212,7 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                                                             horizontal: MediaQuery.sizeOf(context).width * 0.01
                                                         ),
                                                         child: Text(
-                                                            'Shift ${local.index + 1}',
+                                                            '${AppLocalizations.of(context)!.shift} ${local.index + 1}',
                                                             style: GoogleFonts.inter(
                                                                 fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
                                                                 fontWeight: FontWeight.w400,
@@ -266,7 +267,7 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                                                       child: Row(
                                                           children: <Widget>[
                                                             Text(
-                                                                'Select Month',
+                                                                AppLocalizations.of(context)!.selectMonth,
                                                                 style: GoogleFonts.inter(
                                                                     fontSize: 10.sp,
                                                                     fontWeight: FontWeight.w500,
@@ -291,7 +292,7 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                                     )
                                 ),
                                 Text(
-                                    'By Store',
+                                    AppLocalizations.of(context)!.byStore,
                                     style: GoogleFonts.inter(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w400,
@@ -362,11 +363,11 @@ class _EmployeeCashInHandState extends State<EmployeeCashInHand> {
                   );
 
                 case SalesFilteredProductErrorState:
-                  return const Scaffold(
+                  return Scaffold(
                       backgroundColor: AppColors.whiteColor,
                       body: Center(
                           child: Text(
-                              'something went wrong'
+                              AppLocalizations.of(context)!.somethingWentWrong
                           )
                       )
                   );

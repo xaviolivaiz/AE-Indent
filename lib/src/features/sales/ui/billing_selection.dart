@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -38,7 +39,7 @@ class _BillingSelectionState extends State<BillingSelection> {
                       onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity)
                   ),
                   title: _appbarWidgets.appbarTitle(
-                      title: 'Billing'
+                      title: AppLocalizations.of(context)!.billing
                   ),
                   centerTitle: true,
                   forceMaterialTransparency: true
@@ -59,7 +60,7 @@ class _BillingSelectionState extends State<BillingSelection> {
                             ),
                             alignment: Alignment.center,
                             child: Text(
-                                'Select Date',
+                                AppLocalizations.of(context)!.date,
                                 style: GoogleFonts.inter(
                                     color: AppColors.blackColor,
                                     fontWeight: FontWeight.w400,
@@ -103,7 +104,7 @@ class _BillingSelectionState extends State<BillingSelection> {
                             ),
                             tileColor: AppColors.primaryColor,
                             title: Text(
-                                'Shift 1',
+                                '${AppLocalizations.of(context)!.shift} 1',
                                 style: GoogleFonts.inter(
                                     color: AppColors.whiteColor,
                                     fontWeight: FontWeight.w400,
@@ -125,7 +126,7 @@ class _BillingSelectionState extends State<BillingSelection> {
                             ),
                             tileColor: AppColors.primaryColor,
                             title: Text(
-                                'Shift 2',
+                                '${AppLocalizations.of(context)!.shift} 2',
                                 style: GoogleFonts.inter(
                                     color: AppColors.whiteColor,
                                     fontWeight: FontWeight.w400,

@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_bloc.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_event.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_state.dart';
@@ -84,7 +85,7 @@ class _EmployeesState extends State<Employees> {
                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
             ),
             title: _appbarWidgets.appbarTitle(
-                title: 'Search Employees'
+                title: AppLocalizations.of(context)!.searchEmployees
             ),
             centerTitle: true,
             forceMaterialTransparency: true
@@ -117,7 +118,7 @@ class _EmployeesState extends State<Employees> {
                                         'assets/images/ic_search.svg'
                                     )
                                 ),
-                                hintText: 'Search',
+                                hintText: AppLocalizations.of(context)!.search,
                                 hintStyle: GoogleFonts.inter(
                                     color: AppColors.outlineBorderColor,
                                     fontWeight: FontWeight.w400,
@@ -126,8 +127,7 @@ class _EmployeesState extends State<Employees> {
                                 border: outlinedBorder,
                                 enabledBorder: outlinedBorder,
                                 focusedBorder: outlinedBorder
-                            ),
-                            onFieldSubmitted: (String val){}
+                            )
                         )
                     ),
                     SizedBox(
@@ -148,7 +148,7 @@ class _EmployeesState extends State<Employees> {
                           if(state is FailureToastState){
 
                             Utils.flushBarMessage(
-                                title: 'Error',
+                                title: AppLocalizations.of(context)!.error,
                                 message: state.message,
                                 context: context,
                                 bgColor: AppColors.errorBgColor
@@ -159,8 +159,8 @@ class _EmployeesState extends State<Employees> {
                           if(state is DeleteEmployeeErrorState){
 
                             Utils.flushBarMessage(
-                                title: 'Error',
-                                message: 'employee not deleted',
+                                title: AppLocalizations.of(context)!.error,
+                                message: AppLocalizations.of(context)!.employeeNotDeleted,
                                 context: context,
                                 bgColor: AppColors.errorBgColor
                             );
@@ -233,9 +233,9 @@ class _EmployeesState extends State<Employees> {
                               );
 
                             case EmployeeErrorState:
-                              return const Center(
+                              return Center(
                                   child: Text(
-                                      'something went wrong'
+                                      AppLocalizations.of(context)!.somethingWentWrong
                                   )
                               );
 

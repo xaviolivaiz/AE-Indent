@@ -1,5 +1,4 @@
-import 'dart:developer';
-
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -83,7 +82,7 @@ class _CounterEmployeeOutstandingBalanceState extends State<CounterEmployeeOutst
                   onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeDashboardActivity)
                 ),
                 title: _appbarWidgets.appbarTitle(
-                    title: 'Outstanding Balance'
+                    title: AppLocalizations.of(context)!.outStandingBalance
                 ),
                 centerTitle: true,
                 forceMaterialTransparency: true
@@ -137,7 +136,7 @@ class _CounterEmployeeOutstandingBalanceState extends State<CounterEmployeeOutst
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: <Widget>[
                                           Text(
-                                              'Overall Outstanding',
+                                              AppLocalizations.of(context)!.overallOutstanding,
                                               style: GoogleFonts.inter(
                                                   fontSize: 14.sp,
                                                   fontWeight: FontWeight.w500,
@@ -163,11 +162,9 @@ class _CounterEmployeeOutstandingBalanceState extends State<CounterEmployeeOutst
                                 );
 
                               case StocksSalesProductErrorState:
-                                StocksSalesProductErrorState error = state as StocksSalesProductErrorState;
-                                log(error.message);
-                                return const Center(
+                                return Center(
                                     child: Text(
-                                        'something went wrong'
+                                        AppLocalizations.of(context)!.somethingWentWrong
                                     )
                                 );
 
@@ -194,7 +191,7 @@ class _CounterEmployeeOutstandingBalanceState extends State<CounterEmployeeOutst
                                           'assets/images/ic_search.svg'
                                       )
                                   ),
-                                  hintText: 'Search',
+                                  hintText: AppLocalizations.of(context)!.search,
                                   hintStyle: GoogleFonts.inter(
                                       color: AppColors.outlineBorderColor,
                                       fontWeight: FontWeight.w400,
@@ -284,9 +281,9 @@ class _CounterEmployeeOutstandingBalanceState extends State<CounterEmployeeOutst
                                 );
 
                               case StocksSalesProductErrorState:
-                                return const Center(
+                                return Center(
                                     child: Text(
-                                        'something went wrong'
+                                        AppLocalizations.of(context)!.somethingWentWrong
                                     )
                                 );
 

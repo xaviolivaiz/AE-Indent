@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -65,7 +66,7 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
                           onPressed: ()=> Navigator.pop(context)
                       ),
                       title: _appbarWidgets.appbarTitle(
-                          title: 'Cash In Hand'
+                          title: AppLocalizations.of(context)!.cashInHand
                       ),
                       centerTitle: true,
                       forceMaterialTransparency: true
@@ -101,7 +102,7 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: <Widget>[
                                   Text(
-                                      'Store ID',
+                                      AppLocalizations.of(context)!.storeID,
                                       style: GoogleFonts.inter(
                                           fontSize: 12.sp,
                                           fontWeight: FontWeight.w400,
@@ -125,7 +126,7 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: <Widget>[
                                   Text(
-                                      'Location',
+                                      AppLocalizations.of(context)!.location,
                                       style: GoogleFonts.inter(
                                           fontSize: 12.sp,
                                           fontWeight: FontWeight.w400,
@@ -157,7 +158,7 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: <Widget>[
                                   Text(
-                                      'Phone Number',
+                                      AppLocalizations.of(context)!.phoneNumber,
                                       style: GoogleFonts.inter(
                                           fontSize: 12.sp,
                                           fontWeight: FontWeight.w400,
@@ -178,7 +179,7 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
                                 height: MediaQuery.sizeOf(context).height * 0.045
                             ),
                             Text(
-                                'Payment details',
+                                AppLocalizations.of(context)!.paymentDetails,
                                 style: GoogleFonts.inter(
                                     fontSize: 13.sp,
                                     fontWeight: FontWeight.w400,
@@ -199,7 +200,7 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
                                           children: <Widget>[
                                             ListTile(
                                                 title: Text(
-                                                    'Cash In Hand on ${successState.items.data![index].date}',
+                                                    '${AppLocalizations.of(context)!.cashInHandOn} ${successState.items.data![index].date}',
                                                     style: GoogleFonts.inter(
                                                         fontSize: 12.sp,
                                                         fontWeight: FontWeight.w400,
@@ -242,7 +243,7 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             Text(
-                                'Total',
+                                AppLocalizations.of(context)!.total,
                                 style: GoogleFonts.inter(
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.w500,
@@ -263,10 +264,10 @@ class _CounterCashInHandDetailState extends State<CounterCashInHandDetail> {
               );
 
             case StocksSalesOutletDetailErrorState:
-              return const Scaffold(
+              return Scaffold(
                   body: Center(
                       child: Text(
-                          'something went wrong'
+                          AppLocalizations.of(context)!.somethingWentWrong
                       )
                   )
               );

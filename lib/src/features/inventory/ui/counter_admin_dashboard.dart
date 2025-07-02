@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_bloc.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_event.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_state.dart';
@@ -22,32 +23,33 @@ class CounterAdminDashboard extends StatefulWidget {
 
 class _CounterAdminDashboardState extends State<CounterAdminDashboard> {
 
-  final List<Map<String,String>> _widgetData = <Map<String, String>>[
-    <String, String>{
-      'image' : 'cash_in_hand.png',
-      'name' : 'Cash in hand',
-      'navigation' : RoutesName.counterCashInHandActivity
-    },
-    <String, String>{
-      'image' : 'outstanding_balance.png',
-      'name' : 'OutStanding balance',
-      'navigation' : RoutesName.counterOutstandingBalanceActivity
-    },
-    <String, String>{
-      'image' : 'update_product.png',
-      'name' : 'Load',
-      'navigation' : RoutesName.addCounterLoadActivity
-    },
-    <String, String>{
-      'image' : 'remaining_product.png',
-      'name' : 'Remaining Products',
-      'navigation' : RoutesName.counterRemainingProductsActivity
-    }
-  ];
   final InventoryBloc _inventoryBloc = InventoryBloc();
 
   @override
   Widget build(BuildContext context) {
+
+    final List<Map<String,String>> widgetData = <Map<String, String>>[
+      <String, String>{
+        'image' : 'cash_in_hand.png',
+        'name' : AppLocalizations.of(context)!.cashInHand,
+        'navigation' : RoutesName.counterCashInHandActivity
+      },
+      <String, String>{
+        'image' : 'outstanding_balance.png',
+        'name' : AppLocalizations.of(context)!.outStandingBalance,
+        'navigation' : RoutesName.counterOutstandingBalanceActivity
+      },
+      <String, String>{
+        'image' : 'update_product.png',
+        'name' :  AppLocalizations.of(context)!.load,
+        'navigation' : RoutesName.addCounterLoadActivity
+      },
+      <String, String>{
+        'image' : 'remaining_product.png',
+        'name' : AppLocalizations.of(context)!.remainingProducts,
+        'navigation' : RoutesName.counterRemainingProductsActivity
+      }
+    ];
 
     return PopScope(
         canPop: false,
@@ -97,7 +99,7 @@ class _CounterAdminDashboardState extends State<CounterAdminDashboard> {
 
                   if(state is SelectedCounterAdminDashboardIndexState){
 
-                    Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedCounterAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
+                    Navigator.pushNamed(context, widgetData[_inventoryBloc.selectedCounterAdminDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
 
                   }
 
@@ -109,7 +111,7 @@ class _CounterAdminDashboardState extends State<CounterAdminDashboard> {
                           vertical: MediaQuery.sizeOf(context).height * 0.03,
                           horizontal: MediaQuery.sizeOf(context).width * 0.03
                       ),
-                      itemCount: _widgetData.length,
+                      itemCount: widgetData.length,
                       itemBuilder: (BuildContext context, int index){
 
                         return GestureDetector(
@@ -146,11 +148,11 @@ class _CounterAdminDashboardState extends State<CounterAdminDashboard> {
                                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                                     children: <Widget>[
                                       Image.asset(
-                                          'assets/images/${_widgetData[index]['image']}',
+                                          'assets/images/${widgetData[index]['image']}',
                                           height: MediaQuery.sizeOf(context).height * 0.088
                                       ),
                                       Text(
-                                          _widgetData[index]['name'].toString(),
+                                          widgetData[index]['name'].toString(),
                                           style: _inventoryBloc.selectedCounterAdminDashboardIndex == index ?
                                           GoogleFonts.inter(
                                               fontSize: 13.sp,

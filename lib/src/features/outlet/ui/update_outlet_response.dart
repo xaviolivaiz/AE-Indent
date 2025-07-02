@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/custom_fonts.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -27,7 +28,7 @@ class _AddOutletResponseState extends State<UpdateOutletResponse> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.outletActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.outletActivity),
         child: Scaffold(
             backgroundColor: AppColors.primaryColor,
             body: Column(
@@ -38,7 +39,7 @@ class _AddOutletResponseState extends State<UpdateOutletResponse> {
                   ),
                   Center(
                       child: Text(
-                          'Outlet Details\nUpdated',
+                          '${AppLocalizations.of(context)!.outletDetails}\n${AppLocalizations.of(context)!.updated}',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 17.sp,

@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -63,7 +64,7 @@ class _CounterEmployeeHomeState extends State<CounterEmployeeHome> {
               return Scaffold(
                   appBar: AppBar(
                       title: _appbarWidgets.appbarTitle(
-                          title: 'Home'
+                          title: AppLocalizations.of(context)!.home
                       ),
                       actions: <Widget>[
                         InkWell(
@@ -96,7 +97,7 @@ class _CounterEmployeeHomeState extends State<CounterEmployeeHome> {
                               if(state is FailureToastState){
 
                                 Utils.flushBarMessage(
-                                    title: 'Error',
+                                    title: AppLocalizations.of(context)!.error,
                                     message: state.message,
                                     context: context,
                                     bgColor: AppColors.errorBgColor
@@ -163,9 +164,9 @@ class _CounterEmployeeHomeState extends State<CounterEmployeeHome> {
                                   );
 
                                 case EmployeeErrorState:
-                                  return const Center(
+                                  return Center(
                                       child: Text(
-                                          'something went wrong'
+                                          AppLocalizations.of(context)!.somethingWentWrong
                                       )
                                   );
 
@@ -182,7 +183,7 @@ class _CounterEmployeeHomeState extends State<CounterEmployeeHome> {
                       color: Colors.transparent,
                       height: MediaQuery.sizeOf(context).height * 0.1,
                       child: LoadingButton(
-                          title: 'Dashboard',
+                          title: AppLocalizations.of(context)!.dashboard,
                           btnWidth: double.infinity,
                           btnHeight: MediaQuery.sizeOf(context).height * 0.066,
                           onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeDashboardActivity)

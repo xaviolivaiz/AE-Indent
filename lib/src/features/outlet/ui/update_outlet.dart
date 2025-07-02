@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -86,7 +87,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.outletDetailActivity, arguments: widget.data),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.outletDetailActivity, arguments: widget.data),
         child: BlocBuilder<AuthBloc,AuthState>(
             bloc: _authBloc,
             buildWhen: (AuthState previous, AuthState current) => current is !AuthActionState,
@@ -110,7 +111,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                               onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletDetailActivity, arguments: widget.data)
                           ),
                           title: _appbarWidgets.appbarTitle(
-                              title: 'Update Outlet'
+                              title: AppLocalizations.of(context)!.updateOutlet
                           ),
                           centerTitle: true,
                           forceMaterialTransparency: true
@@ -130,7 +131,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                         context: context,
                                         textColor: AppColors.blackColor,
                                         textWeight: FontWeight.w500,
-                                        label: 'Store Name',
+                                        label: AppLocalizations.of(context)!.storeName,
                                         height: MediaQuery.sizeOf(context).height * 0.15,
                                         child: SizedBox(
                                             height: MediaQuery.sizeOf(context).height * 0.066,
@@ -141,7 +142,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                                 readOnly: true,
                                                 textInputAction: TextInputAction.next,
                                                 decoration: InputDecoration(
-                                                    hintText: 'Enter Here',
+                                                    hintText: AppLocalizations.of(context)!.enterHere,
                                                     hintStyle: GoogleFonts.inter(
                                                         color: AppColors.blackColor.withOpacity(0.5),
                                                         fontWeight: FontWeight.w400,
@@ -167,7 +168,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                         context: context,
                                         textColor: AppColors.blackColor,
                                         textWeight: FontWeight.w500,
-                                        label: 'Store ID',
+                                        label: AppLocalizations.of(context)!.storeID,
                                         height: MediaQuery.sizeOf(context).height * 0.15,
                                         child: SizedBox(
                                             height: MediaQuery.sizeOf(context).height * 0.066,
@@ -177,7 +178,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                                 controller: _storeId,
                                                 textInputAction: TextInputAction.next,
                                                 decoration: InputDecoration(
-                                                    hintText: 'Enter Here',
+                                                    hintText: AppLocalizations.of(context)!.enterHere,
                                                     hintStyle: GoogleFonts.inter(
                                                         color: AppColors.blackColor.withOpacity(0.5),
                                                         fontWeight: FontWeight.w400,
@@ -187,7 +188,6 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                                     enabledBorder: outlinedBorder,
                                                     focusedBorder: outlinedBorder
                                                 ),
-                                                // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                                 onFieldSubmitted: (String val){
 
                                                   Utils.fieldFocusChange(
@@ -204,7 +204,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                         context: context,
                                         textColor: AppColors.blackColor,
                                         textWeight: FontWeight.w500,
-                                        label: 'Location',
+                                        label: AppLocalizations.of(context)!.location,
                                         height: MediaQuery.sizeOf(context).height * 0.15,
                                         child: SizedBox(
                                             height: MediaQuery.sizeOf(context).height * 0.066,
@@ -214,7 +214,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                                 controller: _location,
                                                 textInputAction: TextInputAction.next,
                                                 decoration: InputDecoration(
-                                                    hintText: 'Enter Here',
+                                                    hintText: AppLocalizations.of(context)!.enterHere,
                                                     hintStyle: GoogleFonts.inter(
                                                         color: AppColors.blackColor.withOpacity(0.5),
                                                         fontWeight: FontWeight.w400,
@@ -240,7 +240,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                         context: context,
                                         textColor: AppColors.blackColor,
                                         textWeight: FontWeight.w500,
-                                        label: 'Phone Number',
+                                        label: AppLocalizations.of(context)!.phoneNumber,
                                         height: MediaQuery.sizeOf(context).height * 0.15,
                                         child: SizedBox(
                                             height: MediaQuery.sizeOf(context).height * 0.066,
@@ -250,7 +250,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                                 controller: _phone,
                                                 textInputAction: TextInputAction.done,
                                                 decoration: InputDecoration(
-                                                    hintText: 'Enter Here',
+                                                    hintText: AppLocalizations.of(context)!.enterHere,
                                                     hintStyle: GoogleFonts.inter(
                                                         color: AppColors.blackColor.withOpacity(0.5),
                                                         fontWeight: FontWeight.w400,
@@ -284,8 +284,8 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                 if(state is FailureToastState){
 
                                   Utils.flushBarMessage(
-                                      title: 'Error',
-                                      message: 'Outlet not created',
+                                      title: AppLocalizations.of(context)!.error,
+                                      message: AppLocalizations.of(context)!.outletNotUpdated,
                                       context: context,
                                       bgColor: AppColors.errorBgColor
                                   );
@@ -297,7 +297,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
 
                                 return LoadingButton(
                                     loading: state is UpdateOutletLoadingState ? true : false,
-                                    title: 'Submit',
+                                    title: AppLocalizations.of(context)!.submit,
                                     btnWidth: MediaQuery.sizeOf(context).width / 1.2,
                                     btnHeight: MediaQuery.sizeOf(context).height * 0.07,
                                     onPressed: (){
@@ -305,7 +305,7 @@ class _UpdateOutletState extends State<UpdateOutlet> {
                                       if(FormValidation.isEmpty(_storeId.text) || FormValidation.isEmpty(_storeName.text) || FormValidation.isEmpty(_phone.text) || FormValidation.isEmpty(_location.text)){
 
                                         Utils.toastMessage(
-                                            message: 'Please fill all fields',
+                                            message: AppLocalizations.of(context)!.fillAllTheFields,
                                             bgColor: AppColors.errorBgColor
                                         );
 

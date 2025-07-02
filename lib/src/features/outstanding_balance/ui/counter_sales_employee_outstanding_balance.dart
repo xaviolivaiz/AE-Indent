@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -81,7 +82,7 @@ class _CounterSalesEmployeeOutstandingBalanceState extends State<CounterSalesEmp
                   onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity),
                 ),
                 title: _appbarWidgets.appbarTitle(
-                    title: 'Outstanding Balance'
+                    title: AppLocalizations.of(context)!.outStandingBalance
                 ),
                 centerTitle: true,
                 forceMaterialTransparency: true
@@ -135,7 +136,7 @@ class _CounterSalesEmployeeOutstandingBalanceState extends State<CounterSalesEmp
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: <Widget>[
                                           Text(
-                                              'Overall Outstanding',
+                                              AppLocalizations.of(context)!.overallOutstanding,
                                               style: GoogleFonts.inter(
                                                   fontSize: 14.sp,
                                                   fontWeight: FontWeight.w500,
@@ -161,9 +162,9 @@ class _CounterSalesEmployeeOutstandingBalanceState extends State<CounterSalesEmp
                                 );
 
                               case SalesProductErrorState:
-                                return const Center(
+                                return Center(
                                     child: Text(
-                                        'something went wrong'
+                                        AppLocalizations.of(context)!.somethingWentWrong
                                     )
                                 );
 
@@ -280,9 +281,9 @@ class _CounterSalesEmployeeOutstandingBalanceState extends State<CounterSalesEmp
                                 );
 
                               case SalesProductErrorState:
-                                return const Center(
+                                return Center(
                                     child: Text(
-                                        'something went wrong'
+                                        AppLocalizations.of(context)!.somethingWentWrong
                                     )
                                 );
 

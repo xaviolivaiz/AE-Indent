@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/purchased_product_state.dart';
@@ -52,7 +53,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                 onPressed: ()=> Navigator.pop(context)
             ),
             title: _appbarWidgets.appbarTitle(
-                title: 'Purchased details'
+                title: AppLocalizations.of(context)!.purchasedDetails
             ),
             centerTitle: true,
             forceMaterialTransparency: true
@@ -237,9 +238,9 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                             );
 
                           case PurchasedStockErrorState:
-                            return const Center(
+                            return Center(
                                 child: Text(
-                                    'something went wrong'
+                                    AppLocalizations.of(context)!.somethingWentWrong
                                 )
                             );
 
@@ -285,7 +286,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: <Widget>[
                                       Text(
-                                          'Bill Total = ${Utils.formatAmount(_purchasedProductBloc.billTotal)}',
+                                          '${AppLocalizations.of(context)!.billTotal} = ${Utils.formatAmount(_purchasedProductBloc.billTotal)}',
                                           style: GoogleFonts.inter(
                                               fontSize: 14.sp,
                                               fontWeight: FontWeight.w400,
@@ -296,7 +297,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                                           height: MediaQuery.sizeOf(context).height * 0.01
                                       ),
                                       Text(
-                                          'Outstanding = ₹${widget.data.outstanding ?? 0}',
+                                          '${AppLocalizations.of(context)!.outstanding} = ₹${widget.data.outstanding ?? 0}',
                                           style: GoogleFonts.inter(
                                               fontSize: 14.sp,
                                               fontWeight: FontWeight.w400,
@@ -307,7 +308,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                                           height: MediaQuery.sizeOf(context).height * 0.01
                                       ),
                                       Text(
-                                          'TOTAL = ${Utils.formatAmount(double.parse(widget.data.total.toString()))}',
+                                          '${AppLocalizations.of(context)!.tOTAL} = ${Utils.formatAmount(double.parse(widget.data.total.toString()))}',
                                           style: GoogleFonts.inter(
                                               fontSize: 16.sp,
                                               fontWeight: FontWeight.w600,
@@ -318,7 +319,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                                           height: MediaQuery.sizeOf(context).height * 0.01
                                       ),
                                       Text(
-                                          'Cash received = ${Utils.formatAmount(double.parse(widget.data.cash.toString()))}',
+                                          '${AppLocalizations.of(context)!.cashReceived} = ${Utils.formatAmount(double.parse(widget.data.cash.toString()))}',
                                           style: GoogleFonts.inter(
                                               fontSize: 16.sp,
                                               fontWeight: FontWeight.w600,
@@ -329,7 +330,7 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                                           height: MediaQuery.sizeOf(context).height * 0.01
                                       ),
                                       Text(
-                                          'Remaining = ${Utils.formatAmount(double.parse(widget.data.balance.toString()))}',
+                                          '${AppLocalizations.of(context)!.remaining} = ${Utils.formatAmount(double.parse(widget.data.balance.toString()))}',
                                           style: GoogleFonts.inter(
                                               fontSize: 16.sp,
                                               fontWeight: FontWeight.w600,
@@ -344,9 +345,9 @@ class _CounterPurchasedProductsState extends State<CounterPurchasedProducts> {
                   );
 
                 case PurchasedStockErrorState:
-                  return const Center(
+                  return Center(
                       child: Text(
-                          'something went wrong'
+                          AppLocalizations.of(context)!.somethingWentWrong
                       )
                   );
 

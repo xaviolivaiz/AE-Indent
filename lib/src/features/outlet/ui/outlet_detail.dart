@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
@@ -28,7 +29,7 @@ class OutletDetail extends StatelessWidget {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.outletActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.outletActivity),
       child: Scaffold(
         appBar: AppBar(
             leading: appbarWidgets.leadingBackButton(
@@ -90,7 +91,7 @@ class OutletDetail extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
                   Text(
-                      'Store ID',
+                      AppLocalizations.of(context)!.storeID,
                       style: GoogleFonts.inter(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w400,
@@ -114,7 +115,7 @@ class OutletDetail extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     Text(
-                        'Location',
+                        AppLocalizations.of(context)!.location,
                         style: GoogleFonts.inter(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w400,
@@ -146,7 +147,7 @@ class OutletDetail extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     Text(
-                        'Phone Number',
+                        AppLocalizations.of(context)!.phoneNumber,
                         style: GoogleFonts.inter(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w400,
@@ -181,8 +182,8 @@ class OutletDetail extends StatelessWidget {
                 if(state is FailureToastState){
 
                   Utils.flushBarMessage(
-                      title: 'Error',
-                      message: 'Outlet not deleted',
+                      title: AppLocalizations.of(context)!.error,
+                      message: AppLocalizations.of(context)!.outletNotDeleted,
                       context: context,
                       bgColor: AppColors.errorBgColor
                   );
@@ -195,7 +196,7 @@ class OutletDetail extends StatelessWidget {
                 return LoadingButton(
                   loading: state is DeleteOutletLoadingState ? true : false,
                     bgColor: AppColors.deleteColor,
-                    title: 'Delete Store',
+                    title: AppLocalizations.of(context)!.deleteStore,
                     btnWidth: MediaQuery.sizeOf(context).width / 1.2,
                     btnHeight: MediaQuery.sizeOf(context).height * 0.07,
                     onPressed: ()=> outletBloc.add(

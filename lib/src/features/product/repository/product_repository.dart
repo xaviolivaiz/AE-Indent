@@ -2,6 +2,7 @@ import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
 import 'package:ae_indent/src/models/api_models/add_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/add_product_response.dart';
+import 'package:ae_indent/src/models/api_models/add_stock_response_model.dart';
 import 'package:ae_indent/src/models/api_models/category_data_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_product_response_model.dart';
@@ -180,12 +181,12 @@ class ProductRepository{
 
   }
 
-  Future<AddLoadProductResponseModel> addStock({required Map<String,dynamic> data}) async{
+  Future<AddStockResponseModel> addStock({required Map<String,dynamic> data}) async{
 
     try{
 
       dynamic response = await _apiService.getPostApiResponse(ApiUrls.stocksEndPoint, data);
-      return response = AddLoadProductResponseModel.fromJson(response);
+      return response = AddStockResponseModel.fromJson(response);
 
     }catch(e){
 

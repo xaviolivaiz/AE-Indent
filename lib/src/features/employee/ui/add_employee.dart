@@ -1,6 +1,6 @@
-import 'dart:developer';
 import 'dart:io';
 
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -147,7 +147,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                       onPressed: ()=> Navigator.pop(context)
                   ),
                   title: _appbarWidgets.appbarTitle(
-                      title: 'Add Employee'
+                      title: AppLocalizations.of(context)!.addEmployee
                   ),
                   centerTitle: true,
                   forceMaterialTransparency: true
@@ -164,7 +164,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                 height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             Text(
-                                'Add Employee',
+                                AppLocalizations.of(context)!.addEmployee,
                                 style: GoogleFonts.inter(
                                     fontSize: 24.sp,
                                     fontWeight: FontWeight.w600,
@@ -175,7 +175,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                 height: MediaQuery.sizeOf(context).height * 0.007
                             ),
                             Text(
-                                'Please Add Employee Account',
+                                AppLocalizations.of(context)!.pleaseAddEmployeeAccount,
                                 style: GoogleFonts.inter(
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w400,
@@ -187,7 +187,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Name *',
+                                label: '${AppLocalizations.of(context)!.name} *',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -200,7 +200,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                               controller: _name,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter name',
+                                                  hintText: AppLocalizations.of(context)!.enterName,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -235,7 +235,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _name.text == '' ? 'enter valid name' : '',
+                                          _employeeBloc.isEmptyValidation && _name.text == '' ? AppLocalizations.of(context)!.enterValidName : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -247,7 +247,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Employee Id *',
+                                label: '${AppLocalizations.of(context)!.employeeId} *',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -260,7 +260,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                               controller: _empId,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter id',
+                                                  hintText: AppLocalizations.of(context)!.enterId,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -295,7 +295,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _empId.text == '' ? 'enter valid employee id' : '',
+                                          _employeeBloc.isEmptyValidation && _empId.text == '' ? AppLocalizations.of(context)!.enterValidEmployeeId : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -307,7 +307,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'E-mail *',
+                                label: '${AppLocalizations.of(context)!.email} *',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -320,7 +320,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                               controller: _email,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter email',
+                                                  hintText: AppLocalizations.of(context)!.enterEmail,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -355,7 +355,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _email.text == '' ? 'enter valid email' : '',
+                                          _employeeBloc.isEmptyValidation && _email.text == '' ? AppLocalizations.of(context)!.enterValidEmail : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -367,7 +367,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Phone Number *',
+                                label: '${AppLocalizations.of(context)!.phoneNumber} *',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -385,7 +385,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                               ],
                                               decoration: InputDecoration(
                                                   counterText: '',
-                                                  hintText: 'Enter phone number',
+                                                  hintText: AppLocalizations.of(context)!.enterPhoneNumber,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -411,7 +411,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _mobile.text == '' ? 'enter valid phone number' : '',
+                                          _employeeBloc.isEmptyValidation && _mobile.text == '' ? AppLocalizations.of(context)!.enterValidPhoneNumber : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -424,7 +424,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                             _employeeBloc.selectedImage == '' ?
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Profile Picture *',
+                                label: '${AppLocalizations.of(context)!.profilePicture} *',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: SizedBox(
                                     height: MediaQuery.sizeOf(context).height * 0.066,
@@ -443,7 +443,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                             children: <Widget>[
                                                               Text(
-                                                                  'Select Image From',
+                                                                  AppLocalizations.of(context)!.selectImageFrom,
                                                                   style: TextStyle(
                                                                       fontWeight: FontWeight.w700,
                                                                       fontSize: 16.00.sp,
@@ -525,7 +525,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                                   ),
                                                   Text(
                                                       _employeeBloc.selectedImage != '' ?
-                                                      'Image Selected' : 'Upload Profile Picture',
+                                                      AppLocalizations.of(context)!.imageSelected : AppLocalizations.of(context)!.profilePicture,
                                                       style: GoogleFonts.inter(
                                                           color: _employeeBloc.selectedImage == '' ? AppColors.blackColor : AppColors.greenColor,
                                                           fontWeight: FontWeight.w500,
@@ -546,7 +546,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Password *',
+                                label: '${AppLocalizations.of(context)!.password} *',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -576,7 +576,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                                                 color: AppColors.eyeIconColor
                                                             )
                                                         ),
-                                                        hintText: 'Enter password',
+                                                        hintText: AppLocalizations.of(context)!.enterPassword,
                                                         hintStyle: GoogleFonts.inter(
                                                             color: AppColors.outlineBorderColor,
                                                             fontWeight: FontWeight.w400,
@@ -611,7 +611,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _password.text == '' ? 'enter password' : '',
+                                          _employeeBloc.isEmptyValidation && _password.text == '' ? AppLocalizations.of(context)!.enterValidPassword : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -623,7 +623,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Confirm Password *',
+                                label: '${AppLocalizations.of(context)!.confirmPassword} *',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -653,7 +653,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                                                 color: AppColors.eyeIconColor
                                                             )
                                                         ),
-                                                        hintText: 'Enter confirm password',
+                                                        hintText: AppLocalizations.of(context)!.enterConfirmPassword,
                                                         hintStyle: GoogleFonts.inter(
                                                             color: AppColors.outlineBorderColor,
                                                             fontWeight: FontWeight.w400,
@@ -692,7 +692,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _confirmPassword.text == '' ? 'enter confirm password' : '',
+                                          _employeeBloc.isEmptyValidation && _confirmPassword.text == '' ? AppLocalizations.of(context)!.enterValidPassword : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -704,7 +704,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Address *',
+                                label: '${AppLocalizations.of(context)!.address} *',
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -717,7 +717,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                               controller: _address,
                                               textInputAction: TextInputAction.done,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter address',
+                                                  hintText: AppLocalizations.of(context)!.enterAddress,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -752,7 +752,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _address.text == '' ? 'enter valid address' : '',
+                                          _employeeBloc.isEmptyValidation && _address.text == '' ? AppLocalizations.of(context)!.enterValidAddress : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -778,7 +778,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                             ),
                                             Expanded(
                                                 child: Text(
-                                                    'Line Sales',
+                                                    AppLocalizations.of(context)!.lineSales,
                                                     style: GoogleFonts.inter(
                                                         color: AppColors.textFieldLabelColor,
                                                         fontWeight: FontWeight.bold,
@@ -802,7 +802,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                             ),
                                             Expanded(
                                                 child: Text(
-                                                    'Counter Sales',
+                                                    AppLocalizations.of(context)!.counterSales,
                                                     style: GoogleFonts.inter(
                                                         color: AppColors.textFieldLabelColor,
                                                         fontWeight: FontWeight.bold,
@@ -835,7 +835,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                     color: AppColors.blackColor
                                 ),
                                 hint: Text(
-                                    'Assign user',
+                                    AppLocalizations.of(context)!.assignUser,
                                     style: TextStyle(
                                         fontWeight: FontWeight.w400,
                                         fontSize: 12.00.sp,
@@ -896,7 +896,7 @@ class _AddEmployeeState extends State<AddEmployee> {
                                       final FetchedSavedUsersState authSuccessData = authState as FetchedSavedUsersState;
 
                                       return LoadingButton(
-                                          title: 'Submit',
+                                          title: AppLocalizations.of(context)!.submit,
                                           btnWidth: MediaQuery.sizeOf(context).width / 1.1,
                                           btnHeight: MediaQuery.sizeOf(context).height * 0.066,
                                           loading: state is RegisteringState ? true : false,
@@ -905,28 +905,28 @@ class _AddEmployeeState extends State<AddEmployee> {
                                             if(FormValidation.isEmpty(_name.text) || FormValidation.isEmpty(_email.text) || FormValidation.isEmpty(_employeeBloc.selectedImage) || FormValidation.isEmpty(_password.text) || FormValidation.isEmpty(_confirmPassword.text) || FormValidation.isEmpty(_empId.text) || FormValidation.isEmpty(_mobile.text) || FormValidation.isEmpty(_address.text)){
 
                                               Utils.toastMessage(
-                                                  message: 'Please fill all fields',
+                                                  message: AppLocalizations.of(context)!.fillAllTheFields,
                                                   bgColor: AppColors.errorBgColor
                                               );
 
                                             }else if(_password.text != _confirmPassword.text){
 
                                               Utils.toastMessage(
-                                                  message: "Passwords didn't match",
+                                                  message: AppLocalizations.of(context)!.passwordsDidNtMatch,
                                                   bgColor: AppColors.errorBgColor
                                               );
 
                                             }else if(FormValidation.isDuplicate(_mobile.text, 10)){
 
                                               Utils.toastMessage(
-                                                  message: 'Enter valid phone number',
+                                                  message: AppLocalizations.of(context)!.enterValidPhoneNumber,
                                                   bgColor: AppColors.errorBgColor
                                               );
 
                                             } else if(_employeeBloc.isShift && _employeeBloc.assignedEmployee == null){
 
                                               Utils.toastMessage(
-                                                  message: 'Assign the employee',
+                                                  message: AppLocalizations.of(context)!.assignTheEmployee,
                                                   bgColor: AppColors.errorBgColor
                                               );
 
@@ -945,8 +945,6 @@ class _AddEmployeeState extends State<AddEmployee> {
                                                   isShift: _employeeBloc.isShift,
                                                   assignedTo: _employeeBloc.isShift ? _employeeBloc.assignedEmployee : authSuccessData.items.email
                                               );
-
-                                              log(data.toJson().toString());
 
                                               _authBloc.add(RegistrationEvent(
                                                   data: data.toJson()

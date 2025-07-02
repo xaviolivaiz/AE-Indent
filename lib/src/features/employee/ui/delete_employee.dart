@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_bloc.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_event.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_state.dart';
@@ -73,7 +74,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
 
     return PopScope(
         canPop: false,
-        onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
+        onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.adminHomeActivity),
         child: Scaffold(
             backgroundColor: AppColors.whiteColor,
             appBar: AppBar(
@@ -81,7 +82,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                     onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
                 ),
                 title: _appbarWidgets.appbarTitle(
-                    title: 'Delete Employee'
+                    title: AppLocalizations.of(context)!.deleteEmployee
                 ),
                 centerTitle: true,
                 forceMaterialTransparency: true
@@ -114,7 +115,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                               'assets/images/ic_search.svg'
                                           )
                                       ),
-                                      hintText: 'Search',
+                                      hintText: AppLocalizations.of(context)!.search,
                                       hintStyle: GoogleFonts.inter(
                                           color: AppColors.outlineBorderColor,
                                           fontWeight: FontWeight.w400,
@@ -123,8 +124,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                       border: outlinedBorder,
                                       enabledBorder: outlinedBorder,
                                       focusedBorder: outlinedBorder
-                                  ),
-                                  onFieldSubmitted: (String val){}
+                                  )
                               )
                           ),
                           SizedBox(
@@ -141,8 +141,8 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                   Navigator.pushNamed(context, RoutesName.employeesActivity);
 
                                   Utils.flushBarMessage(
-                                      title: 'Success',
-                                      message: 'Employee deleted',
+                                      title: AppLocalizations.of(context)!.success,
+                                      message: AppLocalizations.of(context)!.employeeDeleted,
                                       context: context,
                                       bgColor: AppColors.errorBgColor
                                   );
@@ -152,7 +152,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                 if(state is FailureToastState){
 
                                   Utils.flushBarMessage(
-                                      title: 'Error',
+                                      title: AppLocalizations.of(context)!.error,
                                       message: state.message,
                                       context: context,
                                       bgColor: AppColors.errorBgColor
@@ -163,8 +163,8 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                 if(state is DeleteEmployeeErrorState){
 
                                   Utils.flushBarMessage(
-                                      title: 'Error',
-                                      message: 'employee not deleted',
+                                      title: AppLocalizations.of(context)!.error,
+                                      message: AppLocalizations.of(context)!.employeeNotDeleted,
                                       context: context,
                                       bgColor: AppColors.errorBgColor
                                   );
@@ -227,7 +227,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
 
                                                                     return AlertDialog(
                                                                         title: Text(
-                                                                            'Are you sure you want to delete employee?',
+                                                                            '${AppLocalizations.of(context)!.areYouSureYouWantToDeleteEmployee}?',
                                                                             textAlign: TextAlign.center,
                                                                             style: GoogleFonts.inter(
                                                                                 fontWeight: FontWeight.w500,
@@ -238,7 +238,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                             children: <Widget>[
                                                                               LoadingButton(
-                                                                                  title: 'Delete',
+                                                                                  title: AppLocalizations.of(context)!.delete,
                                                                                   btnWidth: MediaQuery.sizeOf(context).width / 3.5,
                                                                                   btnHeight: MediaQuery.sizeOf(context).height * 0.045,
                                                                                   loading: state is DeleteEmployeeLoadingState ? true : false,
@@ -251,7 +251,7 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                                                               ),
                                                                               // Spacer(),
                                                                               LoadingButton(
-                                                                                  title: 'Close',
+                                                                                  title: AppLocalizations.of(context)!.close,
                                                                                   btnWidth: MediaQuery.sizeOf(context).width / 3.5,
                                                                                   btnHeight: MediaQuery.sizeOf(context).height * 0.045,
                                                                                   onPressed: ()=> Navigator.pop(context)
@@ -278,9 +278,9 @@ class _DeleteEmployeeState extends State<DeleteEmployee> {
                                     );
 
                                   case EmployeeErrorState:
-                                    return const Center(
+                                    return Center(
                                         child: Text(
-                                            'something went wrong'
+                                            AppLocalizations.of(context)!.somethingWentWrong
                                         )
                                     );
 

@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -78,7 +79,7 @@ class _AddOutletState extends State<AddOutlet> {
 
     return PopScope(
         canPop: false,
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.outletActivity),
+      onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.outletActivity),
       child: BlocBuilder<AuthBloc,AuthState>(
           bloc: _authBloc,
           buildWhen: (AuthState previous, AuthState current) => current is !AuthActionState,
@@ -102,7 +103,7 @@ class _AddOutletState extends State<AddOutlet> {
                             onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
                         ),
                         title: _appbarWidgets.appbarTitle(
-                            title: 'Add Outlet'
+                            title: AppLocalizations.of(context)!.addOutlet
                         ),
                         centerTitle: true,
                         forceMaterialTransparency: true
@@ -122,7 +123,7 @@ class _AddOutletState extends State<AddOutlet> {
                                       context: context,
                                       textColor: AppColors.blackColor,
                                       textWeight: FontWeight.w500,
-                                      label: 'Store Name',
+                                      label: AppLocalizations.of(context)!.storeName,
                                       height: MediaQuery.sizeOf(context).height * 0.15,
                                       child: SizedBox(
                                           height: MediaQuery.sizeOf(context).height * 0.066,
@@ -132,7 +133,7 @@ class _AddOutletState extends State<AddOutlet> {
                                               controller: _storeName,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter Here',
+                                                  hintText: AppLocalizations.of(context)!.enterHere,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.blackColor.withOpacity(0.5),
                                                       fontWeight: FontWeight.w400,
@@ -142,7 +143,6 @@ class _AddOutletState extends State<AddOutlet> {
                                                   enabledBorder: outlinedBorder,
                                                   focusedBorder: outlinedBorder
                                               ),
-                                              // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                               onFieldSubmitted: (String val){
 
                                                 Utils.fieldFocusChange(
@@ -159,7 +159,7 @@ class _AddOutletState extends State<AddOutlet> {
                                       context: context,
                                       textColor: AppColors.blackColor,
                                       textWeight: FontWeight.w500,
-                                      label: 'Store ID',
+                                      label: AppLocalizations.of(context)!.storeID,
                                       height: MediaQuery.sizeOf(context).height * 0.15,
                                       child: SizedBox(
                                           height: MediaQuery.sizeOf(context).height * 0.066,
@@ -169,7 +169,7 @@ class _AddOutletState extends State<AddOutlet> {
                                               controller: _storeId,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter Here',
+                                                  hintText: AppLocalizations.of(context)!.enterHere,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.blackColor.withOpacity(0.5),
                                                       fontWeight: FontWeight.w400,
@@ -179,7 +179,6 @@ class _AddOutletState extends State<AddOutlet> {
                                                   enabledBorder: outlinedBorder,
                                                   focusedBorder: outlinedBorder
                                               ),
-                                              // onChanged: (String val) => val.isEmpty ? value.setIsMobileLoginEmpty(true) : value.setIsMobileLoginEmpty(false),
                                               onFieldSubmitted: (String val){
 
                                                 Utils.fieldFocusChange(
@@ -196,7 +195,7 @@ class _AddOutletState extends State<AddOutlet> {
                                       context: context,
                                       textColor: AppColors.blackColor,
                                       textWeight: FontWeight.w500,
-                                      label: 'Location',
+                                      label: AppLocalizations.of(context)!.location,
                                       height: MediaQuery.sizeOf(context).height * 0.15,
                                       child: SizedBox(
                                           height: MediaQuery.sizeOf(context).height * 0.066,
@@ -206,7 +205,7 @@ class _AddOutletState extends State<AddOutlet> {
                                               controller: _location,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter Here',
+                                                  hintText: AppLocalizations.of(context)!.enterHere,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.blackColor.withOpacity(0.5),
                                                       fontWeight: FontWeight.w400,
@@ -232,7 +231,7 @@ class _AddOutletState extends State<AddOutlet> {
                                       context: context,
                                       textColor: AppColors.blackColor,
                                       textWeight: FontWeight.w500,
-                                      label: 'Phone Number',
+                                      label: AppLocalizations.of(context)!.phoneNumber,
                                       height: MediaQuery.sizeOf(context).height * 0.15,
                                       child: SizedBox(
                                           height: MediaQuery.sizeOf(context).height * 0.066,
@@ -242,7 +241,7 @@ class _AddOutletState extends State<AddOutlet> {
                                               controller: _phone,
                                               textInputAction: TextInputAction.done,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter Here',
+                                                  hintText: AppLocalizations.of(context)!.enterHere,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.blackColor.withOpacity(0.5),
                                                       fontWeight: FontWeight.w400,
@@ -276,8 +275,8 @@ class _AddOutletState extends State<AddOutlet> {
                               if(state is FailureToastState){
 
                                 Utils.flushBarMessage(
-                                    title: 'Error',
-                                    message: 'Outlet not created',
+                                    title: AppLocalizations.of(context)!.error,
+                                    message: AppLocalizations.of(context)!.outletNotCreated,
                                     context: context,
                                     bgColor: AppColors.errorBgColor
                                 );
@@ -289,7 +288,7 @@ class _AddOutletState extends State<AddOutlet> {
 
                               return LoadingButton(
                                   loading: state is AddOutletLoadingState ? true : false,
-                                  title: 'Submit',
+                                  title: AppLocalizations.of(context)!.submit,
                                   btnWidth: MediaQuery.sizeOf(context).width / 1.2,
                                   btnHeight: MediaQuery.sizeOf(context).height * 0.07,
                                   onPressed: (){
@@ -297,7 +296,7 @@ class _AddOutletState extends State<AddOutlet> {
                                     if(FormValidation.isEmpty(_storeId.text) || FormValidation.isEmpty(_storeName.text) || FormValidation.isEmpty(_phone.text) || FormValidation.isEmpty(_location.text)){
 
                                       Utils.toastMessage(
-                                          message: 'Please fill all fields',
+                                          message: AppLocalizations.of(context)!.fillAllTheFields,
                                           bgColor: AppColors.errorBgColor
                                       );
 

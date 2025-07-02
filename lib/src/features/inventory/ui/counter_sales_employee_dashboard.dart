@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_bloc.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_event.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_state.dart';
@@ -22,32 +23,33 @@ class CounterSalesEmployeeDashboard extends StatefulWidget {
 
 class _CounterSalesEmployeeDashboardState extends State<CounterSalesEmployeeDashboard> {
 
-  final List<Map<String,String>> _widgetData = <Map<String, String>>[
-    <String, String>{
-      'image' : 'cash_in_hand.png',
-      'name' : 'Cash in hand',
-      'navigation' : RoutesName.counterSalesEmployeeCashInHandActivity
-    },
-    <String, String>{
-      'image' : 'outstanding_balance.png',
-      'name' : 'OutStanding balance',
-      'navigation' : RoutesName.counterSalesEmployeeOutstandingBalanceActivity
-    },
-    <String, String>{
-      'image' : 'update_product.png',
-      'name' : 'Load',
-      'navigation' : RoutesName.loadDateActivity
-    },
-    <String, String>{
-      'image' : 'remaining_product.png',
-      'name' : 'Remaining Products',
-      'navigation' : RoutesName.remainingProductActivity
-    }
-  ];
   final InventoryBloc _inventoryBloc = InventoryBloc();
 
   @override
   Widget build(BuildContext context) {
+
+    final List<Map<String,String>> widgetData = <Map<String, String>>[
+      <String, String>{
+        'image' : 'cash_in_hand.png',
+        'name' : AppLocalizations.of(context)!.cashInHand,
+        'navigation' : RoutesName.counterSalesEmployeeCashInHandActivity
+      },
+      <String, String>{
+        'image' : 'outstanding_balance.png',
+        'name' : AppLocalizations.of(context)!.outStandingBalance,
+        'navigation' : RoutesName.counterSalesEmployeeOutstandingBalanceActivity
+      },
+      <String, String>{
+        'image' : 'update_product.png',
+        'name' : AppLocalizations.of(context)!.load,
+        'navigation' : RoutesName.loadDateActivity
+      },
+      <String, String>{
+        'image' : 'remaining_product.png',
+        'name' : AppLocalizations.of(context)!.remainingProducts,
+        'navigation' : RoutesName.remainingProductActivity
+      }
+    ];
 
     return PopScope(
         canPop: false,
@@ -96,11 +98,11 @@ class _CounterSalesEmployeeDashboardState extends State<CounterSalesEmployeeDash
 
                     if(_inventoryBloc.selectedCounterSalesEmployeeDashboardIndex == 2 || _inventoryBloc.selectedCounterSalesEmployeeDashboardIndex == 3){
 
-                      Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedCounterSalesEmployeeDashboardIndex]['navigation'].toString(), arguments: <String>[widget.data.empId.toString(), widget.data.assignedTo.toString()]);
+                      Navigator.pushNamed(context, widgetData[_inventoryBloc.selectedCounterSalesEmployeeDashboardIndex]['navigation'].toString(), arguments: <String>[widget.data.empId.toString(), widget.data.assignedTo.toString()]);
 
                     }else{
 
-                      Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedCounterSalesEmployeeDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
+                      Navigator.pushNamed(context, widgetData[_inventoryBloc.selectedCounterSalesEmployeeDashboardIndex]['navigation'].toString(), arguments: widget.data.empId.toString());
 
                     }
 
@@ -114,7 +116,7 @@ class _CounterSalesEmployeeDashboardState extends State<CounterSalesEmployeeDash
                           vertical: MediaQuery.sizeOf(context).height * 0.03,
                           horizontal: MediaQuery.sizeOf(context).width * 0.03
                       ),
-                      itemCount: _widgetData.length,
+                      itemCount: widgetData.length,
                       itemBuilder: (BuildContext context, int index){
 
                         return GestureDetector(
@@ -151,11 +153,11 @@ class _CounterSalesEmployeeDashboardState extends State<CounterSalesEmployeeDash
                                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                                     children: <Widget>[
                                       Image.asset(
-                                          'assets/images/${_widgetData[index]['image']}',
+                                          'assets/images/${widgetData[index]['image']}',
                                           height: MediaQuery.sizeOf(context).height * 0.088
                                       ),
                                       Text(
-                                          _widgetData[index]['name'].toString(),
+                                          widgetData[index]['name'].toString(),
                                           style: _inventoryBloc.selectedCounterSalesEmployeeDashboardIndex == index ?
                                           GoogleFonts.inter(
                                               fontSize: 13.sp,

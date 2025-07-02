@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -104,8 +105,8 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
               if(state is LoadFailureToastState){
 
                 Utils.flushBarMessage(
-                    title: 'Error',
-                    message: 'Product not added',
+                    title: AppLocalizations.of(context)!.error,
+                    message: AppLocalizations.of(context)!.productNotAdded,
                     context: context,
                     bgColor: AppColors.errorBgColor
                 );
@@ -122,7 +123,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                           onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
                       ),
                       title: _appbarWidgets.appbarTitle(
-                          title: 'Load'
+                          title: AppLocalizations.of(context)!.load
                       ),
                       centerTitle: true,
                       forceMaterialTransparency: true
@@ -140,7 +141,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                     height: MediaQuery.sizeOf(context).height * 0.03
                                 ),
                                 Text(
-                                    'Counter Sales',
+                                    AppLocalizations.of(context)!.counterSales,
                                     style: GoogleFonts.inter(
                                         fontSize: 26.sp,
                                         fontWeight: FontWeight.w700,
@@ -166,7 +167,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                     'assets/images/ic_search.svg'
                                                 )
                                             ),
-                                            hintText: 'Search',
+                                            hintText: AppLocalizations.of(context)!.search,
                                             hintStyle: GoogleFonts.inter(
                                                 color: AppColors.outlineBorderColor,
                                                 fontWeight: FontWeight.w400,
@@ -304,9 +305,9 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                           );
 
                                         case ProductErrorState:
-                                          return const Center(
+                                          return Center(
                                               child: Text(
-                                                  'something went wrong'
+                                                  AppLocalizations.of(context)!.somethingWentWrong
                                               )
                                           );
 
@@ -343,7 +344,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                 shadowColor: AppColors.whiteColor,
                                 elevation: 0,
                                 child: LoadingButton(
-                                    title: 'Update',
+                                    title: AppLocalizations.of(context)!.update,
                                     btnWidth: double.infinity,
                                     loading: state is AddLoadProductLoadingState ? true : false,
                                     onPressed: (){
@@ -382,7 +383,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                                   decoration: InputDecoration(
                                                                       filled: true,
                                                                       fillColor: AppColors.outletBgColor,
-                                                                      hintText: 'Enter your password',
+                                                                      hintText: AppLocalizations.of(context)!.enterPassword,
                                                                       hintStyle: GoogleFonts.inter(
                                                                           color: AppColors.blackColor.withOpacity(0.5),
                                                                           fontWeight: FontWeight.w400,
@@ -419,7 +420,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                               )
                                                           ),
                                                           LoadingButton(
-                                                              title: 'Update',
+                                                              title: AppLocalizations.of(context)!.update,
                                                               loading: state is AddStockLoadingState ? true : false,
                                                               onPressed: state is AddStockLoadingState ? (){} :
                                                                   (){
@@ -429,7 +430,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                                   if(_productBloc.selectedProductIds.isEmpty){
 
                                                                     Utils.toastMessage(
-                                                                        message: 'Pick atleast one product',
+                                                                        message: AppLocalizations.of(context)!.pickAtLeastOneProduct,
                                                                         bgColor: AppColors.errorBgColor
                                                                     );
 
@@ -440,7 +441,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                                       if(_productBloc.selectedProductIds.contains(successState.items.data![i].id!.toInt())){
 
                                                                         final Map<String,dynamic> data = AddStockModel(
-                                                                            id: successState.items.data![i].id,
+                                                                            productId: successState.items.data![i].id,
                                                                             imageUrl: successState.items.data![i].image,
                                                                             productPrice: successState.items.data![i].price,
                                                                             productDetails: successState.items.data![i].details,
@@ -466,7 +467,7 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                                                                 }else{
 
                                                                   Utils.toastMessage(
-                                                                      message: 'Wrong Password',
+                                                                      message: AppLocalizations.of(context)!.wrongPassword,
                                                                       bgColor: AppColors.errorBgColor
                                                                   );
 
@@ -489,9 +490,9 @@ class _AddCounterLoadState extends State<AddCounterLoad> {
                             );
 
                           case ProductErrorState:
-                            return const Center(
+                            return Center(
                                 child: Text(
-                                    'something went wrong'
+                                    AppLocalizations.of(context)!.somethingWentWrong
                                 )
                             );
 

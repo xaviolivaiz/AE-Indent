@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
@@ -89,7 +90,7 @@ class _CounterBillingOutletsState extends State<CounterBillingOutlets> {
                     onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeDashboardActivity)
                 ),
                 title: _appbarWidgets.appbarTitle(
-                    title: 'Select store'
+                    title: AppLocalizations.of(context)!.selectStore
                 ),
                 centerTitle: true,
                 forceMaterialTransparency: true
@@ -115,7 +116,7 @@ class _CounterBillingOutletsState extends State<CounterBillingOutlets> {
                                       'assets/images/ic_search.svg'
                                   )
                               ),
-                              hintText: 'Search Product Name',
+                              hintText: AppLocalizations.of(context)!.search,
                               hintStyle: GoogleFonts.inter(
                                   color: AppColors.outlineBorderColor,
                                   fontWeight: FontWeight.w400,
@@ -124,8 +125,7 @@ class _CounterBillingOutletsState extends State<CounterBillingOutlets> {
                               border: outlinedBorder,
                               enabledBorder: outlinedBorder,
                               focusedBorder: outlinedBorder
-                          ),
-                          onFieldSubmitted: (String val){}
+                          )
                       ),
                       BlocConsumer<OutletBloc,OutletState>(
                           bloc: _outletBloc,
@@ -136,7 +136,7 @@ class _CounterBillingOutletsState extends State<CounterBillingOutlets> {
                             if(state is FailureToastState){
 
                               Utils.flushBarMessage(
-                                  title: 'Error',
+                                  title: AppLocalizations.of(context)!.error,
                                   message: state.message,
                                   context: context,
                                   bgColor: AppColors.errorBgColor
@@ -224,9 +224,9 @@ class _CounterBillingOutletsState extends State<CounterBillingOutlets> {
                                 );
 
                               case OutletErrorState:
-                                return const Center(
+                                return Center(
                                     child: Text(
-                                        'something went wrong'
+                                        AppLocalizations.of(context)!.somethingWentWrong
                                     )
                                 );
 

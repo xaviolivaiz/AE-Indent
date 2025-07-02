@@ -1,6 +1,6 @@
 class AddStockModel {
 
-  int? id;
+  int? productId;
   String? imageUrl;
   String? productName;
   String? productPrice;
@@ -11,7 +11,7 @@ class AddStockModel {
   String? ownerId;
 
   AddStockModel(
-      {this.id,
+      {this.productId,
         this.imageUrl,
         this.productName,
         this.productPrice,
@@ -24,7 +24,7 @@ class AddStockModel {
 
   AddStockModel.fromJson(Map<String, dynamic> json) {
 
-    id = json['product_id'];
+    productId = json['product_id'];
     imageUrl = json['image_url'];
     productName = json['product_name'];
     productPrice = json['product_price'];
@@ -39,7 +39,7 @@ class AddStockModel {
   Map<String, dynamic> toJson() {
 
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['product_id'] = id;
+    data['product_id'] = productId;
     data['image_url'] = imageUrl;
     data['product_name'] = productName;
     data['product_price'] = productPrice;

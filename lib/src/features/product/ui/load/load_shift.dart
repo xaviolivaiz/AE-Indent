@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -25,7 +26,7 @@ class LoadShift extends StatelessWidget {
               onPressed: ()=> Navigator.pop(context)
           ),
           title: appbarWidgets.appbarTitle(
-              title: 'Load'
+              title: AppLocalizations.of(context)!.load
           ),
           centerTitle: true,
           forceMaterialTransparency: true
@@ -43,7 +44,7 @@ class LoadShift extends StatelessWidget {
             ),
             tileColor: AppColors.primaryColor,
             title: Text(
-                'Shift 1',
+                '${AppLocalizations.of(context)!.shift} 1',
                 style: GoogleFonts.inter(
                     color: AppColors.whiteColor,
                     fontWeight: FontWeight.w400,
@@ -65,7 +66,7 @@ class LoadShift extends StatelessWidget {
               ),
               tileColor: AppColors.primaryColor,
               title: Text(
-                  'Shift 2',
+                  '${AppLocalizations.of(context)!.shift} 2',
                   style: GoogleFonts.inter(
                       color: AppColors.whiteColor,
                       fontWeight: FontWeight.w400,

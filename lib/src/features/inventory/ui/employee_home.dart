@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -23,28 +24,6 @@ class EmployeeHome extends StatefulWidget {
 
 class _EmployeeHomeState extends State<EmployeeHome> {
 
-  final List<Map<String,String>> _widgetData = <Map<String, String>>[
-    <String, String>{
-      'image' : 'outstanding_balance.png',
-      'name' : 'Cash in hand',
-      'navigation' : RoutesName.employeeCashInHandActivity
-    },
-    <String, String>{
-      'image' : 'cash_in_hand.png',
-      'name' : 'Billing',
-      'navigation' : RoutesName.billingSelectionActivity
-    },
-    <String, String>{
-      'image' : 'sales.png',
-      'name' : 'OutStanding balance',
-      'navigation' : RoutesName.employeeOutstandingBalanceActivity
-    },
-    <String, String>{
-      'image' : 'remaining_product.png',
-      'name' : 'Purchased products',
-      'navigation' : RoutesName.purchasedOutletsActivity
-    }
-  ];
   final AuthBloc _authBloc = AuthBloc();
   final InventoryBloc _inventoryBloc = InventoryBloc();
 
@@ -59,6 +38,29 @@ class _EmployeeHomeState extends State<EmployeeHome> {
 
   @override
   Widget build(BuildContext context) {
+
+    final List<Map<String,String>> widgetData = <Map<String, String>>[
+      <String, String>{
+        'image' : 'outstanding_balance.png',
+        'name' : AppLocalizations.of(context)!.cashInHand,
+        'navigation' : RoutesName.employeeCashInHandActivity
+      },
+      <String, String>{
+        'image' : 'cash_in_hand.png',
+        'name' : AppLocalizations.of(context)!.billing,
+        'navigation' : RoutesName.billingSelectionActivity
+      },
+      <String, String>{
+        'image' : 'sales.png',
+        'name' : AppLocalizations.of(context)!.outStandingBalance,
+        'navigation' : RoutesName.employeeOutstandingBalanceActivity
+      },
+      <String, String>{
+        'image' : 'remaining_product.png',
+        'name' : AppLocalizations.of(context)!.purchasedProducts,
+        'navigation' : RoutesName.purchasedOutletsActivity
+      }
+    ];
 
     return PopScope(
         canPop: false,
@@ -112,7 +114,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
                             )
                         ),
                         title: Text(
-                            'Hi, ${successData.items.name} 👋',
+                            '${AppLocalizations.of(context)!.hi}, ${successData.items.name} 👋',
                             style: TextStyle(
                                 fontSize: 16.sp,
                                 fontFamily: CustomFonts.airbnbCerealWBk,
@@ -146,7 +148,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
 
                           if(state is SelectedEmployeeDashboardIndexState){
 
-                            Navigator.pushNamed(context, _widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
+                            Navigator.pushNamed(context, widgetData[_inventoryBloc.selectedEmployeeDashboardIndex]['navigation'].toString(), arguments: successData.items.empId.toString());
 
                           }
 
@@ -158,7 +160,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
                                   vertical: MediaQuery.sizeOf(context).height * 0.03,
                                   horizontal: MediaQuery.sizeOf(context).width * 0.03
                               ),
-                              itemCount: _widgetData.length,
+                              itemCount: widgetData.length,
                               itemBuilder: (BuildContext context, int index){
 
                                 return GestureDetector(
@@ -194,11 +196,11 @@ class _EmployeeHomeState extends State<EmployeeHome> {
                                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                                             children: <Widget>[
                                               Image.asset(
-                                                  'assets/images/${_widgetData[index]['image']}',
+                                                  'assets/images/${widgetData[index]['image']}',
                                                   height: MediaQuery.sizeOf(context).height * 0.088
                                               ),
                                               Text(
-                                                  _widgetData[index]['name'].toString(),
+                                                  widgetData[index]['name'].toString(),
                                                   style: _inventoryBloc.selectedEmployeeDashboardIndex == index ?
                                                   GoogleFonts.inter(
                                                       fontSize: 13.sp,

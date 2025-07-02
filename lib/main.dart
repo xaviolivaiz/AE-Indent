@@ -2,6 +2,8 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:ae_indent/firebase_options.dart';
+import 'package:ae_indent/l10n/app_localization.dart';
+import 'package:ae_indent/l10n/l10n.dart';
 import 'package:ae_indent/src/res/data_urls/local_keys.dart';
 import 'package:ae_indent/src/utils/routes/routes.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -59,14 +61,14 @@ class MyApp extends StatelessWidget {
 
     return ConnectivityAppWrapper(
       app: MaterialApp(
+          supportedLocales: L10n.all,
+          locale: const Locale('en'),
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
-            MonthYearPickerLocalizations.delegate,
-          ],
-          supportedLocales: const <Locale>[
-            Locale('en')
+            MonthYearPickerLocalizations.delegate
           ],
           debugShowCheckedModeBanner: false,
           onGenerateRoute: Routes.generateRouteSettings,
@@ -76,7 +78,7 @@ class MyApp extends StatelessWidget {
             return ConnectivityWidgetWrapper(
                 disableInteraction: true,
                 height: 55,
-                message: 'No internet connection',
+                message: AppLocalizations.of(context)?.noInternetConnection ?? 'No internet connection',
                 child: widget!
             );
 

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_bloc.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_event.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_state.dart';
@@ -10,7 +11,6 @@ import 'package:ae_indent/src/res/components/appbar_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/auth_widgets.dart';
 import 'package:ae_indent/src/res/components/auth/form_validation.dart';
 import 'package:ae_indent/src/res/components/loading_button.dart';
-import 'package:ae_indent/src/res/data_urls/api_urls.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
 import 'package:ae_indent/src/utils/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -149,8 +149,8 @@ class _EditEmployeeState extends State<EditEmployee> {
             Navigator.pushNamed(context, RoutesName.employeesActivity);
 
             Utils.flushBarMessage(
-                title: 'Success',
-                message: 'Employee data modified',
+                title: AppLocalizations.of(context)!.success,
+                message: AppLocalizations.of(context)!.employeeDataModified,
                 context: context,
                 bgColor: AppColors.errorBgColor
             );
@@ -160,7 +160,7 @@ class _EditEmployeeState extends State<EditEmployee> {
           if(state is FailureToastState){
 
             Utils.flushBarMessage(
-                title: 'Error',
+                title: AppLocalizations.of(context)!.error,
                 message: state.message,
                 bgColor: AppColors.errorBgColor,
                 context: context
@@ -177,7 +177,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                       onPressed: ()=> Navigator.pop(context)
                   ),
                   title: _appbarWidgets.appbarTitle(
-                      title: 'Update Employee'
+                      title: AppLocalizations.of(context)!.updateEmployee
                   ),
                   centerTitle: true,
                   forceMaterialTransparency: true
@@ -195,7 +195,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Name',
+                                label: AppLocalizations.of(context)!.name,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,7 +208,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                               controller: _name,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter name',
+                                                  hintText: AppLocalizations.of(context)!.enterName,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -243,7 +243,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _name.text == '' ? 'enter valid name' : '',
+                                          _employeeBloc.isEmptyValidation && _name.text == '' ? AppLocalizations.of(context)!.enterValidName : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -255,7 +255,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Employee Id',
+                                label: AppLocalizations.of(context)!.employeeId,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -269,7 +269,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                               controller: _empId,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter id',
+                                                  hintText: AppLocalizations.of(context)!.enterId,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -304,7 +304,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _empId.text == '' ? 'enter valid employee id' : '',
+                                          _employeeBloc.isEmptyValidation && _empId.text == '' ? AppLocalizations.of(context)!.enterValidEmployeeId : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -316,7 +316,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'E-mail',
+                                label: AppLocalizations.of(context)!.email,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -329,7 +329,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                               controller: _email,
                                               textInputAction: TextInputAction.next,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter email',
+                                                  hintText: AppLocalizations.of(context)!.enterEmail,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -364,7 +364,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _email.text == '' ? 'enter valid email' : '',
+                                          _employeeBloc.isEmptyValidation && _email.text == '' ? AppLocalizations.of(context)!.enterValidEmail : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -376,7 +376,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Phone Number',
+                                label: AppLocalizations.of(context)!.phoneNumber,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -394,7 +394,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                               ],
                                               decoration: InputDecoration(
                                                   counterText: '',
-                                                  hintText: 'Enter phone number',
+                                                  hintText: AppLocalizations.of(context)!.enterPhoneNumber,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -420,7 +420,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _mobile.text == '' ? 'enter valid phone number' : '',
+                                          _employeeBloc.isEmptyValidation && _mobile.text == '' ? AppLocalizations.of(context)!.enterValidPhoneNumber : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -432,7 +432,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Profile Picture',
+                                label: AppLocalizations.of(context)!.profilePicture,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: SizedBox(
                                     height: MediaQuery.sizeOf(context).height * 0.066,
@@ -451,7 +451,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                             children: <Widget>[
                                                               Text(
-                                                                  'Select Image From',
+                                                                  AppLocalizations.of(context)!.selectImageFrom,
                                                                   style: TextStyle(
                                                                       fontWeight: FontWeight.w700,
                                                                       fontSize: 16.00.sp,
@@ -545,7 +545,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                   ),
                                                   Text(
                                                       _employeeBloc.isEmptyValidation && _employeeBloc.selectedImage != '' ?
-                                                      'Image Selected' : 'Change Profile Picture',
+                                                      AppLocalizations.of(context)!.imageSelected : AppLocalizations.of(context)!.uploadProfilePicture,
                                                       style: GoogleFonts.inter(
                                                           color: _employeeBloc.selectedImage == '' ? AppColors.blackColor : AppColors.greenColor,
                                                           fontWeight: FontWeight.w500,
@@ -573,7 +573,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Password',
+                                label: AppLocalizations.of(context)!.password,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -603,7 +603,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                                 color: AppColors.eyeIconColor
                                                             )
                                                         ),
-                                                        hintText: 'Enter password',
+                                                        hintText: AppLocalizations.of(context)!.password,
                                                         hintStyle: GoogleFonts.inter(
                                                             color: AppColors.outlineBorderColor,
                                                             fontWeight: FontWeight.w400,
@@ -638,7 +638,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _password.text != '' ? 'enter password' : '',
+                                          _employeeBloc.isEmptyValidation && _password.text != '' ? AppLocalizations.of(context)!.enterValidPassword : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -650,7 +650,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Confirm Password',
+                                label: AppLocalizations.of(context)!.confirmPassword,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -680,7 +680,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                                                 color: AppColors.eyeIconColor
                                                             )
                                                         ),
-                                                        hintText: 'Enter confirm password',
+                                                        hintText: AppLocalizations.of(context)!.enterConfirmPassword,
                                                         hintStyle: GoogleFonts.inter(
                                                             color: AppColors.outlineBorderColor,
                                                             fontWeight: FontWeight.w400,
@@ -719,7 +719,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _confirmPassword.text != '' ? 'enter confirm password' : '',
+                                          _employeeBloc.isEmptyValidation && _confirmPassword.text != '' ? AppLocalizations.of(context)!.enterValidPassword : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -731,7 +731,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Address',
+                                label: AppLocalizations.of(context)!.address,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -744,7 +744,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                               controller: _address,
                                               textInputAction: TextInputAction.done,
                                               decoration: InputDecoration(
-                                                  hintText: 'Enter address',
+                                                  hintText: AppLocalizations.of(context)!.enterAddress,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -779,7 +779,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                           )
                                       ),
                                       Text(
-                                          _employeeBloc.isEmptyValidation && _address.text == '' ? 'enter valid address' : '',
+                                          _employeeBloc.isEmptyValidation && _address.text == '' ? AppLocalizations.of(context)!.enterValidAddress : '',
                                           style: GoogleFonts.inter(
                                               fontSize: 10.sp,
                                               fontWeight: FontWeight.bold,
@@ -793,7 +793,7 @@ class _EditEmployeeState extends State<EditEmployee> {
                                 height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             LoadingButton(
-                                title: 'Update',
+                                title: AppLocalizations.of(context)!.update,
                                 btnWidth: MediaQuery.sizeOf(context).width / 1.1,
                                 btnHeight: MediaQuery.sizeOf(context).height * 0.066,
                                 loading: state is UpdateEmployeeLoadingState ? true : false,
@@ -802,21 +802,21 @@ class _EditEmployeeState extends State<EditEmployee> {
                                   if(FormValidation.isEmpty(_name.text) || FormValidation.isEmpty(_email.text) || FormValidation.isEmpty(_password.text) || FormValidation.isEmpty(_confirmPassword.text) || FormValidation.isEmpty(_empId.text) || FormValidation.isEmpty(_mobile.text) || FormValidation.isEmpty(_address.text)){
 
                                     Utils.toastMessage(
-                                        message: 'Please fill all fields',
+                                        message: AppLocalizations.of(context)!.fillAllTheFields,
                                         bgColor: AppColors.errorBgColor
                                     );
 
                                   }else if(_password.text != _confirmPassword.text){
 
                                     Utils.toastMessage(
-                                        message: "Passwords didn't match",
+                                        message: AppLocalizations.of(context)!.passwordsDidNtMatch,
                                         bgColor: AppColors.errorBgColor
                                     );
 
                                   }else if(FormValidation.isDuplicate(_mobile.text, 10)){
 
                                     Utils.toastMessage(
-                                        message: 'Enter valid phone number',
+                                        message: AppLocalizations.of(context)!.enterValidPhoneNumber,
                                         bgColor: AppColors.errorBgColor
                                     );
 

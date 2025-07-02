@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_event.dart';
 import 'package:ae_indent/src/features/product/bloc/remaining_products_state.dart';
@@ -84,7 +85,7 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
                     onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
                 ),
                 title: _appbarWidgets.appbarTitle(
-                    title: 'Remaining Product'
+                    title: AppLocalizations.of(context)!.remainingProducts
                 ),
                 centerTitle: true
             ),
@@ -115,7 +116,7 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
                                           'assets/images/ic_search.svg'
                                       )
                                   ),
-                                  hintText: 'Search',
+                                  hintText: AppLocalizations.of(context)!.search,
                                   hintStyle: GoogleFonts.inter(
                                       color: AppColors.outlineBorderColor,
                                       fontWeight: FontWeight.w400,
@@ -225,7 +226,7 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
                                                       width: MediaQuery.sizeOf(context).width * 0.25,
                                                       height: MediaQuery.sizeOf(context).height * 0.04,
                                                       child: Text(
-                                                          'Remaining ${listValue.maxQuantity}',
+                                                          '${AppLocalizations.of(context)!.remaining} ${listValue.maxQuantity}',
                                                           style: GoogleFonts.inter(
                                                               fontSize: 11.sp,
                                                               fontWeight: FontWeight.w500,
@@ -241,9 +242,9 @@ class _CounterRemainingProductsState extends State<CounterRemainingProducts> {
                                 );
 
                               case RemainingStocksErrorState:
-                                return const Center(
+                                return Center(
                                     child: Text(
-                                        'something went wrong'
+                                        AppLocalizations.of(context)!.somethingWentWrong
                                     )
                                 );
 

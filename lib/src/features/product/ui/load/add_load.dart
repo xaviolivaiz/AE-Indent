@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -116,8 +117,8 @@ class _AddLoadState extends State<AddLoad> {
           if(state is LoadFailureToastState){
 
             Utils.flushBarMessage(
-                title: 'Error',
-                message: 'Product not added',
+                title: AppLocalizations.of(context)!.error,
+                message: AppLocalizations.of(context)!.productNotAdded,
                 context: context,
                 bgColor: AppColors.errorBgColor
             );
@@ -134,7 +135,7 @@ class _AddLoadState extends State<AddLoad> {
                     onPressed: ()=> Navigator.pop(context)
                   ),
                   title: _appbarWidgets.appbarTitle(
-                      title: 'Load'
+                      title: AppLocalizations.of(context)!.load
                   ),
                   centerTitle: true,
                   forceMaterialTransparency: true
@@ -156,7 +157,7 @@ class _AddLoadState extends State<AddLoad> {
                             children: <Widget>[
                               Text(
                                   widget.shift == '3' ?
-                                  'Counter Sales' : 'Shift ${widget.shift}',
+                                  AppLocalizations.of(context)!.counterSales : '${AppLocalizations.of(context)!.shift} ${widget.shift}',
                                   style: GoogleFonts.inter(
                                       fontSize: 26.sp,
                                       fontWeight: FontWeight.w700,
@@ -192,7 +193,7 @@ class _AddLoadState extends State<AddLoad> {
                                             'assets/images/ic_search.svg'
                                         )
                                       ),
-                                      hintText: 'Search',
+                                      hintText: AppLocalizations.of(context)!.search,
                                       hintStyle: GoogleFonts.inter(
                                           color: AppColors.outlineBorderColor,
                                           fontWeight: FontWeight.w400,
@@ -333,9 +334,9 @@ class _AddLoadState extends State<AddLoad> {
                                     );
 
                                   case EmployeeStocksErrorState:
-                                    return const Center(
+                                    return Center(
                                         child: Text(
-                                            'something went wrong'
+                                            AppLocalizations.of(context)!.somethingWentWrong
                                         )
                                     );
 
@@ -372,7 +373,7 @@ class _AddLoadState extends State<AddLoad> {
                           shadowColor: AppColors.whiteColor,
                           elevation: 0,
                           child: LoadingButton(
-                              title: 'Update',
+                              title: AppLocalizations.of(context)!.update,
                               btnWidth: double.infinity,
                               loading: state is AddLoadProductLoadingState ? true : false,
                               onPressed: (){
@@ -411,7 +412,7 @@ class _AddLoadState extends State<AddLoad> {
                                                             decoration: InputDecoration(
                                                                 filled: true,
                                                                 fillColor: AppColors.outletBgColor,
-                                                                hintText: 'Enter your password',
+                                                                hintText: AppLocalizations.of(context)!.enterPassword,
                                                                 hintStyle: GoogleFonts.inter(
                                                                     color: AppColors.blackColor.withOpacity(0.5),
                                                                     fontWeight: FontWeight.w400,
@@ -448,7 +449,7 @@ class _AddLoadState extends State<AddLoad> {
                                                         )
                                                     ),
                                                     LoadingButton(
-                                                        title: 'Update',
+                                                        title: AppLocalizations.of(context)!.update,
                                                         loading: state is AddLoadProductLoadingState ? true : false,
                                                         onPressed: state is AddLoadProductLoadingState ? (){} :
                                                             (){
@@ -458,7 +459,7 @@ class _AddLoadState extends State<AddLoad> {
                                                             if(_productBloc.selectedLoadProductIds.isEmpty){
 
                                                               Utils.toastMessage(
-                                                                  message: 'Pick atleast one product',
+                                                                  message: AppLocalizations.of(context)!.pickAtLeastOneProduct,
                                                                   bgColor: AppColors.errorBgColor
                                                               );
 
@@ -498,7 +499,7 @@ class _AddLoadState extends State<AddLoad> {
                                                           }else{
 
                                                             Utils.toastMessage(
-                                                                message: 'Wrong Password',
+                                                                message: AppLocalizations.of(context)!.wrongPassword,
                                                                 bgColor: AppColors.errorBgColor
                                                             );
 
@@ -521,9 +522,9 @@ class _AddLoadState extends State<AddLoad> {
                       );
 
                     case EmployeeStocksErrorState:
-                      return const Center(
+                      return Center(
                           child: Text(
-                              'something went wrong'
+                              AppLocalizations.of(context)!.somethingWentWrong
                           )
                       );
 

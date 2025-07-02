@@ -1,0 +1,510 @@
+{
+  "welcome": "Hi, Welcome Back! 👋",
+  "@welcome": {
+    "description" : "Hi, Welcome Back! 👋"
+  },
+    "signInToContinue": "Please Sign in to continue",
+    "@signInToContinue": {
+      "description" : "Please Sign in to continue"
+    },
+  "email": "E-mail",
+      "@email": {
+        "description" : "E-mail"
+      },
+  "enterYourEmail": "Enter your email",
+    "@enterYourEmail": {
+      "description" : "Enter your email"
+    },
+ "password": "Password",
+     "@password": {
+       "description" : "Password"
+     },
+ "enterYourPassword": "Enter your password",
+  "@enterYourPassword": {
+  "description" : "Enter your password"
+ },
+  "signIn": "Sign In",
+      "@signIn": {
+        "description" : "Sign In"
+      },
+  "fillAllTheFields": "Fill all the fields",
+   "@fillAllTheFields": {
+   "description" : "Fill all the fields"
+  },
+    "noInternetConnection": "No internet connection",
+     "@noInternetConnection": {
+     "description" : "No internet connection"
+    },
+    "cashInHand": "Cash In Hand",
+    "@cashInHand": {
+      "description" : "Cash In Hand"
+    },
+  "overallCashInHand": "Overall Cash-In-Hand",
+      "@overallCashInHand": {
+        "description" : "Overall Cash-In-Hand"
+      },
+ "selectDate": "Select Date",
+  "@SelectDate": {
+    "description" : "Select Date"
+   },
+   "shift": "Shift",
+    "@shift": {
+      "description" : "Shift"
+     },
+   "selectMonth": "Select Month",
+    "@selectMonth": {
+      "description" : "Select Month"
+     },
+     "byStore": "By Store",
+      "@byStore": {
+        "description" : "By Store"
+       },
+ "somethingWentWrong": "something went wrong",
+  "@somethingWentWrong": {
+   "description" : "something went wrong"
+  },
+ "storeID": "Store ID",
+   "@storeID": {
+    "description" : "Store ID"
+   },
+  "location": "Location",
+    "@location": {
+     "description" : "Location"
+    },
+ "phoneNumber": "Phone Number",
+  "@phoneNumber": {
+    "description" : "Phone Number"
+  },
+ "paymentDetails": "Payment details",
+   "@paymentDetails": {
+     "description" : "Payment details"
+   },
+  "cashInHandOn": "Cash In Hand on",
+   "@cashInHandOn": {
+     "description" : "Cash In Hand on"
+   },
+  "total": "Total",
+    "@total": {
+      "description" : "Total"
+    },
+   "addEmployee": "Add Employee",
+     "@addEmployee": {
+       "description" : "Add Employee"
+     },
+ "pleaseAddEmployeeAccount": "Please Add Employee Account",
+    "@pleaseAddEmployeeAccount": {
+      "description" : "Please Add Employee Account"
+    },
+  "name": "Name",
+     "@name": {
+       "description" : "Name"
+     },
+ "enterName": "Enter name",
+    "@enterName": {
+      "description" : "Enter name"
+    },
+ "enterValidName": "enter valid name",
+   "@enterValidName": {
+    "description" : "enter valid name"
+   },
+  "employeeId": "Employee Id",
+    "@employeeId": {
+     "description" : "Employee Id"
+    },
+   "enterId": "Enter id",
+     "@enterId": {
+      "description" : "Enter id"
+     },
+  "enterValidEmployeeId": "enter valid employee id",
+   "@enterValidEmployeeId": {
+     "description" : "enter valid employee id"
+   },
+  "enterEmail": "Enter email",
+    "@enterEmail": {
+      "description" : "Enter email"
+    },
+   "enterValidEmail": "enter valid email",
+    "@enterValidEmail": {
+      "description" : "enter valid email"
+    },
+   "enterPhoneNumber": "Enter phone number",
+     "@enterPhoneNumber": {
+       "description" : "Enter phone number"
+     },
+    "enterValidPhoneNumber": "enter valid phone number",
+      "@enterValidPhoneNumber": {
+        "description" : "enter valid phone number"
+      },
+  "profilePicture": "Profile Picture",
+     "@profilePicture": {
+       "description" : "Profile Picture"
+     },
+   "selectImageFrom": "Select Image From",
+      "@selectImageFrom": {
+        "description" : "Select Image From"
+      },
+  "imageSelected": "Image Selected",
+     "@imageSelected": {
+       "description" : "Image Selected"
+     },
+ "uploadProfilePicture": "Upload Profile Picture",
+    "@enterValidEmployeeId": {
+      "description" : "Upload Profile Picture"
+    },
+   "enterPassword": "Enter password",
+     "@enterPassword": {
+       "description" : "Enter password"
+     },
+    "enterValidPassword": "enter valid password",
+     "@enterValidPassword": {
+       "description" : "enter valid password"
+     },
+    "confirmPassword": "Confirm Password",
+      "@confirmPassword": {
+        "description" : "Confirm Password"
+      },
+     "enterConfirmPassword": "Enter confirm password",
+       "@enterConfirmPassword": {
+         "description" : "Enter confirm password"
+       },
+   "address": "Address",
+      "@address": {
+        "description" : "Address"
+      },
+    "enterAddress": "Enter address",
+       "@enterAddress": {
+         "description" : "Enter address"
+       },
+   "enterValidAddress": "enter valid address",
+      "@enterValidAddress": {
+        "description" : "enter valid address"
+      },
+ "lineSales": "Line Sales",
+      "@lineSales": {
+        "description" : "Line Sales"
+      },
+  "counterSales": "Counter Sales",
+     "@counterSales": {
+       "description" : "Counter Sales"
+     },
+    "assignUser": "Assign user",
+      "@assignUser": {
+        "description" : "Assign user"
+      },
+     "submit": "Submit",
+      "@submit": {
+        "description" : "Submit"
+      },
+     "passwordsDidNtMatch": "Passwords didn't match",
+       "@passwordsDidNtMatch": {
+         "description" : "Passwords didn't match"
+       },
+      "enterValidPhoneNumber": "Enter valid phone number",
+        "@enterValidPhoneNumber": {
+          "description" : "Enter valid phone number"
+        },
+    "assignTheEmployee": "Assign the employee",
+       "@assignTheEmployee": {
+         "description" : "Assign the employee"
+       },
+ "deleteEmployee": "Delete Employee",
+      "@deleteEmployee": {
+        "description" : "Delete Employee"
+      },
+     "search": "Search",
+       "@search": {
+         "description" : "Search"
+       },
+      "success": "Success",
+       "@success": {
+         "description" : "Success"
+       },
+      "employeeDeleted": "Employee deleted",
+        "@employeeDeleted": {
+          "description" : "Employee deleted"
+        },
+       "error": "Error",
+         "@enterValidPhoneNumber": {
+           "description" : "Error"
+         },
+     "employeeNotDeleted": "employee not deleted",
+        "@employeeNotDeleted": {
+          "description" : "employee not deleted"
+        },
+ "areYouSureYouWantToDeleteEmployee": "Are you sure you want to delete employee",
+       "@areYouSureYouWantToDeleteEmployee": {
+         "description" : "Are you sure you want to delete employee"
+       },
+      "delete": "Delete",
+        "@search": {
+          "description" : "Delete"
+        },
+       "close": "Close",
+        "@close": {
+          "description" : "Close"
+        },
+ "employeeDataModified": "Employee data modified",
+       "@employeeDataModified": {
+         "description" : "Employee data modified"
+       },
+      "updateEmployee": "Update Employee",
+        "@updateEmployee": {
+          "description" : "Update Employee"
+        },
+  "update": "Update",
+    "@update": {
+      "description" : "Update"
+    },
+  "searchEmployees": "Search Employees",
+       "@searchEmployees": {
+         "description" : "Search Employees"
+       },
+  "outStandingBalance": "OutStanding balance",
+       "@outStandingBalance": {
+         "description" : "OutStanding balance"
+       },
+      "load": "Load",
+        "@assignUser": {
+          "description" : "Load"
+        },
+       "remainingProducts": "Remaining Products",
+        "@remainingProducts": {
+          "description" : "Remaining Products"
+        },
+ "home": "Home",
+   "@home": {
+     "description" : "Home"
+   },
+ "recentlyAddedEmployeeAccount": "Recently Added Employee Account",
+     "@recentlyAddedEmployeeAccount": {
+       "description" : "Recently Added Employee Account"
+     },
+   "outletDetails": "Outlet Details",
+        "@outletDetails": {
+          "description" : "Outlet Details"
+        },
+   "productDetails": "Product Details",
+        "@productDetails": {
+          "description" : "Product Details"
+        },
+       "addEmployees": "Add Employees",
+         "@addEmployees": {
+           "description" : "Add Employees"
+         },
+  "billing": "Billing",
+    "@billing": {
+      "description" : "Billing"
+    },
+  "purchasedProducts": "Purchased products",
+    "@purchasedProducts": {
+      "description" : "Purchased products"
+    },
+  "hi": "Hi",
+   "@hi": {
+    "description" : "Hi"
+   },
+   "dashboard": "Dashboard",
+    "@dashboard": {
+     "description" : "Dashboard"
+    },
+    "addOutlet": "Add Outlet",
+        "@addOutlet": {
+          "description" : "Add Outlet"
+        },
+      "storeName": "Store Name",
+        "@storeName": {
+          "description" : "Store Name"
+        },
+      "enterHere": "Enter Here",
+       "@enterHere": {
+        "description" : "Enter Here"
+       },
+       "storeID": "Store ID",
+        "@storeID": {
+         "description" : "Store ID"
+        },
+ "outletNotCreated": "Outlet not created",
+   "@outletNotCreated": {
+    "description" : "Outlet not created"
+   },
+  "newOutlet": "New Outlet",
+    "@newOutlet": {
+     "description" : "New Outlet"
+    },
+   "added": "Added",
+     "@added": {
+      "description" : "Added"
+     },
+ "outlets": "Outlets",
+    "@outlets": {
+     "description" : "Outlets"
+    },
+   "searchOutletName": "Search Outlet Name",
+     "@searchOutletName": {
+      "description" : "Search Outlet Name"
+     },
+ "outletNotDeleted": "Outlet not deleted",
+     "@outletNotDeleted": {
+      "description" : "Outlet not deleted"
+     },
+    "deleteStore": "Delete Store",
+      "@deleteStore": {
+       "description" : "Delete Store"
+      },
+ "updateOutlet": "Update Outlet",
+      "@updateOutlet": {
+       "description" : "Update Outlet"
+      },
+     "outletNotUpdated": "Outlet not updated",
+       "@outletNotUpdated": {
+        "description" : "Outlet not updated"
+       },
+  "outletDetails": "Outlet Details",
+       "@outletDetails": {
+        "description" : "Outlet Details"
+       },
+      "updated": "Updated",
+        "@updated": {
+         "description" : "Updated"
+        },
+   "overallOutstanding": "Overall Outstanding",
+    "@overallOutstanding": {
+      "description" : "Overall Outstanding"
+    },
+ "outstandingBalanceOn": "Outstanding Balance on",
+     "@outstandingBalanceOn": {
+       "description" : "Outstanding Balance on"
+     },
+ "remaining": "Remaining",
+     "@remaining": {
+       "description" : "Remaining"
+     },
+  "productNotAdded": "Product not added",
+      "@productNotAdded": {
+        "description" : "Product not added"
+      },
+  "wrongPassword": "Wrong Password",
+       "@wrongPassword": {
+         "description" : "Wrong Password"
+       },
+   "pickAtLeastOneProduct": "Pick atleast one product",
+       "@pickAtLeastOneProduct": {
+         "description" : "Pick atleast one product"
+       },
+    "newProduct": "New Product",
+     "@newProduct": {
+       "description" : "New Product"
+     },
+  "continueLang": "Continue",
+   "@continueLang": {
+     "description" : "Continue"
+   },
+  "purchasedDetails": "Purchased details",
+   "@purchasedDetails": {
+     "description" : "Purchased details"
+   },
+ "date": "Date",
+      "@date": {
+        "description" : "Date"
+      },
+   "billAmount": "Bill Amount",
+    "@billAmount": {
+      "description" : "Bill Amount"
+    },
+   "cashReceived": "Cash Received",
+    "@cashReceived": {
+      "description" : "Cash Received"
+    },
+ "selectStore": "Select Store",
+  "@selectStore": {
+    "description" : "Select Store"
+  },
+  "billTotal": "Bill Total",
+      "@billTotal": {
+        "description" : "Bill Total"
+      },
+     "outstanding": "Outstanding",
+      "@outstanding": {
+        "description" : "Outstanding"
+      },
+   "tOTAL": "TOTAL",
+    "@tOTAL": {
+      "description" : "TOTAL"
+    },
+ "addProduct": "Add Product",
+        "@addProduct": {
+          "description" : "Add Product"
+        },
+    "productName": "Product Name",
+        "@productName": {
+          "description" : "Product Name"
+        },
+     "productCategory": "Product Category",
+      "@productCategory": {
+        "description" : "Product Category"
+      },
+   "price": "Price",
+    "@price": {
+      "description" : "Price"
+    },
+   "details": "Details",
+    "@details": {
+      "description" : "Details"
+    },
+ "products": "Products",
+  "@products": {
+    "description" : "Products"
+  },
+   "updateProduct": "Update Product",
+    "@updateProduct": {
+      "description" : "Update Product"
+    },
+ "change": "Change",
+   "@change": {
+     "description" : "Change"
+   },
+ "successful": "Successful",
+   "@successful": {
+     "description" : "Successful"
+   },
+    "successfullyAssignedProducts": "Successfully Assigned Products",
+     "@successfullyAssignedProducts": {
+       "description" : "Successfully Assigned Products"
+     },
+ "addProducts": "Add Products",
+     "@addProducts": {
+       "description" : "Add Products"
+     },
+    "todaySTotal": "Today’s Total",
+     "@todaySTotal": {
+       "description" : "Today’s Total"
+     },
+  "tOTALBILL": "TOTAL BILL",
+   "@tOTALBILL": {
+     "description" : "TOTAL BILL"
+   },
+    "updatePayment": "Update Payment",
+     "@updatePayment": {
+       "description" : "Update Payment"
+     },
+  "enterCashReceived": "Enter cash received",
+    "@enterCashReceived": {
+      "description" : "Enter cash received"
+    },
+  "receivedCashCannotBeHigherThanTotalAmount": "Received cash cannot be higher than total amount",
+    "@receivedCashCannotBeHigherThanTotalAmount": {
+      "description" : "Received cash cannot be higher than total amount"
+    },
+   "productsList": "Products List",
+     "@productsList": {
+       "description" : "Products List"
+     },
+    "next": "Next",
+      "@next": {
+        "description" : "Next"
+      },
+ "successfullyPayment": "Successfully Payment",
+  "@successfullyPayment": {
+    "description" : "Successfully Payment"
+   }
+}

@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -99,7 +100,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                 onPressed: ()=> Navigator.pop(context)
             ),
             title: _appbarWidgets.appbarTitle(
-                title: 'Remaining Product'
+                title: AppLocalizations.of(context)!.remainingProducts
             ),
             centerTitle: true,
           actions: <Widget>[
@@ -138,8 +139,8 @@ class _RemainingProductsState extends State<RemainingProducts> {
                             if(state is LoadFailureToastState){
 
                               Utils.flushBarMessage(
-                                  title: 'Error',
-                                  message: 'Product not added',
+                                  title: AppLocalizations.of(context)!.error,
+                                  message: AppLocalizations.of(context)!.productNotAdded,
                                   context: context,
                                   bgColor: AppColors.errorBgColor
                               );
@@ -155,7 +156,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                 for(int i=0; i<successState.items.data!.length; i++){
 
                                   final Map<String,dynamic> data = AddStockModel(
-                                      id: successState.items.data![i].id,
+                                      productId: successState.items.data![i].id,
                                       imageUrl: successState.items.data![i].imageUrl,
                                       productPrice: successState.items.data![i].productPrice,
                                       productDetails: successState.items.data![i].productDetails,
@@ -185,9 +186,9 @@ class _RemainingProductsState extends State<RemainingProducts> {
                       );
 
                     case RemainingProductsErrorState:
-                      return const Center(
+                      return Center(
                           child: Text(
-                              'something went wrong'
+                              AppLocalizations.of(context)!.somethingWentWrong
                           )
                       );
 
@@ -269,7 +270,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                             horizontal: MediaQuery.sizeOf(context).width * 0.01
                                         ),
                                         child: Text(
-                                            'Shift ${local.index + 1}',
+                                            '${AppLocalizations.of(context)!.shift} ${local.index + 1}',
                                             style: GoogleFonts.inter(
                                                 fontSize: local.index == global.currentIndex ? 9.sp : 11.sp,
                                                 fontWeight: FontWeight.w400,
@@ -314,7 +315,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                       'assets/images/ic_search.svg'
                                   )
                               ),
-                              hintText: 'Search',
+                              hintText: AppLocalizations.of(context)!.search,
                               hintStyle: GoogleFonts.inter(
                                   color: AppColors.outlineBorderColor,
                                   fontWeight: FontWeight.w400,
@@ -424,7 +425,7 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                                   width: MediaQuery.sizeOf(context).width * 0.25,
                                                   height: MediaQuery.sizeOf(context).height * 0.04,
                                                   child: Text(
-                                                      'Remaining ${listValue.maxQuantity}',
+                                                      '${AppLocalizations.of(context)!.remaining} ${listValue.maxQuantity}',
                                                       style: GoogleFonts.inter(
                                                           fontSize: 11.sp,
                                                           fontWeight: FontWeight.w500,
@@ -440,9 +441,9 @@ class _RemainingProductsState extends State<RemainingProducts> {
                             );
 
                           case RemainingProductsErrorState:
-                            return const Center(
+                            return Center(
                                 child: Text(
-                                    'something went wrong'
+                                    AppLocalizations.of(context)!.somethingWentWrong
                                 )
                             );
 

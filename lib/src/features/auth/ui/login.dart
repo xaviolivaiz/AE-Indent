@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -102,7 +103,7 @@ class _LoginState extends State<Login> {
                                 height: MediaQuery.sizeOf(context).height * 0.15
                             ),
                             Text(
-                                'Hi, Welcome Back! 👋',
+                                AppLocalizations.of(context)!.welcome,
                                 style: GoogleFonts.inter(
                                     fontSize: 23.sp,
                                     fontWeight: FontWeight.w400,
@@ -113,7 +114,7 @@ class _LoginState extends State<Login> {
                                 height: MediaQuery.sizeOf(context).height * 0.007
                             ),
                             Text(
-                                'Please Sign in to continue',
+                                AppLocalizations.of(context)!.signInToContinue,
                                 style: GoogleFonts.inter(
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w400,
@@ -125,7 +126,7 @@ class _LoginState extends State<Login> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'E-mail',
+                                label: AppLocalizations.of(context)!.email,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: SizedBox(
                                     height: MediaQuery.sizeOf(context).height * 0.066,
@@ -135,7 +136,7 @@ class _LoginState extends State<Login> {
                                         controller: _email,
                                         textInputAction: TextInputAction.next,
                                         decoration: InputDecoration(
-                                            hintText: 'Enter your email',
+                                            hintText: AppLocalizations.of(context)!.enterYourEmail,
                                             hintStyle: GoogleFonts.inter(
                                                 color: AppColors.outlineBorderColor,
                                                 fontWeight: FontWeight.w400,
@@ -159,7 +160,7 @@ class _LoginState extends State<Login> {
                             ),
                             AuthWidgets.fullWidthTextField(
                                 context: context,
-                                label: 'Password',
+                                label: AppLocalizations.of(context)!.password,
                                 height: MediaQuery.sizeOf(context).height * 0.13,
                                 child: SizedBox(
                                     height: MediaQuery.sizeOf(context).height * 0.066,
@@ -186,7 +187,7 @@ class _LoginState extends State<Login> {
                                                           color: AppColors.eyeIconColor
                                                       )
                                                   ),
-                                                  hintText: 'Enter your password',
+                                                  hintText: AppLocalizations.of(context)!.enterYourPassword,
                                                   hintStyle: GoogleFonts.inter(
                                                       color: AppColors.outlineBorderColor,
                                                       fontWeight: FontWeight.w400,
@@ -212,7 +213,7 @@ class _LoginState extends State<Login> {
                                 height: MediaQuery.sizeOf(context).height * 0.03
                             ),
                             LoadingButton(
-                                title: 'Sign In',
+                                title: AppLocalizations.of(context)!.signIn,
                                 btnWidth: double.infinity,
                                 btnHeight: MediaQuery.sizeOf(context).height * 0.07,
                                 loading: state is SavingUsersDataState || state is LoggingInState ? true : false,
@@ -221,7 +222,7 @@ class _LoginState extends State<Login> {
                                   if(_email.text == '' || _password.text == ''){
 
                                     Utils.toastMessage(
-                                        message: 'Fill all the fields',
+                                        message: AppLocalizations.of(context)!.fillAllTheFields,
                                         bgColor: AppColors.errorBgColor
                                     );
 

@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/custom_fonts.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -38,7 +39,7 @@ class _UpdateCounterSalesResponseState extends State<UpdateCounterSalesResponse>
                   ),
                   Center(
                       child: Text(
-                          'Successfully Payment\nUpdated',
+                          '${AppLocalizations.of(context)!.successfullyPayment}\n${AppLocalizations.of(context)!.updated}',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 17.sp,

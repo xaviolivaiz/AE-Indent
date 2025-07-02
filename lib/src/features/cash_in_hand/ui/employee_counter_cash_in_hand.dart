@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -70,7 +71,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                               onPressed: ()=> Navigator.pushNamed(context, RoutesName.counterEmployeeHomeActivity)
                           ),
                           title: _appbarWidgets.appbarTitle(
-                              title: 'Cash In Hand'
+                              title: AppLocalizations.of(context)!.cashInHand
                           ),
                           centerTitle: true,
                           forceMaterialTransparency: true
@@ -110,7 +111,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: <Widget>[
                                           Text(
-                                              'Overall Cash-In-Hand',
+                                              AppLocalizations.of(context)!.overallCashInHand,
                                               style: GoogleFonts.inter(
                                                   fontSize: 14.sp,
                                                   fontWeight: FontWeight.w500,
@@ -166,7 +167,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                                                         child: Row(
                                                             children: <Widget>[
                                                               Text(
-                                                                  'Select Date',
+                                                                  AppLocalizations.of(context)!.selectDate,
                                                                   style: GoogleFonts.inter(
                                                                       fontSize: 10.sp,
                                                                       fontWeight: FontWeight.w500,
@@ -218,7 +219,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                                                         child: Row(
                                                             children: <Widget>[
                                                               Text(
-                                                                  'Select Month',
+                                                                  AppLocalizations.of(context)!.selectMonth,
                                                                   style: GoogleFonts.inter(
                                                                       fontSize: 10.sp,
                                                                       fontWeight: FontWeight.w500,
@@ -243,7 +244,7 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                                     )
                                 ),
                                 Text(
-                                    'By Store',
+                                    AppLocalizations.of(context)!.byStore,
                                     style: GoogleFonts.inter(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w400,
@@ -314,11 +315,11 @@ class _EmployeeCounterCashInHandState extends State<EmployeeCounterCashInHand> {
                   );
 
                 case StocksSalesFilteredProductErrorState:
-                  return const Scaffold(
+                  return Scaffold(
                       backgroundColor: AppColors.whiteColor,
                       body: Center(
                           child: Text(
-                              'something went wrong'
+                              AppLocalizations.of(context)!.somethingWentWrong
                           )
                       )
                   );

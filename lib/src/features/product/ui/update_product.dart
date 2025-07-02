@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/product_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/product_event.dart';
 import 'package:ae_indent/src/features/product/bloc/product_state.dart';
@@ -134,7 +135,7 @@ class _UpdateProductState extends State<UpdateProduct> {
               if(state is FailureToastState){
 
                 Utils.flushBarMessage(
-                    title: 'Error',
+                    title: AppLocalizations.of(context)!.error,
                     message: state.message,
                     context: context,
                     bgColor: AppColors.errorBgColor
@@ -151,7 +152,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                           onPressed: ()=> Navigator.pushNamed(context, RoutesName.productsActivity)
                       ),
                       title: _appbarWidgets.appbarTitle(
-                          title: 'Add Product'
+                          title: AppLocalizations.of(context)!.updateProduct
                       ),
                       centerTitle: true,
                       forceMaterialTransparency: true
@@ -172,7 +173,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                     context: context,
                                     textColor: AppColors.blackColor,
                                     textWeight: FontWeight.w500,
-                                    label: 'Product Name',
+                                    label: AppLocalizations.of(context)!.productName,
                                     height: MediaQuery.sizeOf(context).height * 0.15,
                                     child: SizedBox(
                                         height: MediaQuery.sizeOf(context).height * 0.066,
@@ -182,7 +183,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                             controller: _productName,
                                             textInputAction: TextInputAction.next,
                                             decoration: InputDecoration(
-                                                hintText: 'Enter Here',
+                                                hintText: AppLocalizations.of(context)!.enterHere,
                                                 hintStyle: GoogleFonts.inter(
                                                     color: AppColors.blackColor.withOpacity(0.5),
                                                     fontWeight: FontWeight.w400,
@@ -208,7 +209,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                     context: context,
                                     textColor: AppColors.blackColor,
                                     textWeight: FontWeight.w500,
-                                    label: 'Product Category',
+                                    label: AppLocalizations.of(context)!.productCategory,
                                     height: MediaQuery.sizeOf(context).height * 0.15,
                                     child: SizedBox(
                                         height: MediaQuery.sizeOf(context).height * 0.066,
@@ -218,7 +219,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                             controller: _category,
                                             textInputAction: TextInputAction.next,
                                             decoration: InputDecoration(
-                                                hintText: 'Enter Here',
+                                                hintText: AppLocalizations.of(context)!.enterHere,
                                                 hintStyle: GoogleFonts.inter(
                                                     color: AppColors.blackColor.withOpacity(0.5),
                                                     fontWeight: FontWeight.w400,
@@ -252,7 +253,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                     vertical: MediaQuery.sizeOf(context).height * 0.025
                                                 ),
                                                 child: Text(
-                                                    'Price',
+                                                    AppLocalizations.of(context)!.price,
                                                     style: GoogleFonts.inter(
                                                         color: AppColors.blackColor,
                                                         fontWeight: FontWeight.w500,
@@ -272,7 +273,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                       FormValidation.allowedIntegers
                                                     ],
                                                     decoration: InputDecoration(
-                                                        hintText: 'Enter Here',
+                                                        hintText: AppLocalizations.of(context)!.enterHere,
                                                         hintStyle: GoogleFonts.inter(
                                                             color: AppColors.blackColor.withOpacity(0.5),
                                                             fontWeight: FontWeight.w400,
@@ -304,7 +305,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                     vertical: MediaQuery.sizeOf(context).height * 0.025
                                                 ),
                                                 child: Text(
-                                                    'Details',
+                                                    AppLocalizations.of(context)!.details,
                                                     style: GoogleFonts.inter(
                                                         color: AppColors.blackColor,
                                                         fontWeight: FontWeight.w500,
@@ -344,7 +345,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                         color: AppColors.blackColor
                                                     ),
                                                     hint: Text(
-                                                        'Details',
+                                                        AppLocalizations.of(context)!.details,
                                                         style: TextStyle(
                                                             fontWeight: FontWeight.w400,
                                                             fontSize: 12.00.sp,
@@ -405,7 +406,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                                   children: <Widget>[
                                                                     Text(
-                                                                        'Select Image From',
+                                                                        AppLocalizations.of(context)!.selectImageFrom,
                                                                         style: TextStyle(
                                                                             fontWeight: FontWeight.w700,
                                                                             fontSize: 16.00.sp,
@@ -470,7 +471,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                   color: AppColors.primaryColor
                                               ),
                                               title: Text(
-                                                'Change',
+                                                  AppLocalizations.of(context)!.change,
                                                   style: GoogleFonts.inter(
                                                       fontWeight: FontWeight.bold,
                                                       fontSize: 12.00.sp,
@@ -497,7 +498,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                                                         children: <Widget>[
                                                           Text(
-                                                              'Select Image From',
+                                                              AppLocalizations.of(context)!.selectImageFrom,
                                                               style: TextStyle(
                                                                   fontWeight: FontWeight.w700,
                                                                   fontSize: 16.00.sp,
@@ -574,7 +575,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                                                   width: MediaQuery.sizeOf(context).width * 0.03
                                               ),
                                               Text(
-                                                  'Image Selected',
+                                                  AppLocalizations.of(context)!.imageSelected,
                                                   style: GoogleFonts.inter(
                                                       color: AppColors.greenColor,
                                                       fontWeight: FontWeight.w500,
@@ -592,7 +593,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                   bottomNavigationBar: BottomAppBar(
                       color: Colors.transparent,
                       child: LoadingButton(
-                          title: 'Update Product',
+                          title: AppLocalizations.of(context)!.updateProduct,
                           btnWidth: MediaQuery.sizeOf(context).width / 1.1,
                           btnHeight: MediaQuery.sizeOf(context).height * 0.066,
                           loading: state is UpdateProductLoadingState ? true : false,
@@ -601,7 +602,7 @@ class _UpdateProductState extends State<UpdateProduct> {
                             if(FormValidation.isEmpty(_productName.text) || FormValidation.isEmpty(_price.text) || FormValidation.isEmpty(_category.text)){
 
                               Utils.toastMessage(
-                                  message: 'Please fill all fields',
+                                  message: AppLocalizations.of(context)!.fillAllTheFields,
                                   bgColor: AppColors.errorBgColor
                               );
 

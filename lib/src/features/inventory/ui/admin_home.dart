@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
@@ -77,7 +78,7 @@ class _AdminHomeState extends State<AdminHome> {
               return Scaffold(
                   appBar: AppBar(
                       title: _appbarWidgets.appbarTitle(
-                          title: 'Home'
+                          title: AppLocalizations.of(context)!.home
                       ),
                       actions: <Widget>[
                         InkWell(
@@ -106,7 +107,7 @@ class _AdminHomeState extends State<AdminHome> {
                                 horizontal: MediaQuery.sizeOf(context).width * 0.055
                             ),
                             child: Text(
-                                'Recently Added Employee Account',
+                                AppLocalizations.of(context)!.recentlyAddedEmployeeAccount,
                                 style: GoogleFonts.inter(
                                     fontSize: 12.sp,
                                     fontWeight: FontWeight.w400,
@@ -135,7 +136,7 @@ class _AdminHomeState extends State<AdminHome> {
                                             'assets/images/ic_search.svg'
                                         )
                                     ),
-                                    hintText: 'Search',
+                                    hintText: AppLocalizations.of(context)!.search,
                                     hintStyle: GoogleFonts.inter(
                                         color: AppColors.outlineBorderColor,
                                         fontWeight: FontWeight.w400,
@@ -160,7 +161,7 @@ class _AdminHomeState extends State<AdminHome> {
                               if(state is FailureToastState){
 
                                 Utils.flushBarMessage(
-                                    title: 'Error',
+                                    title: AppLocalizations.of(context)!.error,
                                     message: state.message,
                                     context: context,
                                     bgColor: AppColors.errorBgColor
@@ -239,9 +240,9 @@ class _AdminHomeState extends State<AdminHome> {
                                   );
 
                                 case EmployeeErrorState:
-                                  return const Center(
+                                  return Center(
                                       child: Text(
-                                          'something went wrong'
+                                          AppLocalizations.of(context)!.somethingWentWrong
                                       )
                                   );
 
@@ -260,7 +261,7 @@ class _AdminHomeState extends State<AdminHome> {
                       child: Column(
                           children: <Widget>[
                             LoadingButton(
-                                title: 'Outlet Details',
+                                title: AppLocalizations.of(context)!.outletDetails,
                                 btnWidth: double.infinity,
                                 btnHeight: MediaQuery.sizeOf(context).height * 0.055,
                                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.outletActivity)
@@ -269,7 +270,7 @@ class _AdminHomeState extends State<AdminHome> {
                                 height: MediaQuery.sizeOf(context).height * 0.018
                             ),
                             LoadingButton(
-                                title: 'Product Details',
+                                title: AppLocalizations.of(context)!.productDetails,
                                 btnWidth: double.infinity,
                                 btnHeight: MediaQuery.sizeOf(context).height * 0.055,
                                 onPressed: ()=> Navigator.pushNamed(context, RoutesName.productsActivity)
@@ -294,7 +295,7 @@ class _AdminHomeState extends State<AdminHome> {
                                     case CounterEmployeesSuccessState:
                                       final CounterEmployeesSuccessState successState = state as CounterEmployeesSuccessState;
                                       return LoadingButton(
-                                          title: 'Add Employees',
+                                          title: AppLocalizations.of(context)!.addEmployees,
                                           btnWidth: double.infinity,
                                           btnHeight: MediaQuery.sizeOf(context).height * 0.055,
                                           onPressed: ()=> Navigator.pushNamed(context, RoutesName.addEmployeeActivity, arguments: successState.items)
@@ -316,7 +317,7 @@ class _AdminHomeState extends State<AdminHome> {
                                 height: MediaQuery.sizeOf(context).height * 0.018
                             ),
                             LoadingButton(
-                                title: 'Delete Employee',
+                                title: AppLocalizations.of(context)!.deleteEmployee,
                                 btnWidth: double.infinity,
                                 bgColor: AppColors.deleteBtnBgColor,
                                 btnHeight: MediaQuery.sizeOf(context).height * 0.055,

@@ -8,6 +8,7 @@ import 'package:ae_indent/src/features/product/repository/adjust_price_repositor
 import 'package:ae_indent/src/features/product/repository/outlet_pending_repository.dart';
 import 'package:ae_indent/src/features/product/repository/product_repository.dart';
 import 'package:ae_indent/src/models/api_models/add_load_product_response_model.dart';
+import 'package:ae_indent/src/models/api_models/add_stock_response_model.dart';
 import 'package:ae_indent/src/models/api_models/adjusted_products_model.dart';
 import 'package:ae_indent/src/models/api_models/delete_load_product_response_model.dart';
 import 'package:ae_indent/src/models/api_models/load_products_data_model.dart' as load_product_model;
@@ -495,7 +496,7 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
 
     emit(AddStockLoadingState());
 
-    final AddLoadProductResponseModel response = await _productRepository.addStock(
+    final AddStockResponseModel response = await _productRepository.addStock(
         data: event.data
     );
 
@@ -505,13 +506,13 @@ class LoadBloc extends Bloc<LoadEvent,LoadState>{
       //     name: 'load = ${event.data}'
       // );
 
-      log(response.message.toString());
+      log(response.data.toString());
       emit(AddStockSuccessState());
       emit(LoadSuccessNavigationState());
 
     }else{
 
-      log(response.message.toString());
+      log(response.data!.toJson().toString());
 
       emit(AddStockErrorState());
       emit(LoadFailureToastState(

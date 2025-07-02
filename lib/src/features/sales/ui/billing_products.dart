@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
@@ -146,7 +147,7 @@ class _BillingProductsState extends State<BillingProducts> {
                                               'assets/images/ic_search.svg'
                                           )
                                       ),
-                                      hintText: 'Search',
+                                      hintText:  AppLocalizations.of(context)!.search,
                                       hintStyle: GoogleFonts.inter(
                                           color: AppColors.outlineBorderColor,
                                           fontWeight: FontWeight.w400,
@@ -206,7 +207,7 @@ class _BillingProductsState extends State<BillingProducts> {
                               )
                           ),
                           Text(
-                              'Products List',
+                              AppLocalizations.of(context)!.productsList,
                               style: GoogleFonts.inter(
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w500,
@@ -351,9 +352,9 @@ class _BillingProductsState extends State<BillingProducts> {
                                     );
 
                                   case LoadProductErrorState:
-                                    return const Center(
+                                    return Center(
                                         child: Text(
-                                            'something went wrong'
+                                            AppLocalizations.of(context)!.somethingWentWrong
                                         )
                                     );
 
@@ -387,7 +388,7 @@ class _BillingProductsState extends State<BillingProducts> {
                 if(salesState is SalesFailureToastState){
 
                   Utils.flushBarMessage(
-                      title: 'Error',
+                      title: AppLocalizations.of(context)!.error,
                       message: salesState.message,
                       context: context,
                       bgColor: AppColors.errorBgColor
@@ -417,7 +418,7 @@ class _BillingProductsState extends State<BillingProducts> {
                           final LoadProductsSuccessState successState = state as LoadProductsSuccessState;
 
                           return LoadingButton(
-                              title: 'Next',
+                              title: AppLocalizations.of(context)!.next,
                               btnWidth: MediaQuery.sizeOf(context).width / 1.1,
                               btnHeight: MediaQuery.sizeOf(context).height * 0.066,
                               onPressed: (){
@@ -459,9 +460,9 @@ class _BillingProductsState extends State<BillingProducts> {
                           );
 
                         case ProductErrorState:
-                          return const Center(
+                          return Center(
                               child: Text(
-                                  'something went wrong'
+                                  AppLocalizations.of(context)!.somethingWentWrong
                               )
                           );
 

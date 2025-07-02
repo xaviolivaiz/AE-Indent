@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -41,7 +42,7 @@ class _LoadDateState extends State<LoadDate> {
                       onPressed: ()=> Navigator.pop(context)
                   ),
                   title: _appbarWidgets.appbarTitle(
-                      title: 'Load'
+                      title: AppLocalizations.of(context)!.load
                   ),
                   centerTitle: true,
                   forceMaterialTransparency: true
@@ -65,7 +66,7 @@ class _LoadDateState extends State<LoadDate> {
                             ),
                             alignment: Alignment.center,
                             child: Text(
-                                'Select Date',
+                                AppLocalizations.of(context)!.selectDate,
                                 style: GoogleFonts.inter(
                                     color: AppColors.blackColor,
                                     fontWeight: FontWeight.w400,
@@ -119,7 +120,7 @@ class _LoadDateState extends State<LoadDate> {
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: <Widget>[
                             Text(
-                                'Continue',
+                                AppLocalizations.of(context)!.continueLang,
                                 style: GoogleFonts.inter(
                                     color: AppColors.whiteColor,
                                     fontWeight: FontWeight.w400,

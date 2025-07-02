@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_bloc.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_event.dart';
 import 'package:ae_indent/src/features/outlet/bloc/outlet_state.dart';
@@ -84,7 +85,7 @@ class _BillingOutletsState extends State<BillingOutlets> {
 
     return PopScope(
         canPop: false,
-      onPopInvoked: (bool val)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
+      onPopInvokedWithResult: (bool val, Object? res)=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity),
       child: Scaffold(
           backgroundColor: AppColors.whiteColor,
           appBar: AppBar(
@@ -92,7 +93,7 @@ class _BillingOutletsState extends State<BillingOutlets> {
                   onPressed: ()=> Navigator.pushNamed(context, RoutesName.employeeHomeActivity)
               ),
               title: _appbarWidgets.appbarTitle(
-                  title: 'Select store'
+                  title: AppLocalizations.of(context)!.selectStore
               ),
               centerTitle: true,
               forceMaterialTransparency: true
@@ -118,7 +119,7 @@ class _BillingOutletsState extends State<BillingOutlets> {
                                   'assets/images/ic_search.svg'
                               )
                           ),
-                          hintText: 'Search Product Name',
+                          hintText: AppLocalizations.of(context)!.search,
                           hintStyle: GoogleFonts.inter(
                               color: AppColors.outlineBorderColor,
                               fontWeight: FontWeight.w400,
@@ -127,8 +128,7 @@ class _BillingOutletsState extends State<BillingOutlets> {
                           border: outlinedBorder,
                           enabledBorder: outlinedBorder,
                           focusedBorder: outlinedBorder
-                      ),
-                      onFieldSubmitted: (String val){}
+                      )
                   ),
                   BlocConsumer<OutletBloc,OutletState>(
                       bloc: _outletBloc,
@@ -139,7 +139,7 @@ class _BillingOutletsState extends State<BillingOutlets> {
                         if(state is FailureToastState){
 
                           Utils.flushBarMessage(
-                              title: 'Error',
+                              title: AppLocalizations.of(context)!.error,
                               message: state.message,
                               context: context,
                               bgColor: AppColors.errorBgColor
@@ -227,9 +227,9 @@ class _BillingOutletsState extends State<BillingOutlets> {
                             );
 
                           case OutletErrorState:
-                            return const Center(
+                            return Center(
                                 child: Text(
-                                    'something went wrong'
+                                    AppLocalizations.of(context)!.somethingWentWrong
                                 )
                             );
 

@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/product/bloc/adjust_price_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/adjust_price_event.dart';
 import 'package:ae_indent/src/features/product/bloc/adjust_price_state.dart';
@@ -63,7 +64,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
               if(state is FailureToastState){
 
                 Utils.flushBarMessage(
-                    title: 'Error',
+                    title: AppLocalizations.of(context)!.error,
                     message: state.message,
                     context: context,
                     bgColor: AppColors.errorBgColor
@@ -91,7 +92,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
                               onPressed: ()=> Navigator.pushNamed(context, RoutesName.adminHomeActivity)
                           ),
                           title: _appbarWidgets.appbarTitle(
-                              title: 'Products'
+                              title: AppLocalizations.of(context)!.products
                           ),
                           centerTitle: true,
                           forceMaterialTransparency: true
@@ -213,7 +214,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
                                                         },
                                                         decoration: InputDecoration(
                                                             counterText: '',
-                                                            hintText: 'price',
+                                                            hintText: AppLocalizations.of(context)!.price,
                                                             hintStyle: GoogleFonts.inter(
                                                                 color: AppColors.blackColor.withOpacity(0.5),
                                                                 fontWeight: FontWeight.w400,
@@ -240,7 +241,7 @@ class _AdjustPriceState extends State<AdjustPrice> {
                             if(_adjustPriceBloc.changedProductPriceIds.isEmpty){
 
                               Utils.toastMessage(
-                                  message: 'Pick atleast one product',
+                                  message: AppLocalizations.of(context)!.pickAtLeastOneProduct,
                                   bgColor: AppColors.errorBgColor
                               );
 
@@ -278,10 +279,10 @@ class _AdjustPriceState extends State<AdjustPrice> {
                   );
 
                 case AdjustProductsErrorState:
-                  return const Scaffold(
+                  return Scaffold(
                     body: Center(
                         child: Text(
-                            'something went wrong'
+                            AppLocalizations.of(context)!.somethingWentWrong
                         )
                     )
                   );

@@ -1,3 +1,4 @@
+import 'package:ae_indent/l10n/app_localization.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_bloc.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_event.dart';
 import 'package:ae_indent/src/features/sales/bloc/sales_state.dart';
@@ -127,7 +128,7 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
                   Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                          'Add Products',
+                          AppLocalizations.of(context)!.addProducts,
                           style: GoogleFonts.inter(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w500,
@@ -262,7 +263,7 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
               if(salesState is SalesFailureToastState){
 
                 Utils.flushBarMessage(
-                    title: 'Error',
+                    title: AppLocalizations.of(context)!.error,
                     message: salesState.message,
                     context: context,
                     bgColor: AppColors.errorBgColor
@@ -287,7 +288,7 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: <Widget>[
                                   Text(
-                                      'Today’s Total =   ${Utils.formatAmount(double.parse(widget.grandTotal.toString()))}',
+                                      '${AppLocalizations.of(context)!.todaySTotal} =   ${Utils.formatAmount(double.parse(widget.grandTotal.toString()))}',
                                       style: GoogleFonts.inter(
                                           fontSize: 14.sp,
                                           fontWeight: FontWeight.w400,
@@ -298,7 +299,7 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
                                       height: MediaQuery.sizeOf(context).height * 0.01
                                   ),
                                   Text(
-                                      'Outstanding =   ${Utils.formatAmount(double.parse(widget.pendingTotal.toString()))}',
+                                      '${AppLocalizations.of(context)!.outstanding} =   ${Utils.formatAmount(double.parse(widget.pendingTotal.toString()))}',
                                       style: GoogleFonts.inter(
                                           fontSize: 14.sp,
                                           fontWeight: FontWeight.w400,
@@ -309,7 +310,7 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
                                       height: MediaQuery.sizeOf(context).height * 0.01
                                   ),
                                   Text(
-                                      'TOTAL BILL =   ${Utils.formatAmount(double.parse(widget.grandTotal) + double.parse(widget.pendingTotal))}',
+                                      '${AppLocalizations.of(context)!.tOTALBILL} =   ${Utils.formatAmount(double.parse(widget.grandTotal) + double.parse(widget.pendingTotal))}',
                                       style: GoogleFonts.inter(
                                           fontSize: 16.sp,
                                           fontWeight: FontWeight.w600,
@@ -334,7 +335,7 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
                                 decoration: InputDecoration(
                                     fillColor: AppColors.outletBgColor,
                                     filled: true,
-                                    hintText: 'Cash Received',
+                                    hintText: AppLocalizations.of(context)!.cashReceived,
                                     hintStyle: GoogleFonts.inter(
                                         color: AppColors.blackColor.withOpacity(0.2),
                                         fontWeight: FontWeight.w400,
@@ -347,21 +348,21 @@ class _CounterBillingOverviewState extends State<CounterBillingOverview> {
                             )
                         ),
                         LoadingButton(
-                            title: 'Update Payment',
+                            title: AppLocalizations.of(context)!.updatePayment,
                             loading: salesState is AddSalesLoadingState ? true : false,
                             onPressed: (){
 
                               if(FormValidation.isEmpty(_cash.text)){
 
                                 Utils.toastMessage(
-                                    message: 'Enter cash received',
+                                    message: AppLocalizations.of(context)!.enterCashReceived,
                                     bgColor: AppColors.errorBgColor
                                 );
 
                               }else if(int.parse(_cash.text) > (double.parse(widget.grandTotal) + double.parse(widget.pendingTotal))){
 
                                 Utils.toastMessage(
-                                    message: 'Received cash cannot be higher than total amount',
+                                    message: AppLocalizations.of(context)!.receivedCashCannotBeHigherThanTotalAmount,
                                     bgColor: AppColors.errorBgColor
                                 );
 
