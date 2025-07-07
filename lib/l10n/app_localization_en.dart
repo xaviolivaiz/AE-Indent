@@ -381,4 +381,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get successfullyPayment => 'Successfully Payment';
+
+  @override
+  String get changeLanguage => 'Change Language';
 }

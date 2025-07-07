@@ -843,6 +843,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Successfully Payment'**
   String get successfullyPayment;
+
+  /// Change Language
+  ///
+  /// In en, this message translates to:
+  /// **'Change Language'**
+  String get changeLanguage;
 }
 
 class _AppLocalizationsDelegate

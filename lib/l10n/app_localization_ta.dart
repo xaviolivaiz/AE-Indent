@@ -384,4 +384,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get successfullyPayment => 'வெற்றிகரமாக செலுத்துதல்';
+
+  @override
+  String get changeLanguage => 'மொழியை மாற்றவும்';
 }

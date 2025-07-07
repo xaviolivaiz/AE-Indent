@@ -125,5 +125,6 @@
   "receivedCashCannotBeHigherThanTotalAmount" : "ലഭിച്ച പണം ആകെ തുകയേക്കാൾ കൂടുതലാകരുത്",
   "productsList" : "ഉൽപ്പന്നങ്ങളുടെ ലിസ്റ്റ്",
   "next" : "അടുത്തത്",
-  "successfullyPayment" : "പേയ്‌മെൻ്റ് വിജയകരമായി"
+  "successfullyPayment" : "പേയ്‌മെൻ്റ് വിജയകരമായി",
+  "changeLanguage" : "ഭാഷ മാറ്റുക"
 }

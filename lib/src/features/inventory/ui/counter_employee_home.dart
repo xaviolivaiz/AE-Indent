@@ -5,6 +5,7 @@ import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_bloc.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_event.dart';
 import 'package:ae_indent/src/features/employee/bloc/employee_state.dart';
+import 'package:ae_indent/src/features/language/ui/select_language.dart';
 import 'package:ae_indent/src/models/api_models/employee_data_model.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/components/appbar_widgets.dart';
@@ -16,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CounterEmployeeHome extends StatefulWidget {
@@ -63,6 +65,26 @@ class _CounterEmployeeHomeState extends State<CounterEmployeeHome> {
 
               return Scaffold(
                   appBar: AppBar(
+                      leading: Center(
+                          child: InkWell(
+                              onTap: (){
+
+                                showDialog(
+                                    context: context,
+                                    builder: (BuildContext dialogContext) {
+
+                                      return const SelectLanguage();
+
+                                    }
+                                );
+
+                              },
+                              child: const FaIcon(
+                                  FontAwesomeIcons.language,
+                                  color: AppColors.primaryColor
+                              )
+                          )
+                      ),
                       title: _appbarWidgets.appbarTitle(
                           title: AppLocalizations.of(context)!.home
                       ),

@@ -384,4 +384,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get successfullyPayment => 'പേയ്‌മെൻ്റ് വിജയകരമായി';
+
+  @override
+  String get changeLanguage => 'ഭാഷ മാറ്റുക';
 }

@@ -5,6 +5,7 @@ import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_bloc.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_event.dart';
 import 'package:ae_indent/src/features/inventory/bloc/inventory_state.dart';
+import 'package:ae_indent/src/features/language/ui/select_language.dart';
 import 'package:ae_indent/src/res/colors/app_colors.dart';
 import 'package:ae_indent/src/res/custom_fonts.dart';
 import 'package:ae_indent/src/utils/routes/routes_name.dart';
@@ -13,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class EmployeeHome extends StatefulWidget {
@@ -123,6 +125,27 @@ class _EmployeeHomeState extends State<EmployeeHome> {
                             )
                         ),
                         actions: <Widget>[
+                          InkWell(
+                              onTap: (){
+
+                                showDialog(
+                                    context: context,
+                                    builder: (BuildContext dialogContext) {
+
+                                      return const SelectLanguage();
+
+                                    }
+                                );
+
+                              },
+                              child: const FaIcon(
+                                  FontAwesomeIcons.language,
+                                  color: AppColors.whiteColor
+                              )
+                          ),
+                          SizedBox(
+                              width: MediaQuery.sizeOf(context).width * 0.03
+                          ),
                           InkWell(
                               onTap: ()=> _authBloc.add(LogoutEvent()),
                               child: const Icon(
