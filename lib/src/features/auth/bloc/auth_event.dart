@@ -23,3 +23,11 @@ class RegistrationEvent extends AuthEvent{
 class FetchSavedUsersEvent extends AuthEvent{}
 
 class LogoutEvent extends AuthEvent{}
+
+class FetchPasswordEvent extends AuthEvent{
+
+  final String type;
+
+  FetchPasswordEvent({required this.type});
+
+}

@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:ae_indent/src/data/network/base_api_service.dart';
 import 'package:ae_indent/src/data/network/network_api_service.dart';
+import 'package:ae_indent/src/models/api_models/get_password_model.dart';
 import 'package:ae_indent/src/models/api_models/login_response_model.dart';
 import 'package:ae_indent/src/models/api_models/registration_response_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
@@ -102,6 +103,25 @@ class AuthRepository{
   Future<void> deleteUserData() async{
 
     await _hiveBox.delete(LocalKeys.authUserDataBox);
+
+  }
+
+  Future<GetPasswordModel> getPassword({required String type}) async{
+
+    try{
+
+      dynamic response = await _apiService.getQueryApiResponse(ApiUrls.getPasswordEndPoint,<String, String>{
+        'type' : type
+      });
+      return response = GetPasswordModel.fromJson(response);
+
+    }catch(e){
+
+      log(e.toString());
+
+      rethrow;
+
+    }
 
   }
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
 import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
 import 'package:ae_indent/src/features/auth/repository/auth_repository.dart';
+import 'package:ae_indent/src/models/api_models/get_password_model.dart';
 import 'package:ae_indent/src/models/api_models/login_response_model.dart';
 import 'package:ae_indent/src/models/api_models/registration_response_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
@@ -19,6 +20,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
     on<RegistrationEvent>(_registerEvent);
     on<FetchSavedUsersEvent>(_fetchSavedUsersEvent);
     on<LogoutEvent>(_logoutEvent);
+    on<FetchPasswordEvent>(_fetchPasswordEvent);
   }
 
   FutureOr<void> _loginEvent(LoginEvent event, Emitter<AuthState> emit) async {
@@ -150,6 +152,26 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
       emit(LogoutFailedToastState(
           message: err.toString()
       ));
+
+    });
+
+  }
+
+  FutureOr<void> _fetchPasswordEvent(FetchPasswordEvent event, Emitter<AuthState> emit) async{
+
+    emit(FetchingPasswordState());
+
+    await _authRepository.getPassword(type: event.type).then((GetPasswordModel val){
+
+      emit(FetchedPasswordState(
+          items: val
+      ));
+
+    }).onError((Object? err, StackTrace trace){
+
+      emit(FetchPasswordErrorState(
+          message: err.toString())
+      );
 
     });
 

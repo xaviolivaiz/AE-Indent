@@ -1,4 +1,7 @@
 import 'package:ae_indent/l10n/app_localization.dart';
+import 'package:ae_indent/src/features/auth/bloc/auth_bloc.dart';
+import 'package:ae_indent/src/features/auth/bloc/auth_event.dart';
+import 'package:ae_indent/src/features/auth/bloc/auth_state.dart';
 import 'package:ae_indent/src/features/product/bloc/load_bloc.dart';
 import 'package:ae_indent/src/features/product/bloc/load_event.dart';
 import 'package:ae_indent/src/features/product/bloc/load_state.dart';
@@ -45,6 +48,7 @@ class _AddLoadState extends State<AddLoad> {
   final TextEditingController _password = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   final TextEditingController _search = TextEditingController();
+  final AuthBloc _authBloc = AuthBloc();
 
   @override
   void initState() {
@@ -53,6 +57,10 @@ class _AddLoadState extends State<AddLoad> {
 
     _productBloc.add(EmployeeStocksInitialFetchEvent(
       assignedEmail: widget.assignedEmail
+    ));
+
+    _authBloc.add(FetchPasswordEvent(
+        type: 'products'
     ));
 
     _search.addListener(() {
@@ -368,157 +376,188 @@ class _AddLoadState extends State<AddLoad> {
 
                     case EmployeeStocksSuccessState:
                       final EmployeeStocksSuccessState successState = state as EmployeeStocksSuccessState;
-                      return BottomAppBar(
-                          color: AppColors.whiteColor,
-                          shadowColor: AppColors.whiteColor,
-                          elevation: 0,
-                          child: LoadingButton(
-                              title: AppLocalizations.of(context)!.update,
-                              btnWidth: double.infinity,
-                              loading: state is AddLoadProductLoadingState ? true : false,
-                              onPressed: (){
+                      return BlocConsumer<AuthBloc,AuthState>(
+                          bloc: _authBloc,
+                          listenWhen: (AuthState previous, AuthState current) => current is AuthActionState,
+                          buildWhen: (AuthState previous, AuthState current) => current is !AuthActionState,
+                          listener: (BuildContext context, AuthState authState){},
+                          builder: (BuildContext context, AuthState authState){
 
-                                showAdaptiveDialog(
-                                    context: context,
-                                    builder: (BuildContext context){
+                            switch(authState.runtimeType){
 
-                                      return Dialog(
-                                          shape: RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.circular(18)
-                                          ),
-                                          child: Container(
-                                              height: MediaQuery.sizeOf(context).height / 4,
-                                              decoration: BoxDecoration(
-                                                  color: AppColors.whiteColor,
-                                                  borderRadius: BorderRadius.circular(18)
-                                              ),
-                                              width: MediaQuery.sizeOf(context).width / 1.2,
-                                              padding: EdgeInsets.symmetric(
-                                                  horizontal: MediaQuery.sizeOf(context).width * 0.03
-                                              ),
-                                              child: Column(
-                                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                                  children: <Widget>[
-                                                    SizedBox(
-                                                        height: MediaQuery.sizeOf(context).height * 0.066,
-                                                        child: TextFormField(
-                                                            focusNode: _passwordFocus,
-                                                            controller: _password,
-                                                            keyboardType: TextInputType.text,
-                                                            textInputAction: TextInputAction.done,
-                                                            inputFormatters: <TextInputFormatter>[
-                                                              FormValidation.ignoreDots
-                                                            ],
-                                                            decoration: InputDecoration(
-                                                                filled: true,
-                                                                fillColor: AppColors.outletBgColor,
-                                                                hintText: AppLocalizations.of(context)!.enterPassword,
-                                                                hintStyle: GoogleFonts.inter(
-                                                                    color: AppColors.blackColor.withOpacity(0.5),
-                                                                    fontWeight: FontWeight.w400,
-                                                                    fontSize: 12.sp
-                                                                ),
-                                                                border: OutlineInputBorder(
-                                                                    borderRadius: const BorderRadius.all(
-                                                                        Radius.circular(8)
-                                                                    ),
-                                                                    borderSide: BorderSide(
-                                                                        color: AppColors.blackColor.withOpacity(0.2),
-                                                                        width: 1.3
-                                                                    )
-                                                                ),
-                                                                enabledBorder: OutlineInputBorder(
-                                                                    borderRadius: const BorderRadius.all(
-                                                                        Radius.circular(8)
-                                                                    ),
-                                                                    borderSide: BorderSide(
-                                                                        color: AppColors.blackColor.withOpacity(0.2),
-                                                                        width: 1.3
-                                                                    )
-                                                                ),
-                                                                focusedBorder: OutlineInputBorder(
-                                                                    borderRadius: const BorderRadius.all(
-                                                                        Radius.circular(8)
-                                                                    ),
-                                                                    borderSide: BorderSide(
-                                                                        color: AppColors.blackColor.withOpacity(0.2),
-                                                                        width: 1.3
-                                                                    )
-                                                                )
-                                                            )
-                                                        )
-                                                    ),
-                                                    LoadingButton(
-                                                        title: AppLocalizations.of(context)!.update,
-                                                        loading: state is AddLoadProductLoadingState ? true : false,
-                                                        onPressed: state is AddLoadProductLoadingState ? (){} :
-                                                            (){
-
-                                                          if(_password.text == 'ae123'){
-
-                                                            if(_productBloc.selectedLoadProductIds.isEmpty){
-
-                                                              Utils.toastMessage(
-                                                                  message: AppLocalizations.of(context)!.pickAtLeastOneProduct,
-                                                                  bgColor: AppColors.errorBgColor
-                                                              );
-
-                                                            }else{
-
-                                                              for(int i=0; i<successState.items.data!.length; i++){
-
-                                                                if(_productBloc.selectedLoadProductIds.contains(successState.items.data![i].id!.toInt())){
-
-                                                                  final Map<String,dynamic> data = AddLoadProductModel(
-                                                                      id: int.parse(successState.items.data![i].productId.toString()),
-                                                                      shift: int.parse(widget.shift),
-                                                                      imageUrl: successState.items.data![i].imageUrl,
-                                                                      productPrice: successState.items.data![i].productPrice,
-                                                                      productDetails: successState.items.data![i].productDetails,
-                                                                      productCategory: successState.items.data![i].productCategory,
-                                                                      productName: successState.items.data![i].productName,
-                                                                      date: DateFormat.changeDateFormat(widget.date),
-                                                                      quantity: successState.items.data![i].quantity.toString(),
-                                                                      maximumQuantity: successState.items.data![i].quantity.toString(),
-                                                                      empId: widget.empId.toString(),
-                                                                      assigned: widget.assignedEmail
-                                                                  ).toJson();
-
-                                                                  _loadBloc.add(
-                                                                      AddLoadProductEvent(
-                                                                          data: data
-                                                                      )
-                                                                  );
-
-                                                                }
-
-                                                              }
-
-                                                            }
-
-                                                          }else{
-
-                                                            Utils.toastMessage(
-                                                                message: AppLocalizations.of(context)!.wrongPassword,
-                                                                bgColor: AppColors.errorBgColor
-                                                            );
-
-                                                          }
-
-                                                        },
-                                                        btnWidth: double.infinity,
-                                                        btnHeight: MediaQuery.sizeOf(context).height * 0.07
-                                                    )
-                                                  ]
-                                              )
-                                          )
-                                      );
-
-                                    }
+                              case FetchingPasswordState:
+                                return const Center(
+                                    child: CircularProgressIndicator()
                                 );
 
-                              }
-                          )
+                              case FetchedPasswordState:
+                                final FetchedPasswordState authSuccessData = authState as FetchedPasswordState;
+                                return BottomAppBar(
+                                    color: AppColors.whiteColor,
+                                    shadowColor: AppColors.whiteColor,
+                                    elevation: 0,
+                                    child: LoadingButton(
+                                        title: AppLocalizations.of(context)!.update,
+                                        btnWidth: double.infinity,
+                                        loading: state is AddLoadProductLoadingState ? true : false,
+                                        onPressed: (){
+
+                                          showAdaptiveDialog(
+                                              context: context,
+                                              builder: (BuildContext context){
+
+                                                return Dialog(
+                                                    shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(18)
+                                                    ),
+                                                    child: Container(
+                                                        height: MediaQuery.sizeOf(context).height / 4,
+                                                        decoration: BoxDecoration(
+                                                            color: AppColors.whiteColor,
+                                                            borderRadius: BorderRadius.circular(18)
+                                                        ),
+                                                        width: MediaQuery.sizeOf(context).width / 1.2,
+                                                        padding: EdgeInsets.symmetric(
+                                                            horizontal: MediaQuery.sizeOf(context).width * 0.03
+                                                        ),
+                                                        child: Column(
+                                                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                                            children: <Widget>[
+                                                              SizedBox(
+                                                                  height: MediaQuery.sizeOf(context).height * 0.066,
+                                                                  child: TextFormField(
+                                                                      focusNode: _passwordFocus,
+                                                                      controller: _password,
+                                                                      keyboardType: TextInputType.text,
+                                                                      textInputAction: TextInputAction.done,
+                                                                      inputFormatters: <TextInputFormatter>[
+                                                                        FormValidation.ignoreDots
+                                                                      ],
+                                                                      decoration: InputDecoration(
+                                                                          filled: true,
+                                                                          fillColor: AppColors.outletBgColor,
+                                                                          hintText: AppLocalizations.of(context)!.enterPassword,
+                                                                          hintStyle: GoogleFonts.inter(
+                                                                              color: AppColors.blackColor.withOpacity(0.5),
+                                                                              fontWeight: FontWeight.w400,
+                                                                              fontSize: 12.sp
+                                                                          ),
+                                                                          border: OutlineInputBorder(
+                                                                              borderRadius: const BorderRadius.all(
+                                                                                  Radius.circular(8)
+                                                                              ),
+                                                                              borderSide: BorderSide(
+                                                                                  color: AppColors.blackColor.withOpacity(0.2),
+                                                                                  width: 1.3
+                                                                              )
+                                                                          ),
+                                                                          enabledBorder: OutlineInputBorder(
+                                                                              borderRadius: const BorderRadius.all(
+                                                                                  Radius.circular(8)
+                                                                              ),
+                                                                              borderSide: BorderSide(
+                                                                                  color: AppColors.blackColor.withOpacity(0.2),
+                                                                                  width: 1.3
+                                                                              )
+                                                                          ),
+                                                                          focusedBorder: OutlineInputBorder(
+                                                                              borderRadius: const BorderRadius.all(
+                                                                                  Radius.circular(8)
+                                                                              ),
+                                                                              borderSide: BorderSide(
+                                                                                  color: AppColors.blackColor.withOpacity(0.2),
+                                                                                  width: 1.3
+                                                                              )
+                                                                          )
+                                                                      )
+                                                                  )
+                                                              ),
+                                                              LoadingButton(
+                                                                  title: AppLocalizations.of(context)!.update,
+                                                                  loading: state is AddLoadProductLoadingState ? true : false,
+                                                                  onPressed: state is AddLoadProductLoadingState ? (){} :
+                                                                      (){
+
+                                                                    if(_password.text == authState.items.data!.password.toString()){
+
+                                                                      if(_productBloc.selectedLoadProductIds.isEmpty){
+
+                                                                        Utils.toastMessage(
+                                                                            message: AppLocalizations.of(context)!.pickAtLeastOneProduct,
+                                                                            bgColor: AppColors.errorBgColor
+                                                                        );
+
+                                                                      }else{
+
+                                                                        for(int i=0; i<successState.items.data!.length; i++){
+
+                                                                          if(_productBloc.selectedLoadProductIds.contains(successState.items.data![i].id!.toInt())){
+
+                                                                            final Map<String,dynamic> data = AddLoadProductModel(
+                                                                                id: int.parse(successState.items.data![i].productId.toString()),
+                                                                                shift: int.parse(widget.shift),
+                                                                                imageUrl: successState.items.data![i].imageUrl,
+                                                                                productPrice: successState.items.data![i].productPrice,
+                                                                                productDetails: successState.items.data![i].productDetails,
+                                                                                productCategory: successState.items.data![i].productCategory,
+                                                                                productName: successState.items.data![i].productName,
+                                                                                date: DateFormat.changeDateFormat(widget.date),
+                                                                                quantity: successState.items.data![i].quantity.toString(),
+                                                                                maximumQuantity: successState.items.data![i].quantity.toString(),
+                                                                                empId: widget.empId.toString(),
+                                                                                assigned: widget.assignedEmail
+                                                                            ).toJson();
+
+                                                                            _loadBloc.add(
+                                                                                AddLoadProductEvent(
+                                                                                    data: data
+                                                                                )
+                                                                            );
+
+                                                                          }
+
+                                                                        }
+
+                                                                      }
+
+                                                                    }else{
+
+                                                                      Utils.toastMessage(
+                                                                          message: AppLocalizations.of(context)!.wrongPassword,
+                                                                          bgColor: AppColors.errorBgColor
+                                                                      );
+
+                                                                    }
+
+                                                                  },
+                                                                  btnWidth: double.infinity,
+                                                                  btnHeight: MediaQuery.sizeOf(context).height * 0.07
+                                                              )
+                                                            ]
+                                                        )
+                                                    )
+                                                );
+
+                                              }
+                                          );
+
+                                        }
+                                    )
+                                );
+
+                              case FetchSavedUsersErrorState:
+                                return const Center(
+                                    child: CircularProgressIndicator()
+                                );
+
+                              default:
+                                return const Center(
+                                    child: CircularProgressIndicator()
+                                );
+
+                            }
+
+                          }
                       );
 
                     case EmployeeStocksErrorState:

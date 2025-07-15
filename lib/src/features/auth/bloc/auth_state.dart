@@ -1,3 +1,4 @@
+import 'package:ae_indent/src/models/api_models/get_password_model.dart';
 import 'package:ae_indent/src/models/local_models/user_data_model.dart';
 import 'package:meta/meta.dart';
 
@@ -122,3 +123,21 @@ class SavingUsersDataState extends AuthState{}
 class SavedUsersDataState extends AuthState{}
 
 class SaveUsersDataErrorState extends AuthState{}
+
+class FetchingPasswordState extends AuthState{}
+
+class FetchedPasswordState extends AuthState{
+
+  final GetPasswordModel items;
+
+  FetchedPasswordState({required this.items});
+
+}
+
+class FetchPasswordErrorState extends AuthState{
+
+  final String message;
+
+  FetchPasswordErrorState({required this.message});
+
+}
