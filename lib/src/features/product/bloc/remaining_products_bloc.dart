@@ -72,7 +72,7 @@ class RemainingProductsBloc extends Bloc<RemainingProductsEvent,RemainingProduct
       emit(RemainingProductsErrorState(
           message: e.toString()
       ));
-
+    //     ///..................................................c
     }
 
   }

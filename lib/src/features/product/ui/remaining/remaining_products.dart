@@ -416,22 +416,57 @@ class _RemainingProductsState extends State<RemainingProducts> {
                                                       color: AppColors.blackColor
                                                   )
                                               ),
-                                              trailing: Container(
-                                                  alignment: Alignment.center,
-                                                  decoration: BoxDecoration(
-                                                      color: AppColors.primaryColor,
-                                                      borderRadius: BorderRadius.circular(8)
+                                              trailing: Wrap(
+                                                crossAxisAlignment: WrapCrossAlignment.center,
+                                                children: <Widget>[
+                                                  InkWell(
+                                                    onTap: (){
+
+                                                      final Map<String,dynamic> data = AddStockModel(
+                                                          productId: successState.items.data![index].id,
+                                                          imageUrl: successState.items.data![index].imageUrl,
+                                                          productPrice: successState.items.data![index].productPrice,
+                                                          productDetails: successState.items.data![index].productDetails,
+                                                          productCategory: successState.items.data![index].productCategory,
+                                                          productName: successState.items.data![index].productName,
+                                                          quantity: successState.items.data![index].quantity.toString(),
+                                                          maximumQuantity: successState.items.data![index].quantity.toString(),
+                                                          ownerId: _remainingProductsBloc.ownerId
+                                                      ).toJson();
+
+                                                      _loadBloc.add(
+                                                          AddStockEvent(
+                                                              data: data
+                                                          )
+                                                      );
+
+                                                    },
+                                                    child: const Icon(
+                                                        Icons.repeat,
+                                                        color: AppColors.primaryColor
+                                                    ),
                                                   ),
-                                                  width: MediaQuery.sizeOf(context).width * 0.25,
-                                                  height: MediaQuery.sizeOf(context).height * 0.04,
-                                                  child: Text(
-                                                      '${AppLocalizations.of(context)!.remaining} ${listValue.maxQuantity}',
-                                                      style: GoogleFonts.inter(
-                                                          fontSize: 11.sp,
-                                                          fontWeight: FontWeight.w500,
-                                                          color: AppColors.whiteColor
+                                                  Container(
+                                                    margin: EdgeInsets.only(
+                                                      left: MediaQuery.sizeOf(context).width * 0.02
+                                                    ),
+                                                      alignment: Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                          color: AppColors.primaryColor,
+                                                          borderRadius: BorderRadius.circular(8)
+                                                      ),
+                                                      width: MediaQuery.sizeOf(context).width * 0.25,
+                                                      height: MediaQuery.sizeOf(context).height * 0.04,
+                                                      child: Text(
+                                                          '${AppLocalizations.of(context)!.remaining} ${listValue.maxQuantity}',
+                                                          style: GoogleFonts.inter(
+                                                              fontSize: 11.sp,
+                                                              fontWeight: FontWeight.w500,
+                                                              color: AppColors.whiteColor
+                                                          )
                                                       )
                                                   )
+                                                ]
                                               )
                                           )
                                       );
